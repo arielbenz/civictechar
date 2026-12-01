@@ -66,10 +66,7 @@ export default async function Page(
             searchParams={props.searchParams as Promise<{ token?: string }>}
           />
         </Suspense>
-        <Link
-          href={lp(lang, "/")}
-          className="mt-10 inline-flex rounded-full bg-ink px-6 py-3.75 font-semibold text-on-ink no-underline hover:text-on-ink"
-        >
+        <Link href={lp(lang, "/")} className="btn btn-primary btn-lg mt-10">
           {t.common.backToMap}
         </Link>
       </main>

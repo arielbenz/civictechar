@@ -57,15 +57,11 @@ export function NewsletterForm() {
         />
       </label>
       <Turnstile />
-      <button
-        type="submit"
-        disabled={pending}
-        className="min-h-12 cursor-pointer rounded-full border-0 bg-accent text-[15px] font-semibold text-on-accent disabled:opacity-60"
-      >
+      <button type="submit" disabled={pending} className="btn btn-accent">
         {pending ? n.sending : n.submit}
       </button>
       {error && (
-        <span role="alert" className="text-sm text-[#991b1b]">
+        <span role="alert" className="field-error">
           {error}
         </span>
       )}

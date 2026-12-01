@@ -77,8 +77,7 @@ function Card({
   );
 }
 
-const arrowLink =
-  "arrow-link inline-flex items-center gap-1.5 font-semibold text-accent underline underline-offset-4 hover:text-accent";
+const arrowLink = "link arrow-link inline-flex items-center gap-1.5";
 
 /** Colaborar: las formas de darle una mano al sitio (datos, código y difusión). */
 export default async function Page({ params }: PageProps<"/[lang]/colaborar">) {

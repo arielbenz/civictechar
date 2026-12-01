@@ -30,10 +30,7 @@ export default function NotFound() {
         <p className="mt-4 max-w-[48ch] text-lg leading-[1.6] text-muted">
           {t.notFound.text}
         </p>
-        <Link
-          href={href("/#mapa")}
-          className="mt-10 inline-flex rounded-full bg-ink px-6 py-3.75 font-semibold text-on-ink no-underline hover:text-on-ink"
-        >
+        <Link href={href("/#mapa")} className="btn btn-primary btn-lg mt-10">
           {t.common.backToMap}
         </Link>
       </main>

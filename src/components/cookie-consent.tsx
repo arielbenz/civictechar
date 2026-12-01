@@ -104,14 +104,14 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => saveChoice("necesarias")}
-              className="min-h-11.5 cursor-pointer rounded-full border-[1.5px] border-ink bg-surface text-[15px] font-semibold text-ink"
+              className="btn btn-outline px-0"
             >
               {c.onlyNecessary}
             </button>
             <button
               type="button"
               onClick={() => saveChoice("todas")}
-              className="min-h-11.5 cursor-pointer rounded-full border-[1.5px] border-ink bg-ink text-[15px] font-semibold text-on-ink"
+              className="btn btn-primary px-0"
             >
               {c.acceptAll}
             </button>
@@ -121,7 +121,7 @@ export function CookieConsent() {
             onClick={() =>
               config ? saveChoice(an ? "todas" : "necesarias") : setConfig(true)
             }
-            className="mt-3 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium text-muted underline"
+            className="link-quiet mt-3 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current"
           >
             {config ? c.save : c.choose}
           </button>

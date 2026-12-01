@@ -529,7 +529,7 @@ export function Explorer({
               type="button"
               onClick={() => removeChip(c.label, c.remove)}
               aria-label={e.removeFilter(c.label)}
-              className={`chip ${leaving.includes(c.label) ? "chip-out" : ""} inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border-0 bg-ink px-3 text-sm font-medium text-on-ink`}
+              className={`chip ${leaving.includes(c.label) ? "chip-out" : ""} btn btn-primary btn-sm min-h-9 px-3 font-medium`}
             >
               {c.label}
               <span aria-hidden="true" className="opacity-70">
@@ -540,7 +540,7 @@ export function Explorer({
           <button
             type="button"
             onClick={clearAll}
-            className="min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold text-muted underline underline-offset-[3px]"
+            className="link-quiet min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold decoration-current"
           >
             {e.clearAll}
           </button>
@@ -679,7 +679,7 @@ export function Explorer({
               <button
                 type="button"
                 onClick={() => setWho("")}
-                className="min-h-10 cursor-pointer rounded-full border-[1.5px] border-on-ink bg-transparent px-3.5 text-sm font-semibold text-on-ink"
+                className="btn btn-on-ink btn-sm px-3.5"
               >
                 {e.seeAll}
               </button>
@@ -780,10 +780,7 @@ export function Explorer({
               <p className="mx-auto mt-2 mb-4.5 max-w-[40ch] text-[15px] text-muted">
                 {e.emptyText}
               </p>
-              <Link
-                href={href("/sumar")}
-                className="inline-flex rounded-full bg-accent px-5 py-3.25 font-semibold text-on-accent no-underline hover:text-on-accent"
-              >
+              <Link href={href("/sumar")} className="btn btn-accent">
                 {e.emptyCta}
               </Link>
             </div>
@@ -862,8 +859,7 @@ function Pagination({
 }) {
   const { t } = useI18n();
   const e = t.explorer;
-  const btn =
-    "grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full border-[1.5px] px-3 text-[15px] font-semibold disabled:cursor-default disabled:opacity-35";
+  const btn = "btn min-h-11 min-w-11 px-3";
   return (
     <nav
       aria-label={e.pagination}
@@ -878,7 +874,7 @@ function Pagination({
           onClick={() => onGo(page - 1)}
           disabled={page === 1}
           aria-label={e.prevPage}
-          className={`${btn} border-line bg-surface text-ink`}
+          className={`${btn} btn-quiet`}
         >
           ←
         </button>
@@ -895,9 +891,7 @@ function Pagination({
               aria-current={n === page ? "page" : undefined}
               aria-label={e.pageN(n)}
               className={`${btn} ${
-                n === page
-                  ? "border-ink bg-ink text-on-ink"
-                  : "border-transparent bg-transparent text-ink hover:border-line"
+                n === page ? "btn-primary" : "btn-ghost text-ink"
               }`}
             >
               {n}
@@ -909,7 +903,7 @@ function Pagination({
           onClick={() => onGo(page + 1)}
           disabled={page === pages}
           aria-label={e.nextPage}
-          className={`${btn} border-line bg-surface text-ink`}
+          className={`${btn} btn-quiet`}
         >
           →
         </button>

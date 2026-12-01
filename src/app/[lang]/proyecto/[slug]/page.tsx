@@ -242,19 +242,13 @@ export default async function Page({
             {(p.url || p.repo_url) && (
               <div className="mt-9 flex flex-wrap gap-3">
                 {p.url && (
-                  <a
-                    href={p.url}
-                    className="arrow-link rounded-full bg-ink px-5 py-3.25 text-[15px] font-semibold text-on-ink no-underline hover:text-on-ink"
-                  >
+                  <a href={p.url} className="btn btn-primary arrow-link">
                     {tr.common.visitNamed(p.name)}{" "}
                     <span className="arrow">↗</span>
                   </a>
                 )}
                 {p.repo_url && (
-                  <a
-                    href={p.repo_url}
-                    className="rounded-full border-[1.5px] border-ink px-5 py-3 text-[15px] font-semibold text-ink no-underline"
-                  >
+                  <a href={p.repo_url} className="btn btn-outline">
                     {pj.seeCode}
                   </a>
                 )}

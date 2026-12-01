@@ -23,7 +23,7 @@ export function CopyButton({
           () => {},
         )
       }
-      className={`${className} min-h-11.5 cursor-pointer rounded-full border-[1.5px] border-ink bg-surface px-4.5 text-[15px] font-semibold text-ink`}
+      className={`btn btn-outline ${className}`}
     >
       {copied ? t.common.copied : label}
     </button>

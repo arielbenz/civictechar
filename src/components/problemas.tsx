@@ -191,9 +191,7 @@ export function Problemas({
                       type="button"
                       onClick={() => toggle("takes", x.id)}
                       aria-pressed={took}
-                      className={`min-h-10.5 cursor-pointer rounded-full border-[1.5px] border-ink px-4 text-sm font-semibold ${
-                        took ? "bg-ink text-on-ink" : "bg-surface text-ink"
-                      }`}
+                      className="btn btn-toggle btn-sm font-semibold"
                     >
                       {took ? pr.taking : pr.take}
                     </button>
@@ -227,7 +225,7 @@ export function Problemas({
             <button
               type="button"
               onClick={() => setSent(false)}
-              className="min-h-11.5 cursor-pointer rounded-full border-[1.5px] border-ink bg-surface text-[15px] font-semibold text-ink"
+              className="btn btn-outline"
             >
               {pr.another}
             </button>
@@ -310,7 +308,7 @@ export function Problemas({
             {error && (
               <p
                 role="alert"
-                className="m-0 rounded-xl bg-[#fef2f2] px-3.5 py-3 text-sm font-medium text-[#991b1b]"
+                className="m-0 rounded-xl bg-danger-soft px-3.5 py-3 text-sm font-medium text-danger"
               >
                 {error}
               </p>
@@ -318,7 +316,7 @@ export function Problemas({
             <button
               type="submit"
               disabled={pending}
-              className="min-h-12.5 cursor-pointer rounded-full border-0 bg-accent text-base font-semibold text-on-accent disabled:opacity-60"
+              className="btn btn-accent text-base"
             >
               {pending ? pr.sending : pr.submit}
             </button>
@@ -392,7 +390,7 @@ function Goal({
               href={`https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-ink px-3.5 py-2 text-[13px] font-semibold text-on-ink no-underline hover:text-on-ink"
+              className="btn btn-primary btn-sm min-h-8.5 px-3.5 text-[13px]"
             >
               WhatsApp
             </a>
@@ -400,14 +398,14 @@ function Goal({
               href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border-[1.5px] border-ink px-3.5 py-1.5 text-[13px] font-semibold text-ink no-underline hover:text-ink"
+              className="btn btn-outline btn-sm min-h-8.5 px-3.5 text-[13px]"
             >
               X
             </a>
             <button
               type="button"
               onClick={copy}
-              className="cursor-pointer rounded-full border-[1.5px] border-field bg-transparent px-3.5 py-1.5 text-[13px] font-semibold text-ink"
+              className="btn btn-quiet btn-sm min-h-8.5 bg-transparent px-3.5 text-[13px]"
             >
               {copied ? pr.copied : pr.copyLink}
             </button>

@@ -30,6 +30,7 @@ npm run build
 
 - Los textos del sitio, los commits y los comentarios van en castellano rioplatense (vos, no tú).
 - Un PR por tema, chico y con una descripción de qué cambia y por qué.
+- Para botones, campos y links usá las clases del design system (`btn`, `field`, `link`…); están todas en [/design](https://civictech.ar/design). Si falta una variante, sumala en `src/app/globals.css` y en esa página.
 - Si cambiás la base, agregá una migración nueva en `db/migrations` (no edites las que ya existen).
 
 ## Seguridad

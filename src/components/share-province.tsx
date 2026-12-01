@@ -77,7 +77,7 @@ export function ShareProvince({
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={t.share.menuLabel(name)}
-        className="inline-flex min-h-13 cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-line bg-surface px-5 text-[17px] font-semibold text-ink"
+        className="btn btn-quiet btn-lg"
       >
         <svg
           width="18"

@@ -47,15 +47,12 @@ export function CookiePrefs() {
             saveChoice(an ? "todas" : "necesarias");
             setSaved(true);
           }}
-          className="min-h-12 cursor-pointer rounded-full border-0 bg-ink px-6 text-[15px] font-semibold text-on-ink"
+          className="btn btn-primary"
         >
           {c.save}
         </button>
         {saved && (
-          <span
-            role="status"
-            className="text-[15px] font-medium text-[#166534]"
-          >
+          <span role="status" className="text-[15px] font-medium text-success">
             {c.saved} {an ? c.savedAll : c.savedNecessary}
           </span>
         )}

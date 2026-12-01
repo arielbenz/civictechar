@@ -17,6 +17,13 @@
   --color-on-ink-muted: #cbd2dc;
   --color-on-accent: #ffffff;
   --color-dot: #1d4ed8;
+  /* Estados: errores y acciones destructivas, y confirmaciones. */
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-on-danger: #ffffff;
+  --color-success: #166534;
+  --color-success-soft: #f0fdf4;
+  --color-on-success: #ffffff;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-grotesk), var(--font-inter), sans-serif;
 }
@@ -40,6 +47,10 @@
     color: var(--color-accent);
   }
 
+  :where(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--color-accent);
+  }
+
   :where(a, button, input, select, textarea, summary):focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
@@ -47,7 +58,13 @@
 }
 
 @layer components {
-  /* Campos de formulario compartidos */
+  /* ───── Design system (ver /design) ───── */
+
+  /*
+   * Campos de formulario: input, textarea y select.
+   * Estados: hover (borde más oscuro), foco (borde y anillo de acento),
+   * error (aria-invalid="true", en rojo) y deshabilitado.
+   */
   .field {
     font: inherit;
     font-size: 16px;
@@ -59,6 +76,332 @@
     background: var(--color-surface);
     width: 100%;
     box-sizing: border-box;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-faint);
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: color-mix(in oklab, var(--color-field), var(--color-ink) 30%);
+  }
+
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .field[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 4px var(--color-danger-soft);
+  }
+
+  .field:disabled {
+    background: var(--color-soft);
+    color: var(--color-faint);
+    border-color: var(--color-line);
+    cursor: not-allowed;
+  }
+
+  /* Texto de error debajo de un campo o de un formulario. */
+  .field-error {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-danger);
+  }
+
+  /*
+   * Botones. Uso: "btn btn-primary", "btn btn-accent btn-lg", etc.
+   * Sirve igual para <button> y para <a>/<Link>.
+   * Cada variante define sus colores en variables; los estados son comunes:
+   * hover (cambia el fondo), active (se hunde 1 px), foco (anillo de acento, en base)
+   * y deshabilitado (disabled o aria-disabled="true": más claro y sin hover).
+   */
+  .btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-ink);
+    --btn-bd: transparent;
+    --btn-bg-hover: var(--btn-bg);
+    --btn-fg-hover: var(--btn-fg);
+    --btn-bd-hover: var(--btn-bd);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1.5px solid var(--btn-bd);
+    border-radius: 9999px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .btn:hover {
+    background: var(--btn-bg-hover);
+    color: var(--btn-fg-hover);
+    border-color: var(--btn-bd-hover);
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    border-color: var(--btn-bd);
+  }
+
+  /* Tamaños: chico, normal (sin clase) y grande. */
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .btn-lg {
+    min-height: 56px;
+    padding: 0 28px;
+    font-size: 17px;
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  /* Principal: fondo oscuro. La acción más importante de cada bloque. */
+  .btn-primary {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-on-ink);
+    --btn-bd: var(--color-ink);
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-ink) 82%,
+      var(--color-surface)
+    );
+    --btn-bd-hover: var(--btn-bg-hover);
+  }
+
+  /* Acento: azul. Para la acción que tiene que destacar sobre todo lo demás (hero, newsletter). */
+  .btn-accent {
+    --btn-bg: var(--color-accent);
+    --btn-fg: var(--color-on-accent);
+    --btn-bd: var(--color-accent);
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-accent) 84%,
+      var(--color-ink)
+    );
+    --btn-bd-hover: var(--btn-bg-hover);
+  }
+
+  /* Secundario: borde oscuro y fondo transparente. Al lado de un principal. */
+  .btn-outline {
+    --btn-fg: var(--color-ink);
+    --btn-bd: var(--color-ink);
+    --btn-bg-hover: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  }
+
+  /* Suave: borde gris. Acciones de menos peso (filtros, opciones, "Cancelar"). */
+  .btn-quiet {
+    --btn-bg: var(--color-surface);
+    --btn-fg: var(--color-ink);
+    --btn-bd: var(--color-field);
+    --btn-bd-hover: color-mix(
+      in oklab,
+      var(--color-field),
+      var(--color-ink) 45%
+    );
+  }
+
+  /* Fantasma: sin borde ni fondo hasta el hover ("Limpiar filtros", "Cerrar"). */
+  .btn-ghost {
+    --btn-fg: var(--color-muted);
+    --btn-fg-hover: var(--color-ink);
+    --btn-bg-hover: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  }
+
+  /* Destructivo: borrar, rechazar. */
+  .btn-danger {
+    --btn-bg: var(--color-danger);
+    --btn-fg: var(--color-on-danger);
+    --btn-bd: var(--color-danger);
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-danger) 84%,
+      var(--color-ink)
+    );
+    --btn-bd-hover: var(--btn-bg-hover);
+  }
+
+  .btn-danger-outline {
+    --btn-bg: var(--color-surface);
+    --btn-fg: var(--color-danger);
+    --btn-bd: var(--color-danger);
+    --btn-bg-hover: var(--color-danger-soft);
+  }
+
+  /* Confirmación: publicar, aprobar. */
+  .btn-success {
+    --btn-bg: var(--color-success);
+    --btn-fg: var(--color-on-success);
+    --btn-bd: var(--color-success);
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-success) 84%,
+      var(--color-ink)
+    );
+    --btn-bd-hover: var(--btn-bg-hover);
+  }
+
+  /* Sobre fondo oscuro (bloques bg-ink): borde y texto claros. */
+  .btn-on-ink {
+    --btn-fg: var(--color-on-ink);
+    --btn-bd: var(--color-on-ink);
+    --btn-bg-hover: color-mix(in oklab, var(--color-on-ink) 14%, transparent);
+  }
+
+  .btn-on-ink-solid {
+    --btn-bg: var(--color-on-ink);
+    --btn-fg: var(--color-ink);
+    --btn-bd: var(--color-on-ink);
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-on-ink) 86%,
+      var(--color-ink)
+    );
+    --btn-bd-hover: var(--btn-bg-hover);
+  }
+
+  /*
+   * Opción que se prende y se apaga (filtros, "¿en qué buscan ayuda?").
+   * Encendida con aria-pressed="true", data-on="true" o un input :checked adentro.
+   */
+  .btn-toggle {
+    --btn-bg: var(--color-surface);
+    --btn-fg: var(--color-body);
+    --btn-bd: var(--color-field);
+    --btn-bd-hover: color-mix(
+      in oklab,
+      var(--color-field),
+      var(--color-ink) 45%
+    );
+    --btn-fg-hover: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .btn-toggle[aria-pressed="true"],
+  .btn-toggle[data-on="true"],
+  .btn-toggle:has(input:checked) {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-on-ink);
+    --btn-bd: var(--color-ink);
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-ink) 82%,
+      var(--color-surface)
+    );
+    --btn-bd-hover: var(--btn-bg-hover);
+    --btn-fg-hover: var(--color-on-ink);
+  }
+
+  /* Igual, pero encendida en azul claro: opciones secundarias ("¿en qué buscan ayuda?"). */
+  .btn-toggle-soft[aria-pressed="true"],
+  .btn-toggle-soft[data-on="true"],
+  .btn-toggle-soft:has(input:checked) {
+    --btn-bg: var(--color-accent-soft);
+    --btn-fg: var(--color-accent);
+    --btn-bd: var(--color-accent);
+    --btn-bg-hover: var(--color-accent-soft);
+    --btn-fg-hover: var(--color-accent);
+    --btn-bd-hover: color-mix(
+      in oklab,
+      var(--color-accent) 75%,
+      var(--color-ink)
+    );
+  }
+
+  .btn-toggle:has(input:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Links dentro de un texto o sueltos. Los links de navegación (menú, footer)
+   * siguen con el estilo de base: heredan el color y se ponen azules al pasar.
+   */
+  .link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  .link:hover {
+    color: color-mix(in oklab, var(--color-accent) 75%, var(--color-ink));
+    text-decoration-thickness: 2px;
+  }
+
+  /* Link discreto: gris y subrayado solo al pasar. */
+  .link-quiet {
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  .link-quiet:hover {
+    color: var(--color-ink);
+    text-decoration-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .field,
+    .link,
+    .link-quiet {
+      transition: none;
+    }
+    .btn:active {
+      transform: none;
+    }
   }
 
   textarea.field {
@@ -562,6 +905,12 @@
     --color-on-ink-muted: #3b4354;
     --color-on-accent: #0b1220;
     --color-dot: #5b93ff;
+    --color-danger: #f87171;
+    --color-danger-soft: #2a1517;
+    --color-on-danger: #0c1017;
+    --color-success: #4ade80;
+    --color-success-soft: #0f2418;
+    --color-on-success: #0c1017;
 
     --map-r0: #262e3d;
     --map-r1: #1f3a74;
@@ -601,6 +950,12 @@
   --color-on-ink-muted: #3b4354;
   --color-on-accent: #0b1220;
   --color-dot: #5b93ff;
+  --color-danger: #f87171;
+  --color-danger-soft: #2a1517;
+  --color-on-danger: #0c1017;
+  --color-success: #4ade80;
+  --color-success-soft: #0f2418;
+  --color-on-success: #0c1017;
 
   --map-r0: #262e3d;
   --map-r1: #1f3a74;

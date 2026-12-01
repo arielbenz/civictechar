@@ -58,15 +58,11 @@ export function LoginForm({ localHint }: { localHint: boolean }) {
             />
           </label>
           {error && (
-            <p role="alert" className="m-0 text-sm text-[#991b1b]">
+            <p role="alert" className="field-error">
               {error}
             </p>
           )}
-          <button
-            type="submit"
-            disabled={pending}
-            className="min-h-12.5 cursor-pointer rounded-full border-0 bg-ink font-semibold text-white disabled:opacity-60"
-          >
+          <button type="submit" disabled={pending} className="btn btn-primary">
             {pending ? "Mandando…" : "Mandame el link"}
           </button>
           <p className="m-0 text-[13px] text-muted">

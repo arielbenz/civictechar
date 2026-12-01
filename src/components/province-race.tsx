@@ -55,9 +55,7 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
   };
 
   const seg = (on: boolean) =>
-    `min-h-9 cursor-pointer rounded-full border-0 px-4 text-sm font-semibold ${
-      on ? "bg-ink text-on-ink" : "bg-transparent text-muted"
-    }`;
+    `btn btn-sm min-h-9 border-0 px-4 ${on ? "btn-primary" : "btn-ghost"}`;
 
   return (
     <section
@@ -99,7 +97,7 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
             <button
               type="button"
               onClick={share}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-line bg-surface px-4 text-sm font-semibold text-ink"
+              className="btn btn-quiet btn-sm"
             >
               <svg
                 width="16"
@@ -163,7 +161,7 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
               <button
                 type="button"
                 onClick={() => setAll(!all)}
-                className="cursor-pointer border-0 bg-transparent py-2 text-[15px] font-semibold text-accent"
+                className="link cursor-pointer border-0 bg-transparent px-0 py-2 text-[15px]"
               >
                 {all ? r.seeLess : r.seeAll(ranked.length)}
               </button>
@@ -232,7 +230,7 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
                     </div>
                     <Link
                       href={href("/sumar")}
-                      className="arrow-link flex-none rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent no-underline hover:text-on-accent"
+                      className="btn btn-accent btn-sm arrow-link flex-none"
                     >
                       {r.gapCta} <span className="arrow">→</span>
                     </Link>

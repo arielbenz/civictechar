@@ -55,7 +55,7 @@ export function SiteHeader({
           {active !== "sumar" && (
             <Link
               href={href("/sumar")}
-              className="rounded-full bg-ink px-3.5 py-2.5 text-sm font-semibold text-on-ink no-underline hover:text-on-ink md:px-4.5 md:py-3 md:text-[15px]"
+              className="btn btn-primary btn-sm md:min-h-12 md:px-4.5 md:text-[15px]"
             >
               <span className="sm:hidden">{t.common.sumarShort}</span>
               <span className="hidden sm:inline">{t.common.sumarCta}</span>

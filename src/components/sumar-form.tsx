@@ -42,17 +42,12 @@ function Pill({
   children: React.ReactNode;
   soft?: boolean;
 }) {
-  const onCls = soft
-    ? "border-accent bg-accent-soft text-accent"
-    : "border-ink bg-ink text-on-ink";
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-3.75 text-sm font-medium ${
-        on ? onCls : "border-field bg-surface text-ink"
-      }`}
+      className={`btn btn-toggle btn-sm ${soft ? "btn-toggle-soft" : ""}`}
     >
       {children}
     </button>
@@ -106,10 +101,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
           {s.thanksTextB(provName)}
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link
-            href={href("/")}
-            className="rounded-full bg-ink px-6 py-3.75 font-semibold text-on-ink no-underline hover:text-on-ink"
-          >
+          <Link href={href("/")} className="btn btn-primary btn-lg">
             {tr.common.backToMap}
           </Link>
           <button
@@ -118,7 +110,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               setF(blank());
               setSent(false);
             }}
-            className="min-h-13 cursor-pointer rounded-full border-[1.5px] border-ink bg-surface px-6 font-semibold text-ink"
+            className="btn btn-outline btn-lg"
           >
             {s.another}
           </button>
@@ -419,7 +411,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
           {error && (
             <p
               role="alert"
-              className="m-0 rounded-[14px] bg-[#fef2f2] px-4 py-3.5 text-[15px] font-medium text-[#991b1b]"
+              className="m-0 rounded-[14px] bg-danger-soft px-4 py-3.5 text-[15px] font-medium text-danger"
             >
               {error}
             </p>
@@ -450,7 +442,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <button
                 type="submit"
                 disabled={pending}
-                className="min-h-13 cursor-pointer rounded-full border-0 bg-accent px-7 text-base font-semibold text-on-accent disabled:opacity-60"
+                className="btn btn-accent btn-lg"
               >
                 {pending ? s.sending : s.submit}
               </button>

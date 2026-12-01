@@ -50,10 +50,7 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
           <span className="rounded-full bg-white/12 px-3 py-1.25 text-sm font-semibold">
             Posts de la home
           </span>
-          <Link
-            href="/admin"
-            className="ml-auto text-sm text-[#cbd2dc] hover:text-white"
-          >
+          <Link href="/admin" className="btn btn-on-ink btn-sm ml-auto">
             ← Volver a moderación
           </Link>
         </div>
@@ -107,9 +104,7 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
                 <input name="posted_on" type="date" className="field" />
               </div>
             </details>
-            <button className="min-h-12 cursor-pointer rounded-full border-0 bg-ink font-semibold text-white">
-              Agregar a la home
-            </button>
+            <button className="btn btn-primary">Agregar a la home</button>
           </form>
         </section>
 
@@ -144,13 +139,13 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
                 <div className="flex gap-2">
                   <form action={togglePost}>
                     <input type="hidden" name="id" value={p.id} />
-                    <button className="min-h-10 cursor-pointer rounded-full border-[1.5px] border-field bg-white px-4 text-sm font-semibold">
+                    <button className="btn btn-quiet btn-sm">
                       {p.visible ? "Ocultar" : "Mostrar"}
                     </button>
                   </form>
                   <form action={deletePost}>
                     <input type="hidden" name="id" value={p.id} />
-                    <button className="min-h-10 cursor-pointer rounded-full border-[1.5px] border-[#fecaca] bg-white px-4 text-sm font-semibold text-[#991b1b]">
+                    <button className="btn btn-danger-outline btn-sm">
                       Borrar
                     </button>
                   </form>

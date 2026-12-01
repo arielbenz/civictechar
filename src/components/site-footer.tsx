@@ -34,10 +34,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <p className="m-0 max-w-[38ch] text-base leading-[1.55] text-muted">
             {f.tagline}
           </p>
-          <Link
-            href={href("/sumar")}
-            className="self-start rounded-full bg-ink px-5 py-3.25 text-[15px] font-semibold text-on-ink no-underline hover:text-on-ink"
-          >
+          <Link href={href("/sumar")} className="btn btn-primary self-start">
             {t.common.sumarCtaArrow}
           </Link>
         </div>

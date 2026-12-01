@@ -119,7 +119,7 @@ export async function Home({
                   {featured.url && (
                     <a
                       href={featured.url}
-                      className="arrow-link inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-3.25 text-[15px] font-semibold text-on-ink no-underline hover:text-on-ink"
+                      className="btn btn-primary arrow-link"
                     >
                       {t.common.visitNamed(featured.name)}{" "}
                       <span className="arrow">↗</span>
@@ -127,7 +127,7 @@ export async function Home({
                   )}
                   <Link
                     href={href("/proyecto-del-mes")}
-                    className="arrow-link inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-4.5 py-2.75 text-[15px] font-semibold text-ink no-underline hover:bg-surface hover:text-ink"
+                    className="btn btn-outline arrow-link"
                   >
                     {t.home.featuredArchive} <span className="arrow">→</span>
                   </Link>
@@ -195,10 +195,7 @@ export async function Home({
                 {t.home.ctaText}
               </p>
             </div>
-            <Link
-              href={href("/sumar")}
-              className="rounded-full bg-accent px-6.5 py-4 text-[17px] font-semibold text-on-accent no-underline hover:text-on-accent"
-            >
+            <Link href={href("/sumar")} className="btn btn-accent btn-lg">
               {t.common.sumarCtaArrow}
             </Link>
           </div>

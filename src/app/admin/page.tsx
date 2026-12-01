@@ -134,10 +134,7 @@ async function Admin() {
           <p className="mt-2 text-[15px] text-muted">
             Pedí un link nuevo para entrar.
           </p>
-          <Link
-            href="/admin/login"
-            className="mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 font-semibold text-white no-underline hover:text-white"
-          >
+          <Link href="/admin/login" className="btn btn-primary mt-5">
             Entrar
           </Link>
         </div>

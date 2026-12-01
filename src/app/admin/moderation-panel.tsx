@@ -213,18 +213,13 @@ export function ModerationPanel({
           <span className="rounded-full bg-white/12 px-3 py-1.25 text-sm font-semibold">
             Moderación
           </span>
-          <Link
-            href="/admin/posts"
-            className="ml-auto text-sm font-semibold text-white no-underline hover:text-white"
-          >
+          <Link href="/admin/posts" className="btn btn-on-ink btn-sm ml-auto">
             Posts de la home
           </Link>
           <span className="text-sm text-[#cbd2dc]">{admin}</span>
           {!demo && (
             <form action={signOut}>
-              <button className="cursor-pointer border-0 bg-transparent p-0 text-sm text-[#cbd2dc] underline">
-                Salir
-              </button>
+              <button className="btn btn-on-ink btn-sm">Salir</button>
             </form>
           )}
         </div>
@@ -462,7 +457,7 @@ export function ModerationPanel({
                       <span>
                         Descripción{" "}
                         <span
-                          className={`font-normal ${cur.description.length > max ? "text-[#991b1b]" : "text-faint"}`}
+                          className={`font-normal ${cur.description.length > max ? "text-danger" : "text-faint"}`}
                         >
                           {cur.description.length} / {max}
                         </span>
@@ -637,11 +632,8 @@ export function ModerationPanel({
                             key={r}
                             type="button"
                             onClick={() => setReason(r)}
-                            className={`min-h-9.5 cursor-pointer rounded-full border-[1.5px] px-3.5 text-sm font-medium ${
-                              reason === r
-                                ? "border-ink bg-ink text-white"
-                                : "border-field bg-white text-ink"
-                            }`}
+                            aria-pressed={reason === r}
+                            className="btn btn-toggle btn-sm"
                           >
                             {r}
                           </button>
@@ -657,7 +649,7 @@ export function ModerationPanel({
                     </div>
                   )}
                   {error && (
-                    <p role="alert" className="m-0 text-sm text-[#991b1b]">
+                    <p role="alert" className="field-error">
                       {error}
                     </p>
                   )}
@@ -668,7 +660,7 @@ export function ModerationPanel({
                           type="button"
                           disabled={pending}
                           onClick={() => finish("publicado")}
-                          className="min-h-12.5 cursor-pointer rounded-full border-0 bg-[#166534] px-6.5 text-base font-semibold text-white disabled:opacity-60"
+                          className="btn btn-success"
                         >
                           Publicar
                         </button>
@@ -680,7 +672,7 @@ export function ModerationPanel({
                             setToast(null),
                             setError("")
                           )}
-                          className="min-h-12.5 cursor-pointer rounded-full border-[1.5px] border-[#991b1b] bg-white px-5.5 text-base font-semibold text-[#991b1b]"
+                          className="btn btn-danger-outline"
                         >
                           Rechazar
                         </button>
@@ -691,7 +683,7 @@ export function ModerationPanel({
                             setSelId(list[(i + 1) % list.length].id);
                             setToast(null);
                           }}
-                          className="ml-auto min-h-12.5 cursor-pointer border-0 bg-transparent px-4 text-[15px] font-medium text-muted"
+                          className="btn btn-ghost ml-auto"
                         >
                           Dejar para después →
                         </button>
@@ -706,14 +698,14 @@ export function ModerationPanel({
                               ? finish("rechazado", reason.trim())
                               : setError("Elegí o escribí un motivo.")
                           }
-                          className="min-h-12.5 cursor-pointer rounded-full border-0 bg-[#991b1b] px-6.5 text-base font-semibold text-white disabled:opacity-60"
+                          className="btn btn-danger"
                         >
                           Rechazar
                         </button>
                         <button
                           type="button"
                           onClick={() => (setRejecting(false), setError(""))}
-                          className="min-h-12.5 cursor-pointer border-0 bg-transparent px-4 text-[15px] font-medium text-muted"
+                          className="btn btn-ghost"
                         >
                           Cancelar
                         </button>

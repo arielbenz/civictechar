@@ -92,16 +92,10 @@ function Actions({ lang }: { lang: Lang }) {
   const { t, href } = i18n(lang);
   return (
     <div className="mt-10 flex flex-wrap gap-3">
-      <Link
-        href="#mapa"
-        className="rounded-full bg-accent px-6.5 py-4.25 text-[17px] font-semibold text-on-accent no-underline hover:text-on-accent"
-      >
+      <Link href="#mapa" className="btn btn-accent btn-lg">
         {t.hero.explore}
       </Link>
-      <Link
-        href={href("/sumar")}
-        className="rounded-full border-[1.5px] border-ink px-6 py-[15.5px] text-[17px] font-semibold text-ink no-underline"
-      >
+      <Link href={href("/sumar")} className="btn btn-outline btn-lg">
         {t.common.sumarCta}
       </Link>
     </div>
