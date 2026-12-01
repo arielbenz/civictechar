@@ -212,6 +212,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 <input
                   value={f.name}
                   {...fieldA11y("name")}
+                  autoComplete="off"
                   onChange={(e) => set("name", e.target.value)}
                   maxLength={50}
                   placeholder="Cota Cero"
@@ -223,6 +224,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 <input
                   value={f.url}
                   {...fieldA11y("url")}
+                  autoComplete="url"
                   onChange={(e) => set("url", e.target.value)}
                   inputMode="url"
                   placeholder="cotacerosf.com"
@@ -252,6 +254,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <label className="label">
                 {s.province}
                 <select
+                  name="province"
                   value={f.province}
                   onChange={(e) => set("province", e.target.value)}
                   className="field"
@@ -267,6 +270,8 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <label className="label">
                 {s.place}
                 <input
+                  name="place"
+                  autoComplete="address-level2"
                   value={f.place}
                   onChange={(e) => set("place", e.target.value)}
                   placeholder="Santa Fe"
@@ -276,6 +281,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <label className="label">
                 {s.tema}
                 <select
+                  name="tema"
                   value={f.tema}
                   onChange={(e) => set("tema", e.target.value)}
                   className="field"
@@ -362,6 +368,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px] text-body">
                 <input
                   type="checkbox"
+                  name="open_data"
                   checked={f.open_data}
                   onChange={(e) => set("open_data", e.target.checked)}
                   className="m-0 size-5 accent-ink"
@@ -371,6 +378,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px] text-body">
                 <input
                   type="checkbox"
+                  name="oss"
                   checked={f.oss}
                   onChange={(e) => set("oss", e.target.checked)}
                   className="m-0 size-5 accent-ink"
@@ -384,6 +392,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 <input
                   value={f.repo}
                   {...fieldA11y("repo_url")}
+                  autoComplete="url"
                   onChange={(e) => set("repo", e.target.value)}
                   inputMode="url"
                   placeholder={s.repoPh}
@@ -419,6 +428,8 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <label className="label">
                 {s.yourName}
                 <input
+                  name="submitter_name"
+                  autoComplete="name"
                   value={f.submitter}
                   onChange={(e) => set("submitter", e.target.value)}
                   placeholder={s.yourNamePh}
@@ -431,6 +442,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                   type="email"
                   value={f.email}
                   {...fieldA11y("email")}
+                  autoComplete="email"
                   onChange={(e) => set("email", e.target.value)}
                   placeholder={tr.newsletter.placeholder}
                   className="field"

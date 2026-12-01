@@ -216,7 +216,7 @@ export function ModerationPanel({
           <Link href="/admin/posts" className="btn btn-on-ink btn-sm ml-auto">
             Posts de la home
           </Link>
-          <span className="text-sm text-[#cbd2dc]">{admin}</span>
+          <span className="text-sm text-on-ink-muted">{admin}</span>
           {!demo && (
             <form action={signOut}>
               <button className="btn btn-on-ink btn-sm">Salir</button>

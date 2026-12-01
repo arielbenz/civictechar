@@ -407,6 +407,8 @@ export function Explorer({
               </svg>
               <input
                 type="search"
+                name="q"
+                autoComplete="off"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={e.searchPh}
@@ -418,6 +420,7 @@ export function Explorer({
             {e.province}
             <FilterSelect
               icon="pin"
+              name="provincia"
               active={sel !== ALL}
               value={sel}
               onChange={(e) => pickProvince(e.target.value)}
@@ -437,6 +440,7 @@ export function Explorer({
             {e.tema}
             <FilterSelect
               icon="tag"
+              name="tema"
               active={tema !== "todos"}
               value={tema}
               onChange={(e) => setTema(e.target.value)}
@@ -454,6 +458,7 @@ export function Explorer({
             {e.who}
             <FilterSelect
               icon="people"
+              name="quien"
               active={tsel !== "Todos"}
               value={tsel}
               onChange={(e) => setTipo(e.target.value)}

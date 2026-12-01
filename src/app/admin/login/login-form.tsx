@@ -52,6 +52,7 @@ export function LoginForm({ localHint }: { localHint: boolean }) {
             Tu email
             <input
               type="email"
+              name="email"
               value={email}
               onChange={(e) => (setEmail(e.target.value), setError(""))}
               placeholder="vos@mail.com"

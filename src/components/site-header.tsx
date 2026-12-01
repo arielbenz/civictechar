@@ -38,7 +38,7 @@ export function SiteHeader({
         {/* En el celular los links bajan a una segunda fila; idioma, tema y "Sumá" quedan arriba. */}
         <nav
           aria-label={t.header.navLabel}
-          className="order-last flex w-full items-center gap-5 overflow-x-auto text-sm whitespace-nowrap md:order-none md:w-auto md:gap-6 md:text-[15px]"
+          className="order-last flex w-full items-center gap-5 overflow-x-auto text-sm whitespace-nowrap md:order-0 md:w-auto md:gap-6 md:text-[15px]"
         >
           {nav("/#mapa", t.header.explore, "explorar")}
           {nav(

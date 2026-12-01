@@ -88,7 +88,7 @@ export function ResourceList({
 
       {(tab === "all" || tab === "videos") && (
         <section className="mt-18">
-          <h2 className="m-0 font-display text-3xl font-bold tracking-[-0.025em]">
+          <h2 className="m-0 font-display text-3xl font-bold tracking-tight">
             {r.videos}
           </h2>
           <ul className="m-0 mt-7 grid list-none gap-7 p-0 min-[900px]:grid-cols-3">
@@ -155,7 +155,7 @@ export function ResourceList({
         .map((g) => (
           <section key={g.key} className="mt-20">
             <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-              <h2 className="m-0 font-display text-3xl font-bold tracking-[-0.025em]">
+              <h2 className="m-0 font-display text-3xl font-bold tracking-tight">
                 {g.title}
               </h2>
               <span className="text-[15px] text-faint">{g.sub}</span>
@@ -186,7 +186,7 @@ export function ResourceList({
                       <span className="block text-[17px] font-semibold">
                         {it.t}
                       </span>
-                      <span className="mt-1 block text-[15px] leading-[1.5] text-muted">
+                      <span className="mt-1 block text-[15px] leading-normal text-muted">
                         {it.d}
                       </span>
                     </span>

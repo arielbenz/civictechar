@@ -155,7 +155,7 @@ export function StatsMap({
           >
             {legend.map((l, i) => (
               <li key={i} className="inline-flex items-center gap-1.5">
-                <span className={`size-3.5 rounded-[4px] swatch-r${i}`} />
+                <span className={`size-3.5 rounded-sm swatch-r${i}`} />
                 {l}
               </li>
             ))}

@@ -226,7 +226,7 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
                         strokeWidth={g.stroke}
                       />
                     </svg>
-                    <div className="min-w-[8rem] flex-1">
+                    <div className="min-w-32 flex-1">
                       <p className="font-display text-xl font-bold">{g.name}</p>
                       <p className="mt-0.5 text-[13px] text-on-ink-muted">
                         {r.gapZero}
