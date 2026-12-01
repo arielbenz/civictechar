@@ -24,6 +24,12 @@ export const es = {
     colaborarTitle: "Colaborar",
     colaborarDescription:
       "civictech.ar es gratis y abierto. Ayudá sumando datos, metiendo código o difundiéndolo.",
+    estadisticasTitle: "Estadísticas abiertas",
+    estadisticasDescription:
+      "Cuántos proyectos de tecnología cívica hay en cada provincia, quién los hace, de qué temas y cuántos siguen activos.",
+    recursosTitle: "Recursos",
+    recursosDescription:
+      "Charlas, datos abiertos, guías para pedir información pública y comunidades para arrancar un proyecto de tecnología cívica.",
     bajaTitle: "Baja del newsletter",
     provTitle: (name: string) => `Tecnología cívica en ${name}`,
     provDescription: (name: string, n: number) =>
@@ -76,6 +82,8 @@ export const es = {
     problems: "Problemas sin resolver",
     openApi: "API abierta",
     archive: "Proyecto del mes",
+    stats: "Estadísticas",
+    resources: "Recursos",
     contact: "Contacto",
     sources: "Fuentes",
     naturalEarth: "Natural Earth (límites provinciales)",
@@ -449,6 +457,172 @@ export const es = {
     difundirText:
       "Compartilo con quien hace cosas para su ciudad: periodistas, docentes, organizaciones, gente de tu barrio.",
     difundirCta: "Copiar link",
+  },
+
+  stats: {
+    kicker: "Estadísticas abiertas",
+    title: "Cómo está la tecnología cívica en Argentina",
+    intro:
+      "Los números salen del mismo directorio del mapa y se actualizan solos. Usalos para una nota, una investigación o para ver dónde falta hacer cosas.",
+    download: "Descargar los datos en JSON",
+    tileTotal: "proyectos en el directorio",
+    tileProvinces: "provincias con al menos uno",
+    tileActive: (n: number, total: number) =>
+      `siguen activos (${n} de ${total})`,
+    tileNational: "de alcance nacional, para participar desde cualquier lugar",
+    byProvince: "Por provincia",
+    measureLabel: "Medida",
+    total: "Total",
+    perCapita: "Cada 100 mil habitantes",
+    mapTitleTotal: "Proyectos por provincia",
+    mapTitleCap: "Proyectos cada 100 mil habitantes",
+    mapSubTotal: (a: string, b: string, pct: number) =>
+      `${a} y ${b} concentran el ${pct}% de los proyectos con provincia.`,
+    mapSubCap:
+      "Ajustado por población: las provincias chicas con varios proyectos suben al frente.",
+    mapLabel:
+      "Mapa de Argentina coloreado según la cantidad de proyectos de cada provincia",
+    none: "Sin proyectos",
+    upTo: (v: string) => `Hasta ${v}`,
+    moreThan: (v: string) => `Más de ${v}`,
+    perCapitaShort: "c/100 mil hab.",
+    statusKicker: "Estado",
+    statusTitle: "¿Siguen vivos?",
+    statusText:
+      "Un robot revisa cada semana que los links respondan. Los “sin revisar” todavía no tienen un link confirmado.",
+    whoKicker: "Quién lo hace",
+    whoTitle: "Vecinos, organizaciones, universidades y gobiernos",
+    temaKicker: "Temas",
+    temaTitle: "De qué se ocupan",
+    temaRest: (n: number) =>
+      `Y ${n} ${n === 1 ? "tema más" : "temas más"} con menos proyectos.`,
+    gapsKicker: "Lo que falta",
+    gapsTitle: "Dónde hay lugar para hacer cosas",
+    gapEmpty: (n: number, names: string) =>
+      `${n === 1 ? "provincia" : "provincias"} sin ningún proyecto en el mapa: ${names}. ¿Conocés alguno?`,
+    gapEmptyNone: "Todas las provincias tienen al menos un proyecto.",
+    gapEmptyCta: "Sumalo",
+    gapRepo:
+      "publican su código. El resto no se puede reutilizar en otra ciudad.",
+    gapOpen:
+      "usan o publican datos abiertos. Hay mucho dato público esperando una herramienta.",
+    gapOpenCta: "Ver datos para arrancar",
+    gapNoUrl:
+      "todavía no tienen un link verificado. Si conocés la web de alguno, avisanos.",
+    note: "Población: Censo 2022 (INDEC). Cada proyecto cuenta en su provincia, igual que en el mapa: los nacionales con base en una provincia también suman ahí (por ejemplo, en CABA). Licencia CC BY-NC-SA: podés usar estos números citando a civictech.ar.",
+  },
+
+  recursos: {
+    kicker: "Recursos",
+    title: "Todo para arrancar tu proyecto",
+    intro:
+      "Charlas para inspirarte, datos públicos para usar, guías para pedirle información al Estado y comunidades donde encontrar gente que hace lo mismo.",
+    filterLabel: "Filtrar recursos",
+    all: "Todo",
+    videos: "Videos",
+    data: "Datos abiertos",
+    dataSub: "para usar en tu proyecto",
+    guides: "Guías",
+    guidesSub: "para pedir, abrir y construir",
+    community: "Comunidad",
+    communitySub: "gente que hace lo mismo",
+    portalText: (prov: string) => `Portal de datos abiertos de ${prov}.`,
+    videoItems: [
+      {
+        t: "El desconocido potencial de los datos abiertos",
+        d: "Fredi Vivas cuenta qué se puede construir con los datos que ya publica el Estado.",
+        src: "TEDxRosario",
+        url: "https://www.ted.com/talks/el_desconocido_potencial_de_los_datos_abiertos",
+      },
+      {
+        t: "Cómo actualizar la democracia para la era de internet",
+        d: "Pia Mancini, cofundadora del Partido de la Red y DemocracyOS, sobre participar más allá de votar. En inglés, con subtítulos.",
+        src: "TED",
+        url: "https://www.ted.com/talks/pia_mancini_how_to_upgrade_democracy_for_the_internet_era",
+      },
+      {
+        t: "Exigí un gobierno de código abierto",
+        d: "Beth Noveck sobre gobiernos que colaboran con la ciudadanía. En inglés, con subtítulos.",
+        src: "TED",
+        url: "https://www.ted.com/talks/beth_noveck_demand_a_more_open_source_government",
+      },
+    ],
+    dataItems: [
+      {
+        t: "Datos Argentina",
+        d: "El portal nacional: miles de datasets de organismos públicos, para descargar.",
+        tag: "Nacional",
+        url: "https://datos.gob.ar",
+      },
+      {
+        t: "API de Series de Tiempo",
+        d: "Indicadores oficiales listos para consultar desde tu código.",
+        tag: "API",
+        url: "https://datos.gob.ar/series",
+      },
+      {
+        t: "API Georef",
+        d: "Normalizá direcciones y obtené provincias, municipios y calles oficiales.",
+        tag: "API",
+        url: "https://apis.datos.gob.ar/georef",
+      },
+    ],
+    apiItem: {
+      t: "API de civictech.ar",
+      d: "Todo el directorio de este mapa en JSON, sin registro.",
+      tag: "API",
+    },
+    guideItems: [
+      {
+        t: "Cómo pedir información pública",
+        d: "Cualquier persona puede pedirle datos al Estado nacional, sin explicar para qué (Ley 27.275).",
+        tag: "AAIP",
+        url: "https://www.argentina.gob.ar/aaip",
+      },
+      {
+        t: "Acceso a la información en municipios",
+        d: "Guía de la Provincia de Buenos Aires con un modelo de pedido y una ordenanza modelo.",
+        tag: "PDF",
+        url: "https://www.gba.gob.ar/static/gobierno/docs/Guia_de_Acceso_al_Informacion_Publica_para_Municipios.pdf",
+      },
+      {
+        t: "No lo construyas",
+        d: "Guía práctica para equipos de tecnología cívica: qué hacer antes de escribir código.",
+        tag: "MIT GOV/LAB",
+        url: "https://mitgovlab.org/wp-content/uploads/2021/04/GrassrootMIT_No-lo-desarrolles_V2.pdf",
+      },
+      {
+        t: "Estado abierto a través de datos abiertos",
+        d: "Manual del curso de ILDA (2019) sobre gobierno abierto y datos abiertos.",
+        tag: "PDF",
+        url: "https://doi.org/10.5281/zenodo.3243389",
+      },
+    ],
+    communityItems: [
+      {
+        t: "Civic Tech Field Guide",
+        d: "La colección de proyectos de tecnología cívica más grande del mundo.",
+        tag: "Global",
+        url: "https://civictech.guide",
+      },
+      {
+        t: "Abrelatam / Condatos",
+        d: "El encuentro latinoamericano sobre datos abiertos y tecnología cívica.",
+        tag: "Evento",
+        url: "https://abrelatam.org",
+      },
+      {
+        t: "Civic House",
+        d: "Organización que impulsa proyectos de innovación cívica en América Latina.",
+        tag: "ONG",
+        url: "https://www.civic.house",
+      },
+    ],
+    suggestTitle: "¿Falta algo?",
+    suggestText:
+      "Un video, un dataset de tu provincia, una guía que te sirvió. Mandalo y lo sumamos.",
+    suggestCta: "Sugerir un recurso",
+    suggestSubject: "Recurso para civictech.ar",
   },
 
   cookies: {

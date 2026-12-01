@@ -18,6 +18,8 @@ Los proyectos los suma la gente y se publican después de moderarlos. Si citás 
 - [Fichas de proyectos](https://civictech.ar/proyecto/acasedona): una por proyecto, en `/proyecto/[slug]` (el `slug` sale de la API).
 - [Proyecto del mes](https://civictech.ar/proyecto-del-mes): archivo de los proyectos destacados, del más nuevo al más viejo.
 - [Sumar un proyecto](https://civictech.ar/sumar): formulario para proponer un proyecto nuevo.
+- [Estadísticas](https://civictech.ar/estadisticas): los números del directorio por provincia (total y cada 100 mil habitantes), estado, quién lo hace y tema.
+- [Recursos](https://civictech.ar/recursos): charlas, portales de datos abiertos, guías para pedir información pública y comunidades.
 - [Colaborar](https://civictech.ar/colaborar): cómo ayudar con datos, con código (el sitio es open source, AGPL-3.0: https://github.com/arielbenz/civictechar) o difundiéndolo.
 
 ## Optional

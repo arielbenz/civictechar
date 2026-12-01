@@ -70,6 +70,12 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/colaborar")} className="no-underline">
             {t.header.collaborate}
           </Link>
+          <Link href={href("/estadisticas")} className="no-underline">
+            {f.stats}
+          </Link>
+          <Link href={href("/recursos")} className="no-underline">
+            {f.resources}
+          </Link>
         </nav>
         <div className="flex flex-[0_1_200px] flex-col gap-3 text-[15px]">
           <span className="text-[13px] font-semibold text-muted">

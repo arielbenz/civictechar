@@ -23,6 +23,12 @@ export const en: Dict = {
     colaborarTitle: "Get involved",
     colaborarDescription:
       "civictech.ar is free and open. Help by adding data, writing code or spreading the word.",
+    estadisticasTitle: "Open statistics",
+    estadisticasDescription:
+      "How many civic tech projects each province has, who makes them, what they're about and how many are still active.",
+    recursosTitle: "Resources",
+    recursosDescription:
+      "Talks, open data, guides to request public information and communities to get a civic tech project started.",
     bajaTitle: "Unsubscribe from the newsletter",
     provTitle: (name: string) => `Civic tech in ${name}`,
     provDescription: (name: string, n: number) =>
@@ -75,6 +81,8 @@ export const en: Dict = {
     problems: "Unsolved problems",
     openApi: "Open API",
     archive: "Project of the month",
+    stats: "Statistics",
+    resources: "Resources",
     contact: "Contact",
     sources: "Sources",
     naturalEarth: "Natural Earth (province borders)",
@@ -449,6 +457,171 @@ export const en: Dict = {
     difundirText:
       "Share it with people who build things for their city: journalists, teachers, organizations, your neighbors.",
     difundirCta: "Copy link",
+  },
+
+  stats: {
+    kicker: "Open statistics",
+    title: "The state of civic tech in Argentina",
+    intro:
+      "The numbers come from the same directory as the map and update on their own. Use them for an article, a research project or to see where there's work to do.",
+    download: "Download the data as JSON",
+    tileTotal: "projects in the directory",
+    tileProvinces: "provinces with at least one",
+    tileActive: (n: number, total: number) =>
+      `are still active (${n} of ${total})`,
+    tileNational: "nationwide, open to everyone in the country",
+    byProvince: "By province",
+    measureLabel: "Measure",
+    total: "Total",
+    perCapita: "Per 100,000 people",
+    mapTitleTotal: "Projects by province",
+    mapTitleCap: "Projects per 100,000 people",
+    mapSubTotal: (a: string, b: string, pct: number) =>
+      `${a} and ${b} account for ${pct}% of the projects with a province.`,
+    mapSubCap:
+      "Adjusted for population: small provinces with several projects move to the top.",
+    mapLabel:
+      "Map of Argentina shaded by the number of projects in each province",
+    none: "No projects",
+    upTo: (v: string) => `Up to ${v}`,
+    moreThan: (v: string) => `More than ${v}`,
+    perCapitaShort: "per 100k people",
+    statusKicker: "Status",
+    statusTitle: "Are they still alive?",
+    statusText:
+      "A bot checks every week that the links still work. The “not checked” ones don't have a confirmed link yet.",
+    whoKicker: "Who makes it",
+    whoTitle: "Neighbors, organizations, universities and governments",
+    temaKicker: "Topics",
+    temaTitle: "What they work on",
+    temaRest: (n: number) =>
+      `And ${n} more ${n === 1 ? "topic" : "topics"} with fewer projects.`,
+    gapsKicker: "What's missing",
+    gapsTitle: "Where there's room to build",
+    gapEmpty: (n: number, names: string) =>
+      `${n === 1 ? "province" : "provinces"} without a single project on the map: ${names}. Know one?`,
+    gapEmptyNone: "Every province has at least one project.",
+    gapEmptyCta: "Add it",
+    gapRepo: "publish their code. The rest can't be reused in another city.",
+    gapOpen:
+      "use or publish open data. There's plenty of public data waiting for a tool.",
+    gapOpenCta: "See data to get started",
+    gapNoUrl:
+      "don't have a verified link yet. If you know the website of one, let us know.",
+    note: "Population: 2022 Census (INDEC). Each project counts in its province, as on the map: nationwide projects based in a province count there too (for example, in CABA). CC BY-NC-SA license: you can use these numbers crediting civictech.ar.",
+  },
+
+  recursos: {
+    kicker: "Resources",
+    title: "Everything to get your project started",
+    intro:
+      "Talks to get inspired, public data to use, guides to request information from the government and communities where you'll find people doing the same. Most resources are in Spanish.",
+    filterLabel: "Filter resources",
+    all: "All",
+    videos: "Videos",
+    data: "Open data",
+    dataSub: "to use in your project",
+    guides: "Guides",
+    guidesSub: "to request, open and build",
+    community: "Community",
+    communitySub: "people doing the same",
+    portalText: (prov: string) => `Open data portal for ${prov}.`,
+    videoItems: [
+      {
+        t: "The untapped potential of open data",
+        d: "Fredi Vivas on what you can build with the data the government already publishes. In Spanish.",
+        src: "TEDxRosario",
+        url: "https://www.ted.com/talks/el_desconocido_potencial_de_los_datos_abiertos",
+      },
+      {
+        t: "How to upgrade democracy for the Internet era",
+        d: "Pia Mancini, co-founder of the Net Party and DemocracyOS, on taking part beyond voting.",
+        src: "TED",
+        url: "https://www.ted.com/talks/pia_mancini_how_to_upgrade_democracy_for_the_internet_era",
+      },
+      {
+        t: "Demand a more open-source government",
+        d: "Beth Noveck on governments that work together with citizens.",
+        src: "TED",
+        url: "https://www.ted.com/talks/beth_noveck_demand_a_more_open_source_government",
+      },
+    ],
+    dataItems: [
+      {
+        t: "Datos Argentina",
+        d: "The national portal: thousands of datasets from public agencies, ready to download.",
+        tag: "National",
+        url: "https://datos.gob.ar",
+      },
+      {
+        t: "Time Series API",
+        d: "Official indicators ready to query from your code.",
+        tag: "API",
+        url: "https://datos.gob.ar/series",
+      },
+      {
+        t: "Georef API",
+        d: "Normalize addresses and get official provinces, municipalities and streets.",
+        tag: "API",
+        url: "https://apis.datos.gob.ar/georef",
+      },
+    ],
+    apiItem: {
+      t: "civictech.ar API",
+      d: "This map's whole directory as JSON, no sign-up needed.",
+      tag: "API",
+    },
+    guideItems: [
+      {
+        t: "How to request public information",
+        d: "Anyone can ask the national government for data, without explaining why (Law 27,275).",
+        tag: "AAIP",
+        url: "https://www.argentina.gob.ar/aaip",
+      },
+      {
+        t: "Access to information in municipalities",
+        d: "Buenos Aires Province guide with a sample request and a model ordinance.",
+        tag: "PDF",
+        url: "https://www.gba.gob.ar/static/gobierno/docs/Guia_de_Acceso_al_Informacion_Publica_para_Municipios.pdf",
+      },
+      {
+        t: "Don't build it",
+        d: "A practical guide for civic tech teams: what to do before writing code.",
+        tag: "MIT GOV/LAB",
+        url: "https://mitgovlab.org/wp-content/uploads/2021/04/GrassrootMIT_No-lo-desarrolles_V2.pdf",
+      },
+      {
+        t: "Open state through open data",
+        d: "Handbook of ILDA's 2019 course on open government and open data (in Spanish).",
+        tag: "PDF",
+        url: "https://doi.org/10.5281/zenodo.3243389",
+      },
+    ],
+    communityItems: [
+      {
+        t: "Civic Tech Field Guide",
+        d: "The world's largest collection of civic tech projects.",
+        tag: "Global",
+        url: "https://civictech.guide",
+      },
+      {
+        t: "Abrelatam / Condatos",
+        d: "The Latin American conference on open data and civic tech.",
+        tag: "Event",
+        url: "https://abrelatam.org",
+      },
+      {
+        t: "Civic House",
+        d: "An organization that backs civic innovation projects across Latin America.",
+        tag: "NGO",
+        url: "https://www.civic.house",
+      },
+    ],
+    suggestTitle: "Something missing?",
+    suggestText:
+      "A video, a dataset from your province, a guide that helped you. Send it and we'll add it.",
+    suggestCta: "Suggest a resource",
+    suggestSubject: "Resource for civictech.ar",
   },
 
   cookies: {

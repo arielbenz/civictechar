@@ -68,7 +68,10 @@ export function CookieConsent() {
           </p>
           <p className="mt-2 text-[15px] leading-[1.55] text-muted">
             {c.text}{" "}
-            <Link href={href("/legales#cookies")} className="text-ink">
+            <Link
+              href={href("/legales#cookies")}
+              className="text-ink underline"
+            >
               {c.see}
             </Link>
           </p>

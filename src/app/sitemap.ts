@@ -31,6 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/proyecto-del-mes", { changeFrequency: "monthly", priority: 0.6 }),
     ...both("/sumar", { changeFrequency: "monthly", priority: 0.6 }),
     ...both("/colaborar", { changeFrequency: "yearly", priority: 0.5 }),
+    ...both("/estadisticas", { changeFrequency: "weekly", priority: 0.6 }),
+    ...both("/recursos", { changeFrequency: "monthly", priority: 0.5 }),
     ...both("/legales", { changeFrequency: "yearly", priority: 0.2 }),
     // Solo las provincias con proyectos: las vacías llevan noindex (ver provincia/[id]/page.tsx).
     ...provinces
