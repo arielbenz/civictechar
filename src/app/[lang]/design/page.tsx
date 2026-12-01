@@ -46,7 +46,7 @@ function Section({
 }) {
   return (
     <section className="border-t border-line py-14">
-      <h2 className="font-display text-[32px] leading-[1.1] font-bold tracking-[-0.025em]">
+      <h2 className="font-display text-[32px] leading-[1.1] font-bold tracking-tight">
         {title}
       </h2>
       <p className="mt-2 max-w-[64ch] text-base leading-[1.6] text-muted">
