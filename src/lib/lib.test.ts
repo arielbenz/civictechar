@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import { en } from "./dict/en";
+import { es } from "./dict/es";
+import { isLang, lp, otherLang } from "./i18n";
+import { EMAIL_RE, longMonth, normalize, plural, shortMonth } from "./types";
+
+describe("lp: rutas por idioma", () => {
+  it("en castellano deja la ruta igual", () => {
+    expect(lp("es", "/sumar")).toBe("/sumar");
+    expect(lp("es", "/")).toBe("/");
+  });
+
+  it("en inglés agrega /en", () => {
+    expect(lp("en", "/sumar")).toBe("/en/sumar");
+    expect(lp("en", "/")).toBe("/en");
+    expect(lp("en", "/#mapa")).toBe("/en#mapa");
+  });
+
+  it("isLang y otherLang", () => {
+    expect(isLang("es")).toBe(true);
+    expect(isLang("fr")).toBe(false);
+    expect(otherLang("es")).toBe("en");
+    expect(otherLang("en")).toBe("es");
+  });
+});
+
+describe("textos", () => {
+  it("plural", () => {
+    expect(plural(1, "proyecto", "proyectos")).toBe("1 proyecto");
+    expect(plural(0, "proyecto", "proyectos")).toBe("0 proyectos");
+    expect(plural(5, "proyecto", "proyectos")).toBe("5 proyectos");
+  });
+
+  it("meses", () => {
+    expect(shortMonth("2026-11-01")).toBe("nov 2026");
+    expect(longMonth("2026-01-15")).toBe("enero 2026");
+  });
+
+  it("normalize saca tildes y pasa a minúsculas", () => {
+    expect(normalize("Córdoba")).toBe("cordoba");
+    expect(normalize("TUCUMÁN")).toBe("tucuman");
+    expect(normalize(null)).toBe("");
+  });
+
+  it("EMAIL_RE", () => {
+    expect(EMAIL_RE.test("hola@civictech.ar")).toBe(true);
+    expect(EMAIL_RE.test("hola@civictech")).toBe(false);
+    expect(EMAIL_RE.test("hola civictech.ar")).toBe(false);
+  });
+});
+
+/** Recorre el diccionario y devuelve "ruta.de.la.clave" → texto. */
+function flatten(o: unknown, prefix = ""): Record<string, unknown> {
+  if (typeof o !== "object" || o === null) return { [prefix]: o };
+  return Object.entries(o).reduce(
+    (acc, [k, v]) => ({ ...acc, ...flatten(v, prefix ? `${prefix}.${k}` : k) }),
+    {},
+  );
+}
+
+describe("diccionarios", () => {
+  // TypeScript ya controla que tengan las mismas claves; esto controla que no queden textos vacíos.
+  it("ningún texto en inglés queda vacío si en castellano tiene contenido", () => {
+    const esFlat = flatten(es);
+    const enFlat = flatten(en);
+    const vacios = Object.keys(esFlat).filter(
+      (k) => esFlat[k] !== "" && enFlat[k] === "",
+    );
+    expect(vacios).toEqual([]);
+  });
+});

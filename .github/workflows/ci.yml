@@ -1,4 +1,4 @@
-# Revisa cada PR y cada push a main: lint, formato y build.
+# Revisa cada PR y cada push a main: lint, formato, tests y build.
 # El build corre en modo demo (sin DATABASE_URL), así que no necesita secretos.
 name: CI
 
@@ -27,4 +27,5 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
+      - run: npm test
       - run: npm run build
