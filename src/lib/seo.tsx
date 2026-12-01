@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { type Lang, OG_LOCALE, lp } from "./i18n";
+import type { Project } from "./types";
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://civictech.ar";
 export const SITE_NAME = "civictech.ar";
@@ -75,4 +76,90 @@ export function JsonLd({ data }: { data: object }) {
   return (
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
   );
+}
+
+// ───────────── Datos estructurados (schema.org) compartidos ─────────────
+
+/** La organización detrás del sitio. Las demás páginas la referencian por su @id. */
+export const ORG_LD = {
+  "@type": "Organization",
+  "@id": `${SITE}/#org`,
+  name: SITE_NAME,
+  url: SITE,
+  email: "hola@civictech.ar",
+  // PNG de 180×180 que genera app/apple-icon.tsx (Google pide al menos 112×112).
+  logo: `${SITE}/apple-icon`,
+  sameAs: [REPO_URL],
+};
+
+/** Fecha de la última revisión de un proyecto: sirve como "última actualización" del directorio. */
+export function lastReviewed(projects: Project[]) {
+  return projects.reduce<string | null>(
+    (max, p) =>
+      p.reviewed_on && (!max || p.reviewed_on > max) ? p.reviewed_on : max,
+    null,
+  );
+}
+
+/**
+ * El directorio como Dataset (Google Dataset Search). Va en la home y en /estadisticas con el mismo @id:
+ * es un solo dataset, y su página principal es la de estadísticas.
+ */
+export function datasetLd(projects: Project[]) {
+  const modified = lastReviewed(projects);
+  return {
+    "@type": "Dataset",
+    "@id": `${SITE}/#dataset`,
+    name: "Directorio de tecnología cívica de la Argentina",
+    description: `Listado abierto de ${projects.length} proyectos de tecnología cívica de la Argentina, provincia por provincia: mapas, alertas, archivos y herramientas hechas por vecinos, organizaciones, universidades y gobiernos. Incluye provincia, lugar, tema, quién lo hace, estado y link de cada proyecto.`,
+    url: `${SITE}/estadisticas`,
+    license: DATA_LICENSE,
+    isAccessibleForFree: true,
+    inLanguage: "es-AR",
+    creator: { "@id": ORG_LD["@id"] },
+    ...(modified && { dateModified: modified }),
+    keywords: [
+      "tecnología cívica",
+      "civic tech",
+      "Argentina",
+      "datos abiertos",
+      "gobierno abierto",
+    ],
+    variableMeasured: [
+      "Provincia",
+      "Tema",
+      "Quién lo hace",
+      "Estado",
+      "Proyectos cada 100 mil habitantes",
+    ],
+    spatialCoverage: { "@type": "Place", name: "Argentina" },
+    distribution: [
+      {
+        "@type": "DataDownload",
+        encodingFormat: "application/json",
+        contentUrl: `${SITE}/api/proyectos`,
+      },
+    ],
+  };
+}
+
+/** Migas de pan de una página que cuelga de la home: civictech.ar → la página. */
+export function breadcrumbLd(lang: Lang, name: string, path: string) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_NAME,
+        item: `${SITE}${lp(lang, "/")}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name,
+        item: `${SITE}${lp(lang, path)}`,
+      },
+    ],
+  };
 }

@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getPortals, getProvinces } from "@/lib/data";
 import { getDict, i18n, isLang } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -59,8 +59,28 @@ export default async function Page({ params }: PageProps<"/[lang]/recursos">) {
     },
   ];
 
+  const all = [...r.videoItems, ...groups.flatMap((g) => g.items)];
   return (
     <div className="min-h-screen bg-surface text-ink">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            breadcrumbLd(lang, t.meta.recursosTitle, "/recursos"),
+            {
+              "@type": "ItemList",
+              name: t.meta.recursosTitle,
+              numberOfItems: all.length,
+              itemListElement: all.map((it, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: it.t,
+                url: it.url.startsWith("/") ? `${SITE}${it.url}` : it.url,
+              })),
+            },
+          ],
+        }}
+      />
       <SiteHeader lang={lang} />
       <main id="contenido" className="mx-auto max-w-310 px-8 pt-26 pb-32">
         <Kicker>{r.kicker}</Kicker>

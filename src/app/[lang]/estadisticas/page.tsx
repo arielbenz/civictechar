@@ -13,7 +13,7 @@ import {
   temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, breadcrumbLd, datasetLd, pageMeta } from "@/lib/seo";
 import { projectStats } from "@/lib/stats";
 import { ESTADOS } from "@/lib/types";
 
@@ -96,6 +96,15 @@ export default async function Page({
 
   return (
     <div className="min-h-screen bg-surface text-ink">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            breadcrumbLd(lang, t.meta.estadisticasTitle, "/estadisticas"),
+            datasetLd(projects),
+          ],
+        }}
+      />
       <SiteHeader lang={lang} />
       <main id="contenido" className="mx-auto max-w-310 px-8 pt-26 pb-32">
         <Kicker>{s.kicker}</Kicker>

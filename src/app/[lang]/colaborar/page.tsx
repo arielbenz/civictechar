@@ -5,7 +5,7 @@ import { CopyButton } from "@/components/copy-button";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDict, isLang, lp } from "@/lib/i18n";
-import { REPO_URL, SITE, pageMeta } from "@/lib/seo";
+import { JsonLd, REPO_URL, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -88,6 +88,12 @@ export default async function Page({ params }: PageProps<"/[lang]/colaborar">) {
 
   return (
     <div className="min-h-screen bg-surface text-ink">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbLd(lang, t.meta.colaborarTitle, "/colaborar"),
+        }}
+      />
       <SiteHeader lang={lang} active="colaborar" />
       <main id="contenido" className="mx-auto max-w-310 px-8 pt-26 pb-32">
         <Kicker>{c.kicker}</Kicker>

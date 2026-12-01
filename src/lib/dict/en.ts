@@ -526,24 +526,28 @@ export const en: Dict = {
     community: "Community",
     communitySub: "people doing the same",
     portalText: (prov: string) => `Open data portal for ${prov}.`,
+    videoCredit: "Images: TED (CC BY-NC-ND 4.0).",
     videoItems: [
       {
         t: "The untapped potential of open data",
         d: "Fredi Vivas on what you can build with the data the government already publishes. In Spanish.",
         src: "TEDxRosario",
         url: "https://www.ted.com/talks/el_desconocido_potencial_de_los_datos_abiertos",
+        img: "/recursos/ted-vivas.jpg",
       },
       {
         t: "How to upgrade democracy for the Internet era",
         d: "Pia Mancini, co-founder of the Net Party and DemocracyOS, on taking part beyond voting.",
         src: "TED",
         url: "https://www.ted.com/talks/pia_mancini_how_to_upgrade_democracy_for_the_internet_era",
+        img: "/recursos/ted-mancini.jpg",
       },
       {
         t: "Demand a more open-source government",
         d: "Beth Noveck on governments that work together with citizens.",
         src: "TED",
         url: "https://www.ted.com/talks/beth_noveck_demand_a_more_open_source_government",
+        img: "/recursos/ted-noveck.jpg",
       },
     ],
     dataItems: [

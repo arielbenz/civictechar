@@ -1,9 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { useI18n } from "./i18n-provider";
 
-export type Video = { t: string; d: string; src: string; url: string };
+/** `img`: miniatura copiada en public/recursos (así no hay pedidos a terceros al abrir la página). */
+export type Video = {
+  t: string;
+  d: string;
+  src: string;
+  url: string;
+  img?: string;
+};
 export type Resource = { t: string; d: string; tag: string; url: string };
 export type ResourceGroup = {
   key: "data" | "guides" | "community";
@@ -28,8 +36,8 @@ const ICONS: Record<ResourceGroup["key"], React.ReactNode> = {
 };
 
 /**
- * Las tarjetas de video llevan un fondo de color propio: no hay miniaturas de terceros. Funcionan como una
- * imagen, así que no cambian en modo oscuro (el texto y el botón son blancos sobre fondo saturado).
+ * Fondo de cada tarjeta mientras carga la miniatura (o si un video no tiene). Funciona como una imagen,
+ * así que no cambia en modo oscuro (el texto y el botón son blancos sobre fondo saturado).
  */
 const VIDEO_BG = ["bg-accent", "bg-[#c2410c]", "bg-[#0e7490]"];
 
@@ -93,6 +101,22 @@ export function ResourceList({
                   <span
                     className={`relative flex aspect-video items-end overflow-hidden rounded-3xl p-5 ${VIDEO_BG[i % VIDEO_BG.length]}`}
                   >
+                    {v.img && (
+                      <>
+                        <Image
+                          src={v.img}
+                          alt=""
+                          fill
+                          sizes="(min-width: 900px) 33vw, 100vw"
+                          className="object-cover"
+                        />
+                        {/* Oscurece abajo para que se lea la etiqueta. */}
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-linear-to-t from-black/45 to-transparent to-50%"
+                        />
+                      </>
+                    )}
                     <span
                       aria-hidden="true"
                       className="absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full bg-white shadow-lg transition-transform group-hover:scale-108 motion-reduce:transition-none"
@@ -120,6 +144,9 @@ export function ResourceList({
               </li>
             ))}
           </ul>
+          {videos.some((v) => v.img) && (
+            <p className="mt-4 mb-0 text-[13px] text-faint">{r.videoCredit}</p>
+          )}
         </section>
       )}
 

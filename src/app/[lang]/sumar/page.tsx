@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SumarForm } from "@/components/sumar-form";
 import { getProvinces } from "@/lib/data";
 import { getDict, isLang } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -24,8 +24,15 @@ export default async function Page({ params }: PageProps<"/[lang]/sumar">) {
   const { lang } = await params;
   if (!isLang(lang)) return null;
   const provinces = await getProvinces();
+  const t = getDict(lang);
   return (
     <div className="min-h-screen bg-surface text-ink">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbLd(lang, t.meta.sumarTitle, "/sumar"),
+        }}
+      />
       <SiteHeader lang={lang} active="sumar" />
       <SumarForm provinces={provinces} />
       <SiteFooter lang={lang} />

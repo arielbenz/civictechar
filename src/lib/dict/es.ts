@@ -527,24 +527,28 @@ export const es = {
     community: "Comunidad",
     communitySub: "gente que hace lo mismo",
     portalText: (prov: string) => `Portal de datos abiertos de ${prov}.`,
+    videoCredit: "Imágenes: TED (CC BY-NC-ND 4.0).",
     videoItems: [
       {
         t: "El desconocido potencial de los datos abiertos",
         d: "Fredi Vivas cuenta qué se puede construir con los datos que ya publica el Estado.",
         src: "TEDxRosario",
         url: "https://www.ted.com/talks/el_desconocido_potencial_de_los_datos_abiertos",
+        img: "/recursos/ted-vivas.jpg",
       },
       {
         t: "Cómo actualizar la democracia para la era de internet",
         d: "Pia Mancini, cofundadora del Partido de la Red y DemocracyOS, sobre participar más allá de votar. En inglés, con subtítulos.",
         src: "TED",
         url: "https://www.ted.com/talks/pia_mancini_how_to_upgrade_democracy_for_the_internet_era",
+        img: "/recursos/ted-mancini.jpg",
       },
       {
         t: "Exigí un gobierno de código abierto",
         d: "Beth Noveck sobre gobiernos que colaboran con la ciudadanía. En inglés, con subtítulos.",
         src: "TED",
         url: "https://www.ted.com/talks/beth_noveck_demand_a_more_open_source_government",
+        img: "/recursos/ted-noveck.jpg",
       },
     ],
     dataItems: [

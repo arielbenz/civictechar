@@ -14,7 +14,7 @@ import {
   tipoLabel,
 } from "@/lib/i18n";
 import { whereOf } from "@/lib/project";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { TIPOS } from "@/lib/types";
 
 export async function generateMetadata({
@@ -52,6 +52,26 @@ export default async function Page({
 
   return (
     <div className="min-h-screen bg-surface text-ink">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            breadcrumbLd(lang, t.meta.archivoTitle, "/proyecto-del-mes"),
+            {
+              "@type": "ItemList",
+              name: t.meta.archivoTitle,
+              itemListOrder: "https://schema.org/ItemListOrderDescending",
+              numberOfItems: featured.length,
+              itemListElement: featured.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: p.name,
+                url: `${SITE}${lp(lang, `/proyecto/${p.slug}`)}`,
+              })),
+            },
+          ],
+        }}
+      />
       <SiteHeader lang={lang} />
       <main id="contenido" className="mx-auto max-w-310 px-8 pt-26 pb-32">
         <Kicker>{a.kicker}</Kicker>
