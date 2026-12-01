@@ -59,6 +59,17 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
   const s = tr.sumar;
   const [f, setF] = useState(blank);
   const [error, setError] = useState("");
+  // Campos con error (nombres del servidor: name, url, description, repo_url, email).
+  const [invalid, setInvalid] = useState<string[]>([]);
+  /** Props de accesibilidad de un campo: nombre, si tiene error y a qué mensaje está asociado. */
+  const fieldA11y = (key: string) => {
+    const bad = invalid.includes(key);
+    return {
+      name: key,
+      "aria-invalid": bad || undefined,
+      "aria-describedby": bad ? "sumar-error" : undefined,
+    };
+  };
   const [sent, setSent] = useState(false);
   const [done, setDone] = useState(false); // check verde antes de la pantalla de gracias
   const [pending, start] = useTransition();
@@ -68,6 +79,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
   ) => {
     setF((prev) => ({ ...prev, [k]: v }));
     setError("");
+    setInvalid([]);
   };
   const provName =
     f.province === NATIONAL
@@ -77,7 +89,10 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
 
   if (sent)
     return (
-      <main className="mx-auto flex max-w-180 flex-col items-center px-8 pt-27.5 pb-35 text-center">
+      <main
+        id="contenido"
+        className="mx-auto flex max-w-180 flex-col items-center px-8 pt-27.5 pb-35 text-center"
+      >
         <span className="grid size-16 place-items-center rounded-full bg-accent">
           <svg
             width="28"
@@ -125,7 +140,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
   ];
 
   return (
-    <main className="mx-auto max-w-310 px-8 pt-26 pb-32">
+    <main id="contenido" className="mx-auto max-w-310 px-8 pt-26 pb-32">
       <Kicker>{s.kicker}</Kicker>
       <h1 className="max-w-[16ch] font-display text-[clamp(40px,6vw,56px)] leading-none font-bold tracking-[-0.04em]">
         {s.title}
@@ -139,7 +154,8 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            const token = turnstileToken(e.currentTarget);
+            const form = e.currentTarget;
+            const token = turnstileToken(form);
             const input: ProjectInput = {
               name: f.name,
               url: f.url,
@@ -170,7 +186,18 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                   },
                   reduce ? 0 : 900,
                 );
-              } else setError(r.error);
+              } else {
+                setError(r.error);
+                setInvalid(r.fields ?? []);
+                // El foco va al primer campo con error (el mensaje se anuncia igual por role="alert").
+                const first = r.fields?.[0];
+                if (first)
+                  requestAnimationFrame(() =>
+                    form
+                      .querySelector<HTMLElement>(`[name="${first}"]`)
+                      ?.focus(),
+                  );
+              }
             });
           }}
           className="flex min-w-0 flex-[1_1_600px] flex-col gap-14"
@@ -184,6 +211,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 {s.name}
                 <input
                   value={f.name}
+                  {...fieldA11y("name")}
                   onChange={(e) => set("name", e.target.value)}
                   maxLength={50}
                   placeholder="Cota Cero"
@@ -194,6 +222,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 {s.link}
                 <input
                   value={f.url}
+                  {...fieldA11y("url")}
                   onChange={(e) => set("url", e.target.value)}
                   inputMode="url"
                   placeholder="cotacerosf.com"
@@ -208,6 +237,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               </span>
               <textarea
                 value={f.description}
+                {...fieldA11y("description")}
                 onChange={(e) => set("description", e.target.value)}
                 maxLength={160}
                 rows={3}
@@ -353,6 +383,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 {s.repo}
                 <input
                   value={f.repo}
+                  {...fieldA11y("repo_url")}
                   onChange={(e) => set("repo", e.target.value)}
                   inputMode="url"
                   placeholder={s.repoPh}
@@ -399,6 +430,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 <input
                   type="email"
                   value={f.email}
+                  {...fieldA11y("email")}
                   onChange={(e) => set("email", e.target.value)}
                   placeholder={tr.newsletter.placeholder}
                   className="field"
@@ -410,6 +442,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
 
           {error && (
             <p
+              id="sumar-error"
               role="alert"
               className="m-0 rounded-[14px] bg-danger-soft px-4 py-3.5 text-[15px] font-medium text-danger"
             >

@@ -20,7 +20,10 @@ export default function NotFound() {
           </Link>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-310 flex-1 px-8 pt-26 pb-32">
+      <main
+        id="contenido"
+        className="mx-auto w-full max-w-310 flex-1 px-8 pt-26 pb-32"
+      >
         <p className="m-0 font-display text-[clamp(96px,18vw,200px)] leading-none font-bold tracking-[-0.06em] text-accent">
           404
         </p>

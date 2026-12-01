@@ -62,6 +62,7 @@ export const en: Dict = {
     collaborate: "Get involved",
     soon: "Soon",
     theme: "Switch between light and dark mode",
+    skip: "Skip to content",
   },
 
   footer: {

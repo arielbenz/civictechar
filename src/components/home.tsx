@@ -77,7 +77,7 @@ export async function Home({
     <div className="min-h-screen bg-surface text-ink">
       <SiteHeader lang={lang} />
 
-      <main>
+      <main id="contenido">
         {prov ? (
           <HeroProvince
             lang={lang}

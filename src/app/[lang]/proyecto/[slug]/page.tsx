@@ -171,7 +171,7 @@ export default async function Page({
         }}
       />
       <SiteHeader lang={lang} />
-      <main className="mx-auto max-w-310 px-8 pt-16 pb-32">
+      <main id="contenido" className="mx-auto max-w-310 px-8 pt-16 pb-32">
         <nav aria-label={pj.crumbsLabel} className="text-sm text-muted">
           <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0">
             <li>

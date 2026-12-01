@@ -58,6 +58,10 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen bg-surface text-ink">
         <I18nProvider lang={lang}>
+          {/* Primer elemento del Tab: salta el header. Cada página pone id="contenido" en su <main id="contenido">. */}
+          <a href="#contenido" className="skip-link">
+            {getDict(lang).header.skip}
+          </a>
           {children}
           <CookieConsent />
         </I18nProvider>

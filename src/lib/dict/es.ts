@@ -63,6 +63,7 @@ export const es = {
     collaborate: "Colaborar",
     soon: "Pronto",
     theme: "Cambiar entre modo claro y oscuro",
+    skip: "Saltar al contenido",
   },
 
   footer: {

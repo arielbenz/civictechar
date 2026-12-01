@@ -59,7 +59,7 @@ export default async function Page(
   return (
     <div className="min-h-screen bg-surface text-ink">
       <SiteHeader lang={lang} />
-      <main className="mx-auto max-w-180 px-8 pt-27.5 pb-35">
+      <main id="contenido" className="mx-auto max-w-180 px-8 pt-27.5 pb-35">
         <Suspense fallback={<p className="text-muted">{t.baja.processing}</p>}>
           <Unsubscribe
             t={t.baja}

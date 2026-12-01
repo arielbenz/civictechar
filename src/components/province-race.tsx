@@ -112,8 +112,12 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
               >
                 <path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
               </svg>
-              <span role="status">{copied ? r.copied : r.share}</span>
+              {copied ? r.copied : r.share}
             </button>
+            {/* El aviso va aparte: un role="status" dentro del botón le saca el nombre al botón. */}
+            <span role="status" className="sr-only">
+              {copied ? r.copied : ""}
+            </span>
           </div>
 
           <ol className="mt-5 flex flex-col gap-1">

@@ -13,13 +13,19 @@ import {
   TIPOS,
 } from "@/lib/types";
 
+/** `fields`: qué campos tienen el problema, para marcarlos en el formulario (aria-invalid) y llevar el foco ahí. */
 export type Result =
-  { ok: true; demo?: boolean } | { ok: false; error: string };
+  | { ok: true; demo?: boolean }
+  | { ok: false; error: string; fields?: string[] };
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const fail = (error: string): Result => ({ ok: false, error });
+const fail = (error: string, fields?: string[]): Result => ({
+  ok: false,
+  error,
+  fields,
+});
 const ok = (): Result => (DEMO ? { ok: true, demo: true } : { ok: true });
 /** Los mensajes de error salen en el idioma de la página. */
 const errs = (lang: unknown) => getDict(isLang(lang) ? lang : "es").errors;
@@ -74,14 +80,21 @@ export async function submitProject(
   lang: Lang = "es",
 ): Promise<Result> {
   const er = errs(lang);
-  const miss: string[] = [];
-  if (!input.name.trim()) miss.push(er.fName);
-  if (!input.description.trim()) miss.push(er.fProblem);
-  if (!input.url.trim()) miss.push(er.fLink);
-  if (!EMAIL_RE.test(input.email.trim())) miss.push(er.fEmail);
-  if (miss.length) return fail(er.missing(miss));
-  if (input.description.length > 160) return fail(er.descLong);
-  if (badLink(input.url) || badLink(input.repo_url)) return fail(er.badLink);
+  const miss: [keyof ProjectInput, string][] = [];
+  if (!input.name.trim()) miss.push(["name", er.fName]);
+  if (!input.description.trim()) miss.push(["description", er.fProblem]);
+  if (!input.url.trim()) miss.push(["url", er.fLink]);
+  if (!EMAIL_RE.test(input.email.trim())) miss.push(["email", er.fEmail]);
+  if (miss.length)
+    return fail(
+      er.missing(miss.map(([, label]) => label)),
+      miss.map(([k]) => k),
+    );
+  if (input.description.length > 160) return fail(er.descLong, ["description"]);
+  const badLinks = (["url", "repo_url"] as const).filter((k) =>
+    badLink(input[k]),
+  );
+  if (badLinks.length) return fail(er.badLink, [...badLinks]);
   if (!(input.tipo in TIPOS)) return fail(er.pickWho);
   if (
     input.help_wanted.some(
