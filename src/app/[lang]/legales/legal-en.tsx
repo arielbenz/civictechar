@@ -11,8 +11,7 @@ export function LegalEn() {
       <LegalSection id="privacidad" title="Privacy policy" first>
         <Lead>
           We collect very little data, only to make the map work and to
-          understand which parts are useful. We don’t sell data or use it for
-          advertising.
+          understand which parts are useful. We don’t sell data or run ads.
         </Lead>
 
         <h3>Who is responsible</h3>
@@ -44,7 +43,13 @@ export function LegalEn() {
             <strong>Analytics, only if you accept:</strong> which pages you
             view, where you came from, device type and browser, and your
             approximate city. We use Google Analytics 4, which doesn’t store
-            your IP address.
+            your IP address, with Google Signals turned on: if you visit while
+            signed in to a Google account with ad personalization turned on,
+            Google may link the visit to that account and shows us aggregated
+            data (for example, age ranges and interests), never data about a
+            specific person. Google may use that data under its own policy,
+            including for advertising. To avoid this, decline analytics cookies
+            or turn off ad personalization in your Google account.
           </li>
         </ul>
 
@@ -78,8 +83,9 @@ export function LegalEn() {
         </ul>
         <p>
           Some of these services store data on servers outside Argentina. By
-          accepting, you consent to that transfer. We never pass your data to
-          anyone so they can sell you something.
+          accepting, you consent to that transfer. Apart from what Google does
+          with Analytics (see above), we never pass your data to anyone so they
+          can sell you something.
         </p>
 
         <h3>How long we keep it</h3>

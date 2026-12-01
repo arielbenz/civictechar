@@ -5,13 +5,20 @@ import { redirect } from "next/navigation";
 import { currentAdmin, logout, requestLogin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED, mails, sendEmail } from "@/lib/email";
+import { getDict } from "@/lib/i18n";
+import { humanCheck } from "@/lib/turnstile";
 import { EMAIL_RE, type Estado, type Tipo } from "@/lib/types";
 
 type Result = { ok: true; notified?: boolean } | { ok: false; error: string };
 
-export async function sendMagicLink(email: string): Promise<Result> {
+export async function sendMagicLink(
+  email: string,
+  token = "",
+): Promise<Result> {
   if (!EMAIL_RE.test(email.trim()))
     return { ok: false, error: "Revisá el email." };
+  if (!(await humanCheck(token)))
+    return { ok: false, error: getDict("es").errors.robot };
   if (DEMO) return { ok: true };
   try {
     await requestLogin(email);

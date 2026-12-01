@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { LogoMark, Wordmark } from "@/components/brand";
+import { Turnstile, turnstileToken } from "@/components/turnstile";
 import { sendMagicLink } from "../actions";
 
 export function LoginForm({ localHint }: { localHint: boolean }) {
@@ -38,8 +39,9 @@ export function LoginForm({ localHint }: { localHint: boolean }) {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
+            const token = turnstileToken(e.currentTarget);
             start(async () => {
-              const r = await sendMagicLink(email);
+              const r = await sendMagicLink(email, token);
               if (r.ok) setSent(true);
               else setError(r.error);
             });
@@ -62,6 +64,7 @@ export function LoginForm({ localHint }: { localHint: boolean }) {
               {error}
             </p>
           )}
+          <Turnstile />
           <button type="submit" disabled={pending} className="btn btn-primary">
             {pending ? "Mandando…" : "Mandame el link"}
           </button>

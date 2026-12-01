@@ -37,18 +37,9 @@ export function Lead({ children }: { children: React.ReactNode }) {
 }
 
 /** Recuadro gris para el texto que la ley pide transcribir. */
-export function Notice({
-  children,
-  lang,
-}: {
-  children: React.ReactNode;
-  lang?: string;
-}) {
+export function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      lang={lang}
-      className="mt-5 mb-2 max-w-[68ch] rounded-[18px] bg-soft px-6 py-5 text-[15px] leading-[1.65] text-body"
-    >
+    <div className="mt-5 mb-2 max-w-[68ch] rounded-[18px] bg-soft px-6 py-5 text-[15px] leading-[1.65] text-body">
       {children}
     </div>
   );

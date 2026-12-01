@@ -3,6 +3,7 @@
 import { DEMO, db } from "@/lib/db";
 import { mails, sendEmail } from "@/lib/email";
 import { type Lang, getDict, isLang } from "@/lib/i18n";
+import { humanCheck } from "@/lib/turnstile";
 import {
   EMAIL_RE,
   HELP_OPTIONS,
@@ -16,21 +17,6 @@ export type Result =
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-async function humanCheck(token: string): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true; // sin Turnstile configurado no se chequea
-  if (!token) return false;
-  const res = await fetch(
-    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    {
-      method: "POST",
-      body: new URLSearchParams({ secret, response: token }),
-    },
-  );
-  const json = (await res.json()) as { success: boolean };
-  return json.success;
-}
 
 /** Un link con otro protocolo que no sea http(s) (javascript:, data:…). Sin protocolo está bien: la base le pone https://. */
 const badLink = (v: string) =>

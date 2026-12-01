@@ -8,7 +8,7 @@ export function LegalEs() {
       <LegalSection id="privacidad" title="Política de privacidad" first>
         <Lead>
           Juntamos pocos datos, solo para que el mapa funcione y para entender
-          qué partes sirven. No vendemos datos ni los usamos para publicidad.
+          qué partes sirven. No vendemos datos ni hacemos publicidad.
         </Lead>
 
         <h3>Quién es responsable</h3>
@@ -39,7 +39,14 @@ export function LegalEs() {
             <strong>Analítica, solo si aceptás:</strong> qué páginas mirás, de
             dónde llegaste, tipo de dispositivo y navegador, y la ciudad
             aproximada. Usamos Google Analytics 4, que no guarda tu dirección
-            IP.
+            IP, con Google Signals activado: si entrás con una cuenta de Google
+            que tiene la personalización de anuncios activada, Google puede
+            vincular la visita a esa cuenta y nos muestra datos agregados (por
+            ejemplo, rangos de edad e intereses), nunca de una persona en
+            particular. Google puede usar esos datos según su propia política,
+            también para publicidad. Para evitarlo, rechazá las cookies de
+            analítica o desactivá la personalización de anuncios en tu cuenta de
+            Google.
           </li>
         </ul>
 
@@ -77,8 +84,9 @@ export function LegalEs() {
         </ul>
         <p>
           Algunos de estos servicios guardan datos en servidores fuera de la
-          Argentina. Al aceptar, consentís esa transferencia. Nunca le pasamos
-          tus datos a nadie para que te venda algo.
+          Argentina. Al aceptar, consentís esa transferencia. Salvo lo que hace
+          Google con Analytics (ver arriba), nunca le pasamos tus datos a nadie
+          para que te venda algo.
         </p>
 
         <h3>Cuánto tiempo los guardamos</h3>
