@@ -7,8 +7,15 @@ import { DEMO, db } from "@/lib/db";
  */
 export const maxDuration = 300;
 
-async function alive(url: string) {
+/**
+ * true: el sitio responde. false: está caído o no existe. null: no se puede saber (tardó demasiado).
+ * 401/403/429 cuentan como vivo: el sitio existe y solo rechaza al robot (pasa con sitios de gobierno
+ * y los que tienen protección antibots). Una demora tampoco suma falla: algunos sitios hacen esperar a los robots.
+ */
+async function alive(url: string): Promise<boolean | null> {
+  let timedOut = false;
   for (const method of ["HEAD", "GET"] as const) {
+    timedOut = false;
     try {
       const res = await fetch(url, {
         method,
@@ -18,14 +25,16 @@ async function alive(url: string) {
           "User-Agent": "civictech.ar link checker (+https://civictech.ar)",
         },
       });
-      if (res.status < 400) return true;
-      if (method === "GET") return false;
-    } catch {
-      if (method === "GET") return false;
+      if (res.status < 400 || BLOCKED.has(res.status)) return true;
+      // Algunos servidores no aceptan HEAD: probamos con GET antes de dar el link por caído.
+    } catch (e) {
+      if (e instanceof Error && e.name === "TimeoutError") timedOut = true;
     }
   }
-  return false;
+  return timedOut ? null : false;
 }
+
+const BLOCKED = new Set([401, 403, 429]);
 
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -44,12 +53,14 @@ export async function GET(request: Request) {
   let failing = 0;
   for (const p of rows) {
     const ok = await alive(p.url);
-    const failures = ok ? 0 : p.link_failures + 1;
+    // Si no se pudo saber, las fallas quedan como estaban: ni suma ni reinicia.
+    const failures =
+      ok === null ? p.link_failures : ok ? 0 : p.link_failures + 1;
     const pause =
-      !ok &&
+      ok === false &&
       failures >= 3 &&
       (p.status === "Activo" || p.status === "Prototipo");
-    if (!ok) failing++;
+    if (ok === false) failing++;
     if (pause) paused++;
     await sql`
       update projects set link_checked_at = now(), link_failures = ${failures},
