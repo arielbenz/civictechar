@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest";
 import { en } from "./dict/en";
 import { es } from "./dict/es";
 import { isLang, lp, otherLang } from "./i18n";
-import { EMAIL_RE, longMonth, normalize, plural, shortMonth } from "./types";
+import {
+  badLink,
+  EMAIL_RE,
+  longMonth,
+  normalize,
+  plural,
+  shortMonth,
+} from "./types";
 
 describe("lp: rutas por idioma", () => {
   it("en castellano deja la ruta igual", () => {
@@ -46,6 +53,22 @@ describe("textos", () => {
     expect(EMAIL_RE.test("hola@civictech.ar")).toBe(true);
     expect(EMAIL_RE.test("hola@civictech")).toBe(false);
     expect(EMAIL_RE.test("hola civictech.ar")).toBe(false);
+  });
+});
+
+describe("badLink: links que no se aceptan en los formularios", () => {
+  it("rechaza protocolos que no son http(s)", () => {
+    expect(badLink("javascript:alert(1)")).toBe(true);
+    expect(badLink(" JavaScript:alert(1)")).toBe(true);
+    expect(badLink("data:text/html,hola")).toBe(true);
+    expect(badLink("ftp://x.ar")).toBe(true);
+  });
+
+  it("acepta http(s) y links sin protocolo", () => {
+    expect(badLink("https://civictech.ar")).toBe(false);
+    expect(badLink("HTTP://civictech.ar")).toBe(false);
+    expect(badLink("civictech.ar/sumar")).toBe(false);
+    expect(badLink("")).toBe(false);
   });
 });
 

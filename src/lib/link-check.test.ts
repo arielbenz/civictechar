@@ -1,0 +1,91 @@
+import { describe, expect, it } from "vitest";
+import { alive, nextLinkState } from "./link-check";
+
+/** Un fetch de mentira: cada llamada responde con lo que diga la lista, en orden (HEAD primero, después GET). */
+function fakeFetch(...answers: (number | "timeout" | "error")[]) {
+  const calls: string[] = [];
+  const fn = (async (_url: string, init?: RequestInit) => {
+    calls.push(init?.method ?? "GET");
+    const a = answers.shift();
+    if (a === "timeout") throw new DOMException("timeout", "TimeoutError");
+    if (a === "error") throw new TypeError("fetch failed");
+    return new Response(null, { status: a });
+  }) as typeof fetch;
+  return { fn, calls };
+}
+
+describe("alive: si un link responde", () => {
+  it("200 con HEAD: vivo, sin probar GET", async () => {
+    const f = fakeFetch(200);
+    expect(await alive("https://x.ar", f.fn)).toBe(true);
+    expect(f.calls).toEqual(["HEAD"]);
+  });
+
+  it("HEAD no aceptado pero GET sí: vivo", async () => {
+    expect(await alive("https://x.ar", fakeFetch(405, 200).fn)).toBe(true);
+  });
+
+  it("401, 403 y 429 cuentan como vivo (el sitio rechaza al robot)", async () => {
+    for (const s of [401, 403, 429])
+      expect(await alive("https://x.ar", fakeFetch(s).fn)).toBe(true);
+  });
+
+  it("404 o 500 en los dos intentos: caído", async () => {
+    expect(await alive("https://x.ar", fakeFetch(404, 404).fn)).toBe(false);
+    expect(await alive("https://x.ar", fakeFetch(500, 500).fn)).toBe(false);
+  });
+
+  it("error de conexión (DNS, certificado): caído", async () => {
+    expect(await alive("https://x.ar", fakeFetch("error", "error").fn)).toBe(
+      false,
+    );
+  });
+
+  it("si el último intento tarda demasiado: no se sabe", async () => {
+    expect(
+      await alive("https://x.ar", fakeFetch("timeout", "timeout").fn),
+    ).toBeNull();
+    expect(
+      await alive("https://x.ar", fakeFetch(404, "timeout").fn),
+    ).toBeNull();
+  });
+
+  it("HEAD tarda pero GET da 404: caído", async () => {
+    expect(await alive("https://x.ar", fakeFetch("timeout", 404).fn)).toBe(
+      false,
+    );
+  });
+});
+
+describe("nextLinkState: fallas seguidas y pausa", () => {
+  it("vivo reinicia las fallas", () => {
+    expect(nextLinkState(true, 2, "Activo")).toEqual({
+      failures: 0,
+      pause: false,
+    });
+  });
+
+  it("caído suma una falla", () => {
+    expect(nextLinkState(false, 0, "Activo")).toEqual({
+      failures: 1,
+      pause: false,
+    });
+  });
+
+  it("no se sabe: las fallas quedan igual", () => {
+    expect(nextLinkState(null, 2, "Activo")).toEqual({
+      failures: 2,
+      pause: false,
+    });
+  });
+
+  it("la tercera falla seguida pausa un Activo o un Prototipo", () => {
+    expect(nextLinkState(false, 2, "Activo").pause).toBe(true);
+    expect(nextLinkState(false, 2, "Prototipo").pause).toBe(true);
+  });
+
+  it("no pausa lo que ya está Archivado o Pausado", () => {
+    expect(nextLinkState(false, 5, "Archivado").pause).toBe(false);
+    expect(nextLinkState(false, 5, "Pausado").pause).toBe(false);
+  });
+});

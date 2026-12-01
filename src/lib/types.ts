@@ -149,6 +149,10 @@ export function plural(n: number, one: string, many: string) {
 
 export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
+/** Un link con otro protocolo que no sea http(s) (javascript:, data:…). Sin protocolo está bien: la base le pone https://. */
+export const badLink = (v: string) =>
+  /^[a-z][a-z0-9+-]*:/i.test(v.trim()) && !/^https?:\/\//i.test(v.trim());
+
 export function normalize(t: string | null | undefined) {
   return (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }

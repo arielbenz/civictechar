@@ -5,6 +5,7 @@ import { mails, sendEmail } from "@/lib/email";
 import { type Lang, getDict, isLang } from "@/lib/i18n";
 import { humanCheck } from "@/lib/turnstile";
 import {
+  badLink,
   EMAIL_RE,
   HELP_OPTIONS,
   type Estado,
@@ -17,10 +18,6 @@ export type Result =
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** Un link con otro protocolo que no sea http(s) (javascript:, data:…). Sin protocolo está bien: la base le pone https://. */
-const badLink = (v: string) =>
-  /^[a-z][a-z0-9+-]*:/i.test(v.trim()) && !/^https?:\/\//i.test(v.trim());
 
 const fail = (error: string): Result => ({ ok: false, error });
 const ok = (): Result => (DEMO ? { ok: true, demo: true } : { ok: true });
