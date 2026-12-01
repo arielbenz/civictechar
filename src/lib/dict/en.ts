@@ -20,6 +20,9 @@ export const en: Dict = {
     archivoTitle: "Project of the month: the archive",
     archivoDescription:
       "Every civic tech project we've featured, month by month.",
+    colaborarTitle: "Get involved",
+    colaborarDescription:
+      "civictech.ar is free and open. Help by adding data, writing code or spreading the word.",
     bajaTitle: "Unsubscribe from the newsletter",
     provTitle: (name: string) => `Civic tech in ${name}`,
     provDescription: (name: string, n: number) =>
@@ -56,7 +59,7 @@ export const en: Dict = {
     navLabel: "Main",
     explore: "Explore",
     problems: "Unsolved problems",
-    api: "API",
+    collaborate: "Get involved",
     soon: "Soon",
     theme: "Switch between light and dark mode",
   },
@@ -426,6 +429,25 @@ export const en: Dict = {
   notFound: {
     title: "This page doesn't exist",
     text: "The link may be wrong, or the project may no longer be on the map.",
+  },
+
+  colaborar: {
+    kicker: "Get involved",
+    title: "We build the map together",
+    intro:
+      "civictech.ar is free, open and run by a single person in their spare time. There are lots of ways to lend a hand, and most of them don't cost money.",
+    datosTitle: "Add data",
+    datosText:
+      "Know a project that's missing? A broken link or a wrong detail? Every report makes the map more reliable.",
+    datosCta: "Add a project",
+    codigoTitle: "Write code",
+    codigoText:
+      "The site is open source. There are issues for every level, from fixing a typo to improving the map.",
+    codigoCta: "See the repo on GitHub",
+    difundirTitle: "Spread the word",
+    difundirText:
+      "Share it with people who build things for their city: journalists, teachers, organizations, your neighbors.",
+    difundirCta: "Copy link",
   },
 
   cookies: {

@@ -41,6 +41,7 @@ cp .env.example .env.local
 | `/`                     | Home: proyecto del mes, newsletter, mapa 3D con filtros, API                            |
 | `/provincia/[id]`       | La home con la provincia elegida, con título y descripción propios para Google          |
 | `/sumar`                | Formulario para sumar un proyecto (queda pendiente de moderación)                       |
+| `/colaborar`            | Formas de ayudar: sumar datos, meter código (link al repo) y difundir                   |
 | `/problemas`            | Problemas sin resolver. Por ahora "Próximamente" (ver `src/lib/flags.ts`)               |
 | `/proyecto-del-mes`     | Archivo con todos los proyectos del mes, del más nuevo al más viejo                     |
 | `/legales`              | Privacidad, cookies y términos                                                          |

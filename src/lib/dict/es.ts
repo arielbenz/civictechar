@@ -21,6 +21,9 @@ export const es = {
     archivoTitle: "Proyecto del mes: el archivo",
     archivoDescription:
       "Todos los proyectos de tecnología cívica que destacamos, mes a mes.",
+    colaborarTitle: "Colaborar",
+    colaborarDescription:
+      "civictech.ar es gratis y abierto. Ayudá sumando datos, metiendo código o difundiéndolo.",
     bajaTitle: "Baja del newsletter",
     provTitle: (name: string) => `Tecnología cívica en ${name}`,
     provDescription: (name: string, n: number) =>
@@ -57,7 +60,7 @@ export const es = {
     navLabel: "Principal",
     explore: "Explorar",
     problems: "Problemas sin resolver",
-    api: "API",
+    collaborate: "Colaborar",
     soon: "Pronto",
     theme: "Cambiar entre modo claro y oscuro",
   },
@@ -426,6 +429,25 @@ export const es = {
   notFound: {
     title: "Esta página no existe",
     text: "Puede que el link esté mal o que el proyecto ya no esté en el mapa.",
+  },
+
+  colaborar: {
+    kicker: "Colaborar",
+    title: "El mapa lo hacemos entre todos",
+    intro:
+      "civictech.ar es gratis, abierto y lo mantiene una sola persona en sus ratos libres. Hay muchas formas de darle una mano, y la mayoría no cuestan plata.",
+    datosTitle: "Sumá datos",
+    datosText:
+      "¿Conocés un proyecto que falta? ¿Un link caído o un dato mal? Cada aviso hace el mapa más confiable.",
+    datosCta: "Sumá un proyecto",
+    codigoTitle: "Meté código",
+    codigoText:
+      "El sitio es de código abierto. Hay issues para todos los niveles: desde corregir un texto hasta mejorar el mapa.",
+    codigoCta: "Ver el repo en GitHub",
+    difundirTitle: "Difundilo",
+    difundirText:
+      "Compartilo con quien hace cosas para su ciudad: periodistas, docentes, organizaciones, gente de tu barrio.",
+    difundirCta: "Copiar link",
   },
 
   cookies: {

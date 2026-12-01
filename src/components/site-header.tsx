@@ -5,7 +5,7 @@ import { LogoMark, Wordmark } from "./brand";
 import { LangSwitch } from "./lang-switch";
 import { ThemeToggle } from "./theme-toggle";
 
-type Active = "explorar" | "problemas" | "sumar" | null;
+type Active = "explorar" | "problemas" | "colaborar" | "sumar" | null;
 
 export function SiteHeader({
   lang,
@@ -47,7 +47,7 @@ export function SiteHeader({
             "problemas",
             !PROBLEMAS_ABIERTO,
           )}
-          {nav("/#api", t.header.api, null)}
+          {nav("/colaborar", t.header.collaborate, "colaborar")}
         </nav>
         <div className="flex items-center gap-3 md:gap-6">
           <LangSwitch className="rounded-full border border-line px-2.5 py-1 text-[13px] font-semibold text-muted" />

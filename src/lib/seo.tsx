@@ -5,6 +5,9 @@ export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://civictech.ar";
 export const SITE_NAME = "civictech.ar";
 export const HOME_DESCRIPTION =
   "Mapas, alertas, archivos y herramientas hechas por vecinos, organizaciones, universidades y gobiernos de toda la Argentina.";
+/** El código del sitio (AGPL-3.0). */
+export const REPO_URL = "https://github.com/arielbenz/civictechar";
+
 export const DATA_LICENSE =
   "https://creativecommons.org/licenses/by-nc-sa/4.0/";
 

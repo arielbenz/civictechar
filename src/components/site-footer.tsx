@@ -70,6 +70,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/sumar")} className="no-underline">
             {t.common.sumarCta}
           </Link>
+          <Link href={href("/colaborar")} className="no-underline">
+            {t.header.collaborate}
+          </Link>
         </nav>
         <div className="flex flex-[0_1_200px] flex-col gap-3 text-[15px]">
           <span className="text-[13px] font-semibold text-muted">
