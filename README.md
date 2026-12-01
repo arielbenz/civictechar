@@ -31,7 +31,7 @@ cp .env.example .env.local
 
 1. Creá la base en Neon y corré `DATABASE_URL=… npm run db:setup` y `npm run admin:add` apuntando a ella.
 2. En Vercel cargá `DATABASE_URL` (la pooled), `NEXT_PUBLIC_SITE_URL`, `BREVO_API_KEY`, `EMAIL_FROM`, `CRON_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`.
-3. En Brevo verificá el dominio `civictech.ar` (Senders, Domains & Dedicated IPs → Domains) para poder mandar desde `hola@civictech.ar`.
+3. En Brevo verificá el dominio `civictech.ar` (Senders, Domains & Dedicated IPs → Domains) para poder mandar desde `hola@civictech.ar`, y desactivá el bloqueo de IPs para las claves API (Seguridad → IP autorizadas): Vercel cambia de IP todo el tiempo y, si no, Brevo responde `401 unrecognised IP address` y no sale ningún mail.
 4. El cron de `vercel.json` corre el robot de links los lunes a la mañana.
 
 ## Páginas
@@ -80,10 +80,10 @@ La migración `0003_posts.sql` crea la tabla de posts de la barra "Lo que se dic
 - [x] Completar el responsable (nombre y ciudad) en `/legales`.
 - [ ] Hacer revisar `/legales` por un abogado.
 - [ ] Registrar la base de datos ante la AAIP.
-- [ ] Activar Turnstile (anti-spam): cargar `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` en Vercel y volver a hacer el deploy (la clave pública se mete en el build). Hoy los formularios de sumar y del newsletter andan sin anti-spam.
-- [ ] Probar los mails de Brevo en producción: sumar un proyecto de prueba, publicarlo desde `/admin` y ver que llegue el aviso; anotarse al newsletter y ver que llegue el mail; pedir el link de acceso al panel.
+- [x] Activar Turnstile (anti-spam) en sumar, problemas y newsletter: las claves están en Vercel (solo Production). Falta el login del panel (issue #7).
+- [x] Probar los mails de Brevo en producción: link de acceso al panel, aviso de moderación y bienvenida del newsletter.
 - [x] Completar los 9 proyectos nacionales que venían sin descripción (migración `0004_nacionales.sql`).
-- [ ] Revisar los proyectos "Sin revisar" (62 de 77 a fines de noviembre de 2026) y sumar los links que faltan (52 sin link).
+- [ ] Revisar los proyectos "Sin revisar" (15 de 77 al 1/12/2026, issue #4) y sumar los links que faltan (45 sin link, issue #3).
 - [ ] Cargar al menos 4 posts en `/admin/posts` para que aparezca la barra de #civictech en la home.
 - [x] `robots.txt`, `sitemap.xml`, `llms.txt` y `security.txt` publicados.
 
