@@ -40,12 +40,15 @@ const OUTLINES = CITIES.slice(0, -1).map(([, id]) => {
 /**
  * Al lado del título se dibuja el contorno de la provincia de la ciudad que rota,
  * con el mismo ritmo que el texto (18 s, 2,25 s por ciudad). Decorativo.
+ * Va centrado verticalmente respecto del kicker, el título y los botones: se centra
+ * la forma (la caja menos los 44 px del nombre), así el nombre queda colgando abajo.
+ * `-right-8` compensa el padding de la sección, para que quede pegado al borde.
  */
 function HeroOutline() {
   return (
     <div
       aria-hidden="true"
-      className="hero-outline pointer-events-none absolute top-16 right-0 hidden h-118 w-80 min-[1400px]:block"
+      className="hero-outline pointer-events-none absolute top-1/2 -right-8 hidden h-118 w-80 translate-y-[calc(-50%+22px)] min-[1400px]:block"
     >
       {OUTLINES.map((o, i) => (
         <div key={i} style={{ "--k": i } as React.CSSProperties}>
@@ -123,24 +126,28 @@ export function HeroNational({
   const { t } = i18n(lang);
   return (
     <section id="top" className="relative mx-auto max-w-310 px-8 pt-26 pb-24">
-      <HeroOutline />
-      <p className="mb-7 text-[15px] font-medium text-muted">{t.hero.kicker}</p>
-      <h1 className={h1} aria-label={t.hero.titleLabel}>
-        <span aria-hidden="true">
-          {t.hero.titleA}
-          <br />
-          {t.hero.titleB}
-          <br />
-        </span>
-        <span aria-hidden="true" className="hero-roll text-accent">
-          <span>
-            {CITIES.map(([c], i) => (
-              <b key={i}>{c}.</b>
-            ))}
+      <div className="relative">
+        <HeroOutline />
+        <p className="mb-7 text-[15px] font-medium text-muted">
+          {t.hero.kicker}
+        </p>
+        <h1 className={h1} aria-label={t.hero.titleLabel}>
+          <span aria-hidden="true">
+            {t.hero.titleA}
+            <br />
+            {t.hero.titleB}
+            <br />
           </span>
-        </span>
-      </h1>
-      <Actions lang={lang} />
+          <span aria-hidden="true" className="hero-roll text-accent">
+            <span>
+              {CITIES.map(([c], i) => (
+                <b key={i}>{c}.</b>
+              ))}
+            </span>
+          </span>
+        </h1>
+        <Actions lang={lang} />
+      </div>
       <Stats
         items={[
           { value: <CountUp to={total} />, label: t.hero.statProjects },
