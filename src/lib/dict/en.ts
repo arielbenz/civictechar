@@ -260,7 +260,8 @@ export const en: Dict = {
     link: "Link",
     problem: "What problem does it solve?",
     problemHint: "One or two lines, in plain words.",
-    problemPh: "Tells you when the bus is coming and how long until it gets there.",
+    problemPh:
+      "Tells you when the bus is coming and how long until it gets there.",
     charsLeft: (n: number) => `${n} characters left`,
     province: "Province",
     place: "City or area",

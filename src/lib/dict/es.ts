@@ -261,7 +261,8 @@ export const es = {
     link: "Link",
     problem: "¿Qué problema resuelve?",
     problemHint: "Una o dos líneas, en criollo.",
-    problemPh: "Te avisa cuándo pasa el colectivo y cuánto falta para que llegue.",
+    problemPh:
+      "Te avisa cuándo pasa el colectivo y cuánto falta para que llegue.",
     charsLeft: (n: number) => `${n} caracteres disponibles`,
     province: "Provincia",
     place: "Ciudad o zona",

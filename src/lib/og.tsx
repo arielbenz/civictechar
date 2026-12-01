@@ -23,12 +23,24 @@ const RAMP = (c: number) =>
  * imagen cuenta como IO sin caché y las que se generan en el momento dan 500.
  */
 const [grotesk, inter] = await Promise.all([
-  readFile(join(process.cwd(), "assets/fonts/space-grotesk-latin-700-normal.woff")),
+  readFile(
+    join(process.cwd(), "assets/fonts/space-grotesk-latin-700-normal.woff"),
+  ),
   readFile(join(process.cwd(), "assets/fonts/inter-latin-400-normal.woff")),
 ]);
 const FONTS = [
-  { name: "Grotesk", data: grotesk, weight: 700 as const, style: "normal" as const },
-  { name: "Inter", data: inter, weight: 400 as const, style: "normal" as const },
+  {
+    name: "Grotesk",
+    data: grotesk,
+    weight: 700 as const,
+    style: "normal" as const,
+  },
+  {
+    name: "Inter",
+    data: inter,
+    weight: 400 as const,
+    style: "normal" as const,
+  },
 ];
 
 /**
