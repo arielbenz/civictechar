@@ -194,7 +194,7 @@ export const en: Dict = {
     nationalText:
       "Nationwide projects you can join from any province. The ones based in Buenos Aires also show up under CABA.",
     sourcesNote:
-      "First batch put together from local press across the country, the national citizen science survey and the Civic Tech Field Guide. The data still needs to be checked one by one. Project descriptions are in Spanish.",
+      "The first batch was put together from local press across the country, the national citizen science survey and the Civic Tech Field Guide. The data still needs to be checked one by one. Project descriptions are in Spanish.",
     descNote: "",
     seeMakerProjects: "See all their projects",
     pagination: "Project pages",
@@ -374,7 +374,7 @@ export const en: Dict = {
     goalOpen: "Open challenge: looking for someone to build it",
     voted: (left: number) =>
       left > 0
-        ? `Vote added! Share it: ${left} to go to open the challenge.`
+        ? `Vote added! Share it: ${left} to go until it opens as a challenge.`
         : "Vote added! Share it so someone takes it on.",
     shareText: (n: number, place: string, title: string) =>
       `${n} ${n === 1 ? "person" : "people"} in ${place} want this: “${title}”. Does it happen to you too? Vote on civictech.ar`,
@@ -461,7 +461,7 @@ export const en: Dict = {
     kicker: "Get involved",
     title: "We build the map together",
     intro:
-      "civictech.ar is free, open and run by a single person in their spare time. There are lots of ways to lend a hand, and most of them don't cost money.",
+      "civictech.ar is free, open and run by a single person in their spare time. There are lots of ways to lend a hand, and most of them are free.",
     datosTitle: "Add data",
     datosText:
       "Know a project that's missing? A broken link or a wrong detail? Every report makes the map more reliable.",
