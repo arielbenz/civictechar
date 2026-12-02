@@ -21,10 +21,11 @@ Seguí el [README](README.md). Con el modo demo (sin `DATABASE_URL`) alcanza par
 Antes de mandar el PR:
 
 ```bash
-npm run lint
-npm run format:check
+npm run validate   # lint, formato y tests
 npm run build
 ```
+
+Es lo mismo que corre el CI. Si es tu primer PR en el repo, el CI espera a que un mantenedor lo apruebe para correr.
 
 ## Estilo
 
