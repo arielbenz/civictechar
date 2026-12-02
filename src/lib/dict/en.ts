@@ -5,7 +5,7 @@ export const en: Dict = {
   meta: {
     homeTitle: "civictech.ar — Civic tech in Argentina, province by province",
     homeDescription:
-      "Maps, alerts, archives and tools built by neighbors, organizations, universities and governments across Argentina.",
+      "Maps, alerts, archives and tools built by residents, organizations, universities and governments across Argentina.",
     sumarTitle: "Add a project",
     sumarDescription:
       "Built something for your city? Add it to the map of Argentina's civic tech.",
@@ -33,7 +33,7 @@ export const en: Dict = {
     provTitle: (name: string) => `Civic tech in ${name}`,
     provDescription: (name: string, n: number) =>
       n > 0
-        ? `${n} civic tech ${n === 1 ? "project" : "projects"} in ${name}: maps, alerts and tools built by neighbors, organizations and governments.`
+        ? `${n} civic tech ${n === 1 ? "project" : "projects"} in ${name}: maps, alerts and tools built by residents, organizations and governments.`
         : `There are no civic tech projects from ${name} on the map yet. Add the first one.`,
   },
 
@@ -78,7 +78,7 @@ export const en: Dict = {
       "The map of Argentina's civic tech. An open initiative: if a project is missing or something is wrong, let us know.",
     explore: "Explore",
     theMap: "The map",
-    whatGoesIn: "What goes in",
+    whatGoesIn: "What we list",
     problems: "Unsolved problems",
     openApi: "Open API",
     archive: "Project of the month",
@@ -96,8 +96,6 @@ export const en: Dict = {
     terms: "Terms",
     privacy: "Privacy",
     cookies: "Cookies",
-    cookieSettings: "Cookie settings",
-    language: "Language",
   },
 
   hero: {
@@ -108,11 +106,11 @@ export const en: Dict = {
     explore: "Explore the map →",
     statProjects: "projects on the map",
     statProvinces: "provinces with projects",
-    statNational: "open to everyone in the country",
+    statNational: "you can join from anywhere in the country",
     provTitleA: "Civic tech",
     provTitleB: "in",
     provText: (name: string) =>
-      `Maps, alerts, archives and tools built by neighbors, organizations, universities and governments in ${name}. Filter them by topic or by who makes them.`,
+      `Maps, alerts, archives and tools built by residents, organizations, universities and governments in ${name}. Filter them by topic or by who makes them.`,
     provEmpty: (name: string) =>
       `We don't have any projects from ${name} on the map yet. If you know a map, an alert or a tool built for the province, add it.`,
     provStat: (n: number, name: string) =>
@@ -136,8 +134,8 @@ export const en: Dict = {
     whatTitle: "What goes on the map",
     what: [
       [
-        "It solves something about a place",
-        "Potholes, floods, heritage, transport, environment: a concrete problem of a city or province.",
+        "It solves a local problem",
+        "Potholes, floods, heritage, transport, environment: a specific problem in a city or province.",
       ],
       [
         "It's online and open",
@@ -145,7 +143,7 @@ export const en: Dict = {
       ],
       [
         "It says who makes it and whether it's still alive",
-        "Neighbors, startups, organizations, universities, governments or political groups: they all go in, with a clear label. Each card shows whether it's active, paused or archived, and when we last checked it.",
+        "Residents, startups, organizations, universities, governments or political groups: they all go in, with a clear label. Each card shows whether it's active, paused or archived, and when we last checked it.",
       ],
       [
         "We check it automatically",
@@ -178,7 +176,7 @@ export const en: Dict = {
     removeFilter: (l: string) => `Remove filter ${l}`,
     clearAll: "Clear all",
     pickProvince: "Pick a province",
-    hoverHint: "Hover or tap the map",
+    hoverHint: "Hover over or tap the map",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
     malvinas: "Malvinas Islands",
@@ -329,7 +327,7 @@ export const en: Dict = {
     kicker: "Unsolved problems",
     title: "What your city needs and nobody has built",
     intro:
-      "Neighbors share a problem in their city that doesn't have a tool yet. Someone who can build picks one and says they're on it. Once something is up and running, it goes on the map.",
+      "Residents share a problem in their city that doesn't have a tool yet. Someone who can build picks one and says they're on it. Once something is up and running, it goes on the map.",
     demo: "Demo mode: problems and votes are examples.",
     soonBadge: "Coming soon",
     soonText:
@@ -356,7 +354,7 @@ export const en: Dict = {
     emptyText: "Be the first: use the form next to this.",
     thanks: "Thanks!",
     thanksText:
-      "We'll review it and it'll show up on the list in a day or two. Then share it so more neighbors say “me too”.",
+      "We'll review it and it'll show up on the list in a day or two. Then share it so more people say “me too”.",
     another: "Share another",
     formTitle: "Share a problem",
     what: "What would you like to exist?",
@@ -405,7 +403,7 @@ export const en: Dict = {
     helpWith: "Looking for help with:",
     helpViaSite: "Reach out through their site.",
     helpViaUs: "Write to us and we'll put you in touch.",
-    fixA: "Are you part of this project or see something wrong?",
+    fixA: "Part of this project, or see something wrong?",
     fixLink: "Write to us",
     fixB: "and we'll fix it.",
     fixSubject: (name: string) => `Correction: ${name}`,
@@ -456,7 +454,7 @@ export const en: Dict = {
     kicker: "Error 404",
     addIt: "Shall we add it?",
     mapLabel: (name: string) =>
-      `Map of Argentina missing ${name}, which floats outside`,
+      `Map of Argentina with ${name} missing, floating off to the side`,
   },
 
   colaborar: {
@@ -488,7 +486,7 @@ export const en: Dict = {
     tileProvinces: "provinces with at least one",
     tileActive: (n: number, total: number) =>
       `are still active (${n} of ${total})`,
-    tileNational: "nationwide, open to everyone in the country",
+    tileNational: "nationwide: you can join from anywhere",
     byProvince: "By province",
     measureLabel: "Measure",
     total: "Total",
@@ -510,7 +508,7 @@ export const en: Dict = {
     statusText:
       "A bot checks every week that the links still work. The “not checked” ones don't have a confirmed link yet.",
     whoKicker: "Who makes it",
-    whoTitle: "Neighbors, organizations, universities and governments",
+    whoTitle: "Residents, organizations, universities and governments",
     temaKicker: "Topics",
     temaTitle: "What they work on",
     temaRest: (n: number) =>
@@ -597,7 +595,7 @@ export const en: Dict = {
     guideItems: [
       {
         t: "How to request public information",
-        d: "Anyone can ask the national government for data, without explaining why (Law 27,275).",
+        d: "Anyone can ask the national government for data, without explaining why (Law 27.275).",
         tag: "AAIP",
         url: "https://www.argentina.gob.ar/aaip",
       },
@@ -649,7 +647,7 @@ export const en: Dict = {
 
   cookies: {
     region: "Cookie notice",
-    title: "Can we measure?",
+    title: "Mind if we measure?",
     text: "We use analytics cookies to learn which parts of the map are useful. They're only turned on if you accept.",
     see: "See cookies",
     necessary: "Necessary",
@@ -682,20 +680,20 @@ export const en: Dict = {
     badLink: "The link has to start with http:// or https://.",
     pickWho: "Pick who makes it.",
     badHelp: "Invalid help option.",
-    saveProject: "We couldn't save the project. Please try again in a while.",
+    saveProject: "We couldn't save the project. Please try again later.",
     badVote: "Invalid vote.",
     badProject: "Invalid project.",
     badProblem: "Invalid problem.",
     notSaved: "Couldn't save.",
     tellUs: "Tell us what you'd like to exist and why.",
     tooLong: "It's a bit long: please shorten it.",
-    saveProblem: "We couldn't save it. Please try again in a while.",
+    saveProblem: "We couldn't save it. Please try again later.",
   },
 
   og: {
     provSubtitle: (n: number) =>
       n > 0
-        ? `${n === 1 ? "1 project" : `${n} projects`} built by neighbors, organizations and governments`
+        ? `${n === 1 ? "1 project" : `${n} projects`} built by residents, organizations and governments`
         : "No projects yet. Add the first one.",
     projectFallback: (where: string) => `Civic tech from ${where}`,
     provAlt: "Map of Argentina with the province highlighted",
@@ -705,7 +703,7 @@ export const en: Dict = {
   data: {
     unclassified: "Unclassified",
     tipos: {
-      Vecinos: "Neighbors",
+      Vecinos: "Residents",
       Emprendimiento: "Startup",
       ONG: "NGO",
       Universidad: "University",
@@ -721,7 +719,7 @@ export const en: Dict = {
       "Sin revisar": "Not checked",
     },
     temas: {
-      Reclamos: "Complaints",
+      Reclamos: "Issue reporting",
       Calles: "Streets",
       Inundaciones: "Floods",
       Ambiente: "Environment",
@@ -775,9 +773,9 @@ export const en: Dict = {
       Inclusión: "Inclusion",
       Legislativo: "Legislature",
       Mascotas: "Pets",
-      Memoria: "Memory",
+      Memoria: "Historical memory",
       Reciclaje: "Recycling",
-      Trámites: "Paperwork",
+      Trámites: "Government services",
       Tránsito: "Traffic",
     },
     help: {

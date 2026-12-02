@@ -97,8 +97,6 @@ export const es = {
     terms: "Términos",
     privacy: "Privacidad",
     cookies: "Cookies",
-    cookieSettings: "Configurar cookies",
-    language: "Idioma",
   },
 
   hero: {
