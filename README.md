@@ -97,7 +97,7 @@ La migración `0003_posts.sql` crea la tabla de posts de la barra "Lo que se dic
 - [x] Activar Turnstile (anti-spam) en sumar, problemas, newsletter y el login del panel: las claves están en Vercel (solo Production).
 - [x] Probar los mails de Brevo en producción: link de acceso al panel, aviso de moderación y bienvenida del newsletter.
 - [x] Completar los 9 proyectos nacionales que venían sin descripción (migración `0004_nacionales.sql`).
-- [ ] Revisar los proyectos "Sin revisar" (15 de 77 al 1/12/2026, issue #4) y sumar los links que faltan (45 sin link, issue #3).
+- [ ] Revisar los proyectos "Sin revisar" (7 de 77 al 2/12/2026, issue #4) y sumar los links que faltan (23 sin link, issue #3). El 2/12 se cargaron 22 links y 8 estados con la migración `0009_links_y_estados.sql`; en los issues está lo que se encontró de cada uno de los que faltan.
 - [ ] Probar el sitio con un lector de pantalla (VoiceOver o NVDA), sobre todo el mapa y los filtros (issue #6). Revisar los textos en inglés (issue #5).
 - [ ] Cargar al menos 4 posts en `/admin/posts` para que aparezca la barra de #civictech en la home.
 - [x] `robots.txt`, `sitemap.xml`, `llms.txt` y `security.txt` publicados.
