@@ -29,7 +29,6 @@ insert into provinces (id, name) values
 
 insert into open_data_portals (province_id, name, url) values
   ('caba', 'Buenos Aires Data', 'https://buenosaires.gob.ar/datosabiertos'),
-  ('santa-fe', 'Datos Rosario', 'https://datos.rosario.gob.ar'),
   ('la-pampa', 'IDE Santa Rosa', null);
 
 insert into projects

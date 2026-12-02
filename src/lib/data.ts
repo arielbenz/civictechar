@@ -92,11 +92,6 @@ const DEMO_PORTALS: Portal[] = [
     name: "Buenos Aires Data",
     url: "https://buenosaires.gob.ar/datosabiertos",
   },
-  {
-    province_id: "santa-fe",
-    name: "Datos Rosario",
-    url: "https://datos.rosario.gob.ar",
-  },
   { province_id: "la-pampa", name: "IDE Santa Rosa", url: null },
 ];
 
