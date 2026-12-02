@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { toggleLike } from "@/app/actions";
+import { cityDots, pointKey } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { countOf, temaLabel, tipoLabel } from "@/lib/i18n";
 import { type Portal, type Project, TIPOS, normalize } from "@/lib/types";
@@ -124,6 +125,8 @@ export function Explorer({
   const words = t.common.project;
   const [sel, setSel] = useState(initialProvince);
   const [hover, setHover] = useState<string | null>(null);
+  // El punto de la ciudad de la ficha que tiene el mouse encima ("x,y").
+  const [hoverPlace, setHoverPlace] = useState("");
   const [q, setQ] = useState("");
   const [tema, setTema] = useState("todos");
   const [tipo, setTipo] = useState("Todos");
@@ -236,6 +239,9 @@ export function Explorer({
   const tsel = tipos.includes(tipo) ? tipo : "Todos";
   const byTipo = inSel.filter((p) => tsel === "Todos" || p.tipo === tsel);
   const shown = byTipo.filter((p) => TOGGLES.every(([k, f]) => !fl[k] || f(p)));
+  // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
+  const dots = cityDots(shown);
+  const hoverDot = dots.find((d) => d.key === hoverPlace);
 
   // Paginación: 12 fichas por página. Cualquier cambio de filtro vuelve a la primera.
   const filterKey = [
@@ -568,7 +574,10 @@ export function Explorer({
             viewBox="0 -10 440 1010"
             role="group"
             aria-label={e.mapLabel}
-            onMouseLeave={() => setHover(null)}
+            onMouseLeave={() => {
+              setHover(null);
+              setHoverPlace("");
+            }}
           >
             <g
               className="map-ext"
@@ -639,6 +648,42 @@ export function Explorer({
                 onMouseEnter={() => setHover("caba")}
               />
             </a>
+            <g aria-hidden="true" style={{ pointerEvents: "none" }}>
+              {hoverDot && (
+                <circle
+                  key={`h${hoverDot.key}`}
+                  className="map-halo"
+                  cx={hoverDot.x}
+                  cy={hoverDot.y}
+                  r={5.5}
+                />
+              )}
+              {dots.map((d, i) => {
+                const on = d.key === hoverPlace;
+                return (
+                  <circle
+                    key={d.key}
+                    className={`map-dot ${on ? "map-dot-on" : ""}`}
+                    cx={d.x}
+                    cy={d.y}
+                    r={on ? 5.5 : 3.2 + Math.min(3, Math.sqrt(d.count))}
+                    strokeWidth={1.6}
+                    style={
+                      {
+                        "--dd": `${PROVINCE_SHAPES.length * 55 + 450 + i * 35}ms`,
+                      } as React.CSSProperties
+                    }
+                  />
+                );
+              })}
+              {hoverDot && (
+                <CityPin
+                  x={hoverDot.x}
+                  y={hoverDot.y}
+                  label={`${hoverDot.name} · ${hoverDot.count}`}
+                />
+              )}
+            </g>
             <text
               x={342}
               y={322}
@@ -743,8 +788,14 @@ export function Explorer({
                 key={p.id}
                 className="reveal"
                 style={{ "--j": i % 2 } as React.CSSProperties}
-                onMouseEnter={() => p.province_id && setHover(p.province_id)}
-                onMouseLeave={() => setHover(null)}
+                onMouseEnter={() => {
+                  if (p.province_id) setHover(p.province_id);
+                  setHoverPlace(pointKey(p));
+                }}
+                onMouseLeave={() => {
+                  setHover(null);
+                  setHoverPlace("");
+                }}
               >
                 <div
                   className="card-in h-full [&>article]:h-full"
@@ -914,5 +965,26 @@ function Pagination({
         </button>
       </div>
     </nav>
+  );
+}
+
+/** Etiqueta de la ciudad sobre el mapa: a la derecha del punto, o a la izquierda si está cerca del borde. */
+function CityPin({ x, y, label }: { x: number; y: number; label: string }) {
+  const w = Math.round(label.length * 6.9 + 22);
+  const left = x > 300;
+  const bx = left ? -w - 8 : 8;
+  return (
+    <g className="map-pin" transform={`translate(${x} ${y})`}>
+      <rect x={bx} y={-30} width={w} height={24} rx={12} />
+      <text
+        x={bx + 11}
+        y={-13.5}
+        fontFamily="Inter, sans-serif"
+        fontSize={12}
+        fontWeight={600}
+      >
+        {label}
+      </text>
+    </g>
   );
 }

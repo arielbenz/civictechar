@@ -50,6 +50,8 @@ const FONTS = [
  * `accent` es el final del título, en otra línea y en celeste.
  * `kicker` es una línea chica arriba del título (por ejemplo, tipo y lugar de un proyecto).
  * `stats` son cifras grandes abajo del subtítulo.
+ * `zoom` encuadra una provincia (en vez del país) y marca un punto, por ejemplo la ciudad de un proyecto.
+ * `chips` son etiquetas abajo (estado, datos abiertos, código abierto), con un punto de color.
  */
 export async function ogImage({
   title,
@@ -59,6 +61,8 @@ export async function ogImage({
   highlight,
   kicker,
   stats,
+  zoom,
+  chips,
 }: {
   title: string;
   accent?: string;
@@ -67,7 +71,33 @@ export async function ogImage({
   highlight?: string;
   kicker?: string;
   stats?: { value: number; label: string }[];
+  zoom?: { province: string; dot?: [number, number] | null };
+  chips?: { label: string; color: string }[];
 }) {
+  const zoomed = zoom
+    ? PROVINCE_SHAPES.find((p) => p.id === zoom.province)
+    : undefined;
+  let view = "0 -10 440 1010";
+  let unit = 1;
+  if (zoomed) {
+    const pts = [...zoomed.d.matchAll(/([\d.]+),([\d.]+)/g)].map((m) => [
+      Number(m[1]),
+      Number(m[2]),
+    ]);
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    const side =
+      Math.max(
+        Math.max(...xs) - Math.min(...xs),
+        Math.max(...ys) - Math.min(...ys),
+      ) * 1.15;
+    const cx = (Math.max(...xs) + Math.min(...xs)) / 2;
+    const cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+    view = [cx - side / 2, cy - side / 2, side, side]
+      .map((n) => n.toFixed(1))
+      .join(" ");
+    unit = side / 420;
+  }
   const fill = (id: string) =>
     highlight === "all"
       ? "#4a7af0"
@@ -231,6 +261,35 @@ export async function ogImage({
             ))}
           </div>
         )}
+        {chips && chips.length > 0 && (
+          <div style={{ display: "flex" }}>
+            {chips.map((c) => (
+              <div
+                key={c.label}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  fontSize: 21,
+                  padding: "10px 18px",
+                  borderRadius: 999,
+                  background: "#1b2130",
+                  marginRight: 12,
+                }}
+              >
+                <div
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: 10,
+                    background: c.color,
+                    marginRight: 10,
+                  }}
+                />
+                {c.label}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <div
         style={{
@@ -241,27 +300,49 @@ export async function ogImage({
           paddingRight: 56,
         }}
       >
-        <svg width="250" height="574" viewBox="0 -10 440 1010">
-          {shapes.map((p) => (
+        {zoomed ? (
+          <svg width="340" height="340" viewBox={view}>
             <path
-              key={p.id}
-              d={p.d}
-              fill={fill(p.id)}
-              stroke={BG}
-              strokeWidth={2}
+              d={zoomed.d}
+              fill={ACCENT}
+              stroke={ACCENT_SOFT}
+              strokeWidth={2 * unit}
               strokeLinejoin="round"
             />
-          ))}
-          {/* CABA es un punto: cuando es la resaltada lo agrandamos para que se vea. */}
-          <circle
-            cx={330}
-            cy={334}
-            r={highlight === "caba" ? 18 : 8}
-            fill={fill("caba")}
-            stroke={BG}
-            strokeWidth={highlight === "caba" ? 4 : 2}
-          />
-        </svg>
+            {zoom?.dot && (
+              <circle
+                cx={zoom.dot[0]}
+                cy={zoom.dot[1]}
+                r={11 * unit}
+                fill={INK}
+                stroke={BG}
+                strokeWidth={4 * unit}
+              />
+            )}
+          </svg>
+        ) : (
+          <svg width="250" height="574" viewBox="0 -10 440 1010">
+            {shapes.map((p) => (
+              <path
+                key={p.id}
+                d={p.d}
+                fill={fill(p.id)}
+                stroke={BG}
+                strokeWidth={2}
+                strokeLinejoin="round"
+              />
+            ))}
+            {/* CABA es un punto: cuando es la resaltada lo agrandamos para que se vea. */}
+            <circle
+              cx={330}
+              cy={334}
+              r={highlight === "caba" ? 18 : 8}
+              fill={fill("caba")}
+              stroke={BG}
+              strokeWidth={highlight === "caba" ? 4 : 2}
+            />
+          </svg>
+        )}
       </div>
     </div>,
     { ...OG_SIZE, fonts: FONTS },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Kicker } from "@/components/brand";
+import { CountUp } from "@/components/count-up";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StatsMap } from "@/components/stats-map";
@@ -41,7 +42,7 @@ function Bars({ rows }: { rows: [string, number][] }) {
   const max = rows[0]?.[1] || 1;
   return (
     <ul className="m-0 mt-7 flex list-none flex-col gap-0.5 p-0">
-      {rows.map(([name, n]) => (
+      {rows.map(([name, n], i) => (
         <li
           key={name}
           className="grid min-h-8 grid-cols-[minmax(0,160px)_1fr_40px] items-center gap-3 px-2 text-sm"
@@ -49,8 +50,13 @@ function Bars({ rows }: { rows: [string, number][] }) {
           <span className="truncate">{name}</span>
           <span className="relative h-3" aria-hidden="true">
             <span
-              className="absolute inset-y-0 left-0 min-w-0.5 rounded-r bg-accent"
-              style={{ width: `${(n / max) * 100}%` }}
+              className="bar-grow absolute inset-y-0 left-0 min-w-0.5 rounded-r bg-accent"
+              style={
+                {
+                  width: `${(n / max) * 100}%`,
+                  "--i": i,
+                } as React.CSSProperties
+              }
             />
           </span>
           <span className="text-right font-semibold tabular-nums">{n}</span>
@@ -82,16 +88,26 @@ export default async function Page({
       ? Math.round(((first.count + second.count) / local) * 100)
       : 0;
   const temasShown = st.temas.slice(0, 10);
-  const nf = new Intl.NumberFormat(lang === "en" ? "en" : "es-AR");
   const listFmt = new Intl.ListFormat(lang === "en" ? "en" : "es", {
     type: "conjunction",
   });
 
-  const tiles: [string, string][] = [
-    [nf.format(st.total), s.tileTotal],
-    [`${withProv} / ${provinces.length}`, s.tileProvinces],
-    [`${pct(st.active)}%`, s.tileActive(st.active, st.total)],
-    [nf.format(st.national), s.tileNational],
+  const tiles: [React.ReactNode, string][] = [
+    [<CountUp key="t" to={st.total} />, s.tileTotal],
+    [
+      <>
+        <CountUp to={withProv} />
+        <span className="text-faint"> / {provinces.length}</span>
+      </>,
+      s.tileProvinces,
+    ],
+    [
+      <>
+        <CountUp to={pct(st.active)} />%
+      </>,
+      s.tileActive(st.active, st.total),
+    ],
+    [<CountUp key="n" to={st.national} />, s.tileNational],
   ];
 
   return (
@@ -155,10 +171,17 @@ export default async function Page({
             aria-hidden="true"
             className="mt-9 flex h-7 gap-0.5 overflow-hidden rounded-md"
           >
-            {st.estados.map(([e, n]) => (
+            {st.estados.map(([e, n], i) => (
               <span
                 key={e}
-                style={{ flex: `${n} 1 0`, background: ESTADOS[e] }}
+                className="bar-grow"
+                style={
+                  {
+                    flex: `${n} 1 0`,
+                    background: ESTADOS[e],
+                    "--i": i,
+                  } as React.CSSProperties
+                }
               />
             ))}
           </div>

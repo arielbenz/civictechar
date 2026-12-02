@@ -21,7 +21,16 @@ export const metadata: Metadata = {
   robots: { index: false },
   // Imagen explícita: si no, Next toma la de app/opengraph-image.tsx sin este metadataBase
   // (cae a localhost y avisa en el build). El panel no se comparte, pero así la URL queda bien.
-  openGraph: { images: "/opengraph-image" },
+  openGraph: {
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "civictech.ar",
+      },
+    ],
+  },
 };
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {

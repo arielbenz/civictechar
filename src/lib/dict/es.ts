@@ -39,6 +39,7 @@ export const es = {
   },
 
   common: {
+    liveThisMonth: "activo este mes",
     project: ["proyecto", "proyectos"] as [string, string],
     problem: ["problema", "problemas"] as [string, string],
     sumarCta: "Sumá un proyecto",
@@ -117,6 +118,14 @@ export const es = {
       `Todavía no tenemos proyectos de ${name} en el mapa. Si conocés un mapa, una alerta o una herramienta hecha para la provincia, sumala.`,
     provStat: (n: number, name: string) =>
       `${n === 1 ? "proyecto" : "proyectos"} en ${name}`,
+    fresh: "Recién sumado",
+    rank: (n: number) => `${n}.º`,
+    rankCount: "de 24 en cantidad",
+    rankCap: "cada 100 mil habitantes",
+    cities: (n: number): string =>
+      n === 1 ? "ciudad en el mapa" : "ciudades en el mapa",
+    shapeLabel: (name: string, cities: string) =>
+      `Silueta de ${name}${cities ? ` con ${cities}` : ""}`,
   },
 
   home: {
@@ -255,6 +264,10 @@ export const es = {
   },
 
   sumar: {
+    mapLabel: (name: string) => `Mapa de Argentina con ${name} marcada`,
+    mapLabelAll: "Mapa de Argentina con todo el país marcado",
+    mapNote: (name: string) =>
+      `Va a aparecer en ${name}. Cuando lo publiquemos, la provincia se pinta en el mapa.`,
     thanksTitle: (name: string) => `¡Gracias por sumar ${name}!`,
     thanksTextA: "Lo revisamos y te escribimos a",
     thanksTextB: (place: string) => `cuando aparezca en el mapa de ${place}.`,
@@ -307,8 +320,7 @@ export const es = {
     previewTitle: "Así se va a ver en el mapa",
     previewName: "Tu proyecto",
     previewDesc: "Una o dos líneas sobre qué problema resuelve.",
-    previewNote:
-      "Se actualiza mientras escribís. Cuando lo publiquemos, la provincia se pinta en el mapa.",
+    previewNote: "Se actualiza mientras escribís.",
   },
 
   problemas: {
@@ -436,8 +448,12 @@ export const es = {
   },
 
   notFound: {
-    title: "Esta página no existe",
-    text: "Puede que el link esté mal o que el proyecto ya no esté en el mapa.",
+    title: "Esta página no está en el mapa",
+    text: "Puede que el link esté mal escrito o que la página se haya mudado. Si estabas buscando un proyecto que falta, mejor todavía: sumalo.",
+    kicker: "Error 404",
+    addIt: "¿Lo sumamos?",
+    mapLabel: (name: string) =>
+      `Mapa de Argentina al que le falta ${name}, que flota afuera`,
   },
 
   colaborar: {

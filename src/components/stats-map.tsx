@@ -163,7 +163,7 @@ export function StatsMap({
         </div>
 
         <ol className="m-0 flex min-w-0 flex-1 list-none flex-col gap-0.5 p-0">
-          {ranked.map((p) => {
+          {ranked.map((p, i) => {
             const on = hover === p.id;
             return (
               <li key={p.id}>
@@ -180,8 +180,13 @@ export function StatsMap({
                   </span>
                   <span className="relative h-3" aria-hidden="true">
                     <span
-                      className={`absolute inset-y-0 left-0 min-w-0.5 rounded-r ${on ? "bg-ink" : `swatch-r${Math.max(1, ramp(p))}`}`}
-                      style={{ width: `${(value(p) / max) * 100}%` }}
+                      className={`bar-grow absolute inset-y-0 left-0 min-w-0.5 rounded-r ${on ? "bg-ink" : `swatch-r${Math.max(1, ramp(p))}`}`}
+                      style={
+                        {
+                          width: `${(value(p) / max) * 100}%`,
+                          "--i": i,
+                        } as React.CSSProperties
+                      }
                     />
                   </span>
                   <span

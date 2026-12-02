@@ -7,6 +7,7 @@ import { type Lang, i18n, longMonthL } from "@/lib/i18n";
 import { CopyButton } from "./copy-button";
 import { Explorer } from "./explorer";
 import { HeroNational, HeroProvince } from "./hero";
+import { cityDots } from "@/lib/cities";
 import { NewsletterForm } from "./newsletter-form";
 import { Buzz } from "./buzz";
 import { ProvinceRace } from "./province-race";
@@ -72,6 +73,35 @@ export async function Home({
   const inProv = prov
     ? located.filter((p) => p.province_id === prov.id).length
     : 0;
+  // Puesto de la provincia entre las 24: por cantidad y cada 100 mil habitantes (empates comparten puesto).
+  const per = (r: (typeof raceRows)[number]) => r.count / r.pop;
+  const me = prov && raceRows.find((r) => r.id === prov.id);
+  const rank = me ? 1 + raceRows.filter((r) => r.count > me.count).length : 0;
+  const rankCap =
+    me && me.count > 0
+      ? 1 + raceRows.filter((r) => per(r) > per(me)).length
+      : null;
+  // Los últimos publicados, para "Recién sumado" (los datos de demo no tienen fecha y no lo muestran).
+  // Se saltean las cargas en bloque: varios proyectos con el mismo minuto de publicación (la carga
+  // inicial dejó 75 con la misma fecha y, si no, saldrían por orden alfabético).
+  const perMinute = new Map<string, number>();
+  for (const p of projects)
+    if (p.published_at) {
+      const m = p.published_at.slice(0, 16);
+      perMinute.set(m, (perMinute.get(m) ?? 0) + 1);
+    }
+  const fresh = projects
+    .filter(
+      (p) =>
+        p.published_at &&
+        (perMinute.get(p.published_at.slice(0, 16)) ?? 0) <= 3,
+    )
+    .sort((a, b) => b.published_at!.localeCompare(a.published_at!))
+    .slice(0, 5)
+    .map((p) => ({
+      name: p.name,
+      place: p.is_national ? t.project.wholeCountry : (p.place ?? ""),
+    }));
 
   return (
     <div className="min-h-screen bg-surface text-ink">
@@ -81,6 +111,14 @@ export async function Home({
         {prov ? (
           <HeroProvince
             lang={lang}
+            id={prov.id}
+            rank={rank}
+            rankCap={rankCap}
+            cities={
+              prov.id === "caba"
+                ? []
+                : cityDots(located.filter((p) => p.province_id === prov.id))
+            }
             name={prov.name}
             count={inProv}
             national={nationalCount}
@@ -94,6 +132,7 @@ export async function Home({
             total={projects.length}
             provsWith={provsWith}
             national={nationalCount}
+            fresh={fresh}
           />
         )}
 

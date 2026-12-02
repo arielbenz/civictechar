@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { ProvincePin } from "./province-pin";
 import { type ProjectInput, submitProject } from "@/app/actions";
 import { estadoLabel, helpLabel, temaLabel, tipoLabel } from "@/lib/i18n";
 import { HELP_OPTIONS, TEMAS, TIPOS, type Tipo } from "@/lib/types";
@@ -93,21 +94,12 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
         id="contenido"
         className="mx-auto flex max-w-180 flex-col items-center px-8 pt-27.5 pb-35 text-center"
       >
-        <span className="grid size-16 place-items-center rounded-full bg-accent">
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--color-on-accent)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
-        </span>
+        <ProvincePin
+          province={f.province === NATIONAL ? null : f.province}
+          label={f.province === NATIONAL ? s.mapLabelAll : s.mapLabel(provName)}
+          className="w-37.5"
+          rings
+        />
         <h1 className="mt-7 font-display text-5xl leading-[1.02] font-bold tracking-[-0.035em]">
           {s.thanksTitle(f.name)}
         </h1>
@@ -560,6 +552,18 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
           <p className="mt-4.5 text-sm leading-normal text-muted">
             {s.previewNote}
           </p>
+          <div className="mt-5.5 flex items-center gap-4.5">
+            <ProvincePin
+              province={f.province === NATIONAL ? null : f.province}
+              label={
+                f.province === NATIONAL ? s.mapLabelAll : s.mapLabel(provName)
+              }
+              className="w-30 flex-none"
+            />
+            <p className="m-0 text-sm leading-normal text-muted">
+              {s.mapNote(provName)}
+            </p>
+          </div>
         </aside>
       </div>
     </main>
