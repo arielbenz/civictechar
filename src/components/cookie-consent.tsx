@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useI18n } from "./i18n-provider";
 import Script from "next/script";
 import { useState } from "react";
-import { reopenConsent, saveChoice, useConsent } from "@/lib/consent";
+import { saveChoice, useConsent } from "@/lib/consent";
 
 // Etiqueta de Google que da Analytics (contenedor GTM, es público): ya trae configurada la propiedad de GA4.
 const GTM_ID = "GTM-MRW9PFPP";
@@ -131,22 +131,5 @@ export function CookieConsent() {
         </div>
       )}
     </>
-  );
-}
-
-export function ReopenConsentButton({
-  className = "",
-}: {
-  className?: string;
-}) {
-  const { t } = useI18n();
-  return (
-    <button
-      type="button"
-      onClick={reopenConsent}
-      className={`cursor-pointer border-0 bg-transparent p-0 text-sm text-muted ${className}`}
-    >
-      {t.cookies.reopen}
-    </button>
   );
 }

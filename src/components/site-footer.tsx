@@ -3,7 +3,6 @@ import { PROBLEMAS_ABIERTO } from "@/lib/flags";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { type Lang, i18n } from "@/lib/i18n";
 import { LogoMark } from "./brand";
-import { ReopenConsentButton } from "./cookie-consent";
 import { FooterWordmark } from "./footer-wordmark";
 import { LangSwitch } from "./lang-switch";
 import { SoonTag } from "./site-header";
@@ -143,7 +142,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <Link href={href("/legales#cookies")} className="no-underline">
               {f.cookies}
             </Link>
-            <ReopenConsentButton />
             <LangSwitch className="font-semibold" />
             <span>© 2026 civictech.ar</span>
           </nav>
