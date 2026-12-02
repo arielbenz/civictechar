@@ -77,7 +77,8 @@ function Card({
   );
 }
 
-const arrowLink = "link arrow-link inline-flex items-center gap-1.5";
+// inline-block y no inline-flex: en un flex el subrayado del link también pasa a la flecha.
+const arrowLink = "link arrow-link inline-block";
 
 /** Colaborar: las formas de darle una mano al sitio (datos, código y difusión). */
 export default async function Page({ params }: PageProps<"/[lang]/colaborar">) {
@@ -107,12 +108,14 @@ export default async function Page({ params }: PageProps<"/[lang]/colaborar">) {
         <ul className="m-0 mt-16 grid list-none gap-6 p-0 min-[900px]:grid-cols-3">
           <Card icon="datos" title={c.datosTitle} text={c.datosText}>
             <Link href={lp(lang, "/sumar")} className={arrowLink}>
-              {c.datosCta} <span className="arrow">→</span>
+              {c.datosCta}
+              <span className="arrow">→</span>
             </Link>
           </Card>
           <Card icon="codigo" title={c.codigoTitle} text={c.codigoText}>
             <a href={REPO_URL} className={arrowLink}>
-              {c.codigoCta} <span className="arrow">→</span>
+              {c.codigoCta}
+              <span className="arrow">→</span>
             </a>
           </Card>
           <Card icon="difundir" title={c.difundirTitle} text={c.difundirText}>

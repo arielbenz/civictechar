@@ -35,7 +35,8 @@ export async function generateMetadata({
 const h2 =
   "mt-2 font-display text-[clamp(28px,4vw,36px)] leading-[1.05] font-bold tracking-[-0.03em]";
 const kicker = "m-0 text-sm font-semibold text-muted";
-const arrowLink = "link arrow-link mt-3.5 inline-flex items-center gap-1.5";
+// inline-block y no inline-flex: en un flex el subrayado del link también pasa a la flecha.
+const arrowLink = "link arrow-link mt-3.5 inline-block";
 
 /** Barras horizontales de una sola serie: nombre, barra y número. */
 function Bars({ rows }: { rows: [string, number][] }) {
@@ -231,7 +232,8 @@ export default async function Page({
                 : s.gapEmptyNone}
               {st.empty.length > 0 && (
                 <Link href={href("/sumar")} className={arrowLink}>
-                  {s.gapEmptyCta} <span className="arrow">→</span>
+                  {s.gapEmptyCta}
+                  <span className="arrow">→</span>
                 </Link>
               )}
             </Gap>
@@ -239,7 +241,8 @@ export default async function Page({
             <Gap n={st.openData}>
               {s.gapOpen}
               <Link href={href("/recursos")} className={arrowLink}>
-                {s.gapOpenCta} <span className="arrow">→</span>
+                {s.gapOpenCta}
+                <span className="arrow">→</span>
               </Link>
             </Gap>
             <Gap n={st.noUrl}>{s.gapNoUrl}</Gap>
