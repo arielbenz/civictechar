@@ -1,8 +1,50 @@
 # civictech.ar
 
-El mapa de la tecnología cívica argentina. Next.js 16 (App Router, Cache Components) + Postgres (Neon) + Tailwind 4.
+[![CI](https://github.com/arielbenz/civictechar/actions/workflows/ci.yml/badge.svg)](https://github.com/arielbenz/civictechar/actions/workflows/ci.yml)
+[![Código: AGPL-3.0](https://img.shields.io/badge/c%C3%B3digo-AGPL--3.0-blue)](LICENSE)
+[![Datos: CC BY-NC-SA 4.0](https://img.shields.io/badge/datos-CC%20BY--NC--SA%204.0-blue)](LICENSE-DATA.md)
+[![Good first issues](https://img.shields.io/github/issues/arielbenz/civictechar/good%20first%20issue?label=good%20first%20issues)](https://github.com/arielbenz/civictechar/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+
+**[civictech.ar](https://civictech.ar)** es el mapa de la tecnología cívica argentina: un directorio abierto de mapas, alertas, archivos y herramientas que vecinos, organizaciones, universidades y gobiernos hicieron para su ciudad o su provincia.
+
+Sirve para encontrar qué existe en cada provincia, ver si sigue vivo y sumar lo que falta. Cada proyecto se revisa antes de publicarse, y un robot chequea todas las semanas que los links respondan. Está en castellano y en inglés.
+
+[![El mapa de civictech.ar con los proyectos por provincia](docs/mapa.jpg)](https://civictech.ar)
+
+## Índice
+
+- [Cómo ayudar sin programar](#cómo-ayudar-sin-programar)
+- [Usar los datos](#usar-los-datos)
+- [Arrancar en local](#arrancar-en-local)
+- [Cómo está armado](#cómo-está-armado)
+- [Páginas](#páginas)
+- [Producción](#producción-vercel--neon)
+- [Contribuir](#contribuir)
+- [Licencia](#licencia)
+
+## Cómo ayudar sin programar
+
+- **Sumá un proyecto** que falte con el formulario de [civictech.ar/sumar](https://civictech.ar/sumar). No hace falta que sea tuyo.
+- **Pasanos un link.** Hay proyectos publicados sin link: si conocés el sitio o la app de alguno, dejalo en el [issue #3](https://github.com/arielbenz/civictechar/issues/3).
+- **Contanos si un proyecto sigue vivo.** Los que figuran "Sin revisar" están en el [issue #4](https://github.com/arielbenz/civictechar/issues/4).
+- **Difundilo** entre periodistas, docentes, organizaciones y gente que hace cosas para su ciudad.
+
+Más formas de ayudar en [civictech.ar/colaborar](https://civictech.ar/colaborar).
+
+## Usar los datos
+
+Todo el directorio está disponible como JSON, sin registro:
+
+```bash
+curl https://civictech.ar/api/proyectos.json
+curl "https://civictech.ar/api/proyectos.json?provincia=santa-fe"
+```
+
+Los datos tienen licencia [CC BY-NC-SA 4.0](LICENSE-DATA.md): citá "civictech.ar" como fuente, sin uso comercial y compartiendo con la misma licencia. En [civictech.ar/estadisticas](https://civictech.ar/estadisticas) están los números por provincia, estado, tema y quién hace cada proyecto.
 
 ## Arrancar en local
+
+Next.js 16 (App Router, Cache Components) + Postgres (Neon) + Tailwind 4.
 
 ```bash
 npm install
@@ -30,15 +72,29 @@ cp .env.example .env.local
 | `npm test`                            | Tests con Vitest (`src/**/*.test.ts`)                                       |
 | `npm run format`                      | Formatea todo con Prettier                                                  |
 
-## Producción (Vercel + Neon)
+Después de traer cambios, corré `npm run db:migrate`: aplica las migraciones de `db/migrations` que le falten a tu base.
 
-1. Creá la base en Neon y corré `DATABASE_URL=… npm run db:setup` y `npm run admin:add` apuntando a ella.
-2. En Vercel cargá `DATABASE_URL` (la pooled), `NEXT_PUBLIC_SITE_URL`, `BREVO_API_KEY`, `EMAIL_FROM`, `CRON_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`.
-3. En Brevo verificá el dominio `civictech.ar` (Senders, Domains & Dedicated IPs → Domains) para poder mandar desde `hola@civictech.ar`, y desactivá el bloqueo de IPs para las claves API (Seguridad → IP autorizadas): Vercel cambia de IP todo el tiempo y, si no, Brevo responde `401 unrecognised IP address` y no sale ningún mail.
-4. El cron de `vercel.json` corre el robot de links los lunes a la mañana.
-5. Mails entrantes: lo que llega a `hola@civictech.ar` lo reenvía Forward Email con registros DNS (MX y un TXT `forward-email=`). El DNS está en Vercel (Domains → civictech.ar), y el SPF tiene que incluir a Forward Email y a Brevo.
+## Cómo está armado
 
-`main` está protegida: los cambios entran por PR y el CI (lint, formato, tests y build) tiene que pasar.
+| Dónde            | Qué hay                                                     |
+| ---------------- | ----------------------------------------------------------- |
+| `src/app/[lang]` | Las páginas públicas, en castellano y en inglés             |
+| `src/app/admin`  | El panel de moderación                                      |
+| `src/app/api`    | La API pública y el robot semanal de links                  |
+| `src/components` | Los componentes: mapa, fichas, formularios, header y footer |
+| `src/lib`        | Datos, idiomas, mails, login, SEO y estadísticas            |
+| `src/lib/dict`   | Los textos del sitio (`es.ts` y `en.ts`)                    |
+| `db/migrations`  | Las migraciones de la base, numeradas                       |
+
+Cinco cosas para saber antes de tocar el código:
+
+- **Idiomas.** El castellano va sin prefijo (`/sumar`) y el inglés bajo `/en`. Cada texto se cambia en `es.ts` y en `en.ts` a la vez.
+- **Modo demo.** Sin `DATABASE_URL` el sitio corre con datos de ejemplo y no guarda nada. Así corre también el CI.
+- **Migraciones a mano.** El deploy no las aplica: se corren con `npm run db:migrate`.
+- **Colores del tema.** Se usan los tokens de `src/app/globals.css` (`text-ink`, `bg-soft`…) y no colores fijos, para que funcione el modo oscuro. Los botones, campos y links ya armados se ven en [/design](https://civictech.ar/design).
+- **Analytics con consentimiento.** Google Analytics se carga solo si la persona acepta las cookies.
+
+El detalle de cada parte está en [docs/arquitectura.md](docs/arquitectura.md).
 
 ## Páginas
 
@@ -61,56 +117,21 @@ cp .env.example .env.local
 
 Todas las páginas públicas existen también en inglés bajo `/en` (`/en/sumar`, `/en/provincia/jujuy`, etc.).
 
-## Cómo está armado
+## Producción (Vercel + Neon)
 
-- `db/migrations/0001_init.sql`: tablas, vistas públicas (`public_projects`, `public_problems`) y funciones que validan lo que manda la gente y lo dejan como pendiente.
-- `src/lib/db.ts`: conexión con `postgres` (postgres.js). `prepare: false` para que funcione con el pooler de Neon.
-- `src/lib/data.ts`: lecturas con `"use cache"` y tags (`projects`, `problems`). El panel invalida con `updateTag` al publicar.
-- `src/app/actions.ts`: server actions públicas (sumar, votar, newsletter). Si un formulario falla, devuelven también qué campos tienen el error, para marcarlos y llevar el foco ahí.
-- `src/lib/turnstile.ts`: verifica el anti-spam de Cloudflare en los formularios públicos y en el login del panel. Sin `TURNSTILE_SECRET_KEY` no se chequea.
-- `src/lib/link-check.ts`: lógica del robot de links. 401, 403 y 429 cuentan como vivo (el sitio rechaza al robot), una demora no suma falla y tres fallas seguidas pausan un proyecto Activo o Prototipo.
-- `src/lib/auth.ts`: login del panel. Tokens de un solo uso que vencen a los 15 minutos, sesiones de 30 días en cookie `httpOnly`. En la base solo se guardan hashes.
-- `src/lib/email.ts`: mails con Brevo (por HTTP, sin dependencias). Sin clave, los muestra en la terminal.
-- `src/app/admin/`: panel de moderación. Al publicar o rechazar un proyecto le avisa por mail a quien lo mandó.
-- **Idiomas**: las páginas públicas viven en `src/app/[lang]`. `src/proxy.ts` reescribe las rutas sin prefijo a `/es` (la URL no cambia) y redirige `/es/...` a la versión sin prefijo. Los textos están en `src/lib/dict/es.ts` y `en.ts` (TypeScript avisa si a `en.ts` le falta una clave). Las páginas del servidor usan `i18n(lang)`, los componentes del cliente `useI18n()`. Las descripciones de los proyectos quedan en castellano; los tipos, estados y temas conocidos se traducen. Cada página declara su versión en el otro idioma (`hreflang`) y el sitemap lista las dos.
-- `src/proxy.ts`: además, si no hay cookie de sesión, `/admin` manda al login (en Next 16 `middleware` se llama `proxy`). El panel tiene su propio layout raíz: siempre en castellano y en modo claro.
-- **Design system**: botones (`btn` + `btn-primary`, `btn-accent`, `btn-outline`, `btn-quiet`, `btn-ghost`, `btn-success`, `btn-danger`, `btn-toggle`…, con tamaños `btn-sm` y `btn-lg`), campos (`field`, `field-error`) y links (`link`, `link-quiet`) en `src/app/globals.css`, con hover, active, foco, deshabilitado y error resueltos ahí. Se ven todos juntos en `/design` (no se indexa). Para botones nuevos usá esas clases en vez de armar las clases a mano.
-- **Modo oscuro**: sigue la preferencia del sistema, o lo que la persona elija con el botón del header (se guarda en `ct_theme`). Los colores son variables en `globals.css` (`--color-*` y `--map-*`); en oscuro se invierten tinta y fondo, así que los botones `bg-ink` usan `text-on-ink` y los `bg-accent`, `text-on-accent`.
-- `src/lib/consent.ts` y `src/components/cookie-consent.tsx`: aviso de cookies. Google Analytics solo se carga cuando la persona acepta, y si después lo desactiva se borran las cookies `_ga`.
-- Las fuentes (Inter y Space Grotesk) están alojadas en el sitio, así no hay pedidos a Google Fonts.
-- Votos y "Me sirvió" usan un id anónimo guardado en `localStorage` (`ct_votos`).
-- **Seguridad**: `next.config.ts` manda la CSP y las demás cabeceras. La CSP va sin nonces (con nonces se pierde el prerender parcial) y limita los orígenes a Google Tag Manager/Analytics, Cloudflare Turnstile y, en los previews, `vercel.live`. Si sumás un servicio que cargue algo en el navegador, agregalo ahí.
-- **Accesibilidad**: cada página arranca con "Saltar al contenido" (va al `<main id="contenido">`). Lighthouse da 100 en modo claro y oscuro.
-- **Tests**: `src/proxy.test.ts` (rutas por idioma, provincias y login), `src/lib/link-check.test.ts` (robot de links) y `src/lib/lib.test.ts` (funciones de textos, links y diccionarios).
+1. Creá la base en Neon y corré `DATABASE_URL=… npm run db:setup` y `npm run admin:add` apuntando a ella.
+2. En Vercel cargá `DATABASE_URL` (la pooled), `NEXT_PUBLIC_SITE_URL`, `BREVO_API_KEY`, `EMAIL_FROM`, `CRON_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`.
+3. En Brevo verificá el dominio `civictech.ar` (Senders, Domains & Dedicated IPs → Domains) para poder mandar desde `hola@civictech.ar`, y desactivá el bloqueo de IPs para las claves API (Seguridad → IP autorizadas): Vercel cambia de IP todo el tiempo y, si no, Brevo responde `401 unrecognised IP address` y no sale ningún mail.
+4. El cron de `vercel.json` corre el robot de links los lunes a la mañana.
+5. Mails entrantes: lo que llega a `hola@civictech.ar` lo reenvía Forward Email con registros DNS (MX y un TXT `forward-email=`). El DNS está en Vercel (Domains → civictech.ar), y el SPF tiene que incluir a Forward Email y a Brevo.
 
-## Actualizar la base
-
-Si ya tenías la base creada, corré `npm run db:migrate`: la migración `0002_lang.sql` guarda el idioma de quien suma un proyecto o se suscribe, para escribirle en ese idioma.
-
-La migración `0003_posts.sql` crea la tabla de posts de la barra "Lo que se dice de #civictech". Los posts se cargan en `/admin/posts` pegando el link de X: se leen con el oEmbed público de X (sin cuenta ni API paga). La barra aparece en la home cuando hay 4 posts visibles o más.
-
-## Antes de publicar
-
-- [x] Completar el responsable (nombre y ciudad) en `/legales`.
-- [ ] Hacer revisar `/legales` por un abogado (incluye el párrafo sobre Google Signals, que está activado en Analytics).
-- [ ] Registrar la base de datos ante la AAIP.
-- [x] Activar Turnstile (anti-spam) en sumar, problemas, newsletter y el login del panel: las claves están en Vercel (solo Production).
-- [x] Probar los mails de Brevo en producción: link de acceso al panel, aviso de moderación y bienvenida del newsletter.
-- [x] Completar los 9 proyectos nacionales que venían sin descripción (migración `0004_nacionales.sql`).
-- [ ] Revisar los proyectos "Sin revisar" (7 de 77 al 2/12/2026, issue #4) y sumar los links que faltan (23 sin link, issue #3). El 2/12 se cargaron 22 links y 8 estados con la migración `0009_links_y_estados.sql`; en los issues está lo que se encontró de cada uno de los que faltan.
-- [ ] Probar el sitio con un lector de pantalla (VoiceOver o NVDA), sobre todo el mapa y los filtros (issue #6). Revisar los textos en inglés (issue #5).
-- [ ] Cargar al menos 4 posts en `/admin/posts` para que aparezca la barra de #civictech en la home.
-- [x] `robots.txt`, `sitemap.xml`, `llms.txt` y `security.txt` publicados.
-
-## Después del lanzamiento
-
-- [ ] Abrir Problemas sin resolver: poner `PROBLEMAS_ABIERTO` en `true` en `src/lib/flags.ts` y volver a sumar la página a `public/llms.txt`. Los 6 problemas iniciales ya están en la base (migración `0005_problemas_iniciales.sql`).
-- [ ] Actualizar a TypeScript 7 y ESLint 10 cuando `eslint-config-next` los acepte (hoy sus plugins piden ESLint 9 y TypeScript menor a 6.1).
-- [ ] Antes del 1/11/2027: renovar la fecha `Expires` de `public/.well-known/security.txt` (vence cada año).
+`main` está protegida: los cambios entran por PR y el CI (lint, formato, tests y build) tiene que pasar.
 
 ## Contribuir
 
-Mirá [CONTRIBUTING.md](CONTRIBUTING.md). Para sumar un proyecto no hace falta código: usá [civictech.ar/sumar](https://civictech.ar/sumar). Las vulnerabilidades se avisan en privado ([SECURITY.md](SECURITY.md)).
+Mirá [CONTRIBUTING.md](CONTRIBUTING.md). Los issues marcados [good first issue](https://github.com/arielbenz/civictechar/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) son un buen lugar para empezar. Las vulnerabilidades se avisan en privado ([SECURITY.md](SECURITY.md)).
+
+Lo que falta hacer en el proyecto está en [docs/pendientes.md](docs/pendientes.md).
 
 ## Licencia
 
