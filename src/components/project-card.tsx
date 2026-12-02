@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { estadoLabel, helpLabel, shortMonthL, tipoLabel } from "@/lib/i18n";
 import { ESTADOS, type Project, TIPOS } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
+
+const noop = () => () => {};
+const thisMonth = () => new Date().toISOString().slice(0, 7);
+const serverMonth = () => "";
 
 export function ProjectCard({
   p,
@@ -19,6 +23,11 @@ export function ProjectCard({
   onLike: () => void;
   onPickMaker?: () => void;
 }) {
+  // Activo y revisado este mes: el punto de estado late. El mes se mira en el navegador,
+  // después de cargar, para que el HTML del servidor no dependa de la fecha.
+  const month = useSyncExternalStore(noop, thisMonth, serverMonth);
+  const live =
+    p.status === "Activo" && !!month && p.reviewed_on?.slice(0, 7) === month;
   const { lang, t: tr, href } = useI18n();
   const t = p.tipo
     ? TIPOS[p.tipo]
@@ -70,12 +79,12 @@ export function ProjectCard({
               className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-muted"
               title={
                 p.reviewed_on
-                  ? `${tr.common.reviewed} ${shortMonthL(lang, p.reviewed_on)}`
+                  ? `${tr.common.reviewed} ${shortMonthL(lang, p.reviewed_on)}${live ? ` · ${tr.common.liveThisMonth}` : ""}`
                   : undefined
               }
             >
               <span
-                className="size-1.75 rounded-full"
+                className={`size-1.75 rounded-full ${live ? "live-dot" : ""}`}
                 style={{ background: ESTADOS[p.status] }}
               />
               {estadoLabel(lang, p.status)}

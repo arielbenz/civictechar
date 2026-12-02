@@ -30,6 +30,8 @@ export type Project = {
   help_wanted: string[];
   featured_month: string | null;
   likes: number;
+  /** Cuándo se publicó en el mapa (no está en los datos de demo). */
+  published_at?: string | null;
 };
 
 export type Problem = {

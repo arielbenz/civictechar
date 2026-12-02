@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CityDot } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { type Lang, i18n } from "@/lib/i18n";
 import { CountUp } from "./count-up";
@@ -111,11 +112,14 @@ export function HeroNational({
   total,
   provsWith,
   national,
+  fresh = [],
 }: {
   lang: Lang;
   total: number;
   provsWith: number;
   national: number;
+  /** Los últimos proyectos publicados, del más nuevo al más viejo. */
+  fresh?: { name: string; place: string }[];
 }) {
   const { t } = i18n(lang);
   return (
@@ -160,22 +164,68 @@ export function HeroNational({
           },
         ]}
       />
+      {fresh.length > 0 && <Fresh label={t.hero.fresh} items={fresh} />}
     </section>
+  );
+}
+
+/** "Recién sumado": rota entre los últimos proyectos publicados (con "reducir movimiento", queda el primero). */
+function Fresh({
+  label,
+  items,
+}: {
+  label: string;
+  items: { name: string; place: string }[];
+}) {
+  // La animación (globals.css) reparte 20 s en 5 lugares: si hay menos proyectos, se repiten para
+  // no dejar huecos en blanco. Con uno solo no rota.
+  const slots =
+    items.length > 1
+      ? Array.from({ length: 5 }, (_, k) => items[k % items.length])
+      : items;
+  return (
+    <p className="mt-10 mb-0 inline-flex max-w-full items-center gap-3 rounded-full bg-soft py-2.5 pr-4.5 pl-3.5 text-sm">
+      <span className="inline-flex items-center gap-2 font-semibold whitespace-nowrap">
+        <span className="live-dot size-2 rounded-full bg-success" />
+        {label}
+      </span>
+      <span className={`min-w-0 ${slots.length > 1 ? "fresh-roll" : ""}`}>
+        {slots.map((f, k) => (
+          <span
+            key={k}
+            className="truncate text-body"
+            style={{ "--k": k } as React.CSSProperties}
+          >
+            <b className="text-ink">{f.name}</b>
+            {f.place ? ` · ${f.place}` : ""}
+          </span>
+        ))}
+      </span>
+    </p>
   );
 }
 
 /** Misma estética para /provincia/[id], con la provincia fija en lugar de la ciudad que rota. */
 export function HeroProvince({
   lang,
+  id,
   name,
   count,
   national,
+  rank,
+  rankCap,
+  cities = [],
   share,
 }: {
   lang: Lang;
+  id: string;
   name: string;
   count: number;
   national: number;
+  /** Puesto entre las 24 por cantidad y cada 100 mil habitantes (null si no tiene proyectos). */
+  rank: number;
+  rankCap: number | null;
+  cities?: CityDot[];
   share?: React.ReactNode;
 }) {
   const { t } = i18n(lang);
@@ -187,12 +237,24 @@ export function HeroProvince({
         <br />
         {t.hero.provTitleB} <span className="text-accent">{name}.</span>
       </h1>
-      <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-muted">
-        {count > 0 ? t.hero.provText(name) : t.hero.provEmpty(name)}
-      </p>
-      <div className="flex flex-wrap items-end gap-3">
-        <Actions lang={lang} />
-        {share}
+      <div className="flex items-center gap-12">
+        <div className="min-w-0 flex-1">
+          <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-muted">
+            {count > 0 ? t.hero.provText(name) : t.hero.provEmpty(name)}
+          </p>
+          <div className="flex flex-wrap items-end gap-3">
+            <Actions lang={lang} />
+            {share}
+          </div>
+        </div>
+        <ProvinceArt
+          id={id}
+          label={t.hero.shapeLabel(
+            name,
+            cities.map((c) => `${c.name} (${c.count})`).join(", "),
+          )}
+          cities={cities}
+        />
       </div>
       <Stats
         items={[
@@ -206,6 +268,115 @@ export function HeroProvince({
           },
         ]}
       />
+      <ul className="m-0 mt-8 flex list-none flex-wrap gap-2.5 p-0">
+        <Rank value={t.hero.rank(rank)} label={t.hero.rankCount} />
+        <Rank
+          value={rankCap ? t.hero.rank(rankCap) : "—"}
+          label={t.hero.rankCap}
+        />
+        {cities.length > 0 && (
+          <Rank
+            value={String(cities.length)}
+            label={t.hero.cities(cities.length)}
+          />
+        )}
+      </ul>
     </section>
+  );
+}
+
+function Rank({ value, label }: { value: string; label: string }) {
+  return (
+    <li className="inline-flex items-baseline gap-2 rounded-full bg-soft px-4 py-2.5 text-[15px] text-body">
+      <b className="font-display text-xl tracking-[-0.02em] text-ink">
+        {value}
+      </b>
+      {label}
+    </li>
+  );
+}
+
+/**
+ * La silueta de la provincia, a la derecha del texto y los botones: se dibuja, se llena y
+ * caen los puntos de sus ciudades con proyectos. En pantallas chicas no se muestra.
+ */
+function ProvinceArt({
+  id,
+  label,
+  cities,
+}: {
+  id: string;
+  label: string;
+  cities: CityDot[];
+}) {
+  const shape = PROVINCE_SHAPES.find((s) => s.id === id);
+  if (!shape) return null;
+  const pts = [...shape.d.matchAll(/([\d.]+),([\d.]+)/g)].map((m) => [
+    Number(m[1]),
+    Number(m[2]),
+  ]);
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [
+    Math.min(...xs),
+    Math.max(...xs),
+    Math.min(...ys),
+    Math.max(...ys),
+  ];
+  const side = Math.max(x1 - x0, y1 - y0) * 1.18;
+  const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+  const viewBox = [cx - side / 2, cy - side / 2, side, side]
+    .map((n) => n.toFixed(1))
+    .join(" ");
+  // Tamaños en unidades del SVG para que se vean igual en pantalla sea cual sea la provincia.
+  const k = side / 320;
+  return (
+    <svg
+      viewBox={viewBox}
+      role="img"
+      aria-label={label}
+      className="pointer-events-none mt-8 hidden size-80 flex-none overflow-visible min-[1100px]:block"
+    >
+      <path
+        className="shape-draw fill-accent-soft stroke-accent"
+        d={shape.d}
+        pathLength={1}
+        // En unidades del SVG, como los puntos: con vectorEffect="non-scaling-stroke" Chrome calcula mal
+        // el dasharray con pathLength y el contorno queda dibujado a medias.
+        strokeWidth={2.5 * k}
+        strokeLinejoin="round"
+      />
+      {cities.map((c, i) => {
+        const left = c.x > cx;
+        return (
+          <g
+            key={c.key}
+            className="shape-dot"
+            style={{ "--i": i } as React.CSSProperties}
+          >
+            <circle
+              cx={c.x}
+              cy={c.y}
+              r={(6 + Math.min(6, c.count * 1.5)) * k}
+              className="fill-ink stroke-surface"
+              strokeWidth={3 * k}
+            />
+            <text
+              x={left ? c.x - 14 * k : c.x + 14 * k}
+              y={c.y + 5 * k}
+              textAnchor={left ? "end" : "start"}
+              fontFamily="Inter, sans-serif"
+              fontSize={15 * k}
+              fontWeight={600}
+              className="fill-ink stroke-surface"
+              strokeWidth={3 * k}
+              paintOrder="stroke"
+            >
+              {c.name} · {c.count}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }

@@ -38,6 +38,7 @@ export const en: Dict = {
   },
 
   common: {
+    liveThisMonth: "active this month",
     project: ["project", "projects"],
     problem: ["problem", "problems"],
     sumarCta: "Add a project",
@@ -116,6 +117,17 @@ export const en: Dict = {
       `We don't have any projects from ${name} on the map yet. If you know a map, an alert or a tool built for the province, add it.`,
     provStat: (n: number, name: string) =>
       `${n === 1 ? "project" : "projects"} in ${name}`,
+    fresh: "Just added",
+    rank: (n: number) => {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    },
+    rankCount: "of 24 by number of projects",
+    rankCap: "per 100,000 people",
+    cities: (n: number) => (n === 1 ? "city on the map" : "cities on the map"),
+    shapeLabel: (name: string, cities: string) =>
+      `Outline of ${name}${cities ? ` with ${cities}` : ""}`,
   },
 
   home: {
@@ -254,6 +266,10 @@ export const en: Dict = {
   },
 
   sumar: {
+    mapLabel: (name: string) => `Map of Argentina with ${name} highlighted`,
+    mapLabelAll: "Map of Argentina with the whole country highlighted",
+    mapNote: (name: string) =>
+      `It will show up in ${name}. Once we publish it, the province lights up on the map.`,
     thanksTitle: (name: string) => `Thanks for adding ${name}!`,
     thanksTextA: "We'll review it and write to",
     thanksTextB: (place: string) => `when it shows up on the map of ${place}.`,
@@ -306,8 +322,7 @@ export const en: Dict = {
     previewTitle: "This is how it will look on the map",
     previewName: "Your project",
     previewDesc: "One or two lines about what problem it solves.",
-    previewNote:
-      "It updates as you type. Once we publish it, the province lights up on the map.",
+    previewNote: "It updates as you type.",
   },
 
   problemas: {
@@ -436,8 +451,12 @@ export const en: Dict = {
   },
 
   notFound: {
-    title: "This page doesn't exist",
-    text: "The link may be wrong, or the project may no longer be on the map.",
+    title: "This page isn't on the map",
+    text: "The link may be mistyped or the page may have moved. If you were looking for a project that's missing, even better: add it.",
+    kicker: "Error 404",
+    addIt: "Shall we add it?",
+    mapLabel: (name: string) =>
+      `Map of Argentina missing ${name}, which floats outside`,
   },
 
   colaborar: {
