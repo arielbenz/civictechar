@@ -277,7 +277,8 @@ export default async function Page({ params }: PageProps<"/[lang]/design">) {
             </p>
             <p className="m-0">
               <a href="#links" className="link arrow-link">
-                Sumá un proyecto <Arrow />
+                Sumá un proyecto
+                <Arrow />
               </a>
             </p>
             <p className="m-0">

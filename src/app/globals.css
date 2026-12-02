@@ -758,11 +758,17 @@
     animation: bump 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
-  /* Links "Visitar ↗": la flecha se corre en diagonal */
+  /* Links "Visitar ↗": la flecha se corre en diagonal. Como es inline-block, no hereda el subrayado
+     del link, salvo que el link sea flex (inline-flex): ahí el subrayado pasa a todos sus hijos. */
   .arrow-link svg,
   .arrow-link .arrow {
     display: inline-block;
     transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* En un link subrayado la flecha se separa con margen, no con un espacio (el espacio se subraya). */
+  .link.arrow-link .arrow {
+    margin-left: 0.35em;
   }
 
   .arrow-link:hover svg,
