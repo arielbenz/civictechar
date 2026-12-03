@@ -148,7 +148,10 @@ export function HeroNational({
       </div>
       <Stats
         items={[
-          { value: <CountUp to={total} />, label: t.hero.statProjects },
+          {
+            value: <CountUp to={total} />,
+            label: t.hero.statProjects(total - national, national),
+          },
           {
             value: (
               <>

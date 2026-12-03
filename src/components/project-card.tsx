@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { estadoLabel, helpLabel, shortMonthL, tipoLabel } from "@/lib/i18n";
+import {
+  descOf,
+  estadoLabel,
+  helpLabel,
+  shortMonthL,
+  tipoLabel,
+} from "@/lib/i18n";
 import { ESTADOS, type Project, TIPOS } from "@/lib/types";
+import { DescText } from "./desc-text";
 import { useI18n } from "./i18n-provider";
 
 const noop = () => () => {};
@@ -64,7 +71,7 @@ export function ProjectCard({
         )}
       </div>
       <p className="m-0 flex-1 text-[15px] leading-[1.6] text-muted">
-        {p.description}
+        <DescText d={descOf(lang, p)} note={tr.common.inSpanish} />
       </p>
       {p.help_wanted.length > 0 && (
         <div className="flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2.5 text-[13px] text-ink">
@@ -109,7 +116,19 @@ export function ProjectCard({
               <span className="pop-num">{likes}</span>
             </button>
           </span>
-          {p.url && (
+          {!p.url ? (
+            // Sin link la ficha no lleva a ningún lado: invitamos a quien lo conozca a pasarlo.
+            <Link
+              href={`${href(`/proyecto/${p.slug}`)}?avisar=link#corregir`}
+              title={tr.common.addLinkTitle}
+              className="arrow-link inline-flex items-center gap-1.5 text-[15px] font-semibold whitespace-nowrap text-muted no-underline underline-offset-[3px] hover:text-ink hover:underline"
+            >
+              {tr.common.addLink}
+              <span aria-hidden="true" className="arrow">
+                +
+              </span>
+            </Link>
+          ) : (
             <a
               href={p.url}
               className="arrow-link inline-flex items-center gap-1.5 text-[15px] font-semibold whitespace-nowrap text-ink no-underline underline-offset-[3px] hover:text-ink hover:underline"

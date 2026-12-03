@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getProjects } from "@/lib/data";
 import { OG_SIZE, ogImage } from "@/lib/og";
 import { placePoint } from "@/lib/cities";
-import { estadoLabel, getDict, isLang, tipoLabel } from "@/lib/i18n";
+import { descOf, estadoLabel, getDict, isLang, tipoLabel } from "@/lib/i18n";
 import { ESTADOS } from "@/lib/types";
 import { clip, loadProject, whereOf } from "@/lib/project";
 
@@ -46,7 +46,7 @@ export default async function Image({
       .join(" · "),
     title: p.name,
     subtitle: p.description
-      ? clip(p.description, 110)
+      ? clip(descOf(lang, p).text!, 110)
       : t.og.projectFallback(whereOf(p, prov?.name, country)),
     counts: {},
     highlight: p.is_national ? "all" : (p.province_id ?? undefined),

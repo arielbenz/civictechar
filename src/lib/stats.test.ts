@@ -12,6 +12,7 @@ const base: Project = {
   tipo: "Vecinos",
   tema: "Reclamos",
   description: null,
+  description_en: null,
   url: "https://a.ar",
   maker: null,
   logo_url: null,

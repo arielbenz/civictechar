@@ -46,6 +46,9 @@ export const es = {
     sumarShort: "Sumar",
     sumarCtaArrow: "Sumá un proyecto →",
     visit: "Visitar",
+    addLink: "Sumá el link",
+    addLinkTitle: "Este proyecto no tiene link. Si lo conocés, avisanos.",
+    inSpanish: "Todavía sin traducir: está en castellano",
     by: "Por",
     visitNamed: (name: string) => `Visitar ${name}`,
     backToMap: "Volver al mapa",
@@ -105,7 +108,8 @@ export const es = {
     titleB: "construye para",
     titleLabel: "Lo que la gente construye para tu ciudad",
     explore: "Explorar el mapa →",
-    statProjects: "proyectos en el mapa",
+    statProjects: (local: number, national: number) =>
+      `proyectos en el mapa: ${local} locales y ${national} nacionales`,
     statProvinces: "provincias con proyectos",
     statNational: "para participar desde todo el país",
     provTitleA: "Tecnología cívica",
@@ -158,7 +162,8 @@ export const es = {
   },
 
   explorer: {
-    showingAll: "Mostrando todo el país",
+    showingAll: (local: number, national: number) =>
+      `Mostrando todo el país: ${local} proyectos locales y ${national} nacionales`,
     inProvince: (n: string) => `${n} en la provincia`,
     search: "Buscar",
     searchPh: "Nombre, tema o quién lo hace",
@@ -188,6 +193,12 @@ export const es = {
     emptyText:
       "¿Conocés uno? Un mapa, una alerta, un archivo o una herramienta hecha para la provincia.",
     emptyCta: "Sumá el primero",
+    noMatchQuery: (q: string) => `Ningún proyecto coincide con “${q}”`,
+    noMatch: "Ningún proyecto coincide con estos filtros",
+    noMatchIn: (name: string) => `Buscamos en ${name}.`,
+    noMatchText: "Probá con otras palabras o sacá algún filtro.",
+    clearSearch: "Borrar la búsqueda",
+    clearFilters: "Sacar los filtros",
     nationalTitle: "En todo el país",
     nationalText:
       "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. Los que tienen base en Buenos Aires también aparecen en CABA.",

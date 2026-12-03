@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { en } from "./dict/en";
 import { es } from "./dict/es";
-import { isLang, lp, otherLang } from "./i18n";
+import { descOf, isLang, lp, otherLang } from "./i18n";
 import {
   badLink,
   EMAIL_RE,
@@ -90,5 +90,31 @@ describe("diccionarios", () => {
       (k) => esFlat[k] !== "" && enFlat[k] === "",
     );
     expect(vacios).toEqual([]);
+  });
+});
+
+describe("descOf: descripción según el idioma", () => {
+  const p = { description: "Mapa de baches", description_en: "Pothole map" };
+
+  it("en castellano, siempre la original", () => {
+    expect(descOf("es", p)).toEqual({
+      text: "Mapa de baches",
+      fallback: false,
+    });
+  });
+  it("en inglés, la traducción", () => {
+    expect(descOf("en", p)).toEqual({ text: "Pothole map", fallback: false });
+  });
+  it("en inglés sin traducción, la de castellano marcada", () => {
+    expect(descOf("en", { ...p, description_en: null })).toEqual({
+      text: "Mapa de baches",
+      fallback: true,
+    });
+  });
+  it("sin descripción no marca nada", () => {
+    expect(descOf("en", { description: null, description_en: null })).toEqual({
+      text: null,
+      fallback: false,
+    });
   });
 });
