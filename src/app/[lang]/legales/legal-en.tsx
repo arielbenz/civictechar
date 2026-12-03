@@ -32,6 +32,12 @@ export function LegalEn() {
             <strong>Newsletter:</strong> your email.
           </li>
           <li>
+            <strong>When you report that a project page changed:</strong> what
+            you tell us, whether you’re part of the project and, if you leave
+            it, your email so we can let you know when we update it. We don’t
+            publish any of it: we use it to fix the page.
+          </li>
+          <li>
             <strong>Unsolved problems:</strong> the text and city you write. We
             don’t ask for your name.
           </li>
@@ -93,6 +99,10 @@ export function LegalEn() {
           <li>
             The email of whoever adds a project: up to 12 months after it’s
             published or rejected.
+          </li>
+          <li>
+            The email you leave when reporting a change: up to 12 months after
+            we resolve it.
           </li>
           <li>
             Newsletter emails: until you unsubscribe (there’s a link in every

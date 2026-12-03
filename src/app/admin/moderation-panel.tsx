@@ -78,6 +78,7 @@ export function ModerationPanel({
   admin,
   demo = false,
   emailEnabled = false,
+  reports = 0,
 }: {
   queue: QueueItem[];
   log: LogEntry[];
@@ -85,6 +86,8 @@ export function ModerationPanel({
   admin: string;
   demo?: boolean;
   emailEnabled?: boolean;
+  /** Avisos de fichas desactualizadas sin resolver. */
+  reports?: number;
 }) {
   const [items, setItems] = useState<Draft[]>(() =>
     queue.map((q) => ({ ...q, checked: false })),
@@ -213,7 +216,18 @@ export function ModerationPanel({
           <span className="rounded-full bg-white/12 px-3 py-1.25 text-sm font-semibold">
             Moderación
           </span>
-          <Link href="/admin/posts" className="btn btn-on-ink btn-sm ml-auto">
+          <Link
+            href="/admin/reportes"
+            className="btn btn-on-ink btn-sm ml-auto"
+          >
+            Avisos de fichas
+            {reports > 0 && (
+              <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-xs text-white">
+                {reports}
+              </span>
+            )}
+          </Link>
+          <Link href="/admin/posts" className="btn btn-on-ink btn-sm">
             Posts de la home
           </Link>
           <span className="text-sm text-on-ink-muted">{admin}</span>

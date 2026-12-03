@@ -1,13 +1,15 @@
 "use server";
 
 import { DEMO, db } from "@/lib/db";
-import { mails, sendEmail } from "@/lib/email";
+import { mails, REPORTS_TO, sendEmail } from "@/lib/email";
 import { type Lang, getDict, isLang } from "@/lib/i18n";
 import { humanCheck } from "@/lib/turnstile";
 import {
   badLink,
   EMAIL_RE,
   HELP_OPTIONS,
+  REPORT_KINDS,
+  type ReportKind,
   type Estado,
   type Tipo,
   TIPOS,
@@ -65,7 +67,7 @@ export type ProjectInput = {
   place: string;
   tema: string;
   tipo: Tipo;
-  status: Exclude<Estado, "Sin revisar">;
+  status: Exclude<Estado, "Sin revisar" | "Sin novedades">;
   help_wanted: string[];
   open_data: boolean;
   repo_url: string;
@@ -134,6 +136,47 @@ export async function toggleLike(
   } catch {
     return fail("No se pudo guardar.");
   }
+}
+
+// ───────────── Avisos de fichas desactualizadas ─────────────
+
+export type ReportInput = {
+  kind: ReportKind | "";
+  message: string;
+  email: string;
+  is_member: boolean;
+};
+
+/** Cualquiera puede avisar que una ficha cambió. Entra como pendiente y nos llega un mail para revisarlo. */
+export async function reportProject(
+  slug: string,
+  input: ReportInput,
+  token = "",
+  lang: Lang = "es",
+): Promise<Result> {
+  const er = errs(lang);
+  const l: Lang = isLang(lang) ? lang : "es";
+  if (!(REPORT_KINDS as readonly string[]).includes(input.kind))
+    return fail(er.reportKind, ["kind"]);
+  const message = input.message.trim();
+  if (message.length < 5) return fail(er.reportMessage, ["message"]);
+  if (message.length > 600) return fail(er.tooLong, ["message"]);
+  const email = input.email.trim();
+  if (email && !EMAIL_RE.test(email)) return fail(er.email, ["email"]);
+  if (!(await humanCheck(token))) return fail(er.robot);
+  if (DEMO) return ok();
+  try {
+    await db()`
+      select report_project(${slug}, ${input.kind}, ${message}, ${email || null},
+                            ${!!input.is_member}, ${l})`;
+  } catch (e) {
+    console.error(e);
+    return fail(er.saveReport);
+  }
+  // El aviso a nosotros no frena la respuesta si falla: el reporte ya quedó guardado.
+  const m = mails.reportReceived(slug, input.kind, message, !!input.is_member);
+  await sendEmail(REPORTS_TO, m.subject, m.text);
+  return ok();
 }
 
 // ───────────── Problemas ─────────────

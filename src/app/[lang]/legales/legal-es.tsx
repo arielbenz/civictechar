@@ -28,6 +28,12 @@ export function LegalEs() {
             <strong>Newsletter:</strong> tu email.
           </li>
           <li>
+            <strong>Cuando avisás que una ficha cambió:</strong> lo que nos
+            contás, si sos parte del proyecto y, si lo dejás, tu email para
+            avisarte cuando la actualicemos. No publicamos nada de eso: lo
+            usamos para corregir la ficha.
+          </li>
+          <li>
             <strong>Problemas sin resolver:</strong> el texto y la ciudad que
             escribís. No pedimos tu nombre.
           </li>
@@ -94,6 +100,10 @@ export function LegalEs() {
           <li>
             El email de quien suma un proyecto: hasta 12 meses después de
             publicarlo o rechazarlo.
+          </li>
+          <li>
+            El email que dejás al avisar que una ficha cambió: hasta 12 meses
+            después de que lo resolvamos.
           </li>
           <li>
             El email del newsletter: hasta que te des de baja (hay un link en

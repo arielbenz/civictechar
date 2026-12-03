@@ -5,6 +5,9 @@ const FROM = process.env.EMAIL_FROM || "civictech.ar <hola@civictech.ar>";
 
 export const EMAIL_ENABLED = !!process.env.BREVO_API_KEY;
 
+/** A quién le avisamos cuando alguien reporta una ficha desactualizada. */
+export const REPORTS_TO = process.env.REPORTS_TO || "hola@civictech.ar";
+
 /** "civictech.ar <hola@civictech.ar>" → { name, email }, que es como lo pide Brevo. */
 function parseFrom(from: string) {
   const m = from.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
@@ -94,6 +97,16 @@ export const mails = {
           subject: `Sobre ${project} en civictech.ar`,
           text: `¡Hola${name ? " " + name : ""}!\n\nGracias por sumar ${project}. Por ahora no lo publicamos: ${reason}.\n\nSi te parece que es un error o querés agregar información, respondé este mail y lo vemos.${firma.es}`,
         },
+  // Va para nosotros: siempre en castellano.
+  reportReceived: (
+    slug: string,
+    kind: string,
+    message: string,
+    member: boolean,
+  ) => ({
+    subject: `Aviso sobre la ficha ${slug}`,
+    text: `Llegó un aviso${member ? " de alguien que dice ser parte del proyecto" : ""} (${kind}):\n\n${message}\n\nFicha: ${SITE}/proyecto/${slug}\nRevisalo en ${SITE}/admin/reportes${firma.es}`,
+  }),
   welcome: (token: string, lang: L = "es") =>
     lang === "en"
       ? {

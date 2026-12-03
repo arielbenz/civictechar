@@ -57,35 +57,36 @@ describe("alive: si un link responde", () => {
   });
 });
 
-describe("nextLinkState: fallas seguidas y pausa", () => {
+describe("nextLinkState: fallas seguidas y Sin novedades", () => {
   it("vivo reinicia las fallas", () => {
     expect(nextLinkState(true, 2, "Activo")).toEqual({
       failures: 0,
-      pause: false,
+      flag: false,
     });
   });
 
   it("caído suma una falla", () => {
     expect(nextLinkState(false, 0, "Activo")).toEqual({
       failures: 1,
-      pause: false,
+      flag: false,
     });
   });
 
   it("no se sabe: las fallas quedan igual", () => {
     expect(nextLinkState(null, 2, "Activo")).toEqual({
       failures: 2,
-      pause: false,
+      flag: false,
     });
   });
 
-  it("la tercera falla seguida pausa un Activo o un Prototipo", () => {
-    expect(nextLinkState(false, 2, "Activo").pause).toBe(true);
-    expect(nextLinkState(false, 2, "Prototipo").pause).toBe(true);
+  it("la tercera falla seguida pasa un Activo o un Prototipo a Sin novedades", () => {
+    expect(nextLinkState(false, 2, "Activo").flag).toBe(true);
+    expect(nextLinkState(false, 2, "Prototipo").flag).toBe(true);
   });
 
-  it("no pausa lo que ya está Archivado o Pausado", () => {
-    expect(nextLinkState(false, 5, "Archivado").pause).toBe(false);
-    expect(nextLinkState(false, 5, "Pausado").pause).toBe(false);
+  it("no toca lo que ya está Archivado, Pausado o Sin novedades", () => {
+    expect(nextLinkState(false, 5, "Archivado").flag).toBe(false);
+    expect(nextLinkState(false, 5, "Pausado").flag).toBe(false);
+    expect(nextLinkState(false, 5, "Sin novedades").flag).toBe(false);
   });
 });

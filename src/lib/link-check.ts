@@ -35,22 +35,24 @@ export async function alive(
   return timedOut ? null : false;
 }
 
-/** Cuántas fallas seguidas pausan un proyecto. */
-export const FAILURES_TO_PAUSE = 3;
+/** Cuántas fallas seguidas pasan un proyecto a "Sin novedades". */
+export const FAILURES_TO_FLAG = 3;
 
 /**
- * Cómo queda un proyecto después de revisar su link: las fallas seguidas y si hay que pausarlo.
- * Si no se pudo saber (null), las fallas quedan como estaban. Solo se pausan los Activos y Prototipos.
+ * Cómo queda un proyecto después de revisar su link: las fallas seguidas y si hay que pasarlo a
+ * "Sin novedades". Un link caído no prueba que el proyecto haya terminado (puede haberse mudado),
+ * así que no se lo pausa: queda en duda hasta que alguien lo confirme.
+ * Si no se pudo saber (null), las fallas quedan como estaban. Solo se marcan los Activos y Prototipos.
  */
 export function nextLinkState(
   ok: boolean | null,
   failures: number,
   status: string,
-): { failures: number; pause: boolean } {
+): { failures: number; flag: boolean } {
   const next = ok === null ? failures : ok ? 0 : failures + 1;
-  const pause =
+  const flag =
     ok === false &&
-    next >= FAILURES_TO_PAUSE &&
+    next >= FAILURES_TO_FLAG &&
     (status === "Activo" || status === "Prototipo");
-  return { failures: next, pause };
+  return { failures: next, flag };
 }
