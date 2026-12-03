@@ -45,6 +45,9 @@ export const en: Dict = {
     sumarShort: "Add",
     sumarCtaArrow: "Add a project →",
     visit: "Visit",
+    addLink: "Add the link",
+    addLinkTitle: "This project has no link. If you know it, let us know.",
+    inSpanish: "Not translated yet: shown in Spanish",
     by: "By",
     visitNamed: (name: string) => `Visit ${name}`,
     backToMap: "Back to the map",
@@ -104,7 +107,8 @@ export const en: Dict = {
     titleB: "build for",
     titleLabel: "What people build for their city",
     explore: "Explore the map →",
-    statProjects: "projects on the map",
+    statProjects: (local: number, national: number) =>
+      `projects on the map: ${local} local and ${national} national`,
     statProvinces: "provinces with projects",
     statNational: "you can join from anywhere in the country",
     provTitleA: "Civic tech",
@@ -160,7 +164,8 @@ export const en: Dict = {
   },
 
   explorer: {
-    showingAll: "Showing the whole country",
+    showingAll: (local: number, national: number) =>
+      `Showing the whole country: ${local} local projects and ${national} national`,
     inProvince: (n: string) => `${n} in the province`,
     search: "Search",
     searchPh: "Name, topic or who makes it",
@@ -190,6 +195,12 @@ export const en: Dict = {
     emptyText:
       "Know one? A map, an alert, an archive or a tool built for the province.",
     emptyCta: "Add the first one",
+    noMatchQuery: (q: string) => `No projects match “${q}”`,
+    noMatch: "No projects match these filters",
+    noMatchIn: (name: string) => `Searched in ${name}.`,
+    noMatchText: "Try other words or remove a filter.",
+    clearSearch: "Clear the search",
+    clearFilters: "Remove the filters",
     nationalTitle: "Nationwide",
     nationalText:
       "Nationwide projects you can join from any province. The ones based in Buenos Aires also show up under CABA.",

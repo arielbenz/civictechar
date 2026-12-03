@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DescText } from "@/components/desc-text";
 import { FixForm } from "@/components/fix-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -10,6 +11,7 @@ import { JsonLd, SITE, pageMeta } from "@/lib/seo";
 import {
   HTML_LANG,
   estadoLabel,
+  descOf,
   getDict,
   helpLabel,
   isLang,
@@ -42,8 +44,9 @@ export async function generateMetadata({
   const country = tr.common.theArgentina;
   const where =
     p.is_national && !prov ? country : (placeOf(p) ?? prov?.name ?? country);
-  const description = p.description
-    ? clip(p.description)
+  const text = descOf(lang, p).text;
+  const description = text
+    ? clip(text)
     : tr.project.metaFallback(p.name, whereOf(p, prov?.name, country));
   return {
     ...pageMeta({
@@ -69,6 +72,7 @@ export default async function Page({
   const data = await loadProject(slug);
   if (!data) notFound();
   const { p, prov, projects } = data;
+  const desc = descOf(lang, p);
   const t = p.tipo
     ? TIPOS[p.tipo]
     : { ink: "#374151", tint: "#f3f4f6", dot: "#9ca3af" };
@@ -150,7 +154,7 @@ export default async function Page({
               mainEntity: {
                 "@type": "CreativeWork",
                 name: p.name,
-                ...(p.description && { description: p.description }),
+                ...(desc.text && { description: desc.text }),
                 ...(p.url && { url: p.url }),
                 ...(p.maker && {
                   creator: { "@type": "Organization", name: p.maker },
@@ -216,7 +220,11 @@ export default async function Page({
               {p.name}
             </h1>
             <p className="mt-6 max-w-[58ch] text-[19px] leading-[1.65] text-muted">
-              {p.description ?? pj.noDescription}
+              {desc.text ? (
+                <DescText d={desc} note={tr.common.inSpanish} />
+              ) : (
+                pj.noDescription
+              )}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-1.5">
@@ -303,7 +311,10 @@ export default async function Page({
                     </span>
                     {r.description && (
                       <span className="line-clamp-2 text-sm leading-[1.55] text-muted">
-                        {r.description}
+                        <DescText
+                          d={descOf(lang, r)}
+                          note={tr.common.inSpanish}
+                        />
                       </span>
                     )}
                     <span className="mt-auto pt-1 text-[13px] text-muted">

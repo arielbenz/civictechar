@@ -1,6 +1,6 @@
 import { en } from "./dict/en";
 import { es } from "./dict/es";
-import type { Estado, Tipo } from "./types";
+import type { Estado, Project, Tipo } from "./types";
 
 /**
  * Idiomas del sitio. El español va sin prefijo (civictech.ar/sumar) y el inglés bajo /en (civictech.ar/en/sumar).
@@ -71,3 +71,19 @@ export function longMonthL(lang: Lang, iso: string) {
 /** "1 proyecto" / "3 proyectos" con las palabras del diccionario. */
 export const countOf = (n: number, [one, many]: readonly [string, string]) =>
   n === 1 ? `1 ${one}` : `${n} ${many}`;
+
+/**
+ * La descripción del proyecto en el idioma de la página. En inglés, si todavía no está traducida,
+ * vuelve la de castellano con `fallback: true` para marcarla "(ES)".
+ */
+export function descOf(
+  lang: Lang,
+  p: Pick<Project, "description" | "description_en">,
+): { text: string | null; fallback: boolean } {
+  if (lang === "en" && p.description_en)
+    return { text: p.description_en, fallback: false };
+  return {
+    text: p.description,
+    fallback: lang !== "es" && !!p.description,
+  };
+}

@@ -7,7 +7,13 @@ import { cityDots, pointKey } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { countOf, temaLabel, tipoLabel } from "@/lib/i18n";
 import { type Portal, type Project, TIPOS, normalize } from "@/lib/types";
-import { loadVoter, markVoter } from "@/lib/voter";
+import {
+  type SavedCounts,
+  loadVoter,
+  markVoter,
+  rememberCount,
+  shownCount,
+} from "@/lib/voter";
 import { useI18n } from "./i18n-provider";
 import { ProjectCard } from "./project-card";
 import { ShareProvince } from "./share-province";
@@ -133,7 +139,7 @@ export function Explorer({
   const [who, setWho] = useState("");
   const [fl, setFl] = useState<Partial<Record<Toggle, boolean>>>({});
   const [liked, setLiked] = useState<Record<string, true>>({});
-  const [likedAtLoad, setLikedAtLoad] = useState<Record<string, true>>({});
+  const [counts, setCounts] = useState<SavedCounts>({});
   const [, startTransition] = useTransition();
   // Animación de entrada del mapa: "done" en el servidor (se ve completo sin JS),
   // "pre" escondido hasta que entra en pantalla, "in" mientras se arma.
@@ -170,7 +176,7 @@ export function Explorer({
     // Estado que solo existe en el navegador: se lee una vez al montar.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLiked(v.likes);
-    setLikedAtLoad(v.likes);
+    setCounts(v.counts);
   }, []);
 
   const located = useMemo(
@@ -222,14 +228,22 @@ export function Explorer({
   };
 
   const qn = normalize(q.trim());
-  const inSel = located.filter(
+  // En todo el país entran todos (también los nacionales sin provincia), así el total coincide con el del inicio.
+  const inSel = projects.filter(
     (p) =>
       (sel === ALL || p.province_id === sel) &&
       (tema === "todos" || p.tema === tema) &&
       (!who || p.maker === who) &&
       (!qn ||
         normalize(
-          [p.name, p.tema, p.maker, p.place, p.description].join(" "),
+          [
+            p.name,
+            p.tema,
+            p.maker,
+            p.place,
+            p.description,
+            p.description_en,
+          ].join(" "),
         ).includes(qn)),
   );
   const tipos = [
@@ -238,7 +252,10 @@ export function Explorer({
   ];
   const tsel = tipos.includes(tipo) ? tipo : "Todos";
   const byTipo = inSel.filter((p) => tsel === "Todos" || p.tipo === tsel);
-  const shown = byTipo.filter((p) => TOGGLES.every(([k, f]) => !fl[k] || f(p)));
+  // Primero los que tienen link: los que no, se pueden visitar recién cuando alguien nos lo pase.
+  const shown = byTipo
+    .filter((p) => TOGGLES.every(([k, f]) => !fl[k] || f(p)))
+    .sort((a, b) => Number(!a.url) - Number(!b.url));
   // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
   const dots = cityDots(shown);
   const hoverDot = dots.find((d) => d.key === hoverPlace);
@@ -286,7 +303,7 @@ export function Explorer({
     });
   };
   const temas = Array.from(
-    new Set(located.map((p) => p.tema).filter(Boolean) as string[]),
+    new Set(projects.map((p) => p.tema).filter(Boolean) as string[]),
   ).sort((a, b) => a.localeCompare(b, "es"));
 
   const chips = [
@@ -320,6 +337,14 @@ export function Explorer({
       setLeaving((l) => l.filter((x) => x !== label));
     }, 160);
   };
+  // Saca búsqueda y filtros pero deja la provincia elegida.
+  const clearFilters = () => {
+    setQ("");
+    setTema("todos");
+    setTipo("Todos");
+    setWho("");
+    setFl({});
+  };
   const clearAll = () => {
     pickProvince(ALL);
     setTema("todos");
@@ -327,6 +352,10 @@ export function Explorer({
     setFl({});
   };
 
+  // El número de la página puede venir de la caché de antes del voto: se guarda el que vio
+  // la persona (y después el que confirma el servidor) para que no vuelva atrás al recargar.
+  const likesOf = (p: Project) =>
+    shownCount(p.likes, !!liked[p.id], counts[`likes:${p.id}`]);
   const like = (p: Project) => {
     const on = !liked[p.id];
     const next = { ...liked };
@@ -334,12 +363,15 @@ export function Explorer({
     else delete next[p.id];
     setLiked(next);
     const v = markVoter("likes", p.id, on);
+    setCounts(
+      rememberCount("likes", p.id, Math.max(0, likesOf(p) + (on ? 1 : -1))),
+    );
     startTransition(async () => {
-      await toggleLike(p.id, v.id);
+      const r = await toggleLike(p.id, v.id);
+      if (r.ok && r.count !== undefined)
+        setCounts(rememberCount("likes", p.id, r.count));
     });
   };
-  const likesOf = (p: Project) =>
-    p.likes + (liked[p.id] ? 1 : 0) - (likedAtLoad[p.id] ? 1 : 0);
 
   const fillFor = (id: string) =>
     id === sel ? "map-sel" : `map-r${RAMP(count(id))}`;
@@ -367,7 +399,7 @@ export function Explorer({
       <div>
         <p className="mb-2 text-sm text-muted">
           {sel === ALL
-            ? e.showingAll
+            ? e.showingAll(projects.length - national.length, national.length)
             : e.inProvince(countOf(inSel.length, words))}
         </p>
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -455,7 +487,7 @@ export function Explorer({
               {temas.map((tm) => (
                 <option key={tm} value={tm}>
                   {temaLabel(lang, tm)} (
-                  {located.filter((p) => p.tema === tm).length})
+                  {projects.filter((p) => p.tema === tm).length})
                 </option>
               ))}
             </FilterSelect>
@@ -828,19 +860,40 @@ export function Explorer({
             />
           )}
 
-          {shown.length === 0 && (
-            <div className="rounded-[20px] border-[1.5px] border-dashed border-field px-7 py-10 text-center">
-              <p className="m-0 font-display text-[22px] font-bold">
-                {e.emptyTitle(nameOf(sel))}
-              </p>
-              <p className="mx-auto mt-2 mb-4.5 max-w-[40ch] text-[15px] text-muted">
-                {e.emptyText}
-              </p>
-              <Link href={href("/sumar")} className="btn btn-accent">
-                {e.emptyCta}
-              </Link>
-            </div>
-          )}
+          {shown.length === 0 &&
+            // "Sumá el primero" solo si la provincia de verdad no tiene proyectos; si no, es la búsqueda o un filtro.
+            (sel !== ALL && count(sel) === 0 ? (
+              <div className="rounded-[20px] border-[1.5px] border-dashed border-field px-7 py-10 text-center">
+                <p className="m-0 font-display text-[22px] font-bold">
+                  {e.emptyTitle(nameOf(sel))}
+                </p>
+                <p className="mx-auto mt-2 mb-4.5 max-w-[40ch] text-[15px] text-muted">
+                  {e.emptyText}
+                </p>
+                <Link href={href("/sumar")} className="btn btn-accent">
+                  {e.emptyCta}
+                </Link>
+              </div>
+            ) : (
+              <div className="rounded-[20px] border-[1.5px] border-dashed border-field px-7 py-10 text-center">
+                <p className="m-0 font-display text-[22px] font-bold break-words">
+                  {q.trim() ? e.noMatchQuery(q.trim()) : e.noMatch}
+                </p>
+                <p className="mx-auto mt-2 mb-4.5 max-w-[44ch] text-[15px] text-muted">
+                  {sel !== ALL && `${e.noMatchIn(nameOf(sel))} `}
+                  {e.noMatchText}
+                </p>
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="btn btn-primary"
+                >
+                  {q.trim() && !who && chips.length === (sel !== ALL ? 2 : 1)
+                    ? e.clearSearch
+                    : e.clearFilters}
+                </button>
+              </div>
+            ))}
 
           <div className="mt-18">
             <h3 className="mb-1 font-display text-[22px] font-bold">

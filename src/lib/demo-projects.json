@@ -18,7 +18,8 @@
     "open_data": true,
     "help_wanted": [],
     "featured_month": "2026-11-01",
-    "likes": 0
+    "likes": 0,
+    "description_en": "Turns the Paraná river level into an alert level for your home, using public data from INA, the Coast Guard and the city."
   },
   {
     "id": "santa-fe-pixelado",
@@ -39,7 +40,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Interactive 3D model of the city with a guide to its landmarks, from the Suspension Bridge to the Jesuit Block."
   },
   {
     "id": "tiny-santa-fe",
@@ -60,7 +62,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Illustrated map of the city to explore its landmarks, with a daily challenge: five new places to find on the map."
   },
   {
     "id": "santa-fe-mi-barrio",
@@ -81,7 +84,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "The history of the neighborhoods, their clubs and associations, with a map by district."
   },
   {
     "id": "caries-urbanas",
@@ -102,7 +106,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Collaborative map of abandoned buildings, with more than 400 surveyed. Started by two UNL students."
   },
   {
     "id": "mapa-de-reclamos-ciudadanos",
@@ -123,7 +128,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Collaborative map of potholes, garbage and street lighting, built from residents' complaints."
   },
   {
     "id": "mapa-de-microbasurales",
@@ -144,7 +150,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Interactive map of the city's illegal dumps."
   },
   {
     "id": "geoportal-socio-territorial",
@@ -165,7 +172,8 @@
     "open_data": true,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Web tool that brings together information on the population and quality of life in Santa Fe."
   },
   {
     "id": "yo-resuelvo",
@@ -186,7 +194,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Directory of trades and skills that connects residents who need a service with those who offer it."
   },
   {
     "id": "la-muni-en-tu-celu",
@@ -207,7 +216,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "City app for paperwork, notices and participation. Developed by Santa Fe-based Crombie."
   },
   {
     "id": "caminos-de-la-villa",
@@ -228,7 +238,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Maps of Buenos Aires informal settlements where residents report missing services and follow public works."
   },
   {
     "id": "democracyos",
@@ -249,7 +260,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Platform for citizens to learn about, debate and vote on public proposals."
   },
   {
     "id": "calidad-del-aire-en-escuelas-portenas",
@@ -270,7 +282,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Air quality monitoring in Buenos Aires City schools."
   },
   {
     "id": "reporta-ciudad",
@@ -291,7 +304,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Collaborative mapping of problems in the city of Córdoba, running since 2017."
   },
   {
     "id": "app-ciudadana",
@@ -312,7 +326,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "City app to report incidents and complaints, developed with Córdoba-based Muni Digital."
   },
   {
     "id": "playas-sostenibles",
@@ -333,7 +348,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Citizen science project on the beaches of Mar del Plata."
   },
   {
     "id": "coact",
@@ -354,7 +370,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Citizen science for environmental justice in the Matanza-Riachuelo river basin."
   },
   {
     "id": "tucanes-en-mi-jujuy",
@@ -375,7 +392,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Citizen record of toucans in the province."
   },
   {
     "id": "geoportal-ciudadano",
@@ -396,7 +414,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Digital infrastructure for civic participation, presented as a civic tech tool."
   },
   {
     "id": "unidos-construimos",
@@ -417,7 +436,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Tool to send complaints, questions and proposals to municipalities and agencies."
   },
   {
     "id": "mapa-de-calles-rotas-de-rosario",
@@ -438,7 +458,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Interactive map to report potholes and missing street lights with photos. It grew out of a viral complaint that tagged congresswoman Caren Tepp."
   },
   {
     "id": "mapa-vecinal-del-delito",
@@ -459,7 +480,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "A group of residents built a Google Maps map of crimes in their neighborhood."
   },
   {
     "id": "rosario-participa",
@@ -480,7 +502,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Online civic participation platform built with Decidim."
   },
   {
     "id": "mapa-de-homenajes-a-malvinas",
@@ -501,7 +524,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Collaborative map where anyone can upload photos of monuments, streets, plaques and murals about the Falklands/Malvinas."
   },
   {
     "id": "tucalerta",
@@ -522,7 +546,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Real-time citizen alerts on a map, with votes and expiry after 24 hours."
   },
   {
     "id": "separapp",
@@ -543,7 +568,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App with a map of drop-off points and a calendar for sorting waste."
   },
   {
     "id": "ciudad-smt",
@@ -564,7 +590,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "City app for complaints about trees, streets and street lighting, plus appointments."
   },
   {
     "id": "salta-activa",
@@ -585,7 +612,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App for collaboration and civic participation by residents of the city of Salta."
   },
   {
     "id": "cerca",
@@ -606,7 +634,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Self-service complaints: send a geotagged photo from your phone."
   },
   {
     "id": "vla-real",
@@ -627,7 +656,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App to report and map urban problems; a report is validated when two or more residents agree on the location."
   },
   {
     "id": "maiten",
@@ -648,7 +678,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Platform of the province's green spaces."
   },
   {
     "id": "mapa-tecnologico-rionegrino",
@@ -669,7 +700,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Georeferenced map of the province's science and technology organizations and companies."
   },
   {
     "id": "mapa-de-la-solidaridad",
@@ -690,7 +722,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Map to find community soup kitchens, created by researchers in Chubut."
   },
   {
     "id": "chicho-ar",
@@ -711,7 +744,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Platform to find lost pets, with a map marking where they were seen."
   },
   {
     "id": "acasedona",
@@ -732,7 +766,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Collaborative map of the centers that took in donations for flood victims (2015)."
   },
   {
     "id": "mapa-de-entrerrianos-desaparecidos",
@@ -753,7 +788,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Places each person detained and disappeared by their birthplace, together with 14 human rights organizations."
   },
   {
     "id": "reporty",
@@ -774,7 +810,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App with an interactive map to report potholes and broken street lights, plus a lost pets section."
   },
   {
     "id": "puenty",
@@ -795,7 +832,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Wait times at the bridges to Encarnación and Foz, with real-time crowdsourced reports."
   },
   {
     "id": "portal-de-zonas-inundadas",
@@ -816,7 +854,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Community mapping so any resident can mark flood-risk areas in their neighborhood."
   },
   {
     "id": "cortes-de-calle",
@@ -837,7 +876,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Real-time map of street closures due to roadworks."
   },
   {
     "id": "mi-barrio-puntano",
@@ -858,7 +898,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Web map to report city problems with photos or text."
   },
   {
     "id": "el-vecino-avisa",
@@ -879,7 +920,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Website to file police reports without going to a station."
   },
   {
     "id": "juntas-nos-cuidamos",
@@ -900,7 +942,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App listing shops that offer temporary refuge from street harassment. Developed by UNNE students."
   },
   {
     "id": "presupuesto-participativo-raiz",
@@ -921,7 +964,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Participatory budgeting platform of the Raíz Program at UNC's Outreach Office."
   },
   {
     "id": "boti",
@@ -942,7 +986,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "The City of Buenos Aires chatbot."
   },
   {
     "id": "datos-concepcion",
@@ -963,7 +1008,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Open data and transparency organization from Concepción del Uruguay."
   },
   {
     "id": "desconfio",
@@ -984,7 +1030,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Initiative by the Datos Concepción team."
   },
   {
     "id": "the-things-network-santa-rosa",
@@ -1005,7 +1052,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Community building a citywide Internet of Things network, adding antennas from residents and businesses."
   },
   {
     "id": "ide-santa-rosa",
@@ -1026,7 +1074,8 @@
     "open_data": true,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Geoportal with the city's geographic information, built with free software (GeoNode)."
   },
   {
     "id": "waia",
@@ -1047,7 +1096,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App to explore the history and culture of Ushuaia."
   },
   {
     "id": "rga-ciudadana",
@@ -1068,7 +1118,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "City services app for residents of Río Grande."
   },
   {
     "id": "hayuncontrol",
@@ -1089,7 +1140,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "An account that built a digital map of police checkpoints during the nighttime restrictions."
   },
   {
     "id": "serviciosgo",
@@ -1110,7 +1162,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Platform that connects people who offer trades and services with those who need them."
   },
   {
     "id": "app-de-arbolado",
@@ -1131,7 +1184,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "City app to manage street trees."
   },
   {
     "id": "mi-corrientes",
@@ -1152,7 +1206,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Provincial app to access government services."
   },
   {
     "id": "ciudad-abierta",
@@ -1173,7 +1228,8 @@
     "open_data": true,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Brings together the City's public data, an AI assistant called Gardelito and a complaints map that shows which official is responsible."
   },
   {
     "id": "mapa-abierto-de-la-villa-31",
@@ -1194,7 +1250,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "The first map of the neighborhood made by teenagers who live there, to show what official plans ignore (2015)."
   },
   {
     "id": "habitapp",
@@ -1215,7 +1272,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App with the City's land parcels to survey vacant homes."
   },
   {
     "id": "eter",
@@ -1236,7 +1294,8 @@
     "open_data": true,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Community-built air quality monitor with open code and data, designed for teaching in schools."
   },
   {
     "id": "ba-colaborativa",
@@ -1257,7 +1316,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App for complaints and proposals: see other residents' requests on a map and back them to raise their priority."
   },
   {
     "id": "mapa-colaborativo-ba",
@@ -1278,7 +1338,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "More than 1,300 accessible resources for people with disabilities, filterable by type of disability, neighborhood or district."
   },
   {
     "id": "buenos-aires-data",
@@ -1299,7 +1360,8 @@
     "open_data": true,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "The City's open data portal, with more than 400 datasets and a public API."
   },
   {
     "id": "yo-voto-informado",
@@ -1320,7 +1382,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App to see how closely your views match each candidate's."
   },
   {
     "id": "chequeo-colectivo",
@@ -1341,7 +1404,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Open platform for collaborative fact-checking."
   },
   {
     "id": "tuits-borrados",
@@ -1362,7 +1426,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Argentine version of Politwoops: it saves the tweets politicians delete."
   },
   {
     "id": "congreso-interactivo",
@@ -1383,7 +1448,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Civic participation initiative about the work of Congress."
   },
   {
     "id": "poblaciones",
@@ -1404,7 +1470,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Open platform to build maps with Argentina's public data."
   },
   {
     "id": "argentinat",
@@ -1425,7 +1492,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Argentina's iNaturalist portal: upload a photo of a plant, animal or fungus and the community helps identify it. Observations become open biodiversity data."
   },
   {
     "id": "ebird-argentina",
@@ -1446,7 +1514,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Log the birds you see on the web or the app, and they join the most complete open database on where and when each species appears in the country."
   },
   {
     "id": "geovin",
@@ -1467,7 +1536,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App to report kissing bugs (vinchucas) with photos and location. It helps map where each species lives and tells whoever finds one what to do."
   },
   {
     "id": "caza-mosquitos",
@@ -1488,7 +1558,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "App to photograph and report mosquitoes, such as Aedes aegypti, and build a shared map of where they are across the country."
   },
   {
     "id": "cazadores-de-crecidas",
@@ -1509,7 +1580,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Citizen science project where residents record river and stream rises to better understand floods."
   },
   {
     "id": "bioleft",
@@ -1530,7 +1602,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Open seed platform: farmers, peasants and scientists improve and share varieties under free licenses, without patents."
   },
   {
     "id": "mapa-de-transparencia-del-estado",
@@ -1551,7 +1624,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Academic civic tech initiative that uses algorithms to monitor public information from the three branches of government."
   },
   {
     "id": "dinero-y-politica",
@@ -1572,7 +1646,8 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Project on political finance in Argentina: who funds parties and campaigns."
   },
   {
     "id": "edia",
@@ -1593,6 +1668,7 @@
     "open_data": false,
     "help_wanted": [],
     "featured_month": null,
-    "likes": 0
+    "likes": 0,
+    "description_en": "Tools for people without technical training to explore biases and stereotypes in Spanish-language models."
   }
 ]

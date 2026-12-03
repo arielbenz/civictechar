@@ -25,6 +25,7 @@ export async function GET(request: Request) {
       hecho_por: p.maker,
       tema: p.tema,
       descripcion: p.description,
+      descripcion_en: p.description_en,
       estado: p.status,
       revisado: p.reviewed_on,
       url: p.url,

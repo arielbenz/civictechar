@@ -3,7 +3,8 @@ import { getCurrentMonth, getPortals, getPosts, getProjects } from "@/lib/data";
 import { DEMO } from "@/lib/db";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { SITE } from "@/lib/seo";
-import { type Lang, i18n, longMonthL } from "@/lib/i18n";
+import { type Lang, descOf, i18n, longMonthL } from "@/lib/i18n";
+import { DescText } from "./desc-text";
 import { CopyButton } from "./copy-button";
 import { Explorer } from "./explorer";
 import { HeroNational, HeroProvince } from "./hero";
@@ -67,6 +68,7 @@ export async function Home({
   const featured = projects
     .filter((p) => p.featured_month && p.featured_month.slice(0, 10) <= month)
     .sort((a, b) => b.featured_month!.localeCompare(a.featured_month!))[0];
+  const featuredDesc = featured && descOf(lang, featured);
   const prov = initialProvince
     ? PROVINCE_SHAPES.find((p) => p.id === initialProvince)
     : undefined;
@@ -136,7 +138,7 @@ export async function Home({
           />
         )}
 
-        {featured && (
+        {featured && featuredDesc && (
           <section
             aria-label={t.home.featuredLabel}
             className="mx-auto max-w-310 px-8 pb-22"
@@ -152,7 +154,7 @@ export async function Home({
                   {featured.name}
                 </h2>
                 <p className="mt-3.5 max-w-[52ch] text-[17px] leading-[1.65] text-muted">
-                  {featured.description}
+                  <DescText d={featuredDesc} note={t.common.inSpanish} />
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {featured.url && (

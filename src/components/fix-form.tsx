@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { type ReportInput, reportProject } from "@/app/actions";
 import { REPORT_KINDS } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
@@ -27,6 +27,15 @@ export function FixForm({ slug }: { slug: string }) {
   const [sent, setSent] = useState(false);
   const [pending, start] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
+
+  // Desde "Sumá el link" en una ficha sin link (?avisar=link): el formulario ya abierto y con "Cambió el link" elegido.
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("avisar") !== "link") return;
+    // Viene de la URL, que solo existe en el navegador: se lee una vez al montar.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOpen(true);
+    setF((x) => ({ ...x, kind: "link" }));
+  }, []);
 
   const set = <K extends keyof ReportInput>(k: K, v: ReportInput[K]) => {
     setF((x) => ({ ...x, [k]: v }));

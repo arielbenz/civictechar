@@ -38,6 +38,8 @@ export type ProjectEdit = {
   name: string;
   url: string;
   description: string;
+  /** Traducción para /en; vacía, la página en inglés muestra la de castellano con "(ES)". */
+  description_en: string;
   province_id: string | null;
   place: string;
   tema: string;
@@ -87,6 +89,7 @@ export async function decide(
               name = ${e.name.trim()},
               url = normalize_url(${e.url}),
               description = ${e.description.trim()},
+              description_en = ${nn(e.description_en)},
               province_id = ${e.province_id},
               is_national = ${national},
               place = ${national ? "Alcance nacional" : nn(e.place)},

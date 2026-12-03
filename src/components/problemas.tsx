@@ -3,7 +3,13 @@
 import { useEffect, useState, useTransition } from "react";
 import { submitProblem, toggleProblem } from "@/app/actions";
 import type { Problem, Province } from "@/lib/types";
-import { loadVoter, markVoter } from "@/lib/voter";
+import {
+  type SavedCounts,
+  loadVoter,
+  markVoter,
+  rememberCount,
+  shownCount,
+} from "@/lib/voter";
 import { temaLabel } from "@/lib/i18n";
 import { useI18n } from "./i18n-provider";
 import { Turnstile, turnstileToken } from "./turnstile";
@@ -23,7 +29,7 @@ export function Problemas({
   const [fProv, setFProv] = useState("todas");
   const [order, setOrder] = useState<"votos" | "nuevos">("votos");
   const [mine, setMine] = useState<Marks>({ votes: {}, takes: {} });
-  const [atLoad, setAtLoad] = useState<Marks>({ votes: {}, takes: {} });
+  const [counts, setCounts] = useState<SavedCounts>({});
   const [f, setF] = useState({
     title: "",
     description: "",
@@ -41,32 +47,44 @@ export function Problemas({
     const v = loadVoter();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMine({ votes: v.votes, takes: v.takes });
-    setAtLoad({ votes: v.votes, takes: v.takes });
+    setCounts(v.counts);
     setOrigin(location.origin);
   }, []);
 
+  // Como en "Me sirvió": el número guardado tapa al de la caché hasta que se refresque.
+  const countOf = (kind: "votes" | "takes", id: string, server: number) =>
+    shownCount(server, !!mine[kind][id], counts[`${kind}:${id}`]);
   const toggle = (kind: "votes" | "takes", id: string) => {
     const on = !mine[kind][id];
+    const x = problems.find((p) => p.id === id);
+    const now = x
+      ? countOf(kind, id, kind === "votes" ? x.votes : x.takers)
+      : 0;
     const next = { ...mine[kind] };
     if (on) next[id] = true;
     else delete next[id];
     setMine({ ...mine, [kind]: next });
     if (kind === "votes") setJust(on ? id : null);
     const v = markVoter(kind, id, on);
+    setCounts(rememberCount(kind, id, Math.max(0, now + (on ? 1 : -1))));
     start(async () => {
-      await toggleProblem(kind === "votes" ? "vote" : "take", id, v.id);
+      const r = await toggleProblem(
+        kind === "votes" ? "vote" : "take",
+        id,
+        v.id,
+      );
+      if (r.ok && r.count !== undefined)
+        setCounts(rememberCount(kind, id, r.count));
     });
   };
-  const delta = (kind: "votes" | "takes", id: string) =>
-    (mine[kind][id] ? 1 : 0) - (atLoad[kind][id] ? 1 : 0);
 
   const fProvName = provinces.find((p) => p.id === fProv)?.name;
   const rows = problems
     .filter((x) => fProv === "todas" || x.province_id === fProv)
     .map((x) => ({
       ...x,
-      votes: x.votes + delta("votes", x.id),
-      takers: x.takers + delta("takes", x.id),
+      votes: countOf("votes", x.id, x.votes),
+      takers: countOf("takes", x.id, x.takers),
     }))
     .sort((a, b) =>
       order === "votos"

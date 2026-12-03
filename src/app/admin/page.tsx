@@ -25,6 +25,7 @@ const DEMO_QUEUE: QueueItem[] = [
     url: "arboladocba.ar",
     description:
       "Cada árbol de la ciudad en un mapa: especie, estado y pedidos de poda.",
+    description_en: "",
     province_id: "cordoba",
     city: "Córdoba",
     tema: "Ambiente",
@@ -46,6 +47,7 @@ const DEMO_QUEUE: QueueItem[] = [
     url: "colectivos-parana.vercel.app",
     description:
       "Dónde viene tu colectivo y cuánto falta, con los recorridos de todas las líneas en un mapa.",
+    description_en: "",
     province_id: "entre-rios",
     city: "Paraná",
     tema: "Transporte",
@@ -67,6 +69,7 @@ const DEMO_QUEUE: QueueItem[] = [
     url: "",
     description:
       "No hay forma de saber cuándo pasa el colectivo a Chilecito. Esperás una hora al sol.",
+    description_en: "",
     province_id: "la-rioja",
     city: "Chilecito",
     tema: "Transporte",
@@ -148,6 +151,7 @@ async function Admin() {
     name: string;
     url: string | null;
     description: string | null;
+    description_en: string | null;
     province_id: string | null;
     place: string | null;
     tema: string | null;
@@ -163,7 +167,7 @@ async function Admin() {
   };
   const [pp, pb, lg, [{ reports }]] = await Promise.all([
     sql<Row[]>`
-      select p.id, p.name, p.url, p.description, p.province_id, p.place, p.tema, p.tipo, p.status, p.repo_url,
+      select p.id, p.name, p.url, p.description, p.description_en, p.province_id, p.place, p.tema, p.tipo, p.status, p.repo_url,
              p.open_data, p.help_wanted, p.created_at, s.email::text as email, s.name as submitter_name, s.role
       from projects p left join project_submissions s on s.project_id = p.id
       where p.review = 'pendiente' order by p.created_at`,
@@ -206,6 +210,7 @@ async function Admin() {
       title: p.name,
       url: p.url ?? "",
       description: p.description ?? "",
+      description_en: p.description_en ?? "",
       province_id: p.province_id,
       city: p.place ?? "",
       tema: p.tema ?? "",
@@ -226,6 +231,7 @@ async function Admin() {
       title: p.title,
       url: "",
       description: p.description,
+      description_en: "",
       province_id: p.province_id,
       city: p.city ?? "",
       tema: p.tema ?? "",

@@ -29,6 +29,8 @@ export type Project = {
   tipo: Tipo | null;
   tema: string | null;
   description: string | null;
+  /** La descripción en inglés, para /en. Si falta, se muestra la de castellano marcada "(ES)". */
+  description_en: string | null;
   url: string | null;
   maker: string | null;
   logo_url: string | null;

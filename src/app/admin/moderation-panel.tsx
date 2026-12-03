@@ -19,6 +19,8 @@ export type QueueItem = {
   title: string;
   url: string;
   description: string;
+  /** Solo proyectos: la descripción en inglés. */
+  description_en: string;
   province_id: string | null;
   city: string;
   tema: string;
@@ -124,6 +126,7 @@ export function ModerationPanel({
           name: cur.title,
           url: cur.url,
           description: cur.description,
+          description_en: cur.description_en,
           province_id: cur.province_id,
           place: cur.city,
           tema: cur.tema,
@@ -483,6 +486,26 @@ export function ModerationPanel({
                         className="field rounded-xl!"
                       />
                     </label>
+                    {isProject && (
+                      <label className="label col-span-full">
+                        <span>
+                          Descripción en inglés{" "}
+                          <span className="font-normal text-faint">
+                            (para /en; si queda vacía, se ve la de castellano
+                            con “(ES)”)
+                          </span>
+                        </span>
+                        <textarea
+                          value={cur.description_en}
+                          onChange={(e) =>
+                            upd("description_en", e.target.value)
+                          }
+                          rows={3}
+                          lang="en"
+                          className="field rounded-xl!"
+                        />
+                      </label>
+                    )}
                     <label className="label">
                       Provincia
                       <select

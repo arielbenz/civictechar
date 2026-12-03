@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Kicker } from "@/components/brand";
+import { DescText } from "@/components/desc-text";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCurrentMonth, getProjects, getProvinces } from "@/lib/data";
 import {
+  descOf,
   getDict,
   isLang,
   longMonthL,
@@ -132,7 +134,10 @@ export default async function Page({
                     </h2>
                     {p.description && (
                       <p className="mt-3 max-w-[60ch] text-[17px] leading-[1.65] text-muted">
-                        {p.description}
+                        <DescText
+                          d={descOf(lang, p)}
+                          note={t.common.inSpanish}
+                        />
                       </p>
                     )}
                     <div className="mt-6 flex flex-wrap gap-3">

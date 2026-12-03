@@ -1,5 +1,6 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { DEMO, db } from "@/lib/db";
 import { mails, REPORTS_TO, sendEmail } from "@/lib/email";
 import { type Lang, getDict, isLang } from "@/lib/i18n";
@@ -123,16 +124,26 @@ export async function submitProject(
   }
 }
 
+/** Conteo de un voto ya guardado: lo muestra el navegador mientras la página siga con la caché de antes. */
+export type CountResult = Result & { count?: number };
+
+/**
+ * "Me sirvió" en un proyecto. Devuelve cuántos tiene ahora y vence la caché de proyectos, así al
+ * recargar se ve el voto (antes la página seguía mostrando el número viejo unos minutos).
+ */
 export async function toggleLike(
   projectId: string,
   voterId: string,
-): Promise<Result> {
+): Promise<CountResult> {
   if (!UUID_RE.test(voterId)) return fail("Voto inválido.");
   if (DEMO) return ok();
   if (!UUID_RE.test(projectId)) return fail("Proyecto inválido.");
   try {
     await db()`select toggle_project_like(${projectId}::uuid, ${voterId}::uuid)`;
-    return ok();
+    const [{ n }] =
+      await db()`select count(*)::int as n from project_likes where project_id = ${projectId}::uuid`;
+    updateTag("projects");
+    return { ok: true, count: n };
   } catch {
     return fail("No se pudo guardar.");
   }
@@ -211,16 +222,24 @@ export async function toggleProblem(
   kind: "vote" | "take",
   problemId: string,
   voterId: string,
-): Promise<Result> {
+): Promise<CountResult> {
   if (!UUID_RE.test(voterId)) return fail("Voto inválido.");
   if (DEMO) return ok();
   if (!UUID_RE.test(problemId)) return fail("Problema inválido.");
   try {
-    if (kind === "vote")
+    // El conteo va en otra consulta: dentro de la misma no se ve lo que acaba de cambiar la función.
+    let n: number;
+    if (kind === "vote") {
       await db()`select toggle_problem_vote(${problemId}::uuid, ${voterId}::uuid)`;
-    else
+      [{ n }] =
+        await db()`select count(*)::int as n from problem_votes where problem_id = ${problemId}::uuid`;
+    } else {
       await db()`select toggle_problem_taker(${problemId}::uuid, ${voterId}::uuid)`;
-    return ok();
+      [{ n }] =
+        await db()`select count(*)::int as n from problem_takers where problem_id = ${problemId}::uuid`;
+    }
+    updateTag("problems");
+    return { ok: true, count: n };
   } catch {
     return fail("No se pudo guardar.");
   }
