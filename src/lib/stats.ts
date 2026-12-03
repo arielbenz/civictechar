@@ -28,6 +28,7 @@ const ESTADO_ORDER: Estado[] = [
   "Activo",
   "Prototipo",
   "Pausado",
+  "Sin novedades",
   "Archivado",
   "Sin revisar",
 ];

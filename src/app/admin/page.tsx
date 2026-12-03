@@ -161,7 +161,7 @@ async function Admin() {
     submitter_name: string | null;
     role: QueueItem["role"];
   };
-  const [pp, pb, lg] = await Promise.all([
+  const [pp, pb, lg, [{ reports }]] = await Promise.all([
     sql<Row[]>`
       select p.id, p.name, p.url, p.description, p.province_id, p.place, p.tema, p.tipo, p.status, p.repo_url,
              p.open_data, p.help_wanted, p.created_at, s.email::text as email, s.name as submitter_name, s.role
@@ -195,6 +195,8 @@ async function Admin() {
       left join projects p on l.entity = 'project' and p.id = l.entity_id
       left join problems pb on l.entity = 'problem' and pb.id = l.entity_id
       order by l.created_at desc limit 50`,
+    sql<{ reports: number }[]>`
+      select count(*)::int as reports from project_reports where state = 'pendiente'`,
   ]);
 
   const queue: QueueItem[] = [
@@ -255,6 +257,7 @@ async function Admin() {
       provinces={provinces}
       admin={admin.name}
       emailEnabled={EMAIL_ENABLED}
+      reports={reports}
     />
   );
 }

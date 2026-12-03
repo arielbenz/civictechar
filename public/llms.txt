@@ -8,7 +8,7 @@ Los proyectos los suma la gente y se publican después de moderarlos. Si citás 
 
 ## Datos
 
-- [API de proyectos (JSON)](https://civictech.ar/api/proyectos.json): todos los proyectos publicados. Sin clave, con CORS abierto. Filtro opcional por provincia: `?provincia=santa-fe` (el id de la provincia es el mismo que en `/provincia/[id]`). Campos: `nombre`, `slug`, `provincia`, `provincia_id`, `lugar`, `alcance_nacional`, `quien` (Vecinos, Emprendimiento, ONG, Universidad, Ciencia ciudadana, Gobierno, Espacio político), `hecho_por`, `tema`, `descripcion`, `estado` (Activo, Prototipo, Pausado, Archivado, Sin revisar), `revisado` (fecha de la última revisión), `url`, `repositorio`, `datos_abiertos`, `buscan_ayuda`.
+- [API de proyectos (JSON)](https://civictech.ar/api/proyectos.json): todos los proyectos publicados. Sin clave, con CORS abierto. Filtro opcional por provincia: `?provincia=santa-fe` (el id de la provincia es el mismo que en `/provincia/[id]`). Campos: `nombre`, `slug`, `provincia`, `provincia_id`, `lugar`, `alcance_nacional`, `quien` (Vecinos, Emprendimiento, ONG, Universidad, Ciencia ciudadana, Gobierno, Espacio político), `hecho_por`, `tema`, `descripcion`, `estado` (Activo, Prototipo, Pausado, Sin novedades, Archivado, Sin revisar; "Sin novedades" es que no sabemos si sigue), `revisado` (fecha de la última verificación), `url`, `repositorio`, `datos_abiertos`, `buscan_ayuda`.
 - [Sitemap](https://civictech.ar/sitemap.xml): todas las páginas indexables, en los dos idiomas.
 
 ## Páginas

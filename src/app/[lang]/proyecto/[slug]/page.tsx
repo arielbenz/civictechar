@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FixForm } from "@/components/fix-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getProjects } from "@/lib/data";
@@ -110,11 +111,10 @@ export default async function Page({
       ? [[pj.who, tipoLabel(lang, p.tipo)] as [string, React.ReactNode]]
       : []),
     ...(p.maker ? [[pj.maker, p.maker] as [string, React.ReactNode]] : []),
+    [pj.status, estadoLabel(lang, p.status)],
     [
-      pj.status,
-      p.reviewed_on
-        ? `${estadoLabel(lang, p.status)} · ${tr.common.reviewed} ${shortMonthL(lang, p.reviewed_on)}`
-        : estadoLabel(lang, p.status),
+      pj.lastCheck,
+      p.reviewed_on ? shortMonthL(lang, p.reviewed_on) : pj.neverChecked,
     ],
   ];
 
@@ -276,16 +276,7 @@ export default async function Page({
                 </div>
               ))}
             </dl>
-            <p className="mt-5 px-1 text-sm leading-[1.6] text-muted">
-              {pj.fixA}{" "}
-              <a
-                href={`mailto:hola@civictech.ar?subject=${encodeURIComponent(pj.fixSubject(p.name))}`}
-                className="text-ink underline"
-              >
-                {pj.fixLink}
-              </a>{" "}
-              {pj.fixB}
-            </p>
+            <FixForm slug={p.slug} />
           </aside>
         </div>
 

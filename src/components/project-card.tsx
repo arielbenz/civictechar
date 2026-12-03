@@ -77,11 +77,7 @@ export function ProjectCard({
           <span className="flex min-w-0 items-center gap-3.5">
             <span
               className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-muted"
-              title={
-                p.reviewed_on
-                  ? `${tr.common.reviewed} ${shortMonthL(lang, p.reviewed_on)}${live ? ` · ${tr.common.liveThisMonth}` : ""}`
-                  : undefined
-              }
+              title={live ? tr.common.liveThisMonth : undefined}
             >
               <span
                 className={`size-1.75 rounded-full ${live ? "live-dot" : ""}`}
@@ -135,22 +131,31 @@ export function ProjectCard({
             </a>
           )}
         </div>
-        {p.maker && (
-          <p className="m-0 border-t border-line-soft pt-3 text-[13px] text-faint">
-            {tr.common.by}{" "}
-            {onPickMaker ? (
-              <button
-                type="button"
-                onClick={onPickMaker}
-                title={tr.explorer.seeMakerProjects}
-                className="cursor-pointer border-0 bg-transparent p-0 text-left text-[13px] text-body underline underline-offset-2"
-              >
-                {p.maker}
-              </button>
-            ) : (
-              <span className="text-body">{p.maker}</span>
+        {(p.maker || p.reviewed_on) && (
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line-soft pt-3 text-[13px] text-faint">
+            {p.maker && (
+              <p className="m-0 min-w-0">
+                {tr.common.by}{" "}
+                {onPickMaker ? (
+                  <button
+                    type="button"
+                    onClick={onPickMaker}
+                    title={tr.explorer.seeMakerProjects}
+                    className="cursor-pointer border-0 bg-transparent p-0 text-left text-[13px] text-body underline underline-offset-2"
+                  >
+                    {p.maker}
+                  </button>
+                ) : (
+                  <span className="text-body">{p.maker}</span>
+                )}
+              </p>
             )}
-          </p>
+            {p.reviewed_on && (
+              <p className="m-0 ml-auto whitespace-nowrap">
+                {tr.common.verifiedOn(shortMonthL(lang, p.reviewed_on))}
+              </p>
+            )}
+          </div>
         )}
       </div>
     </article>

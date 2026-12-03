@@ -7,8 +7,17 @@ export type Tipo =
   | "Gobierno"
   | "Espacio político";
 
+/**
+ * "Sin novedades": no sabemos si sigue (no hay señales recientes, pero tampoco de que terminó).
+ * "Sin revisar": todavía nadie lo chequeó.
+ */
 export type Estado =
-  "Activo" | "Prototipo" | "Pausado" | "Archivado" | "Sin revisar";
+  | "Activo"
+  | "Prototipo"
+  | "Pausado"
+  | "Sin novedades"
+  | "Archivado"
+  | "Sin revisar";
 
 export type Project = {
   id: string;
@@ -74,9 +83,14 @@ export const ESTADOS: Record<Estado, string> = {
   Activo: "#16a34a",
   Prototipo: "#2563eb",
   Pausado: "#d97706",
+  "Sin novedades": "#a78bfa",
   Archivado: "#9ca3af",
   "Sin revisar": "#d1d5db",
 };
+
+/** Qué puede avisar alguien sobre una ficha: cerró, cambió el link, hay un dato mal, sigue activo o tiene novedades. */
+export const REPORT_KINDS = ["cerro", "link", "datos", "novedades"] as const;
+export type ReportKind = (typeof REPORT_KINDS)[number];
 
 export const HELP_OPTIONS = [
   "Programación",
