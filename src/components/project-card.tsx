@@ -132,7 +132,7 @@ export function ProjectCard({
           )}
         </div>
         {(p.maker || p.reviewed_on) && (
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line-soft pt-3 text-[13px] text-faint">
+          <div className="flex flex-col gap-1 border-t border-line-soft pt-3 text-[13px] text-faint">
             {p.maker && (
               <p className="m-0 min-w-0">
                 {tr.common.by}{" "}
@@ -151,7 +151,7 @@ export function ProjectCard({
               </p>
             )}
             {p.reviewed_on && (
-              <p className="m-0 ml-auto whitespace-nowrap">
+              <p className="m-0">
                 {tr.common.verifiedOn(shortMonthL(lang, p.reviewed_on))}
               </p>
             )}
