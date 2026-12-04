@@ -228,7 +228,7 @@
     "is_national": false,
     "tipo": "ONG",
     "tema": "Barrios populares",
-    "description": "Mapas de los barrios populares porteños donde los vecinos reportan la falta de servicios y siguen las obras.",
+    "description": "Seguimiento de la urbanización de las villas porteñas: cada obra en el mapa, cuánto avanzó cada barrio y la información para participar.",
     "url": "https://caminosdelavilla.org",
     "maker": "ACIJ y Wingu",
     "logo_url": null,
@@ -239,7 +239,7 @@
     "help_wanted": [],
     "featured_month": null,
     "likes": 0,
-    "description_en": "Maps of Buenos Aires informal settlements where residents report missing services and follow public works."
+    "description_en": "Tracks the redevelopment of Buenos Aires villas: each public work on a map, how far each neighborhood has come and the information to take part."
   },
   {
     "id": "democracyos",
