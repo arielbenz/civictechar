@@ -57,6 +57,14 @@
   }
 }
 
+/* Desplazamiento sin barra visible (el menú del celular, si no entra en pantallas muy angostas). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer components {
   /* ───── Design system (ver /design) ───── */
 

@@ -28,8 +28,9 @@ export function NewsletterForm() {
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        const token = turnstileToken(e.currentTarget);
+        const form = e.currentTarget;
         start(async () => {
+          const token = await turnstileToken(form);
           const r = await subscribeNewsletter(email, token, lang);
           if (r.ok) setDone(true);
           else setError(r.error);

@@ -253,8 +253,9 @@ export function Problemas({
             noValidate
             onSubmit={(e) => {
               e.preventDefault();
-              const token = turnstileToken(e.currentTarget);
+              const form = e.currentTarget;
               start(async () => {
+                const token = await turnstileToken(form);
                 const r = await submitProblem(f, token, lang);
                 if (r.ok) {
                   setSent(true);

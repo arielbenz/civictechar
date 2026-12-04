@@ -83,8 +83,9 @@ export function FixForm({ slug }: { slug: string }) {
               noValidate
               onSubmit={(e) => {
                 e.preventDefault();
-                const token = turnstileToken(e.currentTarget);
+                const form = e.currentTarget;
                 start(async () => {
+                  const token = await turnstileToken(form);
                   const r = await reportProject(slug, f, token, lang);
                   if (r.ok) {
                     setSent(true);
