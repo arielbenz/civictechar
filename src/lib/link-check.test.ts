@@ -1,14 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { alive, nextLinkState } from "./link-check";
+import { alive, checkLink, movedTo, nextLinkState } from "./link-check";
 
 /** Un fetch de mentira: cada llamada responde con lo que diga la lista, en orden (HEAD primero, después GET). */
-function fakeFetch(...answers: (number | "timeout" | "error")[]) {
+function fakeFetch(
+  ...answers: (number | "timeout" | "error" | [number, string])[]
+) {
   const calls: string[] = [];
-  const fn = (async (_url: string, init?: RequestInit) => {
-    calls.push(init?.method ?? "GET");
+  const fn = (async (url: string, init?: RequestInit) => {
+    calls.push(
+      `${init?.method ?? "GET"} ${url}`.replace(/ https:\/\/x\.ar$/, ""),
+    );
     const a = answers.shift();
     if (a === "timeout") throw new DOMException("timeout", "TimeoutError");
     if (a === "error") throw new TypeError("fetch failed");
+    // [301, "https://otro.ar"]: una redirección.
+    if (Array.isArray(a))
+      return new Response(null, { status: a[0], headers: { location: a[1] } });
     return new Response(null, { status: a });
   }) as typeof fetch;
   return { fn, calls };
@@ -88,5 +95,70 @@ describe("nextLinkState: fallas seguidas y Sin novedades", () => {
     expect(nextLinkState(false, 5, "Archivado").flag).toBe(false);
     expect(nextLinkState(false, 5, "Pausado").flag).toBe(false);
     expect(nextLinkState(false, 5, "Sin novedades").flag).toBe(false);
+  });
+});
+
+describe("checkLink: dónde termina el link", () => {
+  it("sigue las redirecciones y devuelve la última dirección", async () => {
+    const f = fakeFetch(
+      [301, "https://spam.example/"],
+      [301, "https://otro.example/descargas"],
+      200,
+    );
+    expect(await checkLink("https://x.ar", f.fn)).toEqual({
+      ok: true,
+      finalUrl: "https://otro.example/descargas",
+    });
+    expect(f.calls).toEqual([
+      "HEAD",
+      "HEAD https://spam.example/",
+      "HEAD https://otro.example/descargas",
+    ]);
+  });
+
+  it("una redirección relativa se resuelve contra la dirección actual", async () => {
+    const f = fakeFetch([308, "/es/"], 200);
+    expect((await checkLink("https://x.ar", f.fn)).finalUrl).toBe(
+      "https://x.ar/es/",
+    );
+  });
+
+  it("no sigue redirecciones para siempre", async () => {
+    const loop = Array.from(
+      { length: 10 },
+      () => [302, "https://x.ar/otra"] as [number, string],
+    );
+    const f = fakeFetch(...loop);
+    expect(await checkLink("https://x.ar", f.fn)).toEqual({
+      ok: true,
+      finalUrl: "https://x.ar/otra",
+    });
+    expect(f.calls).toHaveLength(6);
+  });
+
+  it("caído: sin dirección final", async () => {
+    expect(await checkLink("https://x.ar", fakeFetch(404, 404).fn)).toEqual({
+      ok: false,
+      finalUrl: null,
+    });
+  });
+});
+
+describe("movedTo: si el link ahora lleva a otro sitio", () => {
+  it("otro dominio: avisa adónde", () => {
+    expect(movedTo("https://democracyos.org", "https://snaptik.com.lc/")).toBe(
+      "https://snaptik.com.lc/",
+    );
+  });
+  it("https, www o otra página del mismo sitio no cuentan", () => {
+    expect(movedTo("http://bioleft.org", "https://www.bioleft.org/es/")).toBe(
+      null,
+    );
+    expect(movedTo("https://www.desconfio.org", "https://desconfio.org/")).toBe(
+      null,
+    );
+  });
+  it("sin dirección final (caído o sin saber), nada", () => {
+    expect(movedTo("https://x.ar", null)).toBe(null);
   });
 });
