@@ -1,11 +1,14 @@
 import { revalidateTag } from "next/cache";
 import { DEMO, db } from "@/lib/db";
-import { alive, nextLinkState } from "@/lib/link-check";
+import { mails, REPORTS_TO, sendEmail } from "@/lib/email";
+import { checkLink, movedTo, nextLinkState } from "@/lib/link-check";
 
 /**
  * Robot semanal (Vercel Cron, ver vercel.json): revisa que cada link responda.
  * Tres fallas seguidas → el proyecto pasa a "Sin novedades" hasta que alguien confirme si sigue vivo.
- * La lógica (qué cuenta como vivo y cuándo marcarlo) está en src/lib/link-check.ts.
+ * Si un link termina en otro sitio (mudanza o dominio vencido que ahora manda a spam), nos avisa
+ * por mail una sola vez por destino: queda guardado en `link_moved_to`.
+ * La lógica (qué cuenta como vivo, cuándo marcarlo y qué es "otro sitio") está en src/lib/link-check.ts.
  */
 export const maxDuration = 300;
 
@@ -18,22 +21,45 @@ export async function GET(request: Request) {
 
   const sql = db();
   const rows = await sql<
-    { id: string; url: string; status: string; link_failures: number }[]
+    {
+      id: string;
+      slug: string;
+      url: string;
+      status: string;
+      link_failures: number;
+      link_moved_to: string | null;
+    }[]
   >`
-    select id, url, status, link_failures from projects where review = 'publicado' and url is not null`;
+    select id, slug, url, status, link_failures, link_moved_to
+    from projects where review = 'publicado' and url is not null`;
 
   let flagged = 0;
   let failing = 0;
+  const moved: { slug: string; url: string; to: string }[] = [];
   for (const p of rows) {
-    const ok = await alive(p.url);
+    const { ok, finalUrl } = await checkLink(p.url);
     const { failures, flag } = nextLinkState(ok, p.link_failures, p.status);
     if (ok === false) failing++;
     if (flag) flagged++;
+    // Si no se pudo saber, el destino guardado queda como estaba.
+    const to = ok === null ? p.link_moved_to : movedTo(p.url, finalUrl);
+    if (to && to !== p.link_moved_to)
+      moved.push({ slug: p.slug, url: p.url, to });
     await sql`
       update projects set link_checked_at = now(), link_failures = ${failures},
+        link_moved_to = ${to},
         status = case when ${flag} then 'Sin novedades'::project_status else status end
       where id = ${p.id}::uuid`;
   }
   if (flagged) revalidateTag("projects", "max");
-  return Response.json({ checked: rows.length, failing, flagged });
+  if (moved.length) {
+    const m = mails.linksMoved(moved);
+    await sendEmail(REPORTS_TO, m.subject, m.text);
+  }
+  return Response.json({
+    checked: rows.length,
+    failing,
+    flagged,
+    moved: moved.length,
+  });
 }

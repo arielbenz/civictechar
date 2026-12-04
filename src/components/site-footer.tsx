@@ -92,7 +92,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             {f.naturalEarth}
           </a>
           <a
-            href="https://www.argentina.gob.ar/mapeo-de-iniciativas"
+            href="https://www.argentina.gob.ar/ciencia/sact/ciencia-ciudadana/mapeo-de-iniciativas"
             className="no-underline"
           >
             {f.citizenScience}

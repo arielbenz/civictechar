@@ -5,34 +5,73 @@
 /** Respuestas que significan "el sitio existe pero rechaza al robot" (sitios de gobierno, protección antibots). */
 const BLOCKED = new Set([401, 403, 429]);
 
+/** Hasta cuántas redirecciones se siguen. */
+const MAX_HOPS = 5;
+
+/** Resultado de revisar un link: si responde y dónde terminó después de las redirecciones. */
+export type LinkCheck = { ok: boolean | null; finalUrl: string | null };
+
 /**
- * true: el sitio responde. false: está caído o no existe. null: no se puede saber (tardó demasiado).
+ * ok true: el sitio responde. false: está caído o no existe (también con el certificado vencido, que
+ * hace fallar la conexión). null: no se puede saber (tardó demasiado).
  * 401/403/429 cuentan como vivo. Una demora en el último intento tampoco suma falla:
  * algunos sitios hacen esperar a los robots.
+ * Las redirecciones se siguen a mano para saber dónde termina el link (`finalUrl`): un dominio
+ * vencido puede quedar en manos de otro y redirigir a cualquier lado, aunque responda 200.
  */
-export async function alive(
+export async function checkLink(
   url: string,
   fetchFn: typeof fetch = fetch,
-): Promise<boolean | null> {
+): Promise<LinkCheck> {
   let timedOut = false;
   for (const method of ["HEAD", "GET"] as const) {
     timedOut = false;
     try {
-      const res = await fetchFn(url, {
-        method,
-        redirect: "follow",
-        signal: AbortSignal.timeout(10_000),
-        headers: {
-          "User-Agent": "civictech.ar link checker (+https://civictech.ar)",
-        },
-      });
-      if (res.status < 400 || BLOCKED.has(res.status)) return true;
+      let cur = url;
+      let res: Response;
+      for (let hop = 0; ; hop++) {
+        res = await fetchFn(cur, {
+          method,
+          redirect: "manual",
+          signal: AbortSignal.timeout(10_000),
+          headers: {
+            "User-Agent": "civictech.ar link checker (+https://civictech.ar)",
+          },
+        });
+        const loc = res.headers.get("location");
+        if (res.status < 300 || res.status >= 400 || !loc || hop >= MAX_HOPS)
+          break;
+        cur = new URL(loc, cur).href;
+      }
+      if (res.status < 400 || BLOCKED.has(res.status))
+        return { ok: true, finalUrl: cur };
       // Algunos servidores no aceptan HEAD: probamos con GET antes de dar el link por caído.
     } catch (e) {
       if (e instanceof Error && e.name === "TimeoutError") timedOut = true;
     }
   }
-  return timedOut ? null : false;
+  return { ok: timedOut ? null : false, finalUrl: null };
+}
+
+/** Solo si responde (ver `checkLink`). */
+export async function alive(
+  url: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<boolean | null> {
+  return (await checkLink(url, fetchFn)).ok;
+}
+
+/** El sitio de un link, sin "www.": "https://www.bioleft.org/es/" → "bioleft.org". */
+const site = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+/**
+ * Si el link termina en otro sitio, adónde. Puede ser una mudanza legítima (la universidad pasó
+ * el proyecto a un dominio propio) o un dominio vencido que ahora manda a spam: lo decide una persona.
+ * Cambiar de http a https, sumar "www." o ir a otra página del mismo sitio no cuenta.
+ */
+export function movedTo(url: string, finalUrl: string | null): string | null {
+  if (!finalUrl) return null;
+  return site(finalUrl) === site(url) ? null : finalUrl;
 }
 
 /** Cuántas fallas seguidas pasan un proyecto a "Sin novedades". */

@@ -107,6 +107,21 @@ export const mails = {
     subject: `Aviso sobre la ficha ${slug}`,
     text: `Llegó un aviso${member ? " de alguien que dice ser parte del proyecto" : ""} (${kind}):\n\n${message}\n\nFicha: ${SITE}/proyecto/${slug}\nRevisalo en ${SITE}/admin/reportes${firma.es}`,
   }),
+  // Va para nosotros: el robot de links encontró links que ahora terminan en otro sitio.
+  linksMoved: (items: { slug: string; url: string; to: string }[]) => ({
+    subject:
+      items.length === 1
+        ? `El link de ${items[0].slug} ahora lleva a otro sitio`
+        : `${items.length} links ahora llevan a otro sitio`,
+    text: `El robot semanal encontró links que redirigen a otro dominio. Puede ser una mudanza (actualizá el link) o un dominio vencido que ahora manda a cualquier lado (sacalo cuanto antes):\n\n${items
+      .map(
+        (i) =>
+          `· ${i.slug}\n  ${i.url}\n  → ${i.to}\n  ${SITE}/proyecto/${i.slug}`,
+      )
+      .join(
+        "\n\n",
+      )}\n\nNo te vamos a volver a avisar por estos mismos destinos.${firma.es}`,
+  }),
   welcome: (token: string, lang: L = "es") =>
     lang === "en"
       ? {
