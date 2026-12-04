@@ -15,7 +15,12 @@ export function SiteHeader({
   active?: Active;
 }) {
   const { t, href } = i18n(lang);
-  const nav = (path: string, label: string, key: Active, soon = false) => (
+  const nav = (
+    path: string,
+    label: React.ReactNode,
+    key: Active,
+    soon = false,
+  ) => (
     <Link
       href={href(path)}
       aria-current={key && active === key ? "page" : undefined}
@@ -38,12 +43,16 @@ export function SiteHeader({
         {/* En el celular los links bajan a una segunda fila; idioma, tema y "Sumá" quedan arriba. */}
         <nav
           aria-label={t.header.navLabel}
-          className="order-last flex w-full items-center gap-5 overflow-x-auto text-sm whitespace-nowrap md:order-0 md:w-auto md:gap-6 md:text-[15px]"
+          className="order-last no-scrollbar flex w-full items-center gap-3.5 overflow-x-auto text-sm whitespace-nowrap min-[360px]:gap-4 sm:gap-5 md:order-0 md:w-auto md:gap-6 md:text-[15px]"
         >
           {nav("/#mapa", t.header.explore, "explorar")}
           {nav(
             "/problemas",
-            t.header.problems,
+            // En el celular, la etiqueta corta: con la larga el menú no entra en una fila.
+            <>
+              <span className="sm:hidden">{t.header.problemsShort}</span>
+              <span className="hidden sm:inline">{t.header.problems}</span>
+            </>,
             "problemas",
             !PROBLEMAS_ABIERTO,
           )}
@@ -70,7 +79,7 @@ export function SiteHeader({
 /** Etiqueta "Pronto" para las secciones que todavía no abrieron. */
 export function SoonTag({ label }: { label: string }) {
   return (
-    <span className="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold tracking-[0.02em] text-muted uppercase">
+    <span className="rounded-full bg-soft px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.02em] text-muted uppercase sm:px-2 sm:text-[11px]">
       {label}
     </span>
   );

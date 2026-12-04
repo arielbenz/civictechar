@@ -61,12 +61,13 @@ export function CookieConsent() {
         <div
           role="region"
           aria-label={c.region}
-          className="fixed bottom-6 left-6 z-50 box-border w-[min(440px,calc(100vw-48px))] rounded-[22px] border border-line bg-surface p-6 shadow-[0_24px_48px_-20px_rgba(17,24,39,.35)]"
+          // En el celular va más compacto y pegado abajo, para no tapar media pantalla.
+          className="fixed inset-x-3 bottom-3 z-50 box-border max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[18px] border border-line bg-surface p-4 shadow-[0_24px_48px_-20px_rgba(17,24,39,.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[min(440px,calc(100vw-48px))] sm:rounded-[22px] sm:p-6"
         >
-          <p className="m-0 font-display text-[19px] font-bold tracking-[-0.02em]">
+          <p className="m-0 font-display text-[17px] font-bold tracking-[-0.02em] sm:text-[19px]">
             {c.title}
           </p>
-          <p className="mt-2 text-[15px] leading-[1.55] text-muted">
+          <p className="mt-1.5 text-sm leading-[1.5] text-muted sm:mt-2 sm:text-[15px] sm:leading-[1.55]">
             {c.text}{" "}
             <Link
               href={href("/legales#cookies")}
@@ -103,18 +104,18 @@ export function CookieConsent() {
               </div>
             </div>
           )}
-          <div className="mt-4.5 grid grid-cols-2 gap-2.5">
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4.5">
             <button
               type="button"
               onClick={() => saveChoice("necesarias")}
-              className="btn btn-outline px-0"
+              className="btn btn-outline btn-sm px-0 sm:min-h-12 sm:text-[15px]"
             >
               {c.onlyNecessary}
             </button>
             <button
               type="button"
               onClick={() => saveChoice("todas")}
-              className="btn btn-primary px-0"
+              className="btn btn-primary btn-sm px-0 sm:min-h-12 sm:text-[15px]"
             >
               {c.acceptAll}
             </button>
@@ -124,7 +125,7 @@ export function CookieConsent() {
             onClick={() =>
               config ? saveChoice(an ? "todas" : "necesarias") : setConfig(true)
             }
-            className="link-quiet mt-3 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current"
+            className="link-quiet mt-1.5 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current sm:mt-3"
           >
             {config ? c.save : c.choose}
           </button>

@@ -8,7 +8,7 @@ export const en: Dict = {
       "Maps, alerts, archives and tools built by residents, organizations, universities and governments across Argentina.",
     sumarTitle: "Add a project",
     sumarDescription:
-      "Built something for your city? Add it to the map of Argentina's civic tech.",
+      "Built a map, an alert or a tool for your city? Add it to the map of Argentina's civic tech. We review every project before publishing it.",
     problemasTitle: "Unsolved problems",
     problemasDescription:
       "What your city needs and nobody has built yet. Vote, suggest and take on a problem.",
@@ -16,13 +16,13 @@ export const en: Dict = {
       "Coming soon: the problems in your city that still have no tool, so someone can take them on. Sign up and we'll let you know when it opens.",
     legalesTitle: "Terms, privacy and cookies",
     legalesDescription:
-      "How civictech.ar works, what data we collect and which cookies we use.",
+      "civictech.ar terms of use, what personal data we collect and why, which cookies we use and how to ask us to delete your data.",
     archivoTitle: "Project of the month: the archive",
     archivoDescription:
-      "Every civic tech project we've featured, month by month.",
+      "Every Argentine civic tech project we've featured, month by month: what it does, who makes it and where to see it.",
     colaborarTitle: "Get involved",
     colaborarDescription:
-      "civictech.ar is free and open. Help by adding data, writing code or spreading the word.",
+      "civictech.ar is free and open source. Help the map grow: add projects, fix listings, contribute code or spread the word.",
     estadisticasTitle: "Open statistics",
     estadisticasDescription:
       "How many civic tech projects each province has, who makes them, what they're about and how many are still active.",
@@ -69,6 +69,7 @@ export const en: Dict = {
     navLabel: "Main",
     explore: "Explore",
     problems: "Unsolved problems",
+    problemsShort: "Problems",
     collaborate: "Get involved",
     soon: "Soon",
     theme: "Switch between light and dark mode",

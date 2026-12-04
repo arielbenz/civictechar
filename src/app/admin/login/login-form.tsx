@@ -39,8 +39,9 @@ export function LoginForm({ localHint }: { localHint: boolean }) {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            const token = turnstileToken(e.currentTarget);
+            const form = e.currentTarget;
             start(async () => {
+              const token = await turnstileToken(form);
               const r = await sendMagicLink(email, token);
               if (r.ok) setSent(true);
               else setError(r.error);

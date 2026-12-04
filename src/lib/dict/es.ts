@@ -9,7 +9,7 @@ export const es = {
       "Mapas, alertas, archivos y herramientas hechas por vecinos, organizaciones, universidades y gobiernos de toda la Argentina.",
     sumarTitle: "Sumá un proyecto",
     sumarDescription:
-      "¿Hiciste algo para tu ciudad? Sumalo al mapa de la tecnología cívica argentina.",
+      "¿Hiciste un mapa, una alerta o una herramienta para tu ciudad? Sumalo al mapa de la tecnología cívica argentina. Lo revisamos antes de publicarlo.",
     problemasTitle: "Problemas sin resolver",
     problemasDescription:
       "Lo que tu ciudad necesita y nadie construyó todavía. Votá, proponé y encará un problema.",
@@ -17,13 +17,13 @@ export const es = {
       "Próximamente: los problemas de tu ciudad que todavía no tienen herramienta, para que alguien los encare. Anotate y te avisamos cuando abra.",
     legalesTitle: "Términos, privacidad y cookies",
     legalesDescription:
-      "Cómo funciona civictech.ar, qué datos juntamos y qué cookies usamos.",
+      "Términos de uso de civictech.ar, qué datos personales juntamos y para qué, qué cookies usamos y cómo pedir que borremos tus datos.",
     archivoTitle: "Proyecto del mes: el archivo",
     archivoDescription:
-      "Todos los proyectos de tecnología cívica que destacamos, mes a mes.",
+      "Todos los proyectos de tecnología cívica argentina que destacamos, mes a mes: qué hacen, quién los hace y dónde verlos.",
     colaborarTitle: "Colaborar",
     colaborarDescription:
-      "civictech.ar es gratis y abierto. Ayudá sumando datos, metiendo código o difundiéndolo.",
+      "civictech.ar es gratis y de código abierto. Ayudá a que el mapa crezca: sumá proyectos, corregí fichas, metele código o difundilo.",
     estadisticasTitle: "Estadísticas abiertas",
     estadisticasDescription:
       "Cuántos proyectos de tecnología cívica hay en cada provincia, quién los hace, de qué temas y cuántos siguen activos.",
@@ -70,6 +70,7 @@ export const es = {
     navLabel: "Principal",
     explore: "Explorar",
     problems: "Problemas sin resolver",
+    problemsShort: "Problemas",
     collaborate: "Colaborar",
     soon: "Pronto",
     theme: "Cambiar entre modo claro y oscuro",

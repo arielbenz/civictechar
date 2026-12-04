@@ -147,7 +147,6 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
           onSubmit={(e) => {
             e.preventDefault();
             const form = e.currentTarget;
-            const token = turnstileToken(form);
             const input: ProjectInput = {
               name: f.name,
               url: f.url,
@@ -165,6 +164,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               email: f.email,
             };
             start(async () => {
+              const token = await turnstileToken(form);
               const r = await submitProject(input, token, lang);
               if (r.ok) {
                 setDone(true);
