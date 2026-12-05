@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Kicker } from "@/components/brand";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getOgVersion } from "@/lib/data";
 import { getDict, isLang } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { LegalEn } from "./legal-en";
@@ -18,6 +19,7 @@ export async function generateMetadata({
     title: t.meta.legalesTitle,
     description: t.meta.legalesDescription,
     path: "/legales",
+    ogVersion: await getOgVersion(),
   });
 }
 

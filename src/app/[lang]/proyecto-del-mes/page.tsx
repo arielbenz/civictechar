@@ -5,7 +5,12 @@ import { DescText } from "@/components/desc-text";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getCurrentMonth, getProjects, getProvinces } from "@/lib/data";
+import {
+  getCurrentMonth,
+  getOgVersion,
+  getProjects,
+  getProvinces,
+} from "@/lib/data";
 import {
   descOf,
   getDict,
@@ -30,6 +35,7 @@ export async function generateMetadata({
     title: t.meta.archivoTitle,
     description: t.meta.archivoDescription,
     path: "/proyecto-del-mes",
+    ogVersion: await getOgVersion(),
   });
 }
 

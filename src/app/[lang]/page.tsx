@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Home } from "@/components/home";
-import { getProjects } from "@/lib/data";
+import { getOgVersion, getProjects } from "@/lib/data";
 import { HTML_LANG, getDict, isLang } from "@/lib/i18n";
 import {
   JsonLd,
@@ -20,6 +20,7 @@ export async function generateMetadata({
     lang,
     description: getDict(lang).meta.homeDescription,
     path: "/",
+    ogVersion: await getOgVersion(),
   });
 }
 

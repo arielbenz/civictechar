@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SumarForm } from "@/components/sumar-form";
-import { getProvinces } from "@/lib/data";
+import { getOgVersion, getProvinces } from "@/lib/data";
 import { getDict, isLang } from "@/lib/i18n";
 import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -17,6 +17,7 @@ export async function generateMetadata({
     title: t.meta.sumarTitle,
     description: t.meta.sumarDescription,
     path: "/sumar",
+    ogVersion: await getOgVersion(),
   });
 }
 

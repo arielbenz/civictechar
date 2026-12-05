@@ -3,7 +3,7 @@ import { Kicker } from "@/components/brand";
 import { type ResourceGroup, ResourceList } from "@/components/resource-list";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getPortals, getProvinces } from "@/lib/data";
+import { getOgVersion, getPortals, getProvinces } from "@/lib/data";
 import { getDict, i18n, isLang } from "@/lib/i18n";
 import { JsonLd, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -18,6 +18,7 @@ export async function generateMetadata({
     title: t.meta.recursosTitle,
     description: t.meta.recursosDescription,
     path: "/recursos",
+    ogVersion: await getOgVersion(),
   });
 }
 

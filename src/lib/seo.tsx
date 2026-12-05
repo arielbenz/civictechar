@@ -23,10 +23,37 @@ const OG_BASE = {
 } as const;
 
 /**
+ * Versión de la imagen principal (app/opengraph-image.tsx), que muestra los totales y el mapa por provincia.
+ * X, WhatsApp, Slack y otros guardan la imagen según su dirección: si siempre es la misma, siguen mostrando
+ * los números viejos. Con `?v=` la dirección cambia cada vez que cambian los conteos que se dibujan.
+ */
+export function ogVersion(projects: Pick<Project, "province_id">[]) {
+  const counts: Record<string, number> = {};
+  for (const p of projects)
+    if (p.province_id) counts[p.province_id] = (counts[p.province_id] || 0) + 1;
+  const key =
+    projects.length +
+    Object.keys(counts)
+      .sort()
+      .map((id) => `|${id}:${counts[id]}`)
+      .join("");
+  // djb2: corto y estable, alcanza para distinguir versiones.
+  let h = 5381;
+  for (let i = 0; i < key.length; i++) h = (h * 33) ^ key.charCodeAt(i);
+  return `${projects.length}-${(h >>> 0).toString(36)}`;
+}
+
+/** Dirección de la imagen principal; sin versión, la de siempre. */
+export function ogImageUrl(version?: string) {
+  return version ? `/opengraph-image?v=${version}` : "/opengraph-image";
+}
+
+/**
  * Metadata de una página: título, descripción, canonical y Open Graph completo con su URL.
  * `og:title` y `og:description` los completa Next a partir de `title` y `description`.
  *
- * Al definir `openGraph`, la página pierde la imagen de app/opengraph-image.tsx, así que se la volvemos a poner.
+ * Al definir `openGraph`, la página pierde la imagen de app/opengraph-image.tsx, así que se la volvemos a poner,
+ * con la versión de `getOgVersion()` (ver `ogVersion`).
  * Las páginas con su propio opengraph-image.tsx pasan `ownImage` para no taparla:
  * una `images` explícita le gana a la imagen por archivo.
  */
@@ -36,6 +63,7 @@ export function pageMeta({
   description,
   path,
   ownImage = false,
+  ogVersion,
 }: {
   lang?: Lang;
   title?: string;
@@ -43,6 +71,8 @@ export function pageMeta({
   /** Ruta sin prefijo de idioma: "/sumar". */
   path: string;
   ownImage?: boolean;
+  /** De `getOgVersion()`. */
+  ogVersion?: string;
 }): Metadata {
   return {
     ...(title && { title }),
@@ -58,7 +88,12 @@ export function pageMeta({
       url: lp(lang, path),
       ...(!ownImage && {
         images: [
-          { url: "/opengraph-image", width: 1200, height: 630, alt: SITE_NAME },
+          {
+            url: ogImageUrl(ogVersion),
+            width: 1200,
+            height: 630,
+            alt: SITE_NAME,
+          },
         ],
       }),
     },
