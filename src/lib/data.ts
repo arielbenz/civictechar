@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { DEMO, db } from "./db";
 import { PROVINCE_SHAPES } from "./geo";
+import { ogVersion } from "./seo";
 import demoProjects from "./demo-projects.json";
 import type { Portal, Post, Problem, Project, Province } from "./types";
 
@@ -186,6 +187,11 @@ export async function getProjects(): Promise<Project[]> {
            published_at::text as published_at
     from public_projects order by name`,
   );
+}
+
+/** Versión de la imagen Open Graph principal: cambia cuando cambian los totales que muestra. */
+export async function getOgVersion(): Promise<string> {
+  return ogVersion(await getProjects());
 }
 
 export async function getProblems(): Promise<Problem[]> {

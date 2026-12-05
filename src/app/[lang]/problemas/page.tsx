@@ -4,7 +4,7 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import { Problemas } from "@/components/problemas";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getProblems, getProvinces } from "@/lib/data";
+import { getOgVersion, getProblems, getProvinces } from "@/lib/data";
 import { DEMO } from "@/lib/db";
 import { PROBLEMAS_ABIERTO } from "@/lib/flags";
 import { getDict, i18n, isLang } from "@/lib/i18n";
@@ -24,6 +24,7 @@ export async function generateMetadata({
         ? t.meta.problemasDescription
         : t.meta.problemasSoonDescription,
       path: "/problemas",
+      ogVersion: await getOgVersion(),
     }),
     // Mientras la sección no abre, la página "Próximamente" no se indexa.
     ...(!PROBLEMAS_ABIERTO && { robots: { index: false, follow: true } }),

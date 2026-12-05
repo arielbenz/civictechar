@@ -4,6 +4,7 @@ import { Kicker } from "@/components/brand";
 import { CopyButton } from "@/components/copy-button";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getOgVersion } from "@/lib/data";
 import { getDict, isLang, lp } from "@/lib/i18n";
 import { JsonLd, REPO_URL, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -18,6 +19,7 @@ export async function generateMetadata({
     title: t.meta.colaborarTitle,
     description: t.meta.colaborarDescription,
     path: "/colaborar",
+    ogVersion: await getOgVersion(),
   });
 }
 

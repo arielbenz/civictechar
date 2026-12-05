@@ -5,7 +5,7 @@ import { CountUp } from "@/components/count-up";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StatsMap } from "@/components/stats-map";
-import { getProjects, getProvinces } from "@/lib/data";
+import { getOgVersion, getProjects, getProvinces } from "@/lib/data";
 import {
   estadoLabel,
   getDict,
@@ -29,6 +29,7 @@ export async function generateMetadata({
     title: t.meta.estadisticasTitle,
     description: t.meta.estadisticasDescription,
     path: "/estadisticas",
+    ogVersion: await getOgVersion(),
   });
 }
 

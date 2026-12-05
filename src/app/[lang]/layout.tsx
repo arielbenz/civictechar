@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { CookieConsent } from "@/components/cookie-consent";
 import { I18nProvider } from "@/components/i18n-provider";
 import { HTML_LANG, LANGS, OG_LOCALE, getDict, isLang } from "@/lib/i18n";
-import { SITE, rootOpenGraph } from "@/lib/seo";
+import { getOgVersion } from "@/lib/data";
+import { SITE, SITE_NAME, ogImageUrl, rootOpenGraph } from "@/lib/seo";
 import "../globals.css";
 
 // Antes de pintar: si la persona eligió un tema con el botón del header, lo aplicamos ya (sin parpadeo).
@@ -36,7 +37,19 @@ export async function generateMetadata({
     metadataBase: new URL(SITE),
     title: { default: t.meta.homeTitle, template: "%s · civictech.ar" },
     description: t.meta.homeDescription,
-    openGraph: { ...rootOpenGraph, locale: OG_LOCALE[l] },
+    // Para las páginas sin `pageMeta`: la misma imagen principal, versionada (ver `ogVersion`).
+    openGraph: {
+      ...rootOpenGraph,
+      locale: OG_LOCALE[l],
+      images: [
+        {
+          url: ogImageUrl(await getOgVersion()),
+          width: 1200,
+          height: 630,
+          alt: SITE_NAME,
+        },
+      ],
+    },
     twitter: { card: "summary_large_image" },
   };
 }

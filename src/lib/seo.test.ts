@@ -1,6 +1,43 @@
 import { describe, expect, it } from "vitest";
-import { SITE, breadcrumbLd, datasetLd, lastReviewed } from "./seo";
+import {
+  SITE,
+  breadcrumbLd,
+  datasetLd,
+  lastReviewed,
+  ogImageUrl,
+  ogVersion,
+  pageMeta,
+} from "./seo";
 import type { Project } from "./types";
+
+describe("versión de la imagen Open Graph", () => {
+  const prov = (...ids: (string | null)[]) =>
+    ids.map((province_id) => ({ province_id }));
+
+  it("empieza por el total y no depende del orden", () => {
+    const v = ogVersion(prov("jujuy", "salta", null));
+    expect(v).toMatch(/^3-[0-9a-z]+$/);
+    expect(ogVersion(prov(null, "salta", "jujuy"))).toBe(v);
+  });
+
+  it("cambia si se mueve un proyecto de provincia aunque el total sea el mismo", () => {
+    expect(ogVersion(prov("jujuy", "salta"))).not.toBe(
+      ogVersion(prov("jujuy", "jujuy")),
+    );
+  });
+
+  it("pageMeta usa la imagen versionada, salvo en páginas con imagen propia", () => {
+    const images = (m: ReturnType<typeof pageMeta>) =>
+      (m.openGraph as { images?: { url: string }[] }).images;
+    expect(
+      images(pageMeta({ description: "d", path: "/sumar", ogVersion: "84-x" })),
+    ).toEqual([expect.objectContaining({ url: "/opengraph-image?v=84-x" })]);
+    expect(
+      images(pageMeta({ description: "d", path: "/p", ownImage: true })),
+    ).toBeUndefined();
+    expect(ogImageUrl()).toBe("/opengraph-image");
+  });
+});
 
 const p = (reviewed_on: string | null) => ({ reviewed_on }) as Project;
 
