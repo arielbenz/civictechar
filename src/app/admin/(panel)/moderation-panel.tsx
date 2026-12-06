@@ -10,7 +10,7 @@ import {
   shortMonth,
 } from "@/lib/types";
 import { ACTIVIDAD, type Suggestion } from "@/lib/ai-suggest";
-import { decide, suggestFicha } from "./actions";
+import { decide, suggestFicha } from "../actions";
 
 export type QueueItem = {
   entity: "project" | "problem";

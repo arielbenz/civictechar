@@ -5,7 +5,6 @@ import { capitalize, monthLabel, nextMonth } from "@/lib/admin-checks";
 import { currentAdmin } from "@/lib/auth";
 import { getCurrentMonth, getProjects } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
-import { AdminShell } from "../admin-shell";
 import { clearFeatured, setFeatured } from "./actions";
 
 export const metadata: Metadata = {
@@ -37,7 +36,7 @@ async function Featured({
   } else {
     if (!(await currentAdmin())) {
       return (
-        <main className="grid min-h-screen place-items-center bg-soft px-6">
+        <main className="grid min-h-[60vh] place-items-center px-6">
           <Link href="/admin/login" className="font-semibold">
             Tu sesión venció: pedí un link nuevo
           </Link>
@@ -63,7 +62,7 @@ async function Featured({
   const defaultMonth = (current ? next : month).slice(0, 7);
 
   return (
-    <AdminShell current="destacado">
+    <>
       <main className="mx-auto max-w-260 px-8 pt-12 pb-24">
         <h1 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
           Proyecto del mes
@@ -206,7 +205,7 @@ async function Featured({
           ),
         )}
       </main>
-    </AdminShell>
+    </>
   );
 }
 
@@ -214,7 +213,7 @@ export default function Page(props: PageProps<"/admin/proyecto-del-mes">) {
   return (
     <Suspense
       fallback={
-        <main className="grid min-h-screen place-items-center bg-soft text-muted">
+        <main className="grid min-h-[60vh] place-items-center text-muted">
           Cargando…
         </main>
       }

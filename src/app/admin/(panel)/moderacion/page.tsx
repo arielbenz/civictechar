@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { getProjects, getProvinces } from "@/lib/data";
 import Link from "next/link";
 import { AI_ENABLED } from "@/lib/ai";
-import { AdminShell } from "../admin-shell";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED } from "@/lib/email";
@@ -123,7 +122,7 @@ async function Admin() {
       dupOf: q.entity === "project" ? findDup(q.title, names) : null,
     }));
     return (
-      <AdminShell current="moderacion">
+      <>
         <ModerationPanel
           queue={queue}
           log={[]}
@@ -131,14 +130,14 @@ async function Admin() {
           demo
           aiEnabled={AI_ENABLED}
         />
-      </AdminShell>
+      </>
     );
   }
 
   const admin = await currentAdmin();
   if (!admin) {
     return (
-      <main className="grid min-h-screen place-items-center bg-soft px-6">
+      <main className="grid min-h-[60vh] place-items-center px-6">
         <div className="max-w-105 rounded-3xl bg-white p-8">
           <h1 className="font-display text-2xl font-bold">Tu sesión venció</h1>
           <p className="mt-2 text-[15px] text-muted">
@@ -262,7 +261,7 @@ async function Admin() {
   }));
 
   return (
-    <AdminShell current="moderacion">
+    <>
       <ModerationPanel
         queue={queue}
         log={log}
@@ -270,7 +269,7 @@ async function Admin() {
         emailEnabled={EMAIL_ENABLED}
         aiEnabled={AI_ENABLED}
       />
-    </AdminShell>
+    </>
   );
 }
 
@@ -278,7 +277,7 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <main className="grid min-h-screen place-items-center bg-soft text-muted">
+        <main className="grid min-h-[60vh] place-items-center text-muted">
           Cargando el panel…
         </main>
       }

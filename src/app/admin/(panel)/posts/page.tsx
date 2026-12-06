@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AdminShell } from "../admin-shell";
 import Link from "next/link";
 import { Suspense } from "react";
 import { currentAdmin } from "@/lib/auth";
@@ -23,7 +22,7 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
   } else {
     if (!(await currentAdmin())) {
       return (
-        <main className="grid min-h-screen place-items-center bg-soft px-6">
+        <main className="grid min-h-[60vh] place-items-center px-6">
           <Link href="/admin/login" className="font-semibold">
             Tu sesión venció: pedí un link nuevo
           </Link>
@@ -37,7 +36,7 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
   const visible = rows.filter((r) => r.visible).length;
 
   return (
-    <AdminShell current="posts">
+    <>
       <main className="mx-auto grid max-w-340 items-start gap-8 px-8 pt-12 pb-24 lg:grid-cols-[400px_minmax(0,1fr)]">
         <section className="rounded-3xl bg-white p-7">
           <h1 className="font-display text-[28px] leading-[1.1] font-bold tracking-[-0.02em]">
@@ -137,7 +136,7 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
           </ul>
         </section>
       </main>
-    </AdminShell>
+    </>
   );
 }
 
@@ -145,7 +144,7 @@ export default function Page(props: PageProps<"/admin/posts">) {
   return (
     <Suspense
       fallback={
-        <main className="grid min-h-screen place-items-center bg-soft text-muted">
+        <main className="grid min-h-[60vh] place-items-center text-muted">
           Cargando…
         </main>
       }
