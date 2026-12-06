@@ -86,6 +86,13 @@ export function LegalEn() {
           </li>
           <li>Analytics: Google Analytics (Google LLC), only if you accept.</li>
           <li>Spam protection on forms: Cloudflare Turnstile.</li>
+          <li>
+            Help reviewing and translating suggested projects: Anthropic (United
+            States), with its AI model Claude. We only send it the project’s
+            details (name, link, description, place and topic), never your name
+            or email. A person reviews what the AI suggests before anything is
+            published.
+          </li>
         </ul>
         <p>
           Some of these services store data on servers outside Argentina. By

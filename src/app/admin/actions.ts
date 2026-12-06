@@ -2,14 +2,23 @@
 
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import {
+  type SuggestResult,
+  suggestProject,
+  translateDescription,
+} from "@/lib/ai";
+import type { SuggestInput } from "@/lib/ai-suggest";
 import { currentAdmin, logout, requestLogin } from "@/lib/auth";
+import { getProjects, getProvinces } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED, mails, sendEmail } from "@/lib/email";
 import { getDict } from "@/lib/i18n";
 import { humanCheck } from "@/lib/turnstile";
 import { EMAIL_RE, type Estado, type Tipo } from "@/lib/types";
 
-type Result = { ok: true; notified?: boolean } | { ok: false; error: string };
+type Result =
+  | { ok: true; notified?: boolean; translated?: boolean }
+  | { ok: false; error: string };
 
 export async function sendMagicLink(
   email: string,
@@ -61,6 +70,29 @@ export type ProblemEdit = {
 const nn = (v: string) => (v.trim() ? v.trim() : null);
 
 /**
+ * Asistente de moderación: lee el sitio del proyecto y propone la ficha. No guarda nada.
+ * Al modelo le llega lo que está en el panel, nunca el mail ni el nombre de quien lo mandó.
+ */
+export async function suggestFicha(
+  input: SuggestInput,
+): Promise<SuggestResult> {
+  if (!DEMO && !(await currentAdmin()))
+    return { ok: false, error: "Se cerró tu sesión. Volvé a entrar." };
+  const [projects, provinces] = await Promise.all([
+    getProjects(),
+    getProvinces(),
+  ]);
+  return suggestProject(input, {
+    provinces,
+    published: projects.map((p) => ({
+      name: p.name,
+      url: p.url,
+      place: p.place,
+    })),
+  });
+}
+
+/**
  * Guarda los cambios del panel y publica o rechaza, todo en una transacción.
  * Si es un proyecto y hay mail configurado, le avisa a quien lo mandó.
  */
@@ -77,6 +109,19 @@ export async function decide(
   const admin = await currentAdmin();
   if (!admin)
     return { ok: false, error: "Se cerró tu sesión. Volvé a entrar." };
+
+  // Sin descripción en inglés, la traduce la IA (si está configurada). Si falla, se publica igual.
+  let translated = false;
+  if (entity === "project" && edits && action === "publicado") {
+    const e = edits as ProjectEdit;
+    if (!e.description_en.trim() && e.description.trim()) {
+      const en = await translateDescription(e.description);
+      if (en) {
+        edits = { ...e, description_en: en };
+        translated = true;
+      }
+    }
+  }
 
   try {
     await db().begin(async (tx) => {
@@ -138,5 +183,5 @@ export async function decide(
         await db()`update project_submissions set notified_at = now() where project_id = ${id}::uuid`;
     }
   }
-  return { ok: true, notified };
+  return { ok: true, notified, translated };
 }

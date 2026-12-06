@@ -459,7 +459,7 @@ export const en: Dict = {
     title: "Terms, privacy and cookies",
     intro:
       "We wrote it in plain language so it's easy to follow. If anything is unclear, write to us at hola@civictech.ar.",
-    updated: "Last updated: December 2, 2026",
+    updated: "Last updated: December 5, 2026",
     onThisPage: "On this page",
     privacy: "Privacy",
     cookies: "Cookies",

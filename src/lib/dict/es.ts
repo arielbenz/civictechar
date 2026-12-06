@@ -457,7 +457,7 @@ export const es = {
     title: "Términos, privacidad y cookies",
     intro:
       "Lo escribimos en criollo para que se entienda. Si algo no queda claro, escribinos a hola@civictech.ar.",
-    updated: "Última actualización: 2 de diciembre de 2026",
+    updated: "Última actualización: 5 de diciembre de 2026",
     onThisPage: "En esta página",
     privacy: "Privacidad",
     cookies: "Cookies",

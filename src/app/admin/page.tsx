@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getProjects, getProvinces } from "@/lib/data";
 import Link from "next/link";
+import { AI_ENABLED } from "@/lib/ai";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED } from "@/lib/email";
@@ -11,6 +12,9 @@ import {
   ModerationPanel,
   type QueueItem,
 } from "./moderation-panel";
+
+// El asistente de IA lee el sitio del proyecto: puede tardar más que una acción común.
+export const maxDuration = 120;
 
 export const metadata: Metadata = {
   title: "Moderación",
@@ -124,6 +128,7 @@ async function Admin() {
         provinces={provinces}
         admin="Modo demo"
         demo
+        aiEnabled={AI_ENABLED}
       />
     );
   }
@@ -264,6 +269,7 @@ async function Admin() {
       admin={admin.name}
       emailEnabled={EMAIL_ENABLED}
       reports={reports}
+      aiEnabled={AI_ENABLED}
     />
   );
 }
