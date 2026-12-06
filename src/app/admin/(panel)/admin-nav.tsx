@@ -10,6 +10,10 @@ const SECTIONS = [
   { href: "/admin/proyecto-del-mes", label: "Proyecto del mes" },
   { href: "/admin/reportes", label: "Avisos de fichas" },
   { href: "/admin/posts", label: "Posts de la home" },
+  // Desde acá, separadas del resto: lo que se usa de vez en cuando.
+  { href: "/admin/historial", label: "Historial", group: true },
+  { href: "/admin/newsletter", label: "Newsletter" },
+  { href: "/admin/admins", label: "Admins" },
 ] as const;
 
 /**
@@ -33,7 +37,10 @@ export function AdminNav({
         {SECTIONS.map((s) => {
           const on = isOn(s.href);
           return (
-            <li key={s.href} className="flex-none">
+            <li
+              key={s.href}
+              className={`flex-none ${"group" in s ? "lg:mt-4 lg:border-t lg:border-white/12 lg:pt-4" : ""}`}
+            >
               <Link
                 href={s.href}
                 aria-current={on ? "page" : undefined}

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const FILTERS: Filter[] = ["todas", "revisar", "sin-ingles"];
+const FILTERS: Filter[] = ["todas", "revisar", "links", "sin-ingles"];
 
 async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
   const f = (await searchParams).filtro;

@@ -134,7 +134,7 @@ async function Home() {
       n: links,
       label: "Links con problemas",
       hint: "Fallas o redirecciones que detectó el robot",
-      href: "/admin/proyectos?filtro=revisar",
+      href: "/admin/proyectos?filtro=links",
       alert: links > 0,
     },
     {

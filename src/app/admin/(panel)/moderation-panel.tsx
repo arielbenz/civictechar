@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import {
   ESTADOS,
   type Estado,
@@ -241,6 +241,44 @@ export function ModerationPanel({
     });
   };
 
+  // Atajos: j / k para pasar de envío, ⌘/Ctrl+Enter para publicar. No actúan mientras escribís
+  // en un campo (salvo ⌘/Ctrl+Enter, que publica lo que estás editando).
+  const keys = useRef({ list, cur, finish, rejecting, pending });
+  useEffect(() => {
+    keys.current = { list, cur, finish, rejecting, pending };
+  });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const { list, cur, finish, rejecting, pending } = keys.current;
+      if (!cur || pending) return;
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !rejecting) {
+        e.preventDefault();
+        finish("publicado");
+        return;
+      }
+      const el = e.target as HTMLElement;
+      if (
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        el.closest("input, textarea, select")
+      )
+        return;
+      if (e.key === "j" || e.key === "k") {
+        const i = list.indexOf(cur);
+        const next =
+          list[(i + (e.key === "j" ? 1 : list.length - 1)) % list.length];
+        if (next) {
+          setSelId(next.id);
+          setRejecting(false);
+          setError("");
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const tabs: [Tab, string, number][] = [
     [
       "project",
@@ -272,7 +310,8 @@ export function ModerationPanel({
                     : `${list.length} pendientes`}
             </h1>
             <p className="mt-2.5 text-base text-muted">
-              Nada se publica hasta que lo aprobás.
+              Nada se publica hasta que lo aprobás. Atajos: j / k para pasar de
+              envío, ⌘/Ctrl + Enter para publicar.
               {demo &&
                 " Modo demo: los envíos son ejemplos y no se guarda nada."}
             </p>
