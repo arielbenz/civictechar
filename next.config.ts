@@ -53,6 +53,17 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Los logos vienen de otros sitios y se sirven desde el nuestro: si alguno es un SVG y
+        // alguien lo abre directo, que no pueda correr scripts ni cargar nada (pisa la CSP de arriba).
+        source: "/api/logo/:slug",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+          },
+        ],
+      },
     ];
   },
   async rewrites() {
