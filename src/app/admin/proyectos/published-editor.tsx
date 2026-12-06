@@ -12,6 +12,7 @@ import {
   normalize,
   shortMonth,
 } from "@/lib/types";
+import { missingEnglish, needsReview } from "@/lib/admin-checks";
 import { suggestFicha } from "../actions";
 import { type Ai, AiBox } from "../moderation-panel";
 import { type PublishedEdit, unpublish, updatePublished } from "./actions";
@@ -40,12 +41,10 @@ export type PublishedItem = {
 };
 
 type Draft = PublishedItem & { verified: boolean };
-type Filter = "todas" | "revisar";
+export type Filter = "todas" | "revisar" | "sin-ingles";
 
 const NATIONAL = "__pais";
 const ALL = "__todas";
-/** Una ficha "para revisar": nunca verificada, verificada hace más de 6 meses o con problemas de link. */
-const STALE_DAYS = 183;
 
 /** Los campos que se comparan para saber si hay cambios sin guardar. */
 const fields: (keyof PublishedEdit & keyof PublishedItem)[] = [
@@ -72,6 +71,7 @@ export function PublishedEditor({
   demo,
   aiEnabled,
   today,
+  initialFilter = "todas",
 }: {
   items: PublishedItem[];
   provinces: Province[];
@@ -79,6 +79,8 @@ export function PublishedEditor({
   aiEnabled: boolean;
   /** Fecha de hoy (YYYY-MM-DD), del servidor: no se calcula en el render del cliente. */
   today: string;
+  /** Filtro con el que abre (desde los links del inicio). */
+  initialFilter?: Filter;
 }) {
   const [items, setItems] = useState(initial);
   const [selId, setSelId] = useState<string | null>(initial[0]?.id ?? null);
@@ -88,7 +90,7 @@ export function PublishedEditor({
   const [q, setQ] = useState("");
   const [prov, setProv] = useState(ALL);
   const [estado, setEstado] = useState(ALL);
-  const [filter, setFilter] = useState<Filter>("todas");
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [removing, setRemoving] = useState(false);
   const [reason, setReason] = useState("");
@@ -98,13 +100,7 @@ export function PublishedEditor({
   const provName = (id: string | null) =>
     id ? (provinces.find((p) => p.id === id)?.name ?? id) : "Todo el país";
 
-  const stale = (p: PublishedItem) => {
-    if (p.link_failures > 0 || p.link_moved_to) return true;
-    if (!p.reviewed_on) return true;
-    const days =
-      (Date.parse(today) - Date.parse(p.reviewed_on)) / (24 * 3600 * 1000);
-    return days > STALE_DAYS;
-  };
+  const stale = (p: PublishedItem) => needsReview(p, today);
 
   const list = useMemo(() => {
     const nq = normalize(q.trim());
@@ -119,11 +115,13 @@ export function PublishedEditor({
             ? p.province_id === null
             : p.province_id === prov)) &&
         (estado === ALL || p.status === estado) &&
-        (filter === "todas" || stale(p)),
+        (filter === "todas" ||
+          (filter === "revisar" ? stale(p) : missingEnglish(p))),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, q, prov, estado, filter, today]);
   const staleCount = items.filter(stale).length;
+  const noEnCount = items.filter(missingEnglish).length;
 
   const original = items.find((p) => p.id === selId) ?? null;
   const dirty =
@@ -314,11 +312,12 @@ export function PublishedEditor({
               ))}
             </select>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {(
               [
                 ["todas", "Todas"],
                 ["revisar", `Para revisar (${staleCount})`],
+                ["sin-ingles", `Sin inglés (${noEnCount})`],
               ] as [Filter, string][]
             ).map(([k, label]) => (
               <button
