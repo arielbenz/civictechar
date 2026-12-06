@@ -39,3 +39,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ### Servicios externos
 
 - El DNS de civictech.ar está en Vercel (Domains → civictech.ar). Los mails salen por Brevo desde `hola@civictech.ar` (dominio autenticado; si un envío falla, el sitio no lo muestra: mirar los logs de Brevo). Lo que llega a `hola@` lo reenvía Forward Email con registros DNS. El SPF tiene que incluir a los dos.
+- El asistente de IA del panel (`src/lib/ai.ts`) usa la API de Anthropic con `ANTHROPIC_API_KEY`. Solo propone: nada se publica sin que lo apruebe quien modera, y al modelo no se le mandan el mail ni el nombre de quien sugirió el proyecto. Si se le mandan datos nuevos, actualizar el texto legal.

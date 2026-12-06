@@ -87,6 +87,13 @@ export function LegalEs() {
           <li>
             Protección contra spam en los formularios: Cloudflare Turnstile.
           </li>
+          <li>
+            Ayuda para revisar y traducir los proyectos sugeridos: Anthropic
+            (Estados Unidos), con su modelo de IA Claude. Solo le mandamos los
+            datos del proyecto (nombre, link, descripción, lugar y tema), nunca
+            tu nombre ni tu email. Lo que propone la IA lo revisa una persona
+            antes de publicarlo.
+          </li>
         </ul>
         <p>
           Algunos de estos servicios guardan datos en servidores fuera de la
