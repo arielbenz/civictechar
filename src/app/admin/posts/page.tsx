@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { AdminShell } from "../admin-shell";
 import Link from "next/link";
 import { Suspense } from "react";
-import { LogoMark, Wordmark } from "@/components/brand";
 import { currentAdmin } from "@/lib/auth";
 import { getPosts } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
@@ -37,25 +37,7 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
   const visible = rows.filter((r) => r.visible).length;
 
   return (
-    <div className="min-h-screen bg-soft text-ink">
-      <header className="bg-ink text-white">
-        <div className="mx-auto flex max-w-340 flex-wrap items-center gap-6 px-8 py-4">
-          <Link
-            href="/admin"
-            className="flex items-center gap-2.5 font-display text-[19px] font-bold tracking-[-0.03em] text-white no-underline hover:text-white"
-          >
-            <LogoMark size={28} inverted />
-            <Wordmark />
-          </Link>
-          <span className="rounded-full bg-white/12 px-3 py-1.25 text-sm font-semibold">
-            Posts de la home
-          </span>
-          <Link href="/admin" className="btn btn-on-ink btn-sm ml-auto">
-            ← Volver a moderación
-          </Link>
-        </div>
-      </header>
-
+    <AdminShell current="posts">
       <main className="mx-auto grid max-w-340 items-start gap-8 px-8 pt-12 pb-24 lg:grid-cols-[400px_minmax(0,1fr)]">
         <section className="rounded-3xl bg-white p-7">
           <h1 className="font-display text-[28px] leading-[1.1] font-bold tracking-[-0.02em]">
@@ -155,7 +137,7 @@ async function Posts({ searchParams }: PageProps<"/admin/posts">) {
           </ul>
         </section>
       </main>
-    </div>
+    </AdminShell>
   );
 }
 

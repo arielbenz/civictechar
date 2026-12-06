@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useTransition } from "react";
-import { LogoMark, Wordmark } from "@/components/brand";
 import {
   ESTADOS,
   type Estado,
@@ -12,7 +10,7 @@ import {
   shortMonth,
 } from "@/lib/types";
 import { ACTIVIDAD, type Suggestion } from "@/lib/ai-suggest";
-import { decide, signOut, suggestFicha } from "./actions";
+import { decide, suggestFicha } from "./actions";
 
 export type QueueItem = {
   entity: "project" | "problem";
@@ -83,20 +81,15 @@ export function ModerationPanel({
   queue,
   log: initialLog,
   provinces,
-  admin,
   demo = false,
   emailEnabled = false,
-  reports = 0,
   aiEnabled = false,
 }: {
   queue: QueueItem[];
   log: LogEntry[];
   provinces: Province[];
-  admin: string;
   demo?: boolean;
   emailEnabled?: boolean;
-  /** Avisos de fichas desactualizadas sin resolver. */
-  reports?: number;
   /** Hay ANTHROPIC_API_KEY: se muestra el asistente y se traduce al publicar. */
   aiEnabled?: boolean;
 }) {
@@ -265,45 +258,7 @@ export function ModerationPanel({
   const inputCls = "field min-h-12! rounded-xl! py-2.75!";
 
   return (
-    <div className="min-h-screen bg-soft text-ink">
-      <header className="bg-ink text-white">
-        <div className="mx-auto flex max-w-340 flex-wrap items-center gap-6 px-8 py-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 font-display text-[19px] font-bold tracking-[-0.03em] text-white no-underline hover:text-white"
-          >
-            <LogoMark size={28} inverted />
-            <Wordmark />
-          </Link>
-          <span className="rounded-full bg-white/12 px-3 py-1.25 text-sm font-semibold">
-            Moderación
-          </span>
-          <Link
-            href="/admin/reportes"
-            className="btn btn-on-ink btn-sm ml-auto"
-          >
-            Avisos de fichas
-            {reports > 0 && (
-              <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-xs text-white">
-                {reports}
-              </span>
-            )}
-          </Link>
-          <Link href="/admin/proyectos" className="btn btn-on-ink btn-sm">
-            Proyectos publicados
-          </Link>
-          <Link href="/admin/posts" className="btn btn-on-ink btn-sm">
-            Posts de la home
-          </Link>
-          <span className="text-sm text-on-ink-muted">{admin}</span>
-          {!demo && (
-            <form action={signOut}>
-              <button className="btn btn-on-ink btn-sm">Salir</button>
-            </form>
-          )}
-        </div>
-      </header>
-
+    <div>
       <main className="mx-auto max-w-340 px-8 pt-12 pb-24">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>

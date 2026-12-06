@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { AdminShell } from "../admin-shell";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { LogoMark, Wordmark } from "@/components/brand";
 import { AI_ENABLED } from "@/lib/ai";
 import { currentAdmin } from "@/lib/auth";
 import { getProjects, getProvinces } from "@/lib/data";
@@ -99,24 +99,7 @@ async function Published() {
   }
 
   return (
-    <div className="min-h-screen bg-soft text-ink">
-      <header className="bg-ink text-white">
-        <div className="mx-auto flex max-w-340 flex-wrap items-center gap-6 px-8 py-4">
-          <Link
-            href="/admin"
-            className="flex items-center gap-2.5 font-display text-[19px] font-bold tracking-[-0.03em] text-white no-underline hover:text-white"
-          >
-            <LogoMark size={28} inverted />
-            <Wordmark />
-          </Link>
-          <span className="rounded-full bg-white/12 px-3 py-1.25 text-sm font-semibold">
-            Proyectos publicados
-          </span>
-          <Link href="/admin" className="btn btn-on-ink btn-sm ml-auto">
-            ← Volver a moderación
-          </Link>
-        </div>
-      </header>
+    <AdminShell current="proyectos">
       <PublishedEditor
         items={items}
         provinces={provinces}
@@ -124,7 +107,7 @@ async function Published() {
         aiEnabled={AI_ENABLED}
         today={today}
       />
-    </div>
+    </AdminShell>
   );
 }
 

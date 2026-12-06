@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { AdminShell } from "../admin-shell";
 import Link from "next/link";
 import { Suspense } from "react";
-import { LogoMark, Wordmark } from "@/components/brand";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
 import { getDict } from "@/lib/i18n";
@@ -67,25 +67,7 @@ async function Reports({ searchParams }: PageProps<"/admin/reportes">) {
   }
 
   return (
-    <div className="min-h-screen bg-soft text-ink">
-      <header className="bg-ink text-white">
-        <div className="mx-auto flex max-w-340 flex-wrap items-center gap-6 px-8 py-4">
-          <Link
-            href="/admin"
-            className="flex items-center gap-2.5 font-display text-[19px] font-bold tracking-[-0.03em] text-white no-underline hover:text-white"
-          >
-            <LogoMark size={28} inverted />
-            <Wordmark />
-          </Link>
-          <span className="rounded-full bg-white/12 px-3 py-1.25 text-sm font-semibold">
-            Avisos de fichas
-          </span>
-          <Link href="/admin" className="btn btn-on-ink btn-sm ml-auto">
-            ← Volver a moderación
-          </Link>
-        </div>
-      </header>
-
+    <AdminShell current="reportes">
       <main className="mx-auto max-w-340 px-8 pt-12 pb-24">
         <h1 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
           {rows.length === 0
@@ -218,7 +200,7 @@ async function Reports({ searchParams }: PageProps<"/admin/reportes">) {
           ))}
         </ul>
       </main>
-    </div>
+    </AdminShell>
   );
 }
 
