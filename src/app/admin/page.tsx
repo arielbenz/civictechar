@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getProjects, getProvinces } from "@/lib/data";
 import Link from "next/link";
 import { AI_ENABLED } from "@/lib/ai";
+import { AdminShell } from "./admin-shell";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED } from "@/lib/email";
@@ -122,14 +123,15 @@ async function Admin() {
       dupOf: q.entity === "project" ? findDup(q.title, names) : null,
     }));
     return (
-      <ModerationPanel
-        queue={queue}
-        log={[]}
-        provinces={provinces}
-        admin="Modo demo"
-        demo
-        aiEnabled={AI_ENABLED}
-      />
+      <AdminShell current="moderacion">
+        <ModerationPanel
+          queue={queue}
+          log={[]}
+          provinces={provinces}
+          demo
+          aiEnabled={AI_ENABLED}
+        />
+      </AdminShell>
     );
   }
 
@@ -170,7 +172,7 @@ async function Admin() {
     submitter_name: string | null;
     role: QueueItem["role"];
   };
-  const [pp, pb, lg, [{ reports }]] = await Promise.all([
+  const [pp, pb, lg] = await Promise.all([
     sql<Row[]>`
       select p.id, p.name, p.url, p.description, p.description_en, p.province_id, p.place, p.tema, p.tipo, p.status, p.repo_url,
              p.open_data, p.help_wanted, p.created_at, s.email::text as email, s.name as submitter_name, s.role
@@ -204,8 +206,6 @@ async function Admin() {
       left join projects p on l.entity = 'project' and p.id = l.entity_id
       left join problems pb on l.entity = 'problem' and pb.id = l.entity_id
       order by l.created_at desc limit 50`,
-    sql<{ reports: number }[]>`
-      select count(*)::int as reports from project_reports where state = 'pendiente'`,
   ]);
 
   const queue: QueueItem[] = [
@@ -262,15 +262,15 @@ async function Admin() {
   }));
 
   return (
-    <ModerationPanel
-      queue={queue}
-      log={log}
-      provinces={provinces}
-      admin={admin.name}
-      emailEnabled={EMAIL_ENABLED}
-      reports={reports}
-      aiEnabled={AI_ENABLED}
-    />
+    <AdminShell current="moderacion">
+      <ModerationPanel
+        queue={queue}
+        log={log}
+        provinces={provinces}
+        emailEnabled={EMAIL_ENABLED}
+        aiEnabled={AI_ENABLED}
+      />
+    </AdminShell>
   );
 }
 
