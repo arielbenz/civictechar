@@ -52,7 +52,7 @@ export function proxy(request: NextRequest) {
   if (pathname.startsWith("/admin")) {
     if (!process.env.DATABASE_URL) return NextResponse.next(); // modo demo
     const isLogin = pathname.startsWith("/admin/login");
-    if (!isLogin && !request.cookies.has("ct_session")) {
+    if (!isLogin && !request.cookies.has("ct_admin")) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
     return NextResponse.next();

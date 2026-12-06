@@ -65,7 +65,16 @@ export const mails = {
   // El login es solo para el panel, que está en castellano.
   login: (link: string) => ({
     subject: "Tu link para entrar al panel de civictech.ar",
-    text: `Hola. Entrá al panel con este link (vale 15 minutos y sirve una sola vez):\n\n${link}\n\nSi no lo pediste vos, ignorá este mail.${firma.es}`,
+    text: `Hola. Entrá al panel con este link:\n\n${link}\n\nVale 15 minutos, sirve una sola vez y solo en el navegador donde lo pediste.\n\nSi no lo pediste vos, ignorá este mail.${firma.es}`,
+  }),
+  newLogin: (
+    name: string,
+    device: string,
+    country: string | null,
+    when: string,
+  ) => ({
+    subject: "Entraste al panel de civictech.ar",
+    text: `Hola${name ? " " + name : ""}. Alguien entró al panel con tu cuenta:\n\n${device}${country ? ` · ${country}` : ""}\n${when}\n\nSi fuiste vos, no hace falta hacer nada. Si no, entrá a ${SITE}/admin/sesiones, cerrá las sesiones que no reconozcas y avisanos.${firma.es}`,
   }),
   published: (
     name: string | null,

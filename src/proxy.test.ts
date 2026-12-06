@@ -71,6 +71,6 @@ describe("proxy: panel", () => {
 
   it("con cookie de sesión pasa (la página valida la sesión contra la base)", () => {
     vi.stubEnv("DATABASE_URL", "postgres://x");
-    expect(run("/admin", "ct_session=abc")).toEqual({ next: true });
+    expect(run("/admin", "ct_admin=abc")).toEqual({ next: true });
   });
 });

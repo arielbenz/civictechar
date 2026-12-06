@@ -8,7 +8,13 @@ import {
   translateDescription,
 } from "@/lib/ai";
 import type { SuggestInput } from "@/lib/ai-suggest";
-import { currentAdmin, logout, requestLogin } from "@/lib/auth";
+import {
+  confirmLogin,
+  currentAdmin,
+  currentSessionHash,
+  logout,
+  requestLogin,
+} from "@/lib/auth";
 import { getProjects, getProvinces } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED, mails, sendEmail } from "@/lib/email";
@@ -41,6 +47,40 @@ export async function sendMagicLink(
 export async function signOut() {
   await logout();
   redirect("/admin/login");
+}
+
+/** El botón "Entrar al panel" del link del mail: recién acá se usa el token. */
+export async function enterPanel(form: FormData) {
+  if (DEMO) redirect("/admin");
+  const state = await confirmLogin(String(form.get("token") ?? ""));
+  redirect(
+    state === "ok"
+      ? "/admin"
+      : `/admin/login?error=${state === "other-browser" ? "navegador" : "link"}`,
+  );
+}
+
+/** Cierra una sesión del admin logueado (la de otro dispositivo). */
+export async function closeSession(form: FormData) {
+  const admin = await currentAdmin();
+  if (!admin || DEMO) redirect("/admin/sesiones");
+  const id = String(form.get("id") ?? "");
+  const mine = await currentSessionHash();
+  if (/^[0-9a-f]{64}$/.test(id) && id !== mine)
+    await db()`delete from sessions where id_hash = ${id} and email = ${admin.email}`;
+  redirect("/admin/sesiones?msg=" + encodeURIComponent("Sesión cerrada."));
+}
+
+/** Cierra todas las sesiones del admin menos la de este navegador. */
+export async function closeOtherSessions() {
+  const admin = await currentAdmin();
+  if (!admin || DEMO) redirect("/admin/sesiones");
+  const mine = await currentSessionHash();
+  await db()`delete from sessions where email = ${admin.email} and id_hash <> ${mine ?? ""}`;
+  redirect(
+    "/admin/sesiones?msg=" +
+      encodeURIComponent("Listo: quedó abierta solo esta sesión."),
+  );
 }
 
 export type ProjectEdit = {
