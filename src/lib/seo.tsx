@@ -1,3 +1,4 @@
+import { feedPath } from "./feed";
 import type { Metadata } from "next";
 import { type Lang, OG_LOCALE, lp } from "./i18n";
 import type { Project } from "./types";
@@ -81,6 +82,7 @@ export function pageMeta({
     alternates: {
       canonical: lp(lang, path),
       languages: { "es-AR": path, en: lp("en", path), "x-default": path },
+      types: { "application/rss+xml": feedPath(lang) },
     },
     openGraph: {
       ...OG_BASE,

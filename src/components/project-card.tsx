@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import {
   descOf,
   estadoLabel,
@@ -12,6 +12,7 @@ import {
 import { ESTADOS, type Project, TIPOS } from "@/lib/types";
 import { DescText } from "./desc-text";
 import { useI18n } from "./i18n-provider";
+import { ProjectMark } from "./project-mark";
 
 const noop = () => () => {};
 const thisMonth = () => new Date().toISOString().slice(0, 7);
@@ -178,55 +179,5 @@ export function ProjectCard({
         )}
       </div>
     </article>
-  );
-}
-
-/** Iniciales del proyecto: "Cota Cero" → CC, "Maitén" → M. */
-function initials(name: string) {
-  const words = name
-    .replace(/[^\p{L}\p{N}\s]/gu, "")
-    .split(/\s+/)
-    .filter((w) => w.length > 2 || /\p{Lu}/u.test(w[0] ?? ""));
-  return (
-    words
-      .slice(0, 2)
-      .map((w) => w[0])
-      .join("")
-      .toUpperCase() || name.slice(0, 1).toUpperCase()
-  );
-}
-
-/**
- * Logo del proyecto (el suyo o el favicon de su sitio, vía /api/logo). Si no
- * hay logo, las iniciales sobre fondo oscuro.
- */
-function ProjectMark({ p }: { p: Project }) {
-  // Arranca con las iniciales; si el logo carga, lo muestra en un fondo blanco.
-  const [loaded, setLoaded] = useState(false);
-  const check = (img: HTMLImageElement | null) => {
-    // La imagen puede terminar de cargar antes de que React escuche onLoad.
-    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
-  };
-  return (
-    <span
-      className={`relative grid size-14 flex-none place-items-center rounded-2xl font-display text-xl font-bold ${
-        loaded ? "border border-line bg-white" : "bg-ink text-on-ink"
-      }`}
-    >
-      {!loaded && <span aria-hidden="true">{initials(p.name)}</span>}
-      {(p.logo_url || p.url) && (
-        // eslint-disable-next-line @next/next/no-img-element -- favicon chico servido por nuestra API
-        <img
-          ref={check}
-          src={`/api/logo/${p.slug}`}
-          alt=""
-          width={32}
-          height={32}
-          loading="lazy"
-          onLoad={(e) => e.currentTarget.naturalWidth > 0 && setLoaded(true)}
-          className={`size-8 rounded-md object-contain ${loaded ? "" : "absolute opacity-0"}`}
-        />
-      )}
-    </span>
   );
 }
