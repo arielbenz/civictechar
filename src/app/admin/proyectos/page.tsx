@@ -7,7 +7,11 @@ import { AI_ENABLED } from "@/lib/ai";
 import { currentAdmin } from "@/lib/auth";
 import { getProjects, getProvinces } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
-import { type PublishedItem, PublishedEditor } from "./published-editor";
+import {
+  type Filter,
+  type PublishedItem,
+  PublishedEditor,
+} from "./published-editor";
 
 // "Revisar con IA" lee el sitio del proyecto: puede tardar más que una acción común.
 export const maxDuration = 120;
@@ -17,7 +21,11 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-async function Published() {
+const FILTERS: Filter[] = ["todas", "revisar", "sin-ingles"];
+
+async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
+  const f = (await searchParams).filtro;
+  const initialFilter = FILTERS.find((x) => x === f) ?? "todas";
   // La fecha de hoy se calcula por pedido (no en el prerender) y se le pasa al editor.
   await connection();
   const today = new Date().toLocaleDateString("en-CA", {
@@ -106,12 +114,13 @@ async function Published() {
         demo={DEMO}
         aiEnabled={AI_ENABLED}
         today={today}
+        initialFilter={initialFilter}
       />
     </AdminShell>
   );
 }
 
-export default function Page() {
+export default function Page(props: PageProps<"/admin/proyectos">) {
   return (
     <Suspense
       fallback={
@@ -120,7 +129,7 @@ export default function Page() {
         </main>
       }
     >
-      <Published />
+      <Published {...props} />
     </Suspense>
   );
 }
