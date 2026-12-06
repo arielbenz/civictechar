@@ -436,6 +436,13 @@ export const es = {
       cancel: "Cancelar",
       thanks: "¡Gracias! Lo revisamos y actualizamos la ficha.",
     },
+    badge: {
+      title: "¿Es tu proyecto?",
+      text: "Sumá la insignia a tu sitio o a tu README: lleva a esta ficha y ayuda a que más gente encuentre el mapa.",
+      html: "Copiar HTML",
+      markdown: "Copiar Markdown",
+      dark: "Para fondo oscuro, cambiá el final de la imagen por &tema=oscuro.",
+    },
     moreIn: (name: string) => `Más tecnología cívica en ${name}`,
     moreNational: "Más proyectos de alcance nacional",
     allIn: (name: string) => `Ver todos los proyectos de ${name} →`,

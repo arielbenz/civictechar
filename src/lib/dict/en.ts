@@ -438,6 +438,13 @@ export const en: Dict = {
       cancel: "Cancel",
       thanks: "Thanks! We'll check it and update the page.",
     },
+    badge: {
+      title: "Is this your project?",
+      text: "Add the badge to your site or README: it links to this page and helps more people find the map.",
+      html: "Copy HTML",
+      markdown: "Copy Markdown",
+      dark: "For dark backgrounds, add &tema=oscuro to the end of the image URL.",
+    },
     moreIn: (name: string) => `More civic tech in ${name}`,
     moreNational: "More nationwide projects",
     allIn: (name: string) => `See all projects from ${name} →`,

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DescText } from "@/components/desc-text";
 import { FixForm } from "@/components/fix-form";
+import { BadgeBox } from "@/components/badge-box";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getProjects } from "@/lib/data";
@@ -285,6 +286,7 @@ export default async function Page({
               ))}
             </dl>
             <FixForm slug={p.slug} />
+            <BadgeBox lang={lang} slug={p.slug} />
           </aside>
         </div>
 
