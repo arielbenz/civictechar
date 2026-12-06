@@ -12,7 +12,6 @@ import {
 import { currentAdmin } from "@/lib/auth";
 import { getCurrentMonth, getProjects, getProvinces } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
-import { AdminShell } from "./admin-shell";
 
 export const metadata: Metadata = {
   title: "Inicio",
@@ -62,7 +61,7 @@ async function Home() {
     const admin = await currentAdmin();
     if (!admin) {
       return (
-        <main className="grid min-h-screen place-items-center bg-soft px-6">
+        <main className="grid min-h-[60vh] place-items-center px-6">
           <Link href="/admin/login" className="font-semibold">
             Tu sesión venció: pedí un link nuevo
           </Link>
@@ -157,7 +156,7 @@ async function Home() {
   ];
 
   return (
-    <AdminShell current="inicio">
+    <>
       <main className="mx-auto max-w-340 px-8 pt-12 pb-24">
         <h1 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
           Inicio
@@ -276,7 +275,7 @@ async function Home() {
           </section>
         </div>
       </main>
-    </AdminShell>
+    </>
   );
 }
 
@@ -284,7 +283,7 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <main className="grid min-h-screen place-items-center bg-soft text-muted">
+        <main className="grid min-h-[60vh] place-items-center text-muted">
           Cargando el panel…
         </main>
       }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AdminShell } from "../admin-shell";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -58,7 +57,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
   } else {
     if (!(await currentAdmin())) {
       return (
-        <main className="grid min-h-screen place-items-center bg-soft px-6">
+        <main className="grid min-h-[60vh] place-items-center px-6">
           <Link href="/admin/login" className="font-semibold">
             Tu sesión venció: pedí un link nuevo
           </Link>
@@ -107,7 +106,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
   }
 
   return (
-    <AdminShell current="proyectos">
+    <>
       <PublishedEditor
         items={items}
         provinces={provinces}
@@ -116,7 +115,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
         today={today}
         initialFilter={initialFilter}
       />
-    </AdminShell>
+    </>
   );
 }
 
@@ -124,7 +123,7 @@ export default function Page(props: PageProps<"/admin/proyectos">) {
   return (
     <Suspense
       fallback={
-        <main className="grid min-h-screen place-items-center bg-soft text-muted">
+        <main className="grid min-h-[60vh] place-items-center text-muted">
           Cargando los proyectos…
         </main>
       }

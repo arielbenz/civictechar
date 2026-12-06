@@ -13,7 +13,7 @@ import {
   shortMonth,
 } from "@/lib/types";
 import { missingEnglish, needsReview } from "@/lib/admin-checks";
-import { suggestFicha } from "../actions";
+import { suggestFicha } from "../../actions";
 import { type Ai, AiBox } from "../moderation-panel";
 import { type PublishedEdit, unpublish, updatePublished } from "./actions";
 

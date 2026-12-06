@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AdminShell } from "../admin-shell";
 import Link from "next/link";
 import { Suspense } from "react";
 import { currentAdmin } from "@/lib/auth";
@@ -52,7 +51,7 @@ async function Reports({ searchParams }: PageProps<"/admin/reportes">) {
   else {
     if (!(await currentAdmin())) {
       return (
-        <main className="grid min-h-screen place-items-center bg-soft px-6">
+        <main className="grid min-h-[60vh] place-items-center px-6">
           <Link href="/admin/login" className="font-semibold">
             Tu sesión venció: pedí un link nuevo
           </Link>
@@ -67,7 +66,7 @@ async function Reports({ searchParams }: PageProps<"/admin/reportes">) {
   }
 
   return (
-    <AdminShell current="reportes">
+    <>
       <main className="mx-auto max-w-340 px-8 pt-12 pb-24">
         <h1 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
           {rows.length === 0
@@ -200,7 +199,7 @@ async function Reports({ searchParams }: PageProps<"/admin/reportes">) {
           ))}
         </ul>
       </main>
-    </AdminShell>
+    </>
   );
 }
 
@@ -208,7 +207,7 @@ export default function Page(props: PageProps<"/admin/reportes">) {
   return (
     <Suspense
       fallback={
-        <main className="grid min-h-screen place-items-center bg-soft text-muted">
+        <main className="grid min-h-[60vh] place-items-center text-muted">
           Cargando…
         </main>
       }
