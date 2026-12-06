@@ -24,7 +24,7 @@ export async function sendEmail(
   to: string,
   subject: string,
   text: string,
-  headers?: Record<string, string>,
+  opts: { html?: string; headers?: Record<string, string> } = {},
 ): Promise<boolean> {
   if (!EMAIL_ENABLED) {
     console.log(
@@ -45,7 +45,8 @@ export async function sendEmail(
         to: [{ email: to }],
         subject,
         textContent: text,
-        ...(headers && { headers }),
+        ...(opts.html && { htmlContent: opts.html }),
+        ...(opts.headers && { headers: opts.headers }),
       }),
     });
     if (!res.ok) console.error("Brevo:", res.status, await res.text());
@@ -137,6 +138,16 @@ export const mails = {
         "\n\n",
       )}\n\nNo te vamos a volver a avisar por estos mismos destinos.${firma.es}`,
   }),
+  confirm: (token: string, lang: L = "es") =>
+    lang === "en"
+      ? {
+          subject: "Confirm your subscription to civictech.ar",
+          text: `Hi! Someone (hopefully you) subscribed this email to civictech.ar: once a month, a civic tech project from somewhere in Argentina.\n\nTo confirm, open this link and press the button:\n${SITE}/en/newsletter/confirmar?token=${token}\n\nIf it wasn't you, ignore this email: we won't send you anything else.${firma.en}`,
+        }
+      : {
+          subject: "Confirmá tu suscripción a civictech.ar",
+          text: `¡Hola! Alguien (esperamos que vos) suscribió este mail a civictech.ar: una vez por mes, un proyecto de tecnología cívica de algún lugar del país.\n\nPara confirmar, abrí este link y apretá el botón:\n${SITE}/newsletter/confirmar?token=${token}\n\nSi no fuiste vos, ignorá este mail: no te vamos a mandar nada más.${firma.es}`,
+        },
   welcome: (token: string, lang: L = "es") =>
     lang === "en"
       ? {

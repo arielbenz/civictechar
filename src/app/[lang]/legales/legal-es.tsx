@@ -114,7 +114,8 @@ export function LegalEs() {
           </li>
           <li>
             El email del newsletter: hasta que te des de baja (hay un link en
-            cada envío).
+            cada envío). Si te suscribís y no confirmás desde el mail que te
+            llega, lo borramos a los 30 días.
           </li>
           <li>Los datos de analítica: 14 meses, después se borran solos.</li>
         </ul>

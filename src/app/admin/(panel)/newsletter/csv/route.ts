@@ -14,7 +14,7 @@ export async function GET() {
     }[]
   >`
     select email::text, lang, created_at::text, unsubscribe_token::text
-    from newsletter_subscribers where unsubscribed_at is null order by created_at`;
+    from newsletter_subscribers where unsubscribed_at is null and confirmed_at is not null order by created_at`;
   // Comillas dobles y escape estándar de CSV; "baja" es el link para darse de baja.
   const cell = (v: string) => `"${v.replaceAll('"', '""')}"`;
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://civictech.ar";
