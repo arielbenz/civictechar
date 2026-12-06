@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   type Issue,
+  issueHtml,
   issueMail,
   oneClickUrl,
+  reminderMail,
   unsubscribeUrl,
 } from "./newsletter";
 
@@ -84,5 +86,87 @@ describe("links de baja", () => {
       `${SITE}/newsletter/baja?token=a%20b`,
     );
     expect(oneClickUrl(SITE, "x")).toBe(`${SITE}/api/newsletter/baja?token=x`);
+  });
+});
+
+describe("issueHtml", () => {
+  it("usa la imagen de la ficha como cabecera y los links del idioma", () => {
+    const html = issueHtml(base, "en", SITE, "tok");
+    expect(html).toContain(
+      `src="${SITE}/en/proyecto/mapa-rosario/opengraph-image"`,
+    );
+    expect(html).toContain(`href="${SITE}/en/proyecto/mapa-rosario"`);
+    expect(html).toContain(`${SITE}/en/newsletter/baja?token=tok`);
+    expect(html).toContain("See the project");
+    expect(html).toContain('<html lang="en">');
+  });
+
+  it("escapa los textos que vienen de la base", () => {
+    const issue = {
+      ...base,
+      intro: "<b>hola</b>\nchau",
+      project: { ...base.project, name: 'A & B "<script>"' },
+    };
+    const html = issueHtml(issue, "es", SITE, "t");
+    expect(html).not.toContain("<script>");
+    expect(html).toContain("A &amp; B &quot;&lt;script&gt;&quot;");
+    expect(html).toContain("&lt;b&gt;hola&lt;/b&gt;<br>chau");
+  });
+
+  it("no enlaza un sitio que no sea http(s)", () => {
+    const issue = {
+      ...base,
+      project: { ...base.project, url: "javascript:alert(1)" },
+    };
+    const html = issueHtml(issue, "es", SITE, "t");
+    expect(html).not.toContain("javascript:");
+    expect(html).not.toContain("Visitar el sitio");
+  });
+
+  it("muestra la ayuda que buscan solo si hay", () => {
+    expect(issueHtml(base, "es", SITE, "t")).not.toContain("Buscan ayuda");
+    const issue = {
+      ...base,
+      project: { ...base.project, help_wanted: ["Diseño"] },
+    };
+    expect(issueHtml(issue, "es", SITE, "t")).toContain("diseño");
+  });
+
+  it("issueMail trae las dos versiones", () => {
+    const m = issueMail(base, "es", SITE, "t");
+    expect(m.html).toContain("<!DOCTYPE html>");
+    expect(m.text).not.toContain("<");
+  });
+});
+
+describe("reminderMail", () => {
+  const s = {
+    month: "2026-12-01",
+    featured: null,
+    started: false,
+    subscribers: 3,
+  };
+
+  it("pide elegir el proyecto del mes si falta", () => {
+    const m = reminderMail(s, SITE)!;
+    expect(m.subject).toBe("Falta elegir el proyecto del mes de diciembre");
+    expect(m.text).toContain("Diciembre todavía no tiene");
+    expect(m.text).toContain("hay 3 suscriptores esperando");
+    expect(m.text).toContain(`${SITE}/admin/proyecto-del-mes`);
+  });
+
+  it("pide mandar el newsletter si ya hay proyecto y no salió", () => {
+    const m = reminderMail({ ...s, featured: "Boti" }, SITE)!;
+    expect(m.subject).toBe("Falta mandar el newsletter de diciembre");
+    expect(m.text).toContain("es Boti");
+  });
+
+  it("no molesta si ya salió o si no hay a quién mandarle", () => {
+    expect(
+      reminderMail({ ...s, featured: "Boti", started: true }, SITE),
+    ).toBeNull();
+    expect(
+      reminderMail({ ...s, featured: "Boti", subscribers: 0 }, SITE),
+    ).toBeNull();
   });
 });

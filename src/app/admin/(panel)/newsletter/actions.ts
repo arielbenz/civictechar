@@ -52,7 +52,12 @@ export async function sendTest(form: FormData) {
       SITE,
       "prueba",
     );
-    if (await sendEmail(admin.email, `[Prueba] ${m.subject}`, m.text)) ok++;
+    if (
+      await sendEmail(admin.email, `[Prueba] ${m.subject}`, m.text, {
+        html: m.html,
+      })
+    )
+      ok++;
   }
   back(
     !EMAIL_ENABLED
@@ -95,7 +100,7 @@ export async function sendIssue(form: FormData) {
   const pending = await sql<Pending[]>`
     select s.email::text, s.lang, s.unsubscribe_token::text as token
     from newsletter_subscribers s
-    where s.unsubscribed_at is null
+    where s.unsubscribed_at is null and s.confirmed_at is not null
       and not exists (select 1 from newsletter_deliveries d
                       where d.month = ${month}::date and d.email = s.email)
     order by s.created_at`;
@@ -120,8 +125,11 @@ export async function sendIssue(form: FormData) {
       s.token,
     );
     const ok = await sendEmail(s.email, m.subject, m.text, {
-      "List-Unsubscribe": `<${oneClickUrl(SITE, s.token)}>`,
-      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      html: m.html,
+      headers: {
+        "List-Unsubscribe": `<${oneClickUrl(SITE, s.token)}>`,
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      },
     });
     if (ok) sent++;
     else {

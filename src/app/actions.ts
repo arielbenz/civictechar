@@ -36,6 +36,37 @@ const errs = (lang: unknown) => getDict(isLang(lang) ? lang : "es").errors;
 
 // ───────────── Newsletter ─────────────
 
+/** La confirmación desde el botón de /newsletter/confirmar: recién ahí entra a la lista. */
+export async function confirmNewsletter(form: FormData) {
+  const token = String(form.get("token") ?? "");
+  const l = form.get("lang");
+  const lang: Lang = isLang(l) ? l : "es";
+  let ok = DEMO;
+  if (!DEMO && UUID_RE.test(token)) {
+    try {
+      const [row] = await db()<{ email: string; lang: Lang; fresh: boolean }[]>`
+        with before as (
+          select confirmed_at from newsletter_subscribers
+          where unsubscribe_token = ${token}::uuid and unsubscribed_at is null
+        )
+        update newsletter_subscribers s set confirmed_at = coalesce(s.confirmed_at, now())
+        where s.unsubscribe_token = ${token}::uuid and s.unsubscribed_at is null
+        returning s.email::text, s.lang, (select confirmed_at is null from before) as fresh`;
+      ok = !!row;
+      // La bienvenida (con el link de baja) sale una sola vez, al confirmar.
+      if (row?.fresh) {
+        const m = mails.welcome(token, row.lang);
+        await sendEmail(row.email, m.subject, m.text);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  redirect(
+    `${lp(lang, "/newsletter/confirmar")}?estado=${ok ? "ok" : "error"}`,
+  );
+}
+
 /** La baja desde el botón de /newsletter/baja. */
 export async function unsubscribeNewsletter(form: FormData) {
   const token = String(form.get("token") ?? "");
@@ -69,8 +100,17 @@ export async function subscribeNewsletter(
     const [{ token }] =
       await db()`select subscribe_newsletter(${email.trim()}) as token`;
     await db()`update newsletter_subscribers set lang = ${l} where unsubscribe_token = ${token}::uuid`;
-    const m = mails.welcome(token, l);
-    await sendEmail(email.trim(), m.subject, m.text);
+    // Si ya estaba confirmado no le mandamos nada. Si no, el mail para confirmar, como mucho
+    // uno cada 10 minutos: el formulario no sirve para llenarle la casilla a nadie.
+    const [due] = await db()`
+      update newsletter_subscribers set confirm_sent_at = now()
+      where unsubscribe_token = ${token}::uuid and confirmed_at is null
+        and (confirm_sent_at is null or confirm_sent_at < now() - interval '10 minutes')
+      returning email`;
+    if (due) {
+      const m = mails.confirm(token, l);
+      await sendEmail(email.trim(), m.subject, m.text);
+    }
     return ok();
   } catch (e) {
     console.error(e);

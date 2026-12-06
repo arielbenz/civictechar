@@ -113,7 +113,8 @@ export function LegalEn() {
           </li>
           <li>
             Newsletter emails: until you unsubscribe (there’s a link in every
-            issue).
+            issue). If you subscribe and don’t confirm from the email we send
+            you, we delete it after 30 days.
           </li>
           <li>Analytics data: 14 months, then it’s deleted automatically.</li>
         </ul>

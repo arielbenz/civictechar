@@ -30,6 +30,7 @@ export const es = {
     recursosTitle: "Recursos",
     recursosDescription:
       "Charlas, datos abiertos, guías para pedir información pública y comunidades para arrancar un proyecto de tecnología cívica.",
+    confirmarTitle: "Confirmá tu suscripción",
     bajaTitle: "Baja del newsletter",
     provTitle: (name: string) => `Tecnología cívica en ${name}`,
     provDescription: (name: string, n: number) =>
@@ -270,7 +271,7 @@ export const es = {
     placeholder: "vos@mail.com",
     submit: "Suscribirme",
     sending: "Suscribiendo…",
-    done: "¡Listo! El mes que viene te llega el próximo.",
+    done: "Te mandamos un mail: abrilo y confirmá la suscripción.",
   },
 
   sumar: {
@@ -449,6 +450,19 @@ export const es = {
     keyword: "tecnología cívica",
   },
 
+  confirmar: {
+    confirmTitle: "Confirmá tu suscripción",
+    confirmText:
+      "Apretá el botón y te empieza a llegar un proyecto de tecnología cívica por mes.",
+    confirmButton: "Confirmar",
+    okTitle: "¡Listo, ya estás suscripto!",
+    okText:
+      "Te mandamos un mail de bienvenida. El próximo proyecto del mes te llega a principio de mes.",
+    badTitle: "Ese link no funciona",
+    badText:
+      "Puede que te hayas dado de baja después. Si querés suscribirte, hacelo de nuevo desde la home.",
+    processing: "Procesando…",
+  },
   baja: {
     confirmTitle: "¿Te damos de baja?",
     confirmText:
@@ -468,7 +482,7 @@ export const es = {
     title: "Términos, privacidad y cookies",
     intro:
       "Lo escribimos en criollo para que se entienda. Si algo no queda claro, escribinos a hola@civictech.ar.",
-    updated: "Última actualización: 5 de diciembre de 2026",
+    updated: "Última actualización: 6 de diciembre de 2026",
     onThisPage: "En esta página",
     privacy: "Privacidad",
     cookies: "Cookies",

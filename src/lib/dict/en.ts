@@ -29,6 +29,7 @@ export const en: Dict = {
     recursosTitle: "Resources",
     recursosDescription:
       "Talks, open data, guides to request public information and communities to get a civic tech project started.",
+    confirmarTitle: "Confirm your subscription",
     bajaTitle: "Unsubscribe from the newsletter",
     provTitle: (name: string) => `Civic tech in ${name}`,
     provDescription: (name: string, n: number) =>
@@ -272,7 +273,7 @@ export const en: Dict = {
     placeholder: "you@email.com",
     submit: "Subscribe",
     sending: "Subscribing…",
-    done: "Done! The next one arrives next month.",
+    done: "We sent you an email: open it to confirm your subscription.",
   },
 
   sumar: {
@@ -451,6 +452,19 @@ export const en: Dict = {
     keyword: "civic tech",
   },
 
+  confirmar: {
+    confirmTitle: "Confirm your subscription",
+    confirmText:
+      "Press the button and you'll start getting one civic tech project a month.",
+    confirmButton: "Confirm",
+    okTitle: "Done, you're subscribed!",
+    okText:
+      "We sent you a welcome email. The next project of the month arrives at the start of the month.",
+    badTitle: "That link doesn't work",
+    badText:
+      "You may have unsubscribed since. If you want to subscribe, do it again from the home page.",
+    processing: "Processing…",
+  },
   baja: {
     confirmTitle: "Unsubscribe?",
     confirmText:
@@ -470,7 +484,7 @@ export const en: Dict = {
     title: "Terms, privacy and cookies",
     intro:
       "We wrote it in plain language so it's easy to follow. If anything is unclear, write to us at hola@civictech.ar.",
-    updated: "Last updated: December 5, 2026",
+    updated: "Last updated: December 6, 2026",
     onThisPage: "On this page",
     privacy: "Privacy",
     cookies: "Cookies",

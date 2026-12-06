@@ -25,6 +25,7 @@ type Sub = {
   lang: string;
   created_at: string;
   unsubscribed_at: string | null;
+  confirmed_at: string | null;
 };
 
 const fmt = (iso: string) =>
@@ -67,7 +68,7 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
     let left: { n: number }[];
     [subs, months, issues, left] = await Promise.all([
       sql<Sub[]>`
-        select email::text, lang, created_at::text, unsubscribed_at::text
+        select email::text, lang, created_at::text, unsubscribed_at::text, confirmed_at::text
         from newsletter_subscribers order by created_at desc`,
       sql<typeof months>`
         with m as (
@@ -85,12 +86,13 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
         order by i.month desc limit 12`,
       sql<{ n: number }[]>`
         select count(*)::int as n from newsletter_subscribers s
-        where s.unsubscribed_at is null and not exists (
+        where s.unsubscribed_at is null and s.confirmed_at is not null and not exists (
           select 1 from newsletter_deliveries d where d.month = ${month}::date and d.email = s.email)`,
     ]);
     pending = left[0].n;
   }
-  const active = subs.filter((s) => !s.unsubscribed_at);
+  const active = subs.filter((s) => !s.unsubscribed_at && s.confirmed_at);
+  const unconfirmed = subs.filter((s) => !s.unsubscribed_at && !s.confirmed_at);
   const current = issues.find((i) => i.month === month);
   const preview =
     featured &&
@@ -121,8 +123,10 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
             Newsletter
           </h1>
           <p className="mt-2.5 text-base text-muted">
-            Quiénes se suscribieron desde el sitio. Son datos personales: no los
-            compartas y usalos solo para mandar el newsletter.
+            Quiénes se suscribieron desde el sitio. Entran a la lista cuando
+            confirman desde el mail que les llega; si no lo hacen en 30 días, se
+            borran solos. Son datos personales: no los compartas y usalos solo
+            para mandar el newsletter.
             {DEMO && " Modo demo: no hay suscriptores."}
           </p>
         </div>
@@ -159,7 +163,7 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
         ) : (
           <>
             <p className="mt-2 mb-0 text-sm text-muted">
-              Sale un mail de texto con{" "}
+              Sale un mail con la imagen de la ficha de{" "}
               <strong className="text-ink">{featured.project.name}</strong> a
               cada suscriptor, en su idioma y con su link de baja.{" "}
               {current
@@ -191,9 +195,20 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
                   <p className="m-0 text-xs font-semibold text-muted uppercase">
                     {m.lang} · {m.subject}
                   </p>
-                  <pre className="mt-2 mb-0 rounded-2xl bg-soft p-4 font-sans text-sm whitespace-pre-wrap">
-                    {m.text}
-                  </pre>
+                  <iframe
+                    title={`Vista previa en ${m.lang}`}
+                    sandbox=""
+                    srcDoc={m.html}
+                    className="mt-2 h-180 w-full rounded-2xl border border-line"
+                  />
+                  <details className="mt-2">
+                    <summary className="cursor-pointer text-sm text-muted">
+                      Versión de texto (para los programas que no muestran HTML)
+                    </summary>
+                    <pre className="mt-2 mb-0 rounded-2xl bg-soft p-4 font-sans text-sm whitespace-pre-wrap">
+                      {m.text}
+                    </pre>
+                  </details>
                 </div>
               ))}
               <p className="mt-3 mb-0 text-xs text-muted">
@@ -222,11 +237,12 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
         )}
       </section>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           [active.length, "suscriptores activos"],
           [en, "en inglés"],
-          [subs.length - active.length, "se dieron de baja"],
+          [unconfirmed.length, "sin confirmar"],
+          [subs.filter((s) => s.unsubscribed_at).length, "se dieron de baja"],
         ].map(([n, label]) => (
           <section key={label} className="rounded-3xl bg-white p-6">
             <p className="m-0 font-display text-[40px] leading-none font-bold tracking-[-0.03em]">
@@ -283,7 +299,9 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
                 <span className="ml-auto text-sm text-muted">
                   {s.unsubscribed_at
                     ? `Baja el ${fmt(s.unsubscribed_at)}`
-                    : `Desde el ${fmt(s.created_at)}`}
+                    : !s.confirmed_at
+                      ? `Sin confirmar desde el ${fmt(s.created_at)}`
+                      : `Desde el ${fmt(s.created_at)}`}
                 </span>
               </li>
             ))}
