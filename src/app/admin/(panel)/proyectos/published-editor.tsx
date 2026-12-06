@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
 import type { Suggestion } from "@/lib/ai-suggest";
 import {
   ESTADOS,
@@ -12,7 +12,12 @@ import {
   normalize,
   shortMonth,
 } from "@/lib/types";
-import { missingEnglish, needsReview } from "@/lib/admin-checks";
+import {
+  hasLinkProblem,
+  missingEnglish,
+  needsReview,
+} from "@/lib/admin-checks";
+import { ACTIVIDAD } from "@/lib/ai-suggest";
 import { suggestFicha } from "../../actions";
 import { type Ai, AiBox } from "../moderation-panel";
 import { type PublishedEdit, unpublish, updatePublished } from "./actions";
@@ -41,7 +46,7 @@ export type PublishedItem = {
 };
 
 type Draft = PublishedItem & { verified: boolean };
-export type Filter = "todas" | "revisar" | "sin-ingles";
+export type Filter = "todas" | "revisar" | "links" | "sin-ingles";
 
 const NATIONAL = "__pais";
 const ALL = "__todas";
@@ -116,12 +121,17 @@ export function PublishedEditor({
             : p.province_id === prov)) &&
         (estado === ALL || p.status === estado) &&
         (filter === "todas" ||
-          (filter === "revisar" ? stale(p) : missingEnglish(p))),
+          (filter === "revisar"
+            ? stale(p)
+            : filter === "links"
+              ? hasLinkProblem(p)
+              : missingEnglish(p))),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, q, prov, estado, filter, today]);
   const staleCount = items.filter(stale).length;
   const noEnCount = items.filter(missingEnglish).length;
+  const linksCount = items.filter(hasLinkProblem).length;
 
   const original = items.find((p) => p.id === selId) ?? null;
   const dirty =
@@ -213,19 +223,18 @@ export function PublishedEditor({
     });
   };
 
-  const analyze = async () => {
-    if (!draft) return;
-    const id = draft.id;
+  const analyzeOne = async (p: PublishedItem) => {
+    const id = p.id;
     setAi((a) => ({ ...a, [id]: { state: "loading" } }));
     const r = await suggestFicha({
-      name: draft.name,
-      url: draft.url,
-      description: draft.description,
-      province_id: draft.province_id,
-      place: draft.place,
-      tipo: draft.tipo,
-      tema: draft.tema,
-      repo_url: draft.repo_url,
+      name: p.name,
+      url: p.url,
+      description: p.description,
+      province_id: p.province_id,
+      place: p.place,
+      tipo: p.tipo,
+      tema: p.tema,
+      repo_url: p.repo_url,
     }).catch(() => ({ ok: false as const, error: "No se pudo analizar." }));
     setAi((a) => ({
       ...a,
@@ -233,6 +242,31 @@ export function PublishedEditor({
         ? { state: "done", s: r.suggestion, applied: false }
         : { state: "error", error: r.error },
     }));
+  };
+  const analyze = () => draft && analyzeOne(draft);
+
+  // Revisión en lote: analiza de a una las fichas de la lista. Se puede frenar.
+  const [batch, setBatch] = useState<{ done: number; total: number } | null>(
+    null,
+  );
+  const stopRef = useRef(false);
+  const runBatch = async () => {
+    const todo = list.filter((p) => ai[p.id]?.state !== "done");
+    if (todo.length === 0) return;
+    if (
+      !window.confirm(
+        `Se van a analizar ${todo.length} fichas con IA, de a una. Cuesta alrededor de US$ ${(todo.length * 0.2).toFixed(2)} y puede tardar ${Math.ceil(todo.length / 2)} minutos. No se guarda nada: después revisás cada una. ¿Seguimos?`,
+      )
+    )
+      return;
+    stopRef.current = false;
+    setBatch({ done: 0, total: todo.length });
+    for (let i = 0; i < todo.length; i++) {
+      if (stopRef.current) break;
+      await analyzeOne(todo[i]);
+      setBatch({ done: i + 1, total: todo.length });
+    }
+    setBatch(null);
   };
 
   const applySuggestion = (s: Suggestion) => {
@@ -317,6 +351,7 @@ export function PublishedEditor({
               [
                 ["todas", "Todas"],
                 ["revisar", `Para revisar (${staleCount})`],
+                ["links", `Links con problemas (${linksCount})`],
                 ["sin-ingles", `Sin inglés (${noEnCount})`],
               ] as [Filter, string][]
             ).map(([k, label]) => (
@@ -331,6 +366,32 @@ export function PublishedEditor({
               </button>
             ))}
           </div>
+          {aiEnabled && filter !== "todas" && list.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {batch ? (
+                <>
+                  <span className="text-sm font-semibold text-accent">
+                    Analizando {batch.done} de {batch.total}…
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => (stopRef.current = true)}
+                    className="btn btn-ghost btn-sm"
+                  >
+                    Frenar
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={runBatch}
+                  className="btn btn-outline btn-sm"
+                >
+                  Analizar estas {list.length} con IA
+                </button>
+              )}
+            </div>
+          )}
           <p className="m-0 text-sm text-muted">
             {list.length === items.length
               ? `${list.length} fichas`
@@ -370,6 +431,20 @@ export function PublishedEditor({
                     {(p.link_failures > 0 || p.link_moved_to) &&
                       " · problema con el link"}
                   </span>
+                  {ai[p.id]?.state === "loading" && (
+                    <span className="text-xs text-accent">Analizando…</span>
+                  )}
+                  {ai[p.id]?.state === "done" && (
+                    <span className="text-xs font-semibold text-accent">
+                      IA:{" "}
+                      {
+                        ACTIVIDAD[
+                          (ai[p.id] as Extract<Ai, { state: "done" }>).s
+                            .actividad
+                        ]
+                      }
+                    </span>
+                  )}
                 </button>
               );
             })}

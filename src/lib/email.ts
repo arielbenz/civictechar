@@ -67,6 +67,10 @@ export const mails = {
     subject: "Tu link para entrar al panel de civictech.ar",
     text: `Hola. Entrá al panel con este link:\n\n${link}\n\nVale 15 minutos, sirve una sola vez y solo en el navegador donde lo pediste.\n\nSi no lo pediste vos, ignorá este mail.${firma.es}`,
   }),
+  adminInvite: (name: string, by: string) => ({
+    subject: "Te sumaron al panel de civictech.ar",
+    text: `Hola${name ? " " + name : ""}. ${by} te sumó como admin de civictech.ar: vas a poder revisar los proyectos que llegan, editar las fichas y moderar.\n\nPara entrar, andá a ${SITE}/admin/login, poné este mail y abrí el link que te llega en el mismo navegador. No hay contraseña.${firma.es}`,
+  }),
   newLogin: (
     name: string,
     device: string,
