@@ -48,7 +48,7 @@ export type LogEntry = {
 
 type Draft = QueueItem & { checked: boolean };
 /** Estado del asistente de IA para cada envío. */
-type Ai =
+export type Ai =
   | { state: "loading" }
   | { state: "error"; error: string }
   | { state: "done"; s: Suggestion; applied: boolean };
@@ -288,6 +288,9 @@ export function ModerationPanel({
                 {reports}
               </span>
             )}
+          </Link>
+          <Link href="/admin/proyectos" className="btn btn-on-ink btn-sm">
+            Proyectos publicados
           </Link>
           <Link href="/admin/posts" className="btn btn-on-ink btn-sm">
             Posts de la home
@@ -836,16 +839,18 @@ const ACTIVIDAD_COLOR: Record<keyof typeof ACTIVIDAD, string> = {
 };
 
 /** Asistente de IA: analiza el sitio y propone la ficha. Nada se guarda hasta publicar. */
-function AiBox({
+export function AiBox({
   ai,
   onAnalyze,
   onApply,
   provName,
+  intro = "Lee el sitio y propone la ficha. Revisala antes de publicar: puede equivocarse.",
 }: {
   ai: Ai | undefined;
   onAnalyze: () => void;
   onApply: (s: Suggestion) => void;
   provName: (id: string | null) => string;
+  intro?: string;
 }) {
   const loading = ai?.state === "loading";
   return (
@@ -853,10 +858,7 @@ function AiBox({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="m-0 font-semibold">Asistente de IA</p>
-          <p className="m-0 text-sm text-muted">
-            Lee el sitio y propone la ficha. Revisala antes de publicar: puede
-            equivocarse.
-          </p>
+          <p className="m-0 text-sm text-muted">{intro}</p>
         </div>
         <button
           type="button"
@@ -945,7 +947,7 @@ function AiBox({
             </button>
             {ai.applied && (
               <span className="ml-3 text-sm text-muted">
-                Listo: revisá los campos y marcá «Lo chequeé» si corresponde.
+                Listo: revisá los campos antes de guardar.
               </span>
             )}
           </div>
