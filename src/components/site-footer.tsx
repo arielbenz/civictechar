@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { feedPath } from "@/lib/feed";
 import { PROBLEMAS_ABIERTO } from "@/lib/flags";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { type Lang, i18n } from "@/lib/i18n";
@@ -63,6 +64,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/#api")} className="no-underline">
             {f.openApi}
           </Link>
+          <a href={feedPath(lang)} className="no-underline">
+            RSS
+          </a>
           <Link href={href("/sumar")} className="no-underline">
             {t.common.sumarCta}
           </Link>

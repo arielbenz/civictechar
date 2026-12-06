@@ -6,6 +6,7 @@ import { FixForm } from "@/components/fix-form";
 import { BadgeBox } from "@/components/badge-box";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { ProjectMark } from "@/components/project-mark";
 import { getProjects } from "@/lib/data";
 import { clip, loadProject, placeOf, whereOf } from "@/lib/project";
 import { JsonLd, SITE, pageMeta } from "@/lib/seo";
@@ -217,9 +218,12 @@ export default async function Page({
                 {p.is_national && !p.province_id ? pj.wholeCountry : where}
               </span>
             </div>
-            <h1 className="mt-5 max-w-[18ch] font-display text-[clamp(40px,6vw,60px)] leading-[0.98] font-bold tracking-[-0.04em]">
-              {p.name}
-            </h1>
+            <div className="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
+              <ProjectMark p={p} size="lg" />
+              <h1 className="max-w-[18ch] min-w-0 font-display text-[clamp(40px,6vw,60px)] leading-[0.98] font-bold tracking-[-0.04em]">
+                {p.name}
+              </h1>
+            </div>
             <p className="mt-6 max-w-[58ch] text-[19px] leading-[1.65] text-muted">
               {desc.text ? (
                 <DescText d={desc} note={tr.common.inSpanish} />
@@ -251,7 +255,10 @@ export default async function Page({
             {(p.url || p.repo_url) && (
               <div className="mt-9 flex flex-wrap gap-3">
                 {p.url && (
-                  <a href={p.url} className="btn btn-primary arrow-link">
+                  <a
+                    href={p.url}
+                    className="btn btn-primary arrow-link max-w-full py-3 whitespace-normal"
+                  >
                     {tr.common.visitNamed(p.name)}{" "}
                     <span className="arrow">↗</span>
                   </a>
