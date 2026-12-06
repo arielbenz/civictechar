@@ -24,6 +24,7 @@ export async function sendEmail(
   to: string,
   subject: string,
   text: string,
+  headers?: Record<string, string>,
 ): Promise<boolean> {
   if (!EMAIL_ENABLED) {
     console.log(
@@ -44,6 +45,7 @@ export async function sendEmail(
         to: [{ email: to }],
         subject,
         textContent: text,
+        ...(headers && { headers }),
       }),
     });
     if (!res.ok) console.error("Brevo:", res.status, await res.text());

@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { capitalize, monthLabel } from "@/lib/admin-checks";
 import { currentAdmin } from "@/lib/auth";
+import { getCurrentMonth } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
+import { issueMail } from "@/lib/newsletter";
+import { sendIssue, sendTest } from "./actions";
+import { loadFeatured } from "./issue";
+import { SendForm } from "./send-form";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+// El envío corre en la acción de esta página: le damos tiempo de sobra.
+export const maxDuration = 300;
 
 export const metadata: Metadata = {
   title: "Newsletter",
@@ -24,7 +35,18 @@ const fmt = (iso: string) =>
     timeZone: "America/Argentina/Buenos_Aires",
   });
 
-async function Newsletter() {
+type IssueRow = {
+  month: string;
+  project: string;
+  intro_es: string | null;
+  intro_en: string | null;
+  sent_by: string;
+  finished_at: string | null;
+  sent: number;
+};
+
+async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
+  const { msg } = await searchParams;
   if (!(await currentAdmin()))
     return (
       <main className="grid min-h-[60vh] place-items-center px-6">
@@ -36,9 +58,14 @@ async function Newsletter() {
 
   let subs: Sub[] = [];
   let months: { month: string; altas: number; bajas: number }[] = [];
+  let issues: IssueRow[] = [];
+  let pending = 0;
+  const month = await getCurrentMonth();
+  const featured = DEMO ? null : await loadFeatured(month);
   if (!DEMO) {
     const sql = db();
-    [subs, months] = await Promise.all([
+    let left: { n: number }[];
+    [subs, months, issues, left] = await Promise.all([
       sql<Sub[]>`
         select email::text, lang, created_at::text, unsubscribed_at::text
         from newsletter_subscribers order by created_at desc`,
@@ -50,9 +77,40 @@ async function Newsletter() {
                (select count(*) from newsletter_subscribers s where date_trunc('month', s.created_at) = m.month)::int as altas,
                (select count(*) from newsletter_subscribers s where date_trunc('month', s.unsubscribed_at) = m.month)::int as bajas
         from m order by m.month`,
+      sql<IssueRow[]>`
+        select i.month::text, p.name as project, i.intro_es, i.intro_en, i.sent_by::text,
+               i.finished_at::text,
+               (select count(*) from newsletter_deliveries d where d.month = i.month)::int as sent
+        from newsletter_issues i join projects p on p.id = i.project_id
+        order by i.month desc limit 12`,
+      sql<{ n: number }[]>`
+        select count(*)::int as n from newsletter_subscribers s
+        where s.unsubscribed_at is null and not exists (
+          select 1 from newsletter_deliveries d where d.month = ${month}::date and d.email = s.email)`,
     ]);
+    pending = left[0].n;
   }
   const active = subs.filter((s) => !s.unsubscribed_at);
+  const current = issues.find((i) => i.month === month);
+  const preview =
+    featured &&
+    (["es", "en"] as const).map((lang) => ({
+      lang,
+      ...issueMail(
+        {
+          month,
+          project: featured.project,
+          where: featured.where[lang],
+          intro:
+            (lang === "es" ? current?.intro_es : current?.intro_en) ??
+            undefined,
+        },
+        lang,
+        SITE,
+        "TOKEN-DE-CADA-SUSCRIPTOR",
+      ),
+    }));
+  const label = capitalize(monthLabel(month));
   const en = active.filter((s) => s.lang === "en").length;
 
   return (
@@ -75,7 +133,96 @@ async function Newsletter() {
         )}
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      {msg && (
+        <p
+          role="status"
+          className="mt-6 rounded-xl bg-accent-soft px-4 py-3 text-sm font-semibold text-accent"
+        >
+          {msg}
+        </p>
+      )}
+
+      <section className="mt-8 rounded-3xl bg-white p-6">
+        <h2 className="m-0 text-base font-semibold">Envío de {label}</h2>
+        {DEMO ? (
+          <p className="mt-2 mb-0 text-sm text-muted">
+            Modo demo: no se mandan mails.
+          </p>
+        ) : !featured ? (
+          <p className="mt-2 mb-0 text-sm text-muted">
+            Este mes todavía no tiene proyecto del mes, y el newsletter es eso.{" "}
+            <Link href="/admin/proyecto-del-mes" className="font-semibold">
+              Elegilo
+            </Link>{" "}
+            y volvé.
+          </p>
+        ) : (
+          <>
+            <p className="mt-2 mb-0 text-sm text-muted">
+              Sale un mail de texto con{" "}
+              <strong className="text-ink">{featured.project.name}</strong> a
+              cada suscriptor, en su idioma y con su link de baja.{" "}
+              {current
+                ? current.finished_at
+                  ? `Ya salió a ${current.sent} ${current.sent === 1 ? "persona" : "personas"}.`
+                  : `Salió a ${current.sent}; faltan ${pending}.`
+                : `Todavía no salió.`}
+              {current?.finished_at && pending > 0
+                ? ` Desde entonces se sumaron ${pending}: les podés mandar el de este mes.`
+                : ""}
+            </p>
+            <SendForm
+              sendTest={sendTest}
+              sendIssue={sendIssue}
+              pending={pending}
+              month={label}
+              intro={{
+                es: current?.intro_es ?? "",
+                en: current?.intro_en ?? "",
+              }}
+              locked={!!current}
+            />
+            <details className="mt-5">
+              <summary className="cursor-pointer text-sm font-semibold">
+                Ver cómo queda
+              </summary>
+              {preview!.map((m) => (
+                <div key={m.lang} className="mt-4">
+                  <p className="m-0 text-xs font-semibold text-muted uppercase">
+                    {m.lang} · {m.subject}
+                  </p>
+                  <pre className="mt-2 mb-0 rounded-2xl bg-soft p-4 font-sans text-sm whitespace-pre-wrap">
+                    {m.text}
+                  </pre>
+                </div>
+              ))}
+              <p className="mt-3 mb-0 text-xs text-muted">
+                La intro que escribas arriba aparece en la prueba, no en esta
+                vista previa.
+              </p>
+            </details>
+          </>
+        )}
+        {issues.filter((i) => i.month !== month).length > 0 && (
+          <ul className="mt-5 mb-0 flex list-none flex-col border-t border-line-soft p-0 pt-3 text-sm">
+            {issues
+              .filter((i) => i.month !== month)
+              .map((i) => (
+                <li key={i.month} className="flex gap-3 py-1.5">
+                  <span className="w-36 text-muted">
+                    {capitalize(monthLabel(i.month))}
+                  </span>
+                  <span className="font-semibold">{i.project}</span>
+                  <span className="ml-auto text-muted">
+                    {i.sent} {i.sent === 1 ? "mail" : "mails"}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {[
           [active.length, "suscriptores activos"],
           [en, "en inglés"],
@@ -147,7 +294,7 @@ async function Newsletter() {
   );
 }
 
-export default function Page() {
+export default function Page(props: PageProps<"/admin/newsletter">) {
   return (
     <Suspense
       fallback={
@@ -156,7 +303,7 @@ export default function Page() {
         </main>
       }
     >
-      <Newsletter />
+      <Newsletter {...props} />
     </Suspense>
   );
 }

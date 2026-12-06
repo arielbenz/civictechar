@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { DEMO, db } from "@/lib/db";
-import { type Dict, getDict, isLang, lp } from "@/lib/i18n";
+import { unsubscribeNewsletter } from "@/app/actions";
+import { type Dict, type Lang, getDict, isLang, lp } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,
@@ -19,34 +19,50 @@ export async function generateMetadata({
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/**
+ * Abrir el link no da de baja: hay que apretar el botón. Algunos servicios de mail abren solos
+ * los links de cada mail que llega para revisarlos, y daban de baja a la persona sin que lo pidiera.
+ */
 async function Unsubscribe({
   searchParams,
+  lang,
   t,
 }: {
-  searchParams: Promise<{ token?: string }>;
+  searchParams: Promise<{ token?: string; estado?: string }>;
+  lang: Lang;
   t: Dict["baja"];
 }) {
-  const { token = "" } = await searchParams;
-  let ok = DEMO;
-  if (!DEMO && UUID_RE.test(token)) {
-    const [row] =
-      await db()`select unsubscribe_newsletter(${token}::uuid) as ok`;
-    ok = row.ok;
-  }
-  return ok ? (
-    <>
+  const { token = "", estado } = await searchParams;
+  if (estado === "ok")
+    return (
+      <>
+        <h1 className="font-display text-5xl font-bold tracking-[-0.035em]">
+          {t.okTitle}
+        </h1>
+        <p className="mt-4 text-lg text-muted">{t.okText}</p>
+      </>
+    );
+  if (estado === "error" || !UUID_RE.test(token))
+    return (
+      <>
+        <h1 className="font-display text-5xl font-bold tracking-[-0.035em]">
+          {t.badTitle}
+        </h1>
+        <p className="mt-4 text-lg text-muted">{t.badText}</p>
+      </>
+    );
+  return (
+    <form action={unsubscribeNewsletter}>
+      <input type="hidden" name="token" value={token} />
+      <input type="hidden" name="lang" value={lang} />
       <h1 className="font-display text-5xl font-bold tracking-[-0.035em]">
-        {t.okTitle}
+        {t.confirmTitle}
       </h1>
-      <p className="mt-4 text-lg text-muted">{t.okText}</p>
-    </>
-  ) : (
-    <>
-      <h1 className="font-display text-5xl font-bold tracking-[-0.035em]">
-        {t.badTitle}
-      </h1>
-      <p className="mt-4 text-lg text-muted">{t.badText}</p>
-    </>
+      <p className="mt-4 text-lg text-muted">{t.confirmText}</p>
+      <button type="submit" className="btn btn-primary btn-lg mt-8">
+        {t.confirmButton}
+      </button>
+    </form>
   );
 }
 
@@ -63,10 +79,13 @@ export default async function Page(
         <Suspense fallback={<p className="text-muted">{t.baja.processing}</p>}>
           <Unsubscribe
             t={t.baja}
-            searchParams={props.searchParams as Promise<{ token?: string }>}
+            lang={lang}
+            searchParams={
+              props.searchParams as Promise<{ token?: string; estado?: string }>
+            }
           />
         </Suspense>
-        <Link href={lp(lang, "/")} className="btn btn-primary btn-lg mt-10">
+        <Link href={lp(lang, "/")} className="btn btn-ghost btn-lg mt-10">
           {t.common.backToMap}
         </Link>
       </main>

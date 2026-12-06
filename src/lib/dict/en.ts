@@ -452,6 +452,10 @@ export const en: Dict = {
   },
 
   baja: {
+    confirmTitle: "Unsubscribe?",
+    confirmText:
+      "You'll stop getting the project of the month. You can subscribe again anytime from the home page.",
+    confirmButton: "Unsubscribe me",
     okTitle: "Done, you're unsubscribed",
     okText:
       "We won't send you any more emails. If it was a mistake, you can subscribe again from the home page.",

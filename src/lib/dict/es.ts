@@ -450,6 +450,10 @@ export const es = {
   },
 
   baja: {
+    confirmTitle: "¿Te damos de baja?",
+    confirmText:
+      "Vas a dejar de recibir el proyecto del mes. Podés volver a suscribirte cuando quieras desde la home.",
+    confirmButton: "Darme de baja",
     okTitle: "Listo, te dimos de baja",
     okText:
       "No te vamos a mandar más mails. Si fue sin querer, podés volver a suscribirte desde la home.",

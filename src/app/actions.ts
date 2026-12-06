@@ -1,9 +1,10 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { redirect } from "next/navigation";
 import { DEMO, db } from "@/lib/db";
 import { mails, REPORTS_TO, sendEmail } from "@/lib/email";
-import { type Lang, getDict, isLang } from "@/lib/i18n";
+import { type Lang, getDict, isLang, lp } from "@/lib/i18n";
 import { humanCheck } from "@/lib/turnstile";
 import {
   badLink,
@@ -34,6 +35,25 @@ const ok = (): Result => (DEMO ? { ok: true, demo: true } : { ok: true });
 const errs = (lang: unknown) => getDict(isLang(lang) ? lang : "es").errors;
 
 // ───────────── Newsletter ─────────────
+
+/** La baja desde el botón de /newsletter/baja. */
+export async function unsubscribeNewsletter(form: FormData) {
+  const token = String(form.get("token") ?? "");
+  const lang: Lang = isLang(form.get("lang"))
+    ? (form.get("lang") as Lang)
+    : "es";
+  let ok = DEMO;
+  if (!DEMO && UUID_RE.test(token)) {
+    try {
+      const [row] =
+        await db()`select unsubscribe_newsletter(${token}::uuid) as ok`;
+      ok = row.ok;
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  redirect(`${lp(lang, "/newsletter/baja")}?estado=${ok ? "ok" : "error"}`);
+}
 
 export async function subscribeNewsletter(
   email: string,
