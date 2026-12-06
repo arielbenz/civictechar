@@ -76,6 +76,16 @@ async function Session({ button }: { button: string }) {
       <span className={button === "btn-on-ink" ? "text-on-ink-muted" : ""}>
         {admin.name}
       </span>
+      <Link
+        href="/admin/sesiones"
+        className={
+          button === "btn-on-ink"
+            ? "text-white/80 no-underline hover:text-white"
+            : "font-semibold"
+        }
+      >
+        Sesiones
+      </Link>
       <form action={signOut}>
         <button className={`btn ${button} btn-sm`}>Salir</button>
       </form>

@@ -8,10 +8,14 @@ import { Turnstile, turnstileToken } from "@/components/turnstile";
 import { sendMagicLink } from "../actions";
 
 export function LoginForm({ localHint }: { localHint: boolean }) {
-  const linkError = useSearchParams().get("error") === "link";
+  const linkError = useSearchParams().get("error");
   const [email, setEmail] = useState("");
   const [error, setError] = useState(
-    linkError ? "Ese link venció o ya se usó. Pedí uno nuevo." : "",
+    linkError === "link"
+      ? "Ese link venció o ya se usó. Pedí uno nuevo."
+      : linkError === "navegador"
+        ? "Ese link se pidió desde otro navegador. Pedí uno nuevo desde acá."
+        : "",
   );
   const [sent, setSent] = useState(false);
   const [pending, start] = useTransition();
@@ -71,7 +75,8 @@ export function LoginForm({ localHint }: { localHint: boolean }) {
             {pending ? "Mandando…" : "Mandame el link"}
           </button>
           <p className="m-0 text-[13px] text-muted">
-            Te mandamos un link por mail. No hay contraseña.
+            Te mandamos un link por mail. No hay contraseña. Abrilo en este
+            mismo navegador.
           </p>
         </form>
       )}
