@@ -97,7 +97,7 @@ export const es = {
     press: "Notas de prensa de cada provincia",
     byProvince: "Tecnología cívica por provincia",
     provincesLabel: "Provincias",
-    madeIn: "Hecho en Santa Fe por Ariel Benz.",
+    madeIn: "Hecho en Santa Fe por",
     legalLabel: "Legales",
     terms: "Términos",
     privacy: "Privacidad",
