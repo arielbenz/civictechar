@@ -142,6 +142,9 @@ export function Explorer({
   const [q, setQ] = useState("");
   const [tema, setTema] = useState("todos");
   const [tipo, setTipo] = useState("Todos");
+  // En el celular los filtros (menos la búsqueda) van plegados: si no, ocupan una pantalla entera
+  // antes del primer proyecto.
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [who, setWho] = useState("");
   const [fl, setFl] = useState<Partial<Record<Toggle, boolean>>>({});
   const [liked, setLiked] = useState<Record<string, true>>({});
@@ -333,6 +336,9 @@ export function Explorer({
       remove: () => setFl({ ...fl, [k]: false }),
     })),
   ];
+  // Los filtros plegados en el celular: cuántos hay activos (sin contar la búsqueda, que queda a la vista).
+  const activeFilters = chips.length - (q.trim() ? 1 : 0);
+  const folded = filtersOpen ? "" : "max-sm:hidden";
   // El chip se achica antes de desaparecer; con "reducir movimiento" se saca al instante.
   const [leaving, setLeaving] = useState<string[]>([]);
   const removeChip = (label: string, remove: () => void) => {
@@ -460,7 +466,7 @@ export function Explorer({
               />
             </span>
           </label>
-          <label className={labelCls}>
+          <label className={`${labelCls} ${folded}`}>
             {e.province}
             <FilterSelect
               icon="pin"
@@ -480,7 +486,7 @@ export function Explorer({
                 ))}
             </FilterSelect>
           </label>
-          <label className={labelCls}>
+          <label className={`${labelCls} ${folded}`}>
             {e.tema}
             <FilterSelect
               icon="tag"
@@ -498,7 +504,7 @@ export function Explorer({
               ))}
             </FilterSelect>
           </label>
-          <label className={labelCls}>
+          <label className={`${labelCls} ${folded}`}>
             {e.who}
             <FilterSelect
               icon="people"
@@ -523,10 +529,23 @@ export function Explorer({
           </label>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
+          <button
+            type="button"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+            className="btn btn-outline btn-sm sm:hidden"
+          >
+            {filtersOpen ? e.hideFilters : e.showFilters}
+            {!filtersOpen && activeFilters > 0 && (
+              <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
+                {activeFilters}
+              </span>
+            )}
+          </button>
           <div
             role="group"
             aria-label={e.extraFilters}
-            className="flex flex-wrap items-center gap-x-5 gap-y-1"
+            className={`flex flex-wrap items-center gap-x-5 gap-y-1 ${folded}`}
           >
             {TOGGLES.map(([k, f]) => (
               <button
@@ -620,7 +639,7 @@ export function Explorer({
           </div>
           <svg
             ref={mapRef}
-            className={`map-3d block h-auto max-h-205 w-full overflow-visible ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
+            className={`map-3d block h-auto max-h-205 w-full overflow-visible max-sm:max-h-[46vh] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
             viewBox="0 -10 440 1010"
             role="group"
             aria-label={e.mapLabel}

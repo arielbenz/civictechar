@@ -177,6 +177,8 @@ export const en: Dict = {
     who: "Who makes it",
     all: "All",
     extraFilters: "More filters",
+    showFilters: "Filters",
+    hideFilters: "Hide filters",
     onlyActive: "Active only",
     openSource: "Open source",
     helpWanted: "Looking for help",
