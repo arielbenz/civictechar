@@ -446,6 +446,9 @@ export const es = {
     },
     moreIn: (name: string) => `Más tecnología cívica en ${name}`,
     moreNational: "Más proyectos de alcance nacional",
+    newsletterTitle: "Un proyecto como este, cada mes",
+    newsletterText:
+      "Para conocer lo que se hace en otras provincias: cada mes elegimos un proyecto del mapa y te lo contamos por mail.",
     allIn: (name: string) => `Ver todos los proyectos de ${name} →`,
     keyword: "tecnología cívica",
   },
