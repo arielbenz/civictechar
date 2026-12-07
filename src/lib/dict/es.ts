@@ -175,6 +175,8 @@ export const es = {
     who: "Quién lo hace",
     all: "Todos",
     extraFilters: "Filtros extra",
+    showFilters: "Filtros",
+    hideFilters: "Ocultar filtros",
     onlyActive: "Solo activos",
     openSource: "Código abierto",
     helpWanted: "Buscan ayuda",
