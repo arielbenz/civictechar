@@ -108,6 +108,16 @@ export const mails = {
         "\n\n",
       )}\n\nNo te vamos a volver a avisar por estos mismos destinos.${firma.es}`,
   }),
+  // Va para nosotros: links de proyectos en "Sin novedades" que volvieron a responder.
+  linksBack: (items: { slug: string; url: string }[]) => ({
+    subject:
+      items.length === 1
+        ? `Volvió a responder el link de ${items[0].slug}`
+        : `Volvieron a responder ${items.length} links`,
+    text: `El robot semanal había pasado ${items.length === 1 ? "este proyecto" : "estos proyectos"} a "Sin novedades" porque el link fallaba, y ahora responde. Fijate si ${items.length === 1 ? "sigue y, si es así, pasalo" : "siguen y, si es así, pasalos"} a Activo desde el panel:\n\n${items
+      .map((i) => `· ${i.slug}\n  ${i.url}\n  ${SITE}/proyecto/${i.slug}`)
+      .join("\n\n")}\n\nEditar: ${SITE}/admin/proyectos${firma.es}`,
+  }),
   confirm: (token: string, lang: L = "es") =>
     lang === "en"
       ? {
