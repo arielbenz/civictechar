@@ -20,6 +20,9 @@ const CHECKS = [
   ["/estadisticas", 200, "CABA"],
   ["/proyecto-del-mes", 200, "<main"],
   ["/recursos", 200, "<main"],
+  ["/temas", 200, "/tema/reclamos"],
+  ["/tema/reclamos", 200, "Apps de reclamos municipales"],
+  ["/en/tema/reclamos", 200, "Apps to report city issues"],
   ["/colaborar", 200, "<main"],
   ["/newsletter/baja?token=no-es-un-token", 200, "<main"],
   // El 404 llega como un esqueleto que se completa en el navegador: acá solo se mira el código.

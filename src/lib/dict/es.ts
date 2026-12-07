@@ -499,6 +499,78 @@ export const es = {
     subscribeTitle: "¿Querés recibir el próximo?",
   },
 
+  temas: {
+    indexTitle: "Temas de la tecnología cívica en la Argentina",
+    indexH1: "Proyectos por tema",
+    indexText:
+      "Reclamos, datos abiertos, inundaciones, transparencia: los proyectos del mapa agrupados por el problema que resuelven.",
+    crumbs: "Temas",
+    projectsIn: (n: number) => (n === 1 ? "1 proyecto" : `${n} proyectos`),
+    aliveIn: (n: number) => (n === 1 ? "1 activo" : `${n} activos`),
+    provincesIn: (n: number) =>
+      n === 1 ? "en 1 provincia" : `en ${n} provincias`,
+    byProvince: "Por provincia",
+    national: "Alcance nacional",
+    missing: "¿Falta un proyecto de este tema?",
+    missingCta: "Sumalo al mapa",
+    otherTemas: "Otros temas",
+    genericTitle: (tema: string) =>
+      `${tema}: tecnología cívica en la Argentina`,
+    genericIntro: (tema: string) =>
+      `Proyectos de tecnología cívica de la Argentina sobre ${tema.toLowerCase()}, con quién los hace y en qué estado están.`,
+    pages: {
+      Reclamos: {
+        title: "Apps de reclamos municipales en la Argentina",
+        intro:
+          "Apps y mapas para avisar baches, luminarias apagadas, basurales o calles rotas, hechos por municipios, vecinos y emprendedores. En algunas el reclamo llega directo al municipio; en otras queda público en un mapa para que todos lo vean.",
+      },
+      "Datos abiertos": {
+        title: "Portales y apps de datos abiertos en la Argentina",
+        intro:
+          "Portales oficiales, APIs y herramientas que publican datos públicos en formatos que cualquiera puede descargar y reusar: presupuestos, transporte, salud, elecciones y más, de la Nación, las provincias y los municipios.",
+      },
+      Ambiente: {
+        title: "Proyectos ambientales ciudadanos en la Argentina",
+        intro:
+          "Mapas, monitoreos y apps para cuidar el ambiente: calidad del aire, residuos, reciclaje y espacios verdes, muchas veces armados por vecinos, universidades y organizaciones.",
+      },
+      Participación: {
+        title: "Plataformas de participación ciudadana en la Argentina",
+        intro:
+          "Presupuestos participativos, consultas públicas y plataformas para proponer y votar ideas para la ciudad, de gobiernos locales y de organizaciones.",
+      },
+      Trámites: {
+        title: "Apps y bots para trámites del Estado en la Argentina",
+        intro:
+          "Chatbots, apps y portales para hacer trámites, sacar turnos y encontrar información de servicios públicos sin ir a una oficina.",
+      },
+      Transparencia: {
+        title: "Herramientas de transparencia del Estado en la Argentina",
+        intro:
+          "Proyectos que siguen lo que hace el Estado: información pública de municipios, el Congreso, el financiamiento de la política y los datos oficiales, ordenada para que cualquiera la pueda controlar.",
+      },
+      Inundaciones: {
+        title: "Alertas y mapas de inundaciones en la Argentina",
+        intro:
+          "Alertas por la altura de los ríos, mapas de zonas inundadas y registros ciudadanos de crecidas, para saber cuándo hay riesgo y dónde.",
+      },
+      Biodiversidad: {
+        title: "Ciencia ciudadana de biodiversidad en la Argentina",
+        intro:
+          "Plataformas donde cualquiera sube fotos de plantas y animales para mapear la biodiversidad del país: los registros quedan como datos abiertos que usan investigadores y áreas protegidas.",
+      },
+      Patrimonio: {
+        title: "Mapas y archivos del patrimonio en la Argentina",
+        intro:
+          "Mapas colaborativos, archivos digitales y recorridos para conocer y cuidar el patrimonio histórico, cultural y arquitectónico de las ciudades.",
+      },
+      Seguridad: {
+        title: "Mapas ciudadanos de seguridad en la Argentina",
+        intro:
+          "Mapas y alertas armados por vecinos para compartir dónde pasan hechos de inseguridad o controles, y organizarse en el barrio.",
+      },
+    },
+  },
   notFound: {
     title: "Esta página no está en el mapa",
     text: "Puede que el link esté mal escrito o que la página se haya mudado. Si estabas buscando un proyecto que falta, mejor todavía: sumalo.",

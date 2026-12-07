@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProjects, getProvinces } from "@/lib/data";
 import { PROBLEMAS_ABIERTO } from "@/lib/flags";
 import { lp } from "@/lib/i18n";
+import { TEMA_MIN_INDEX, groupByTema } from "@/lib/temas";
 import type { Project } from "@/lib/types";
 import { SITE, lastReviewed } from "@/lib/seo";
 
@@ -45,6 +46,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/colaborar", { changeFrequency: "yearly", priority: 0.5 }),
     ...both("/estadisticas", { changeFrequency: "weekly", priority: 0.6 }),
     ...both("/recursos", { changeFrequency: "monthly", priority: 0.5 }),
+    // Temas: el índice y los que tienen suficientes proyectos (los demás llevan noindex).
+    ...both("/temas", { changeFrequency: "weekly", priority: 0.6 }),
+    ...groupByTema(projects)
+      .filter((g) => g.projects.length >= TEMA_MIN_INDEX)
+      .flatMap((g) =>
+        both(`/tema/${g.slug}`, {
+          ...touched(g.projects),
+          changeFrequency: "weekly",
+          priority: 0.7,
+        }),
+      ),
     ...both("/legales", { changeFrequency: "yearly", priority: 0.2 }),
     // Solo las provincias con proyectos: las vacías llevan noindex (ver provincia/[id]/page.tsx).
     ...provinces
