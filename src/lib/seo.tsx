@@ -69,7 +69,8 @@ export function pageMeta({
   ogVersion,
 }: {
   lang?: Lang;
-  title?: string;
+  /** Texto (lleva " · civictech.ar" del template) o `{ absolute }` (va tal cual, ver seo-text.ts). */
+  title?: string | { absolute: string };
   description: string;
   /** Ruta sin prefijo de idioma: "/sumar". */
   path: string;
@@ -155,7 +156,9 @@ export function datasetLd(projects: Project[]) {
     license: DATA_LICENSE,
     isAccessibleForFree: true,
     inLanguage: "es-AR",
-    creator: { "@id": ORG_LD["@id"] },
+    // La organización entera y no solo su @id: en /estadisticas no está declarada aparte, y Google
+    // marcaba "Invalid object type for field creator".
+    creator: ORG_LD,
     ...(modified && { dateModified: modified }),
     keywords: [
       "tecnología cívica",

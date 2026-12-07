@@ -9,8 +9,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectMark } from "@/components/project-mark";
 import { getProjects } from "@/lib/data";
-import { clip, loadProject, placeOf, whereOf } from "@/lib/project";
+import { loadProject, placeOf, whereOf } from "@/lib/project";
 import { JsonLd, SITE, pageMeta } from "@/lib/seo";
+import { projectDescription, projectTitle } from "@/lib/seo-text";
 import {
   HTML_LANG,
   estadoLabel,
@@ -48,13 +49,19 @@ export async function generateMetadata({
   const where =
     p.is_national && !prov ? country : (placeOf(p) ?? prov?.name ?? country);
   const text = descOf(lang, p).text;
+  const full = whereOf(p, prov?.name, country);
   const description = text
-    ? clip(text)
-    : tr.project.metaFallback(p.name, whereOf(p, prov?.name, country));
+    ? projectDescription(lang, text, p.maker, full)
+    : tr.project.metaFallback(p.name, full);
   return {
     ...pageMeta({
       lang,
-      title: tr.project.metaTitle(p.name, where),
+      title: projectTitle(
+        lang,
+        p.name,
+        p.tema ? temaLabel(lang, p.tema) : null,
+        where,
+      ),
       description,
       path: `/proyecto/${p.slug}`,
       ownImage: true,
@@ -170,6 +177,10 @@ export default async function Page({
                   creator: { "@type": "Organization", name: p.maker },
                 }),
                 ...(p.tema && { keywords: [p.tema, pj.keyword] }),
+                ...(p.reviewed_on && { dateModified: p.reviewed_on }),
+                ...(p.repo_url && { sameAs: [p.repo_url] }),
+                creativeWorkStatus: estadoLabel(lang, p.status),
+                image: `${url}/opengraph-image`,
                 spatialCoverage: {
                   "@type": "Place",
                   name: where,

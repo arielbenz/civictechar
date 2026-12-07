@@ -4,6 +4,7 @@ import { Home } from "@/components/home";
 import { getProjects, getProvinces } from "@/lib/data";
 import { HTML_LANG, getDict, isLang, lp } from "@/lib/i18n";
 import { JsonLd, SITE, pageMeta } from "@/lib/seo";
+import { provinceDescription, provinceTitle } from "@/lib/seo-text";
 
 // Igual que en proyecto/[slug]: `params` fuera de <Suspense> para que una provincia inexistente devuelva 404.
 export const instant = false;
@@ -18,16 +19,24 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/provincia/[id]">): Promise<Metadata> {
   const { id, lang } = await params;
   if (!isLang(lang)) return {};
-  const t = getDict(lang);
   const [provinces, projects] = await Promise.all([
     getProvinces(),
     getProjects(),
   ]);
   const prov = provinces.find((p) => p.id === id);
   if (!prov) return {};
-  const n = projects.filter((p) => p.province_id === id).length;
-  const title = t.meta.provTitle(prov.name);
-  const description = t.meta.provDescription(prov.name, n);
+  const inProv = projects.filter((p) => p.province_id === id);
+  const n = inProv.length;
+  // Primero los que siguen andando y tienen descripción: son los que conviene nombrar.
+  const names = [...inProv]
+    .sort(
+      (a, b) =>
+        Number(b.status === "Activo") - Number(a.status === "Activo") ||
+        Number(!!b.description) - Number(!!a.description),
+    )
+    .map((p) => p.name);
+  const title = provinceTitle(lang, prov.name, n);
+  const description = provinceDescription(lang, prov.name, names);
   return {
     ...pageMeta({
       lang,
