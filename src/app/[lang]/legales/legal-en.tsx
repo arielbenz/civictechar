@@ -55,7 +55,11 @@ export function LegalEn() {
             data (for example, age ranges and interests), never data about a
             specific person. Google may use that data under its own policy,
             including for advertising. To avoid this, decline analytics cookies
-            or turn off ad personalization in your Google account.
+            or turn off ad personalization in your Google account. We also use
+            PostHog to see how the site is used: which pages are visited and
+            what gets clicked. PostHog doesn’t record the screen or store what
+            you type in forms, and we never send it your personal newsletter
+            links.
           </li>
         </ul>
 
@@ -84,7 +88,10 @@ export function LegalEn() {
             Email delivery (notices, admin sign-in and newsletter): Brevo
             (Sendinblue SAS, France).
           </li>
-          <li>Analytics: Google Analytics (Google LLC), only if you accept.</li>
+          <li>
+            Analytics: Google Analytics (Google LLC) and PostHog (PostHog Inc.,
+            United States), only if you accept.
+          </li>
           <li>Spam protection on forms: Cloudflare Turnstile.</li>
           <li>
             Help reviewing and translating suggested projects: Anthropic (United
@@ -153,8 +160,8 @@ export function LegalEn() {
         <Lead>
           Cookies are small files the site stores in your browser. We use two
           kinds: necessary ones, so the site works, and analytics ones, which
-          only turn on if you say yes. Until you accept, Google Analytics
-          doesn’t load.
+          only turn on if you say yes. Until you accept, neither Google
+          Analytics nor PostHog loads.
         </Lead>
 
         <div className="overflow-x-auto">
@@ -213,6 +220,17 @@ export function LegalEn() {
                 <td>Google Analytics: keeps track of the visit’s session.</td>
                 <td>Analytics</td>
                 <td>2 years</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ph_…</code>
+                </td>
+                <td>
+                  PostHog: tells visitors apart anonymously and keeps track of
+                  the visit.
+                </td>
+                <td>Analytics</td>
+                <td>1 year</td>
               </tr>
             </tbody>
           </table>

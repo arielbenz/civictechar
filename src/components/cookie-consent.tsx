@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useI18n } from "./i18n-provider";
 import Script from "next/script";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { saveChoice, useConsent } from "@/lib/consent";
+import { startPostHog } from "@/lib/posthog";
 
 // Etiqueta de Google que da Analytics (contenedor GTM, es público): ya trae configurada la propiedad de GA4.
 const GTM_ID = "GTM-MRW9PFPP";
@@ -34,12 +35,16 @@ export function Switch({
   );
 }
 
-/** Aviso de cookies + Google Tag Manager (con GA4), que solo se carga si la persona acepta. */
+/** Aviso de cookies + Google Tag Manager (con GA4) y PostHog, que solo se cargan si la persona acepta. */
 export function CookieConsent() {
   const { choice, open, ready } = useConsent();
   const [config, setConfig] = useState(false);
   const [an, setAn] = useState(false);
   const show = ready && (choice === null || open);
+
+  useEffect(() => {
+    if (choice === "todas") void startPostHog();
+  }, [choice]);
   const { t, href } = useI18n();
   const c = t.cookies;
 

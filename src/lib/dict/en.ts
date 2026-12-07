@@ -711,7 +711,7 @@ export const en: Dict = {
     necessaryLong: "They make the site work. They can't be turned off.",
     alwaysOn: "Always on",
     analytics: "Analytics",
-    analyticsShort: "Google Analytics, without your IP.",
+    analyticsShort: "Google Analytics and PostHog.",
     analyticsLong: "Helps us know which parts of the map are useful.",
     analyticsLabel: "Analytics cookies",
     onlyNecessary: "Necessary only",

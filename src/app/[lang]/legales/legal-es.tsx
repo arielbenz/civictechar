@@ -52,7 +52,10 @@ export function LegalEs() {
             particular. Google puede usar esos datos según su propia política,
             también para publicidad. Para evitarlo, rechazá las cookies de
             analítica o desactivá la personalización de anuncios en tu cuenta de
-            Google.
+            Google. También usamos PostHog para ver cómo se usa el sitio: qué
+            páginas se visitan y en qué se hace clic. PostHog no graba la
+            pantalla ni guarda lo que escribís en los formularios, y nunca le
+            mandamos los links personales del newsletter.
           </li>
         </ul>
 
@@ -83,7 +86,10 @@ export function LegalEs() {
             Envío de mails (avisos, acceso al panel y newsletter): Brevo
             (Sendinblue SAS, Francia).
           </li>
-          <li>Analítica: Google Analytics (Google LLC), solo si la aceptás.</li>
+          <li>
+            Analítica: Google Analytics (Google LLC) y PostHog (PostHog Inc.,
+            Estados Unidos), solo si la aceptás.
+          </li>
           <li>
             Protección contra spam en los formularios: Cloudflare Turnstile.
           </li>
@@ -157,7 +163,7 @@ export function LegalEs() {
           Las cookies son archivitos que el sitio guarda en tu navegador. Usamos
           dos tipos: las necesarias, para que el sitio funcione, y las de
           analítica, que solo se activan si decís que sí. Mientras no aceptes,
-          Google Analytics no se carga.
+          no se cargan ni Google Analytics ni PostHog.
         </Lead>
 
         <div className="overflow-x-auto">
@@ -218,6 +224,17 @@ export function LegalEs() {
                 <td>Google Analytics: mantiene la sesión de la visita.</td>
                 <td>Analítica</td>
                 <td>2 años</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>ph_…</code>
+                </td>
+                <td>
+                  PostHog: distingue visitantes de forma anónima y mantiene la
+                  sesión de la visita.
+                </td>
+                <td>Analítica</td>
+                <td>1 año</td>
               </tr>
             </tbody>
           </table>

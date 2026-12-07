@@ -709,7 +709,7 @@ export const es = {
     necessaryLong: "Hacen funcionar el sitio. No se pueden apagar.",
     alwaysOn: "Siempre activas",
     analytics: "Analítica",
-    analyticsShort: "Google Analytics, sin tu IP.",
+    analyticsShort: "Google Analytics y PostHog.",
     analyticsLong: "Nos ayuda a saber qué partes del mapa sirven.",
     analyticsLabel: "Cookies de analítica",
     onlyNecessary: "Solo necesarias",

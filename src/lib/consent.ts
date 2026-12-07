@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { clearPostHog } from "./posthog";
 
 /** Elección de cookies guardada en el navegador. Se vuelve a preguntar a los 6 meses. */
 export type Choice = "todas" | "necesarias";
@@ -29,7 +30,7 @@ function emit() {
   listeners.forEach((l) => l());
 }
 
-/** Borra las cookies de Google Analytics cuando alguien deja de aceptarlas. */
+/** Borra las cookies de Google Analytics cuando alguien deja de aceptarlas (las de PostHog, en posthog.ts). */
 function clearAnalyticsCookies() {
   const host = location.hostname;
   const domains = ["", host, "." + host.split(".").slice(-2).join(".")];
@@ -56,7 +57,8 @@ export function saveChoice(v: Choice) {
   panelOpen = false;
   if (prev === "todas" && v === "necesarias") {
     clearAnalyticsCookies();
-    // gtag ya cargado no se puede descargar: recargamos para que deje de medir.
+    clearPostHog();
+    // gtag y PostHog ya cargados no se pueden descargar: recargamos para que dejen de medir.
     location.reload();
     return;
   }

@@ -49,6 +49,15 @@ function unknownProvince(path: string) {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // /sumar/ → /sumar. Next lo hacía solo, pero next.config.ts lo apaga (skipTrailingSlashRedirect)
+  // porque PostHog manda pedidos con barra final a /ingest; para las páginas lo hacemos acá.
+  // Con URL común: nextUrl.clone() le vuelve a poner la barra al armar la dirección.
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    const url = new URL(request.url);
+    url.pathname = pathname.replace(/\/+$/, "") || "/";
+    return NextResponse.redirect(url, 308);
+  }
+
   if (pathname.startsWith("/admin")) {
     if (!process.env.DATABASE_URL) return NextResponse.next(); // modo demo
     const isLogin = pathname.startsWith("/admin/login");
@@ -86,9 +95,9 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo menos la API, el login por mail, los archivos de Next y los que tienen extensión (íconos, imágenes,
+  // Todo menos la API, el login por mail, /ingest (PostHog, ver next.config.ts), los archivos de Next y los que tienen extensión (íconos, imágenes,
   // sitemap.xml, robots.txt) y las imágenes generadas para compartir.
   matcher: [
-    "/((?!api|auth|_next|favicon.ico|icon|apple-icon|manifest|opengraph-image|.*\\..*).*)",
+    "/((?!api|auth|ingest|_next|favicon.ico|icon|apple-icon|manifest|opengraph-image|.*\\..*).*)",
   ],
 };

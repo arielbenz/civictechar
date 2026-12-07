@@ -31,7 +31,13 @@ const csp = [
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
+// Región del proyecto de PostHog ("us" o "eu"), para reenviar /ingest al host que corresponde.
+const posthogRegion =
+  process.env.NEXT_PUBLIC_POSTHOG_REGION === "eu" ? "eu" : "us";
+
 const nextConfig: NextConfig = {
+  // PostHog manda pedidos con barra final (/ingest/e/): que Next no los redirija.
+  skipTrailingSlashRedirect: true,
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
@@ -67,7 +73,18 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/api/proyectos.json", destination: "/api/proyectos" }];
+    return [
+      { source: "/api/proyectos.json", destination: "/api/proyectos" },
+      // PostHog por nuestro dominio (ver src/lib/posthog.ts): el navegador solo le habla a civictech.ar.
+      {
+        source: "/ingest/static/:path*",
+        destination: `https://${posthogRegion}-assets.i.posthog.com/static/:path*`,
+      },
+      {
+        source: "/ingest/:path*",
+        destination: `https://${posthogRegion}.i.posthog.com/:path*`,
+      },
+    ];
   },
   turbopack: {
     rules: {

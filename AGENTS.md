@@ -35,6 +35,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ### Analytics y cookies
 
 - Google Tag Manager (`GTM-MRW9PFPP`, configura GA4 `G-TDY3C4L6N2`) se carga solo si la persona acepta las cookies (`src/components/cookie-consent.tsx`). El arranque tiene que ser el snippet de Google tal cual, con `gtag('js', new Date())`: con el `gtm.start` clásico el contenedor carga pero no manda datos.
+- PostHog (`src/lib/posthog.ts`) también arranca solo con el consentimiento, y solo si está `NEXT_PUBLIC_POSTHOG_KEY`. Los eventos van por `/ingest` (reenvío en `next.config.ts`, excluido del proxy) y `posthog-scrub.ts` les saca los tokens de las URLs y descarta lo de `/admin`: si se suma una página con datos personales en la URL, agregar el parámetro ahí.
 
 ### Servicios externos
 
