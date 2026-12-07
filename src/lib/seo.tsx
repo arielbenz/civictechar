@@ -1,9 +1,11 @@
 import { feedPath } from "./feed";
 import type { Metadata } from "next";
 import { type Lang, OG_LOCALE, lp } from "./i18n";
+import { SITE } from "./site";
 import type { Project } from "./types";
 
-export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://civictech.ar";
+export { SITE };
+
 export const SITE_NAME = "civictech.ar";
 export const HOME_DESCRIPTION =
   "Mapas, alertas, archivos y herramientas hechas por vecinos, organizaciones, universidades y gobiernos de toda la Argentina.";

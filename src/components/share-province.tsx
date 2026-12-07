@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "./i18n-provider";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://civictech.ar";
+import { SITE } from "@/lib/site";
 
 /**
  * Compartir la página de una provincia. En el celular abre el menú de compartir del sistema;

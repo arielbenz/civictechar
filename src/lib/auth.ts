@@ -5,6 +5,7 @@ import { cache } from "react";
 import { DEMO, db } from "./db";
 import { mails, sendEmail } from "./email";
 import { countryName, describeUserAgent } from "./user-agent";
+import { SITE } from "./site";
 
 /**
  * Login del panel con link mágico:
@@ -30,7 +31,6 @@ const SESSION_MAX_DAYS = 30;
 const SESSION_IDLE_DAYS = 7;
 const LINK_MINUTES = 15;
 const MAX_LINKS = 3;
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const secure = process.env.NODE_ENV === "production";
 
 export const hash = (v: string) => createHash("sha256").update(v).digest("hex");

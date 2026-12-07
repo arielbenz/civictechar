@@ -4,13 +4,10 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
-import { ESTADOS, type Estado } from "@/lib/types";
+import { ESTADOS, type Estado, UUID_RE } from "@/lib/types";
 
 const back = (msg?: string): never =>
   redirect(`/admin/reportes${msg ? `?msg=${encodeURIComponent(msg)}` : ""}`);
-
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Cierra un aviso. Si se resuelve, puede cambiar el estado y el link del proyecto, y marcarlo verificado

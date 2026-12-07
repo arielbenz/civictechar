@@ -9,8 +9,7 @@ import { issueMail } from "@/lib/newsletter";
 import { sendIssue, sendTest } from "./actions";
 import { loadFeatured } from "./issue";
 import { SendForm } from "./send-form";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE } from "@/lib/site";
 
 // El envío corre en la acción de esta página: le damos tiempo de sobra.
 export const maxDuration = 300;

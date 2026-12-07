@@ -9,8 +9,7 @@ import {
   errorMail,
   isControlFlow,
 } from "./error-report";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE } from "./site";
 
 /**
  * Anota el error y, si no avisamos de ese mismo error en la última hora, les manda un mail a los

@@ -9,8 +9,8 @@ import { EMAIL_ENABLED, sendEmail } from "@/lib/email";
 import type { Lang } from "@/lib/i18n";
 import { issueMail, oneClickUrl } from "@/lib/newsletter";
 import { loadFeatured } from "./issue";
+import { SITE } from "@/lib/site";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const INTRO_MAX = 1000;
 
 const back = (msg: string): never =>

@@ -4,9 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
-
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { UUID_RE } from "@/lib/types";
 
 /** Deshace un "sacar del mapa": la ficha vuelve a estar publicada tal como estaba. */
 export async function republish(form: FormData) {

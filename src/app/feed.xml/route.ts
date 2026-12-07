@@ -2,8 +2,7 @@ import { getProjects, getProvinces } from "@/lib/data";
 import { feedXml } from "@/lib/feed";
 import { descOf } from "@/lib/i18n";
 import { whereOf } from "@/lib/project";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE } from "@/lib/site";
 
 /**
  * /feed.xml (castellano) y /feed.xml?lang=en: RSS con los últimos proyectos publicados,

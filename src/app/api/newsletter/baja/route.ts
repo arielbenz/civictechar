@@ -1,7 +1,5 @@
 import { DEMO, db } from "@/lib/db";
-
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { UUID_RE } from "@/lib/types";
 
 /**
  * Baja en un clic (RFC 8058): Gmail y otros mandan un POST acá cuando la persona aprieta

@@ -1,15 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { en } from "./dict/en";
 import { es } from "./dict/es";
-import { descOf, isLang, lp, otherLang } from "./i18n";
-import {
-  badLink,
-  EMAIL_RE,
-  longMonth,
-  normalize,
-  plural,
-  shortMonth,
-} from "./types";
+import { countOf, descOf, isLang, longMonthL, lp, otherLang } from "./i18n";
+import { badLink, EMAIL_RE, normalize, shortMonth, UUID_RE } from "./types";
 
 describe("lp: rutas por idioma", () => {
   it("en castellano deja la ruta igual", () => {
@@ -32,15 +25,23 @@ describe("lp: rutas por idioma", () => {
 });
 
 describe("textos", () => {
-  it("plural", () => {
-    expect(plural(1, "proyecto", "proyectos")).toBe("1 proyecto");
-    expect(plural(0, "proyecto", "proyectos")).toBe("0 proyectos");
-    expect(plural(5, "proyecto", "proyectos")).toBe("5 proyectos");
+  it("countOf", () => {
+    const w = ["proyecto", "proyectos"] as const;
+    expect(countOf(1, w)).toBe("1 proyecto");
+    expect(countOf(0, w)).toBe("0 proyectos");
+    expect(countOf(5, w)).toBe("5 proyectos");
+  });
+
+  it("UUID_RE", () => {
+    expect(UUID_RE.test("11111111-2222-3333-4444-555555555555")).toBe(true);
+    expect(UUID_RE.test("11111111-2222-3333-4444-55555555555")).toBe(false);
+    expect(UUID_RE.test("x'; drop table projects;--")).toBe(false);
   });
 
   it("meses", () => {
     expect(shortMonth("2026-11-01")).toBe("nov 2026");
-    expect(longMonth("2026-01-15")).toBe("enero 2026");
+    expect(longMonthL("es", "2026-01-15")).toBe("enero 2026");
+    expect(longMonthL("en", "2026-01-15")).toBe("January 2026");
   });
 
   it("normalize saca tildes y pasa a minúsculas", () => {

@@ -1,6 +1,6 @@
 import "server-only";
+import { SITE } from "./site";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const FROM = process.env.EMAIL_FROM || "civictech.ar <hola@civictech.ar>";
 
 export const EMAIL_ENABLED = !!process.env.BREVO_API_KEY;

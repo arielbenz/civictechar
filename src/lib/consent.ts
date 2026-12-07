@@ -9,8 +9,7 @@ type Stored = { v: Choice; at: number };
 const KEY = "ct_consent";
 const MAX_AGE = 1000 * 60 * 60 * 24 * 182;
 const listeners = new Set<() => void>();
-let panelOpen = false;
-let cached: { choice: Choice | null; open: boolean } | null = null;
+let cached: { choice: Choice | null } | null = null;
 
 function read(): Choice | null {
   try {
@@ -25,7 +24,7 @@ function read(): Choice | null {
 }
 
 function emit() {
-  cached = { choice: read(), open: panelOpen };
+  cached = { choice: read() };
   listeners.forEach((l) => l());
 }
 
@@ -53,19 +52,12 @@ export function saveChoice(v: Choice) {
   } catch {
     // Navegador sin storage: la elección dura lo que dura la pestaña.
   }
-  panelOpen = false;
   if (prev === "todas" && v === "necesarias") {
     clearAnalyticsCookies();
     // gtag ya cargado no se puede descargar: recargamos para que deje de medir.
     location.reload();
     return;
   }
-  emit();
-}
-
-/** Vuelve a mostrar el aviso (desde el footer o la página de cookies). */
-export function reopenConsent() {
-  panelOpen = true;
   emit();
 }
 
@@ -79,13 +71,13 @@ function subscribe(l: () => void) {
   };
 }
 
-const SERVER = { choice: null, open: false, ready: false } as const;
+const SERVER = { choice: null, ready: false } as const;
 
 /** `ready` es false en el servidor y en el primer render, para no mostrar el aviso de más. */
 export function useConsent() {
   const snap = useSyncExternalStore(
     subscribe,
-    () => (cached ??= { choice: read(), open: panelOpen }),
+    () => (cached ??= { choice: read() }),
     () => SERVER,
   );
   return { ...snap, ready: snap !== SERVER };

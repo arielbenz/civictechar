@@ -1,5 +1,7 @@
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
+import { unsubscribeUrl } from "@/lib/newsletter";
+import { SITE } from "@/lib/site";
 
 /** CSV con los suscriptores activos del newsletter. Solo para admins. */
 export async function GET() {
@@ -17,7 +19,6 @@ export async function GET() {
     from newsletter_subscribers where unsubscribed_at is null and confirmed_at is not null order by created_at`;
   // Comillas dobles y escape estándar de CSV; "baja" es el link para darse de baja.
   const cell = (v: string) => `"${v.replaceAll('"', '""')}"`;
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://civictech.ar";
   const csv = [
     "email,idioma,desde,baja",
     ...rows.map((r) =>
@@ -25,7 +26,11 @@ export async function GET() {
         r.email,
         r.lang,
         r.created_at.slice(0, 10),
-        `${site}${r.lang === "en" ? "/en" : ""}/newsletter/baja?token=${r.unsubscribe_token}`,
+        unsubscribeUrl(
+          SITE,
+          r.lang === "en" ? "en" : "es",
+          r.unsubscribe_token,
+        ),
       ]
         .map(cell)
         .join(","),
