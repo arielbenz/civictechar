@@ -34,8 +34,15 @@ export async function sendMagicLink(
 ): Promise<Result> {
   if (!EMAIL_RE.test(email.trim()))
     return { ok: false, error: "Revisá el email." };
-  if (!(await humanCheck(token)))
-    return { ok: false, error: getDict("es").errors.robot };
+  const human = await humanCheck(token);
+  if (human !== "ok")
+    return {
+      ok: false,
+      error:
+        human === "caido"
+          ? getDict("es").errors.robotDown
+          : getDict("es").errors.robot,
+    };
   if (DEMO) return { ok: true };
   try {
     await requestLogin(email);

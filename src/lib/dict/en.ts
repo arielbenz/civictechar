@@ -482,7 +482,7 @@ export const en: Dict = {
     title: "Terms, privacy and cookies",
     intro:
       "We wrote it in plain language so it's easy to follow. If anything is unclear, write to us at hola@civictech.ar.",
-    updated: "Last updated: December 6, 2026",
+    updated: "Last updated: December 7, 2026",
     onThisPage: "On this page",
     privacy: "Privacy",
     cookies: "Cookies",
@@ -795,6 +795,8 @@ export const en: Dict = {
   errors: {
     email: "Check your email address.",
     robot: "We couldn't verify that you're not a robot.",
+    robotDown:
+      "We couldn't verify the form (the anti-spam service didn't respond). Please try again in a bit.",
     subscribe: "We couldn't subscribe you. Please try again.",
     missing: (fields: string[]) => `Please fill in ${fields.join(", ")}.`,
     fName: "the name",

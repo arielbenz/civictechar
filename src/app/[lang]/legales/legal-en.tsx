@@ -43,7 +43,11 @@ export function LegalEn() {
           </li>
           <li>
             <strong>Votes and “Useful”:</strong> they’re counted without knowing
-            who you are. Your browser keeps a marker so you can’t vote twice.
+            who you are. Your browser keeps a marker so you can’t vote twice. To
+            stop anyone inflating votes with a script, we keep for 24 hours a
+            code derived from your IP (a hash with a secret key that changes
+            every day): it can’t be turned back into your IP or used to follow
+            you from one day to the next.
           </li>
           <li>
             <strong>Analytics, only if you accept:</strong> which pages you
@@ -116,6 +120,7 @@ export function LegalEn() {
             issue). If you subscribe and don’t confirm from the email we send
             you, we delete it after 30 days.
           </li>
+          <li>The code derived from your IP for the vote limit: 24 hours.</li>
           <li>Analytics data: 14 months, then it’s deleted automatically.</li>
         </ul>
 

@@ -368,14 +368,21 @@ export function Explorer({
     if (on) next[p.id] = true;
     else delete next[p.id];
     setLiked(next);
+    const before = likesOf(p);
     const v = markVoter("likes", p.id, on);
     setCounts(
-      rememberCount("likes", p.id, Math.max(0, likesOf(p) + (on ? 1 : -1))),
+      rememberCount("likes", p.id, Math.max(0, before + (on ? 1 : -1))),
     );
     startTransition(async () => {
       const r = await toggleLike(p.id, v.id);
       if (r.ok && r.count !== undefined)
         setCounts(rememberCount("likes", p.id, r.count));
+      else if (!r.ok) {
+        // No se guardó (por ejemplo, demasiados votos seguidos): se deshace lo que ya mostramos.
+        setLiked(liked);
+        markVoter("likes", p.id, !on);
+        setCounts(rememberCount("likes", p.id, before));
+      }
     });
   };
 
