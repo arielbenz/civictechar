@@ -63,11 +63,11 @@ export const es = {
     navLabel: "Principal",
     explore: "Explorar",
     problems: "Problemas sin resolver",
-    problemsShort: "Problemas",
     collaborate: "Colaborar",
     soon: "Pronto",
     theme: "Cambiar entre modo claro y oscuro",
     skip: "Saltar al contenido",
+    menu: "Menú",
   },
 
   footer: {

@@ -62,11 +62,11 @@ export const en: Dict = {
     navLabel: "Main",
     explore: "Explore",
     problems: "Unsolved problems",
-    problemsShort: "Problems",
     collaborate: "Get involved",
     soon: "Soon",
     theme: "Switch between light and dark mode",
     skip: "Skip to content",
+    menu: "Menu",
   },
 
   footer: {
