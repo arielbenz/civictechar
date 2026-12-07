@@ -1,4 +1,5 @@
 import { getProjects } from "@/lib/data";
+import { logoSite } from "@/lib/logo";
 
 /**
  * Logo de un proyecto: el que cargó el maker o, si no hay, el favicon de su sitio.
@@ -11,7 +12,8 @@ export async function GET(
 ) {
   const { slug } = await ctx.params;
   const p = (await getProjects()).find((x) => x.slug === slug);
-  const site = p?.logo_url ?? p?.url;
+  // Sin logo propio y con un link a una plataforma (GitHub, Play…): no hay ícono que sea del proyecto.
+  const site = p && logoSite(p);
   if (!site) return new Response(null, { status: 404 });
 
   let src = p?.logo_url ?? null;

@@ -82,16 +82,23 @@ export default async function Page({
   const where = whereOf(p, prov?.name, tr.common.theArgentina);
   const url = `${SITE}${href(`/proyecto/${p.slug}`)}`;
 
-  // Otros proyectos del mismo lugar; si es nacional, del mismo tema. Primero los que tienen descripción.
+  // Otros proyectos de la misma provincia o, si es nacional, otros nacionales (el título dice
+  // "de alcance nacional": antes se colaban locales del mismo tema). Primero los del mismo tema,
+  // después los que siguen andando y los que tienen descripción.
+  const alive = (x: (typeof projects)[number]) =>
+    x.status === "Activo" || x.status === "Prototipo";
   const related = projects
     .filter(
       (x) =>
-        x.id !== p.id &&
-        (prov
-          ? x.province_id === prov.id
-          : x.is_national || (p.tema && x.tema === p.tema)),
+        x.id !== p.id && (prov ? x.province_id === prov.id : x.is_national),
     )
-    .sort((a, b) => Number(!!b.description) - Number(!!a.description))
+    .sort(
+      (a, b) =>
+        Number(!!p.tema && b.tema === p.tema) -
+          Number(!!p.tema && a.tema === p.tema) ||
+        Number(alive(b)) - Number(alive(a)) ||
+        Number(!!b.description) - Number(!!a.description),
+    )
     .slice(0, 6);
 
   const facts: [string, React.ReactNode][] = [

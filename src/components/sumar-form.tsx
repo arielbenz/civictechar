@@ -207,7 +207,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                   autoComplete="off"
                   onChange={(e) => set("name", e.target.value)}
                   maxLength={50}
-                  placeholder="Cota Cero"
+                  placeholder={s.namePh}
                   className="field"
                 />
               </label>
@@ -219,7 +219,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                   autoComplete="url"
                   onChange={(e) => set("url", e.target.value)}
                   inputMode="url"
-                  placeholder="cotacerosf.com"
+                  placeholder={s.linkPh}
                   className="field"
                 />
               </label>
@@ -266,7 +266,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                   autoComplete="address-level2"
                   value={f.place}
                   onChange={(e) => set("place", e.target.value)}
-                  placeholder="Santa Fe"
+                  placeholder={s.placePh}
                   className="field"
                 />
               </label>

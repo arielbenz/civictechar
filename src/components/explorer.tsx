@@ -5,8 +5,14 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { toggleLike } from "@/app/actions";
 import { cityDots, pointKey } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
-import { countOf, temaLabel, tipoLabel } from "@/lib/i18n";
-import { type Portal, type Project, TIPOS, normalize } from "@/lib/types";
+import { countOf, estadoLabel, temaLabel, tipoLabel } from "@/lib/i18n";
+import {
+  ESTADOS,
+  type Portal,
+  type Project,
+  TIPOS,
+  normalize,
+} from "@/lib/types";
 import {
   type SavedCounts,
   loadVoter,
@@ -597,7 +603,19 @@ export function Explorer({
               {hover ? nameOf(hover) : e.pickProvince}
             </span>
             <span className="text-[13px] text-muted">
-              {hover ? countOf(hc, words) : e.hoverHint}
+              {hover ? (
+                countOf(hc, words)
+              ) : (
+                <>
+                  {/* Con mouse, "Pasá el mouse…"; en pantallas táctiles no hay mouse. */}
+                  <span className="hidden [@media(hover:hover)]:inline">
+                    {e.hoverHint}
+                  </span>
+                  <span className="[@media(hover:hover)]:hidden">
+                    {e.tapHint}
+                  </span>
+                </>
+              )}
             </span>
           </div>
           <svg
@@ -904,10 +922,15 @@ export function Explorer({
               {national.map((p) => {
                 const inner = (
                   <>
+                    {/* El punto es el estado, como en las tarjetas (antes era siempre verde). */}
                     <span
                       className="size-2 rounded-full"
-                      style={{ background: TIPOS["Ciencia ciudadana"].dot }}
+                      style={{ background: ESTADOS[p.status] }}
+                      title={estadoLabel(lang, p.status)}
                     />
+                    <span className="sr-only">
+                      {estadoLabel(lang, p.status)}:
+                    </span>
                     {p.name}
                     {p.tema && (
                       <span className="font-normal text-muted">
