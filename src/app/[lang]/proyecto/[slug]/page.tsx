@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DescText } from "@/components/desc-text";
 import { FixForm } from "@/components/fix-form";
+import { LikeButton } from "@/components/like-button";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { ShareButton } from "@/components/share-province";
 import { BadgeBox } from "@/components/badge-box";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -213,7 +215,10 @@ export default async function Page({
         <nav aria-label={pj.crumbsLabel} className="text-sm text-muted">
           <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0">
             <li>
-              <Link href={href("/")} className="text-muted no-underline">
+              <Link
+                href={href("/")}
+                className="inline-block py-1.5 text-muted no-underline"
+              >
                 {pj.home}
               </Link>
             </li>
@@ -222,7 +227,7 @@ export default async function Page({
                 <span aria-hidden="true">›</span>
                 <Link
                   href={href(`/provincia/${prov.id}`)}
-                  className="text-muted no-underline"
+                  className="inline-block py-1.5 text-muted no-underline"
                 >
                   {prov.name}
                 </Link>
@@ -300,6 +305,18 @@ export default async function Page({
                     {pj.seeCode}
                   </a>
                 )}
+                {/* Juntos, así en el celular quedan en una fila y no suman dos renglones más. */}
+                <div className="flex gap-3">
+                  <LikeButton id={p.id} likes={p.likes} />
+                  <ShareButton
+                    url={url}
+                    title={p.name}
+                    text={tr.share.projectText(p.name)}
+                    label={tr.share.menuLabel(p.name)}
+                    buttonClass="btn btn-quiet"
+                    below
+                  />
+                </div>
               </div>
             )}
 
@@ -388,7 +405,7 @@ export default async function Page({
             {prov && (
               <Link
                 href={href(`/provincia/${prov.id}`)}
-                className="mt-8 inline-flex text-[15px] font-semibold"
+                className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold"
               >
                 {pj.allIn(prov.name)}
               </Link>

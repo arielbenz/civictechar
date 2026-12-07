@@ -4,10 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "./i18n-provider";
 import { SITE } from "@/lib/site";
 
-/**
- * Compartir la página de una provincia. En el celular abre el menú de compartir del sistema;
- * en la compu, un menú con copiar link, WhatsApp y X. El link lleva la tarjeta de la provincia (Open Graph).
- */
+/** Compartir la página de una provincia (con su tarjeta de Open Graph). */
 export function ShareProvince({
   id,
   name,
@@ -20,11 +17,42 @@ export function ShareProvince({
   className?: string;
 }) {
   const { t, href } = useI18n();
+  return (
+    <ShareButton
+      url={`${SITE}${href(`/provincia/${id}`)}`}
+      title={t.share.title(name)}
+      text={t.share.text(name, count)}
+      label={t.share.menuLabel(name)}
+      className={className}
+    />
+  );
+}
+
+/**
+ * Botón de compartir. En el celular abre el menú de compartir del sistema; en la compu, un menú
+ * con copiar link, WhatsApp y X. `below` abre el menú hacia abajo (si arriba no hay lugar).
+ */
+export function ShareButton({
+  url,
+  title,
+  text,
+  label,
+  className = "",
+  below = false,
+  buttonClass = "btn btn-quiet btn-lg",
+}: {
+  url: string;
+  title: string;
+  text: string;
+  label: string;
+  className?: string;
+  below?: boolean;
+  buttonClass?: string;
+}) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const url = `${SITE}${href(`/provincia/${id}`)}`;
-  const text = t.share.text(name, count);
 
   // Cerrar con Escape o con un clic afuera.
   useEffect(() => {
@@ -44,7 +72,7 @@ export function ShareProvince({
     // El menú nativo solo en pantallas táctiles: en la compu queda mejor el nuestro.
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try {
-        await navigator.share({ title: t.share.title(name), text, url });
+        await navigator.share({ title, text, url });
       } catch {
         // La persona cerró el menú: no pasa nada.
       }
@@ -75,8 +103,8 @@ export function ShareProvince({
         onClick={share}
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-label={t.share.menuLabel(name)}
-        className="btn btn-quiet btn-lg"
+        aria-label={label}
+        className={buttonClass}
       >
         <svg
           width="18"
@@ -96,7 +124,7 @@ export function ShareProvince({
       {open && (
         <div
           role="menu"
-          className="share-menu absolute bottom-[calc(100%+8px)] left-0 z-20 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_20px_40px_-20px_rgba(17,24,39,.45)]"
+          className={`share-menu absolute ${below ? "top-[calc(100%+8px)]" : "bottom-[calc(100%+8px)]"} left-0 z-20 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_20px_40px_-20px_rgba(17,24,39,.45)]`}
         >
           <button type="button" role="menuitem" onClick={copy} className={item}>
             <svg
