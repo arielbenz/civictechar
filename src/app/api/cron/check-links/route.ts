@@ -16,6 +16,9 @@ import {
  * Si vuelve a responder el link de un proyecto que el robot había pasado a "Sin novedades", también
  * avisa, para reactivarlo a mano (el robot no lo reactiva solo: que responda no dice que siga vivo).
  * La lógica (qué cuenta como vivo, cuándo marcarlo y qué es "otro sitio") está en src/lib/link-check.ts.
+ *
+ * De paso borra los datos que ya cumplieron su plazo (purge_old_data, migración 0029): lo que
+ * promete el texto legal en "Cuánto tiempo los guardamos".
  */
 export const maxDuration = 300;
 
@@ -27,6 +30,14 @@ export async function GET(request: Request) {
   if (DEMO) return Response.json({ demo: true });
 
   const sql = db();
+  // Va primero: si los links tardan y se corta por tiempo, la limpieza ya se hizo.
+  const [purged] = await sql<
+    {
+      purged_submissions: number;
+      purged_report_emails: number;
+      purged_sessions: number;
+    }[]
+  >`select * from purge_old_data()`;
   const rows = await sql<
     {
       id: string;
@@ -76,5 +87,6 @@ export async function GET(request: Request) {
     flagged,
     moved: moved.length,
     back: back.length,
+    purged,
   });
 }

@@ -141,6 +141,9 @@ export async function sendIssue(form: FormData) {
   for (let i = 0; i < pending.length; i += 5)
     await Promise.all(pending.slice(i, i + 5).map(one));
 
+  // El conteo queda en la edición: las filas de newsletter_deliveries se borran con quien se da de baja.
+  if (sent > 0)
+    await sql`update newsletter_issues set sent = sent + ${sent} where month = ${month}::date`;
   if (failed === 0)
     await sql`update newsletter_issues set finished_at = now() where month = ${month}::date`;
   if (sent > 0)
