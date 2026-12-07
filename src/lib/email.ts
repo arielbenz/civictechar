@@ -83,36 +83,6 @@ export const mails = {
     subject: "Entraste al panel de civictech.ar",
     text: `Hola${name ? " " + name : ""}. Alguien entró al panel con tu cuenta:\n\n${device}${country ? ` · ${country}` : ""}\n${when}\n\nSi fuiste vos, no hace falta hacer nada. Si no, entrá a ${SITE}/admin/sesiones, cerrá las sesiones que no reconozcas y avisanos.${firma.es}`,
   }),
-  published: (
-    name: string | null,
-    project: string,
-    place: string,
-    lang: L = "es",
-  ) =>
-    lang === "en"
-      ? {
-          subject: `${project} is now on civictech.ar`,
-          text: `Hi${name ? " " + name : ""}!\n\nWe just published ${project} on the map of ${place}. Thanks for adding it.\n\nSee it here: ${SITE}/en\n\nIf anything needs fixing, just reply to this email.${firma.en}`,
-        }
-      : {
-          subject: `Ya está ${project} en civictech.ar`,
-          text: `¡Hola${name ? " " + name : ""}!\n\nYa publicamos ${project} en el mapa de ${place}. Gracias por sumarlo.\n\nMiralo acá: ${SITE}\n\nSi hay algún dato para corregir, respondé este mail.${firma.es}`,
-        },
-  rejected: (
-    name: string | null,
-    project: string,
-    reason: string,
-    lang: L = "es",
-  ) =>
-    lang === "en"
-      ? {
-          subject: `About ${project} on civictech.ar`,
-          text: `Hi${name ? " " + name : ""}!\n\nThanks for adding ${project}. We're not publishing it for now. Reason (in Spanish): ${reason}.\n\nIf you think this is a mistake or want to add more information, reply to this email and we'll take another look.${firma.en}`,
-        }
-      : {
-          subject: `Sobre ${project} en civictech.ar`,
-          text: `¡Hola${name ? " " + name : ""}!\n\nGracias por sumar ${project}. Por ahora no lo publicamos: ${reason}.\n\nSi te parece que es un error o querés agregar información, respondé este mail y lo vemos.${firma.es}`,
-        },
   // Va para nosotros: siempre en castellano.
   reportReceived: (
     slug: string,

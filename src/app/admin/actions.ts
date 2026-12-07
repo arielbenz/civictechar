@@ -17,10 +17,13 @@ import {
 } from "@/lib/auth";
 import { getProjects, getProvinces } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
-import { EMAIL_ENABLED, mails, sendEmail } from "@/lib/email";
+import { EMAIL_ENABLED, sendEmail } from "@/lib/email";
 import { getDict } from "@/lib/i18n";
+import { publishedMail, rejectedMail } from "@/lib/project-mails";
 import { humanCheck } from "@/lib/turnstile";
 import { EMAIL_RE, type Estado, type Tipo } from "@/lib/types";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 type Result =
   | { ok: true; notified?: boolean; translated?: boolean }
@@ -206,7 +209,7 @@ export async function decide(
   let notified = false;
   if (entity === "project" && EMAIL_ENABLED) {
     const [row] = await db()`
-      select s.email::text as email, s.name, s.lang, p.name as project,
+      select s.email::text as email, s.name, s.lang, s.role, p.name as project, p.slug,
              coalesce(case when p.is_national then
                (case when s.lang = 'en' then 'all of Argentina' else 'todo el país' end) end, pr.name) as place
       from project_submissions s
@@ -214,11 +217,20 @@ export async function decide(
       left join provinces pr on pr.id = p.province_id
       where s.project_id = ${id}::uuid and s.notified_at is null`;
     if (row) {
+      const sub = {
+        name: row.name,
+        project: row.project,
+        slug: row.slug,
+        place: row.place,
+        role: row.role,
+      };
       const m =
         action === "publicado"
-          ? mails.published(row.name, row.project, row.place, row.lang)
-          : mails.rejected(row.name, row.project, note!, row.lang);
-      notified = await sendEmail(row.email, m.subject, m.text);
+          ? publishedMail(sub, row.lang, SITE)
+          : rejectedMail(sub, note!, row.lang, SITE);
+      notified = await sendEmail(row.email, m.subject, m.text, {
+        html: m.html,
+      });
       if (notified)
         await db()`update project_submissions set notified_at = now() where project_id = ${id}::uuid`;
     }

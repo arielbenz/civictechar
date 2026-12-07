@@ -1,4 +1,19 @@
 import { type Lang, descOf, helpLabel, longMonthL, lp } from "./i18n";
+import {
+  box,
+  brandFooter,
+  button,
+  C,
+  esc,
+  h1,
+  kicker,
+  link,
+  ogImage,
+  p as para_,
+  para,
+  safeUrl,
+  shell,
+} from "./mail-html";
 import type { Project } from "./types";
 
 /** Lo que el mail necesita del proyecto del mes. */
@@ -127,34 +142,9 @@ export function issueMail(
   };
 }
 
-/** Escapa texto para meterlo en HTML. */
-export const esc = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ]!,
-  );
-
-/** Solo links http(s): un dato raro en la base no puede convertirse en un javascript: en el mail. */
-const safeUrl = (u: string | null) => (u && /^https?:\/\//i.test(u) ? u : null);
-
-// Colores de la marca (los de globals.css). El mail no puede usar las variables del sitio.
-const C = {
-  ink: "#111827",
-  muted: "#4b5563",
-  line: "#e3e6ea",
-  soft: "#f5f6f8",
-  accent: "#1d4ed8",
-  accentSoft: "#eef3ff",
-};
-const FONT =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-
 /**
- * La versión HTML: tablas y estilos en línea, que es lo que entienden todos los clientes de mail.
- * La cabecera es la imagen Open Graph de la ficha, que el sitio ya genera para cada proyecto.
+ * La versión HTML, con el marco de mail-html.ts. La cabecera es la imagen Open Graph de la ficha,
+ * que el sitio ya genera para cada proyecto.
  */
 export function issueHtml(
   issue: Issue,
@@ -167,61 +157,51 @@ export function issueHtml(
   const month = longMonthL(lang, issue.month).replace(/ \d{4}$/, "");
   const desc = descOf(lang, p);
   const card = `${site}${lp(lang, `/proyecto/${p.slug}`)}`;
-  const image = `${site}/${lang}/proyecto/${p.slug}/opengraph-image`;
   const url = safeUrl(p.url);
   const intro = issue.intro?.trim();
-  const para = (t: string) => esc(t).replace(/\n/g, "<br>");
   const help = p.help_wanted.map((h) => helpLabel(lang, h).toLowerCase());
   const home = `${site}${lp(lang, "/")}`;
 
-  const button = (href: string, label: string, primary: boolean) =>
-    `<a href="${esc(href)}" style="display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;${
-      primary
-        ? `background:${C.ink};color:#ffffff;`
-        : `background:#ffffff;color:${C.ink};border:1px solid ${C.line};`
-    }">${esc(label)}</a>`;
+  const body = [
+    intro ? para_(para(intro)) : "",
+    kicker(w.kicker(month)),
+    h1(p.name),
+    `<p style="margin:0 0 18px;font-size:15px;color:${C.muted};">${esc(issue.where)}${p.maker ? ` · ${esc(p.maker)}` : ""}</p>`,
+    desc.text
+      ? para_(
+          esc(desc.text) +
+            (desc.fallback
+              ? `<span style="color:${C.muted};">${esc(w.inSpanish)}</span>`
+              : ""),
+        )
+      : "",
+    `<p style="margin:0 0 24px;">${button(card, w.cta, true)}${url ? `&nbsp;&nbsp;${button(url, w.visit, false)}` : ""}</p>`,
+    help.length
+      ? box(
+          `<strong>${esc(w.help)}:</strong> ${esc(help.join(", "))}. ${esc(w.helpCta)}`,
+        )
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-  return `<!DOCTYPE html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>${esc(w.subject(month, p.name))}</title>
-</head>
-<body style="margin:0;padding:0;background:${C.soft};">
-<div style="display:none;max-height:0;overflow:hidden;">${esc(w.hello(p.name, issue.where))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.soft};">
-<tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden;font-family:${FONT};color:${C.ink};">
-<tr><td><a href="${esc(card)}"><img src="${esc(image)}" width="600" alt="${esc(w.imageAlt(p.name))}" style="display:block;width:100%;height:auto;border:0;"></a></td></tr>
-<tr><td style="padding:28px 28px 8px;">
-${intro ? `<p style="margin:0 0 20px;font-size:16px;line-height:1.55;">${para(intro)}</p>` : ""}
-<p style="margin:0 0 8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:${C.accent};">${esc(w.kicker(month))}</p>
-<h1 style="margin:0 0 6px;font-size:28px;line-height:1.15;letter-spacing:-0.02em;">${esc(p.name)}</h1>
-<p style="margin:0 0 18px;font-size:15px;color:${C.muted};">${esc(issue.where)}${p.maker ? ` · ${esc(p.maker)}` : ""}</p>
-${desc.text ? `<p style="margin:0 0 22px;font-size:16px;line-height:1.55;">${esc(desc.text)}${desc.fallback ? `<span style="color:${C.muted};">${esc(w.inSpanish)}</span>` : ""}</p>` : ""}
-<p style="margin:0 0 24px;">${button(card, w.cta, true)}${url ? `&nbsp;&nbsp;${button(url, w.visit, false)}` : ""}</p>
-${
-  help.length
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;"><tr><td style="background:${C.accentSoft};border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5;"><strong>${esc(w.help)}:</strong> ${esc(help.join(", "))}. ${esc(w.helpCta)}</td></tr></table>`
-    : ""
-}
-</td></tr>
-<tr><td style="padding:20px 28px;border-top:1px solid ${C.line};font-size:15px;">
-${esc(w.suggestHtml)} <a href="${esc(`${site}${lp(lang, "/sumar")}`)}" style="color:${C.accent};font-weight:600;">${esc(w.suggestLink)}</a>
-</td></tr>
-</table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;font-family:${FONT};">
-<tr><td style="padding:20px 28px;font-size:13px;line-height:1.5;color:${C.muted};text-align:center;">
-<a href="${esc(home)}" style="color:${C.muted};font-weight:600;text-decoration:none;">civictech.ar</a> · ${esc(w.tagline)}<br>
-${esc(w.byeHtml)} <a href="${esc(unsubscribeUrl(site, lang, token))}" style="color:${C.muted};">${esc(w.byeLink)}</a>
-</td></tr>
-</table>
-</td></tr>
-</table>
-</body>
-</html>`;
+  return shell({
+    lang,
+    title: w.subject(month, p.name),
+    preheader: w.hello(p.name, issue.where),
+    header: {
+      image: ogImage(site, lang, p.slug),
+      href: card,
+      alt: w.imageAlt(p.name),
+    },
+    body,
+    bottom: `${esc(w.suggestHtml)} ${link(`${site}${lp(lang, "/sumar")}`, w.suggestLink)}`,
+    footer: brandFooter(
+      home,
+      w.tagline,
+      `${esc(w.byeHtml)} <a href="${esc(unsubscribeUrl(site, lang, token))}" style="color:${C.muted};">${esc(w.byeLink)}</a>`,
+    ),
+  });
 }
 
 /** Lo que el robot sabe del mes en curso. */

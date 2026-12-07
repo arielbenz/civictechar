@@ -15,7 +15,14 @@ export function BadgeBox({ lang, slug }: { lang: Lang; slug: string }) {
           ›
         </span>
       </summary>
-      <p className="mt-2 text-[15px] leading-[1.55] text-muted">{b.text}</p>
+      {/* El link del mail de "ya está publicado" apunta acá (#insignia): al estar adentro del
+          desplegable, el navegador lo abre solo. */}
+      <p
+        id="insignia"
+        className="mt-2 scroll-mt-40 text-[15px] leading-[1.55] text-muted"
+      >
+        {b.text}
+      </p>
       {/* eslint-disable-next-line @next/next/no-img-element -- es la misma imagen que van a pegar */}
       <img
         src={`/insignia.svg?lang=${lang}`}
