@@ -66,8 +66,9 @@ export function LegalEn() {
         <h3>What we use it for</h3>
         <ul>
           <li>
-            Reviewing and publishing projects, and writing to you if we have
-            questions about your submission.
+            Reviewing and publishing projects, letting you know we got yours and
+            how it went, and writing to you if we have questions about your
+            submission.
           </li>
           <li>Sending you the newsletter, if you subscribed.</li>
           <li>Seeing which parts of the site get used, to improve it.</li>

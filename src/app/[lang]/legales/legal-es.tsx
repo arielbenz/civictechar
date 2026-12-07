@@ -63,8 +63,8 @@ export function LegalEs() {
         <h3>Para qué los usamos</h3>
         <ul>
           <li>
-            Revisar y publicar los proyectos, y escribirte si hay dudas sobre tu
-            envío.
+            Revisar y publicar los proyectos, avisarte que recibimos el tuyo y
+            cómo terminó, y escribirte si hay dudas sobre tu envío.
           </li>
           <li>Mandarte el newsletter, si te suscribiste.</li>
           <li>Ver qué partes del sitio se usan y cuáles no, para mejorarlo.</li>

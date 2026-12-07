@@ -51,6 +51,13 @@ const words = {
     rejReason: (reason: string) => reason,
     rejAgain:
       "Si te parece que es un error o querés agregar información, respondé este mail y lo vemos.",
+    recSubject: (project: string) => `Recibimos ${project}`,
+    recTitle: (project: string) => `Recibimos ${project}`,
+    recText: (project: string) =>
+      `Gracias por sumar ${project} a civictech.ar. Lo revisamos a mano antes de publicarlo y te escribimos cuando esté en el mapa (o si tenemos alguna duda).`,
+    recFix:
+      "Si te olvidaste de algo o hay un dato para corregir, respondé este mail.",
+    recNotYou: "Si no lo sumaste vos, ignorá este mail.",
     tagline: "El mapa de la tecnología cívica argentina",
     imageAlt: (project: string) => `${project} en civictech.ar`,
   },
@@ -78,6 +85,13 @@ const words = {
     rejReason: (reason: string) => `${reason} (in Spanish)`,
     rejAgain:
       "If you think this is a mistake or want to add more information, reply to this email and we'll take another look.",
+    recSubject: (project: string) => `We got ${project}`,
+    recTitle: (project: string) => `We got ${project}`,
+    recText: (project: string) =>
+      `Thanks for adding ${project} to civictech.ar. We review every project by hand before publishing it, and we'll write to you once it's on the map (or if we have any questions).`,
+    recFix:
+      "If you forgot something or anything needs fixing, just reply to this email.",
+    recNotYou: "If you didn't add it, ignore this email.",
     tagline: "The map of Argentina's civic tech",
     imageAlt: (project: string) => `${project} on civictech.ar`,
   },
@@ -146,4 +160,28 @@ export function rejectedMail(
     footer: brandFooter(`${site}${lp(lang, "/")}`, w.tagline),
   });
   return { subject: w.rejSubject(s.project), text, html };
+}
+
+/** La confirmación de que llegó el proyecto: sale apenas lo suma, antes de que alguien lo revise. */
+export function receivedMail(
+  s: Pick<Submission, "name" | "project">,
+  lang: Lang,
+  site: string,
+): Mail {
+  const w = words[lang];
+  const text = `${w.hi(s.name)}\n\n${w.recText(s.project)}\n\n${w.recFix}\n\n${w.recNotYou}${sign(lang, site)}`;
+  const html = shell({
+    lang,
+    title: w.recSubject(s.project),
+    preheader: w.recText(s.project),
+    body: [
+      h1(w.recTitle(s.project)),
+      `<div style="height:12px;"></div>`,
+      p(`${esc(w.hi(s.name))} ${esc(w.recText(s.project))}`),
+      p(esc(w.recFix)),
+    ].join("\n"),
+    bottom: esc(w.recNotYou),
+    footer: brandFooter(`${site}${lp(lang, "/")}`, w.tagline),
+  });
+  return { subject: w.recSubject(s.project), text, html };
 }

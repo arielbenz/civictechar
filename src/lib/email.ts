@@ -5,7 +5,7 @@ const FROM = process.env.EMAIL_FROM || "civictech.ar <hola@civictech.ar>";
 
 export const EMAIL_ENABLED = !!process.env.BREVO_API_KEY;
 
-/** A quién le avisamos cuando alguien reporta una ficha desactualizada. */
+/** A quién le avisamos de lo que hay que moderar: fichas desactualizadas, proyectos y problemas nuevos. */
 export const REPORTS_TO = process.env.REPORTS_TO || "hola@civictech.ar";
 
 /** "civictech.ar <hola@civictech.ar>" → { name, email }, que es como lo pide Brevo. */
@@ -92,6 +92,26 @@ export const mails = {
   ) => ({
     subject: `Aviso sobre la ficha ${slug}`,
     text: `Llegó un aviso${member ? " de alguien que dice ser parte del proyecto" : ""} (${kind}):\n\n${message}\n\nFicha: ${SITE}/proyecto/${slug}\nRevisalo en ${SITE}/admin/reportes${firma.es}`,
+  }),
+  // Va para nosotros: llegó un proyecto para revisar.
+  projectReceived: (p: {
+    name: string;
+    url: string;
+    description: string;
+    place: string;
+    role: "autor" | "conocido";
+  }) => ({
+    subject: `Proyecto nuevo para revisar: ${p.name}`,
+    text: `Llegó un proyecto${p.role === "autor" ? " de alguien que dice ser parte" : ""}:\n\n${p.name} (${p.place})\n${p.url}\n${p.description}\n\nRevisalo en ${SITE}/admin/moderacion${firma.es}`,
+  }),
+  // Va para nosotros: llegó un problema para revisar.
+  problemReceived: (p: {
+    title: string;
+    description: string;
+    place: string;
+  }) => ({
+    subject: `Problema nuevo para revisar: ${p.title}`,
+    text: `Llegó un problema sin resolver (${p.place}):\n\n${p.title}\n${p.description}\n\nRevisalo en ${SITE}/admin/moderacion${firma.es}`,
   }),
   // Va para nosotros: el robot de links encontró links que ahora terminan en otro sitio.
   linksMoved: (items: { slug: string; url: string; to: string }[]) => ({
