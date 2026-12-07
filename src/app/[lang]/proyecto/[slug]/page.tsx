@@ -12,6 +12,7 @@ import { getProjects } from "@/lib/data";
 import { loadProject, placeOf, whereOf } from "@/lib/project";
 import { JsonLd, SITE, pageMeta } from "@/lib/seo";
 import { projectDescription, projectTitle } from "@/lib/seo-text";
+import { temaSlug } from "@/lib/temas";
 import {
   HTML_LANG,
   estadoLabel,
@@ -126,7 +127,19 @@ export default async function Page({
       ? [[pj.scope, pj.wholeCountry] as [string, React.ReactNode]]
       : []),
     ...(p.tema
-      ? [[pj.tema, temaLabel(lang, p.tema)] as [string, React.ReactNode]]
+      ? [
+          [
+            pj.tema,
+            // Link a la página del tema: suma links internos a las páginas que apuntan a búsquedas generales.
+            <Link
+              key="tema"
+              href={href(`/tema/${temaSlug(p.tema)}`)}
+              className="underline decoration-line underline-offset-4"
+            >
+              {temaLabel(lang, p.tema)}
+            </Link>,
+          ] as [string, React.ReactNode],
+        ]
       : []),
     ...(p.tipo
       ? [[pj.who, tipoLabel(lang, p.tipo)] as [string, React.ReactNode]]

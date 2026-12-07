@@ -73,6 +73,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/colaborar")} className="no-underline">
             {t.header.collaborate}
           </Link>
+          <Link href={href("/temas")} className="no-underline">
+            {t.temas.crumbs}
+          </Link>
           <Link href={href("/estadisticas")} className="no-underline">
             {f.stats}
           </Link>

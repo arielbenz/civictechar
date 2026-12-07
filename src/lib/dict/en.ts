@@ -502,6 +502,77 @@ export const en: Dict = {
     subscribeTitle: "Want to get the next one?",
   },
 
+  temas: {
+    indexTitle: "Civic tech topics in Argentina",
+    indexH1: "Projects by topic",
+    indexText:
+      "Issue reporting, open data, floods, transparency: the projects on the map grouped by the problem they solve.",
+    crumbs: "Topics",
+    projectsIn: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
+    aliveIn: (n: number) => (n === 1 ? "1 active" : `${n} active`),
+    provincesIn: (n: number) =>
+      n === 1 ? "in 1 province" : `in ${n} provinces`,
+    byProvince: "By province",
+    national: "Nationwide",
+    missing: "Is a project on this topic missing?",
+    missingCta: "Add it to the map",
+    otherTemas: "Other topics",
+    genericTitle: (tema: string) => `${tema}: civic tech in Argentina`,
+    genericIntro: (tema: string) =>
+      `Civic tech projects from Argentina about ${tema.toLowerCase()}, with who makes them and their status.`,
+    pages: {
+      Reclamos: {
+        title: "Apps to report city issues in Argentina",
+        intro:
+          "Apps and maps to report potholes, broken streetlights, dumps or damaged streets, built by cities, residents and entrepreneurs. In some, the report goes straight to the city; in others it stays public on a map for everyone to see.",
+      },
+      "Datos abiertos": {
+        title: "Open data portals and apps in Argentina",
+        intro:
+          "Official portals, APIs and tools that publish public data in formats anyone can download and reuse: budgets, transport, health, elections and more, from the national government, provinces and cities.",
+      },
+      Ambiente: {
+        title: "Citizen environmental projects in Argentina",
+        intro:
+          "Maps, monitoring and apps to look after the environment: air quality, waste, recycling and green spaces, often built by residents, universities and organizations.",
+      },
+      Participación: {
+        title: "Citizen participation platforms in Argentina",
+        intro:
+          "Participatory budgets, public consultations and platforms to propose and vote on ideas for the city, from local governments and organizations.",
+      },
+      Trámites: {
+        title: "Apps and bots for government services in Argentina",
+        intro:
+          "Chatbots, apps and portals to handle paperwork, book appointments and find information about public services without going to an office.",
+      },
+      Transparencia: {
+        title: "Government transparency tools in Argentina",
+        intro:
+          "Projects that keep track of what the government does: public information from cities, Congress, political financing and official data, organized so anyone can check it.",
+      },
+      Inundaciones: {
+        title: "Flood alerts and maps in Argentina",
+        intro:
+          "Alerts based on river levels, maps of flooded areas and citizen records of floods, to know when there's risk and where.",
+      },
+      Biodiversidad: {
+        title: "Citizen science for biodiversity in Argentina",
+        intro:
+          "Platforms where anyone uploads photos of plants and animals to map the country's biodiversity: the records become open data used by researchers and protected areas.",
+      },
+      Patrimonio: {
+        title: "Heritage maps and archives in Argentina",
+        intro:
+          "Collaborative maps, digital archives and walks to discover and look after the historical, cultural and architectural heritage of cities.",
+      },
+      Seguridad: {
+        title: "Citizen safety maps in Argentina",
+        intro:
+          "Maps and alerts built by residents to share where crimes or police checkpoints happen, and to get organized in the neighborhood.",
+      },
+    },
+  },
   notFound: {
     title: "This page isn't on the map",
     text: "The link may be mistyped or the page may have moved. If you were looking for a project that's missing, even better: add it.",

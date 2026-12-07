@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import type { Project } from "./types";
+import { findTema, groupByTema, temaSlug } from "./temas";
+
+const p = (o: Partial<Project>): Project =>
+  ({
+    id: o.slug ?? "x",
+    slug: "x",
+    name: "X",
+    province_id: null,
+    place: null,
+    is_national: false,
+    tipo: null,
+    tema: null,
+    description: null,
+    description_en: null,
+    url: null,
+    maker: null,
+    logo_url: null,
+    status: "Activo",
+    reviewed_on: null,
+    repo_url: null,
+    open_data: false,
+    help_wanted: [],
+    featured_month: null,
+    likes: 0,
+    ...o,
+  }) as Project;
+
+describe("temaSlug", () => {
+  it("sin tildes, en minúsculas y con guiones", () => {
+    expect(temaSlug("Datos abiertos")).toBe("datos-abiertos");
+    expect(temaSlug("Trámites")).toBe("tramites");
+    expect(temaSlug("Economía del conocimiento")).toBe(
+      "economia-del-conocimiento",
+    );
+  });
+});
+
+describe("groupByTema", () => {
+  const list = [
+    p({
+      slug: "a",
+      name: "B",
+      tema: "Reclamos",
+      province_id: "santa-fe",
+      status: "Archivado",
+    }),
+    p({
+      slug: "b",
+      name: "A",
+      tema: "Reclamos",
+      province_id: "santa-fe",
+      description: "x",
+    }),
+    p({ slug: "c", name: "C", tema: "Reclamos", province_id: "cordoba" }),
+    p({ slug: "d", name: "D", tema: "Trámites" }),
+    p({ slug: "e", name: "E", tema: null }),
+  ];
+  const groups = groupByTema(list);
+
+  it("ordena los temas por cantidad y deja afuera los que no tienen tema", () => {
+    expect(groups.map((g) => g.tema)).toEqual(["Reclamos", "Trámites"]);
+  });
+  it("dentro del tema, primero los activos con descripción", () => {
+    expect(groups[0].projects.map((x) => x.slug)).toEqual(["b", "c", "a"]);
+    expect(groups[0].alive).toBe(2);
+  });
+  it("cuenta las provincias de más a menos", () => {
+    expect(groups[0].provinces).toEqual([
+      { id: "santa-fe", count: 2 },
+      { id: "cordoba", count: 1 },
+    ]);
+  });
+  it("findTema por slug", () => {
+    expect(findTema(list, "tramites")?.tema).toBe("Trámites");
+    expect(findTema(list, "no-existe")).toBeUndefined();
+  });
+});
