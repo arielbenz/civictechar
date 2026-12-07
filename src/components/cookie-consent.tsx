@@ -36,10 +36,10 @@ export function Switch({
 
 /** Aviso de cookies + Google Tag Manager (con GA4), que solo se carga si la persona acepta. */
 export function CookieConsent() {
-  const { choice, open, ready } = useConsent();
+  const { choice, ready } = useConsent();
   const [config, setConfig] = useState(false);
   const [an, setAn] = useState(false);
-  const show = ready && (choice === null || open);
+  const show = ready && choice === null;
   const { t, href } = useI18n();
   const c = t.cookies;
 

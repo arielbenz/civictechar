@@ -134,38 +134,17 @@ const MESES = [
   "nov",
   "dic",
 ];
-const MESES_LARGOS = [
-  "enero",
-  "febrero",
-  "marzo",
-  "abril",
-  "mayo",
-  "junio",
-  "julio",
-  "agosto",
-  "septiembre",
-  "octubre",
-  "noviembre",
-  "diciembre",
-];
-
 /** '2026-11-01' → 'nov 2026' */
 export function shortMonth(iso: string) {
   const [y, m] = iso.split("-");
   return `${MESES[Number(m) - 1]} ${y}`;
 }
 
-/** '2026-11-01' → 'noviembre 2026' */
-export function longMonth(iso: string) {
-  const [y, m] = iso.split("-");
-  return `${MESES_LARGOS[Number(m) - 1]} ${y}`;
-}
-
-export function plural(n: number, one: string, many: string) {
-  return n === 1 ? `1 ${one}` : `${n} ${many}`;
-}
-
 export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+/** Un id de la base (uuid): se valida antes de meterlo en una consulta con ::uuid. */
+export const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Un link con otro protocolo que no sea http(s) (javascript:, data:…). Sin protocolo está bien: la base le pone https://. */
 export const badLink = (v: string) =>

@@ -12,7 +12,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Cómo trabajar
 
-- `main` está protegida: cada cambio va en una rama con PR, y el CI ("check": lint, formato, tests y build) tiene que pasar. Antes de abrir el PR, correr `npm run validate`.
+- `main` está protegida: cada cambio va en una rama con PR, y el CI ("check": lint, formato, tests, build y prueba de humo) tiene que pasar. Antes de abrir el PR, correr `npm run validate`. La prueba de humo (`scripts/smoke.mjs`) pide las rutas principales al build de demo: si se suma una página importante, agregarla ahí.
+- Para links absolutos (mails, feed, sitemap) usar `SITE` de `src/lib/site.ts`, nunca otra copia de `NEXT_PUBLIC_SITE_URL`.
 - Commits, PRs, comentarios y textos van en castellano rioplatense (vos, "sumá", "mirá").
 - Si hay cambios sin commitear de otra persona, agregar al commit solo los archivos propios, nombrándolos uno por uno.
 

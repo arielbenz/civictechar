@@ -55,16 +55,12 @@ export const es = {
     backToMap: "Volver al mapa",
     allArgentina: "Toda la Argentina",
     theArgentina: "la Argentina",
-    nationalScope: "Alcance nacional",
     openSource: "Código abierto",
     openData: "Datos públicos",
     verifiedOn: (month: string) => `Verificado en ${month}`,
     helpWanted: "Buscan ayuda:",
     likeLabel: "Me sirvió",
     copied: "Copiado ✓",
-    langName: "English",
-    langSwitch: "Read in English",
-    langCode: "EN",
   },
 
   header: {
@@ -209,7 +205,6 @@ export const es = {
       "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. Los que tienen base en Buenos Aires también aparecen en CABA.",
     sourcesNote:
       "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente. Cada ficha dice cuándo la revisamos por última vez.",
-    descNote: "",
     seeMakerProjects: "Ver todos sus proyectos",
     pagination: "Páginas de proyectos",
     showing: (a: number, b: number, n: number) => `Mostrando ${a}–${b} de ${n}`,
@@ -744,10 +739,6 @@ export const es = {
     pickWho: "Elegí quién lo hace.",
     badHelp: "Opción de ayuda inválida.",
     saveProject: "No pudimos guardar el proyecto. Probá de nuevo en un rato.",
-    badVote: "Voto inválido.",
-    badProject: "Proyecto inválido.",
-    badProblem: "Problema inválido.",
-    notSaved: "No se pudo guardar.",
     tellUs: "Contanos qué te gustaría que exista y por qué.",
     tooLong: "Es un poco largo: acortalo.",
     saveProblem: "No pudimos guardarlo. Probá de nuevo en un rato.",
@@ -762,9 +753,6 @@ export const es = {
         ? `${n === 1 ? "1 proyecto hecho" : `${n} proyectos hechos`} por vecinos, organizaciones y gobiernos`
         : "Todavía no hay proyectos. Sumá el primero.",
     projectFallback: (where: string) => `Tecnología cívica de ${where}`,
-    provAlt: "Mapa de la Argentina con la provincia resaltada",
-    projectAlt:
-      "Ficha del proyecto en el mapa de la tecnología cívica argentina",
   },
 
   data: {

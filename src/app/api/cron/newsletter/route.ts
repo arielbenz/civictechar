@@ -2,8 +2,7 @@ import { getCurrentMonth } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { reminderMail } from "@/lib/newsletter";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE } from "@/lib/site";
 
 /**
  * Robot del newsletter (Vercel Cron, ver vercel.json: días 1, 5 y 10 de cada mes):

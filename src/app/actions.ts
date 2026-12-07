@@ -15,15 +15,13 @@ import {
   type Estado,
   type Tipo,
   TIPOS,
+  UUID_RE,
 } from "@/lib/types";
 
 /** `fields`: qué campos tienen el problema, para marcarlos en el formulario (aria-invalid) y llevar el foco ahí. */
 export type Result =
   | { ok: true; demo?: boolean }
   | { ok: false; error: string; fields?: string[] };
-
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const fail = (error: string, fields?: string[]): Result => ({
   ok: false,

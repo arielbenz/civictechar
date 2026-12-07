@@ -10,6 +10,7 @@ import {
   TIPOS,
   type Tipo,
   badLink,
+  UUID_RE,
 } from "@/lib/types";
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -33,8 +34,6 @@ export type PublishedEdit = {
   verified: boolean;
 };
 
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const nn = (v: string) => (v.trim() ? v.trim() : null);
 
 /** Errores de validación, en el orden en que aparecen en el formulario. */

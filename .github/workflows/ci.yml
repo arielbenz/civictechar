@@ -1,4 +1,4 @@
-# Revisa cada PR y cada push a main: lint, formato, tests y build.
+# Revisa cada PR y cada push a main: lint, formato, tests, build y una prueba de humo del sitio.
 # El build corre en modo demo (sin DATABASE_URL), así que no necesita secretos.
 name: CI
 
@@ -29,3 +29,9 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+      # Levanta el build de demo y le pide las rutas principales (scripts/smoke.mjs).
+      - name: Prueba de humo
+        run: |
+          npx next start -p 3000 > next-start.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:3000/robots.txt && break; sleep 1; done
+          npm run smoke || { echo "--- log de next start ---"; cat next-start.log; exit 1; }

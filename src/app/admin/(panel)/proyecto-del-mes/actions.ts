@@ -5,12 +5,11 @@ import { redirect } from "next/navigation";
 import { monthLabel } from "@/lib/admin-checks";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
+import { UUID_RE } from "@/lib/types";
 
 const back = (msg: string): never =>
   redirect(`/admin/proyecto-del-mes?msg=${encodeURIComponent(msg)}`);
 
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 async function guard() {

@@ -1,0 +1,66 @@
+// Prueba de humo: pide las rutas principales a un sitio que ya está corriendo y revisa que
+// respondan lo que tienen que responder. Atrapa los errores que solo aparecen al servir la página
+// (caché, prerender, datos), que el build no ve.
+//
+// Uso: con el sitio levantado (por ejemplo `npm run build && npm start`), `npm run smoke`.
+// En el CI corre contra el build de demo. SMOKE_URL cambia la dirección (por defecto, localhost:3000).
+
+const BASE = process.env.SMOKE_URL || "http://localhost:3000";
+
+/** [ruta, código esperado, texto que tiene que aparecer ("" = no se mira) o a dónde redirige, si es 3xx] */
+const CHECKS = [
+  ["/", 200, 'id="mapa"'],
+  ["/en", 200, '<html lang="en"'],
+  ["/proyecto/cota-cero", 200, "Cota Cero"],
+  ["/en/proyecto/cota-cero", 200, "Cota Cero"],
+  ["/provincia/santa-fe", 200, "Santa Fe"],
+  ["/en/provincia/santa-fe", 200, "Santa Fe"],
+  ["/sumar", 200, "<form"],
+  ["/legales", 200, 'id="cookies"'],
+  ["/estadisticas", 200, "CABA"],
+  ["/proyecto-del-mes", 200, "<main"],
+  ["/recursos", 200, "<main"],
+  ["/colaborar", 200, "<main"],
+  ["/newsletter/baja?token=no-es-un-token", 200, "<main"],
+  // El 404 llega como un esqueleto que se completa en el navegador: acá solo se mira el código.
+  ["/provincia/narnia", 404, ""],
+  ["/esto-no-existe", 404, ""],
+  ["/feed.xml", 200, "<rss"],
+  ["/sitemap.xml", 200, "<urlset"],
+  ["/robots.txt", 200, "Sitemap:"],
+  ["/llms.txt", 200, "civictech.ar"],
+  ["/insignia.svg", 200, "<svg"],
+  ["/api/proyectos", 200, '"nombre"'],
+  // Redirecciones: sin barra final y sin el prefijo /es.
+  ["/sumar/", 308, "/sumar"],
+  ["/es/sumar", 308, "/sumar"],
+];
+
+let failed = 0;
+for (const [path, status, expected] of CHECKS) {
+  let problem = "";
+  try {
+    const res = await fetch(BASE + path, {
+      redirect: "manual",
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (res.status !== status) problem = `respondió ${res.status}`;
+    else if (status >= 300 && status < 400) {
+      const to = new URL(res.headers.get("location") ?? "", BASE).pathname;
+      if (to !== expected) problem = `redirige a ${to}`;
+    } else if (!(await res.text()).includes(expected))
+      problem = `no aparece ${JSON.stringify(expected)}`;
+  } catch (e) {
+    problem = e instanceof Error ? e.message : String(e);
+  }
+  if (problem) failed++;
+  console.log(
+    `${problem ? "✗" : "✓"} ${status} ${path}${problem ? ` — ${problem}` : ""}`,
+  );
+}
+
+if (failed) {
+  console.error(`\n${failed} de ${CHECKS.length} rutas fallaron.`);
+  process.exit(1);
+}
+console.log(`\nLas ${CHECKS.length} rutas responden bien.`);

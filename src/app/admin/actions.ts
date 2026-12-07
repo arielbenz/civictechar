@@ -22,8 +22,7 @@ import { getDict } from "@/lib/i18n";
 import { publishedMail, rejectedMail } from "@/lib/project-mails";
 import { humanCheck } from "@/lib/turnstile";
 import { EMAIL_RE, type Estado, type Tipo } from "@/lib/types";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { SITE } from "@/lib/site";
 
 type Result =
   | { ok: true; notified?: boolean; translated?: boolean }

@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { PROVINCE_IDS } from "./lib/province-ids";
 
 /**
  * 1. /admin: sin cookie de sesión, al login. La validación real la hace la página contra la base.
@@ -8,39 +9,13 @@ import { type NextRequest, NextResponse } from "next/server";
  * 3. /provincia/<id> con una provincia que no existe va a la página de "no encontrado", con 404 de verdad
  *    (con cacheComponents la página no puede devolver 404 una vez que empezó a mandar el HTML).
  */
-const PROVINCES = new Set([
-  "entre-rios",
-  "salta",
-  "jujuy",
-  "formosa",
-  "misiones",
-  "chaco",
-  "corrientes",
-  "catamarca",
-  "la-rioja",
-  "san-juan",
-  "mendoza",
-  "neuquen",
-  "chubut",
-  "rio-negro",
-  "santa-cruz",
-  "tierra-del-fuego",
-  "buenos-aires",
-  "caba",
-  "santa-fe",
-  "tucuman",
-  "santiago-del-estero",
-  "san-luis",
-  "la-pampa",
-  "cordoba",
-]);
 
 /** /provincia/narnia → la ruta comodín de [lang], que responde 404. */
 function unknownProvince(path: string) {
   const m = path.match(/^\/provincia\/([^/]+)\/?$/);
   if (!m) return false;
   try {
-    return !PROVINCES.has(decodeURIComponent(m[1]));
+    return !PROVINCE_IDS.has(decodeURIComponent(m[1]));
   } catch {
     return true; // un % mal armado (/provincia/%E0): tampoco es una provincia
   }

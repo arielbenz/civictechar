@@ -54,16 +54,12 @@ export const en: Dict = {
     backToMap: "Back to the map",
     allArgentina: "All of Argentina",
     theArgentina: "Argentina",
-    nationalScope: "Nationwide",
     openSource: "Open source",
     openData: "Open data",
     verifiedOn: (month: string) => `Checked ${month}`,
     helpWanted: "Looking for help:",
     likeLabel: "Useful",
     copied: "Copied ✓",
-    langName: "Español",
-    langSwitch: "Leer en español",
-    langCode: "ES",
   },
 
   header: {
@@ -211,7 +207,6 @@ export const en: Dict = {
       "Nationwide projects you can join from any province. The ones based in Buenos Aires also show up under CABA.",
     sourcesNote:
       "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add. Each project page shows when we last checked it.",
-    descNote: "",
     seeMakerProjects: "See all their projects",
     pagination: "Project pages",
     showing: (a: number, b: number, n: number) => `Showing ${a}–${b} of ${n}`,
@@ -746,10 +741,6 @@ export const en: Dict = {
     pickWho: "Pick who makes it.",
     badHelp: "Invalid help option.",
     saveProject: "We couldn't save the project. Please try again later.",
-    badVote: "Invalid vote.",
-    badProject: "Invalid project.",
-    badProblem: "Invalid problem.",
-    notSaved: "Couldn't save.",
     tellUs: "Tell us what you'd like to exist and why.",
     tooLong: "It's a bit long: please shorten it.",
     saveProblem: "We couldn't save it. Please try again later.",
@@ -764,8 +755,6 @@ export const en: Dict = {
         ? `${n === 1 ? "1 project" : `${n} projects`} built by residents, organizations and governments`
         : "No projects yet. Add the first one.",
     projectFallback: (where: string) => `Civic tech from ${where}`,
-    provAlt: "Map of Argentina with the province highlighted",
-    projectAlt: "Project card on the map of Argentina's civic tech",
   },
 
   data: {

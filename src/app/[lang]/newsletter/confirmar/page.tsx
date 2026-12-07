@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { confirmNewsletter } from "@/app/actions";
 import { type Dict, type Lang, getDict, isLang, lp } from "@/lib/i18n";
+import { UUID_RE } from "@/lib/types";
 
 export async function generateMetadata({
   params,
@@ -15,9 +16,6 @@ export async function generateMetadata({
     robots: { index: false },
   };
 }
-
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Abrir el link no confirma: hay que apretar el botón. Algunos servicios de mail abren solos
