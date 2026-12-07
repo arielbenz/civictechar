@@ -110,13 +110,19 @@ export default async function Page({
         <nav aria-label={t.project.crumbsLabel} className="text-sm text-muted">
           <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0">
             <li>
-              <Link href={href("/")} className="text-muted no-underline">
+              <Link
+                href={href("/")}
+                className="inline-block py-1.5 text-muted no-underline"
+              >
                 {t.project.home}
               </Link>
             </li>
             <li aria-hidden="true">›</li>
             <li>
-              <Link href={href("/temas")} className="text-muted no-underline">
+              <Link
+                href={href("/temas")}
+                className="inline-block py-1.5 text-muted no-underline"
+              >
                 {tt.crumbs}
               </Link>
             </li>

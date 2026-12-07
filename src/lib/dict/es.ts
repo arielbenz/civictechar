@@ -256,6 +256,8 @@ export const es = {
     whatsapp: "WhatsApp",
     x: "X",
     menuLabel: (name: string) => `Compartir ${name}`,
+    projectText: (name: string) =>
+      `${name}, en civictech.ar: el mapa de la tecnología cívica argentina`,
   },
 
   newsletter: {

@@ -258,6 +258,8 @@ export const en: Dict = {
     whatsapp: "WhatsApp",
     x: "X",
     menuLabel: (name: string) => `Share ${name}`,
+    projectText: (name: string) =>
+      `${name}, on civictech.ar: the map of Argentina's civic tech`,
   },
 
   newsletter: {
