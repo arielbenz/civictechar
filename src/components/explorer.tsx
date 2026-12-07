@@ -15,6 +15,13 @@ import {
   shownCount,
 } from "@/lib/voter";
 import { ExplorerMap } from "./explorer-map";
+import {
+  EMPTY_FILTERS,
+  type Filters,
+  matchesQuery,
+  readFilters,
+  writeFilters,
+} from "@/lib/explorer-filters";
 import { useI18n } from "./i18n-provider";
 import { NationalList } from "./national-list";
 import { Pagination } from "./pagination";
@@ -183,6 +190,52 @@ export function Explorer({
     setCounts(v.counts);
   }, []);
 
+  // Los filtros van en la URL (?q=, ?tema=, ?quien=, ?por=, ?activos=1…): una búsqueda se puede
+  // compartir y sobrevive a una recarga. Se leen al montar y con atrás/adelante.
+  const knownTemas = useMemo(
+    () => [...new Set(projects.map((p) => p.tema).filter(Boolean) as string[])],
+    [projects],
+  );
+  useEffect(() => {
+    const read = () => {
+      const f = readFilters(location.search, {
+        temas: knownTemas,
+        tipos: Object.keys(TIPOS),
+      });
+      setQ(f.q);
+      setTema(f.tema);
+      setTipo(f.tipo);
+      setWho(f.who);
+      setFl({
+        ...(f.activos && { activos: true }),
+        ...(f.codigo && { codigo: true }),
+        ...(f.ayuda && { ayuda: true }),
+      });
+    };
+    // Estado que vive en la URL: se lee una vez al montar.
+    read();
+    addEventListener("popstate", read);
+    return () => removeEventListener("popstate", read);
+  }, [knownTemas]);
+  // La primera vez no se escribe: todavía están los valores por defecto y se borrarían los de la URL.
+  const urlWritten = useRef(false);
+  useEffect(() => {
+    if (!urlWritten.current) {
+      urlWritten.current = true;
+      return;
+    }
+    const u = writeFilters(new URL(location.href), {
+      q,
+      tema,
+      tipo,
+      who,
+      activos: !!fl.activos,
+      codigo: !!fl.codigo,
+      ayuda: !!fl.ayuda,
+    });
+    if (u.href !== location.href) history.replaceState(history.state, "", u);
+  }, [q, tema, tipo, who, fl]);
+
   const located = useMemo(
     () => projects.filter((p) => p.province_id),
     [projects],
@@ -210,16 +263,28 @@ export function Explorer({
   const nameOf = (id: string) =>
     PROVINCE_SHAPES.find((p) => p.id === id)?.name ?? t.common.allArgentina;
 
-  const pickProvince = (id: string, keepWho = false) => {
+  const pickProvince = (
+    id: string,
+    keepWho = false,
+    /** Filtros con los que queda la URL; si no se pasan, se conservan los de ahora. */
+    filters?: Filters,
+  ) => {
     setSel(id);
     setTipo("Todos");
     if (!keepWho) setWho("");
-    // Link compartible sin recargar la página.
-    window.history.replaceState(
-      null,
-      "",
+    // Link compartible sin recargar la página. Los filtros (?q=, ?tema=…) siguen en la URL; la
+    // página vuelve a la primera.
+    const u = new URL(
       href(id === ALL ? "/#mapa" : `/provincia/${id}`),
+      location.href,
     );
+    // Se escribe acá de una vez: el router de Next se queda con esta URL, y si después el efecto
+    // de los filtros la cambia, la vuelve a poner. Por eso "Limpiar todo" pasa los filtros vacíos.
+    u.search = location.search;
+    u.searchParams.delete("pagina");
+    if (!keepWho) u.searchParams.delete("por");
+    if (filters) writeFilters(u, filters);
+    window.history.replaceState(null, "", u);
   };
 
   // Las provincias del mapa son links reales (los buscadores los siguen), pero el clic común filtra sin recargar.
@@ -239,16 +304,22 @@ export function Explorer({
       (tema === "todos" || p.tema === tema) &&
       (!who || p.maker === who) &&
       (!qn ||
-        normalize(
+        matchesQuery(
           [
             p.name,
             p.tema,
+            // El tema en los dos idiomas: "issue reporting" también encuentra los de reclamos.
+            p.tema && temaLabel("es", p.tema),
+            p.tema && temaLabel("en", p.tema),
+            p.tipo && tipoLabel(lang, p.tipo),
             p.maker,
             p.place,
+            p.province_id && nameOf(p.province_id),
             p.description,
             p.description_en,
           ].join(" "),
-        ).includes(qn)),
+          qn,
+        )),
   );
   const tipos = [
     "Todos",
@@ -352,7 +423,7 @@ export function Explorer({
     setFl({});
   };
   const clearAll = () => {
-    pickProvince(ALL);
+    pickProvince(ALL, false, EMPTY_FILTERS);
     setTema("todos");
     setQ("");
     setFl({});
