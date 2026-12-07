@@ -1,13 +1,20 @@
 import { revalidateTag } from "next/cache";
 import { DEMO, db } from "@/lib/db";
 import { mails, REPORTS_TO, sendEmail } from "@/lib/email";
-import { checkLink, movedTo, nextLinkState } from "@/lib/link-check";
+import {
+  checkLink,
+  linkCameBack,
+  movedTo,
+  nextLinkState,
+} from "@/lib/link-check";
 
 /**
  * Robot semanal (Vercel Cron, ver vercel.json): revisa que cada link responda.
  * Tres fallas seguidas → el proyecto pasa a "Sin novedades" hasta que alguien confirme si sigue vivo.
  * Si un link termina en otro sitio (mudanza o dominio vencido que ahora manda a spam), nos avisa
  * por mail una sola vez por destino: queda guardado en `link_moved_to`.
+ * Si vuelve a responder el link de un proyecto que el robot había pasado a "Sin novedades", también
+ * avisa, para reactivarlo a mano (el robot no lo reactiva solo: que responda no dice que siga vivo).
  * La lógica (qué cuenta como vivo, cuándo marcarlo y qué es "otro sitio") está en src/lib/link-check.ts.
  */
 export const maxDuration = 300;
@@ -36,8 +43,11 @@ export async function GET(request: Request) {
   let flagged = 0;
   let failing = 0;
   const moved: { slug: string; url: string; to: string }[] = [];
+  const back: { slug: string; url: string }[] = [];
   for (const p of rows) {
     const { ok, finalUrl } = await checkLink(p.url);
+    if (linkCameBack(ok, p.link_failures, p.status))
+      back.push({ slug: p.slug, url: p.url });
     const { failures, flag } = nextLinkState(ok, p.link_failures, p.status);
     if (ok === false) failing++;
     if (flag) flagged++;
@@ -56,10 +66,15 @@ export async function GET(request: Request) {
     const m = mails.linksMoved(moved);
     await sendEmail(REPORTS_TO, m.subject, m.text);
   }
+  if (back.length) {
+    const m = mails.linksBack(back);
+    await sendEmail(REPORTS_TO, m.subject, m.text);
+  }
   return Response.json({
     checked: rows.length,
     failing,
     flagged,
     moved: moved.length,
+    back: back.length,
   });
 }

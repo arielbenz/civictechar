@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { alive, checkLink, movedTo, nextLinkState } from "./link-check";
+import {
+  alive,
+  checkLink,
+  linkCameBack,
+  movedTo,
+  nextLinkState,
+} from "./link-check";
 
 /** Un fetch de mentira: cada llamada responde con lo que diga la lista, en orden (HEAD primero, después GET). */
 function fakeFetch(
@@ -160,5 +166,18 @@ describe("movedTo: si el link ahora lleva a otro sitio", () => {
   });
   it("sin dirección final (caído o sin saber), nada", () => {
     expect(movedTo("https://x.ar", null)).toBe(null);
+  });
+});
+
+describe("linkCameBack", () => {
+  it("avisa cuando vuelve a responder un link que venía fallando", () => {
+    expect(linkCameBack(true, 3, "Sin novedades")).toBe(true);
+    expect(linkCameBack(true, 7, "Sin novedades")).toBe(true);
+  });
+  it("no avisa si no estaba marcado por el robot o si no se pudo saber", () => {
+    expect(linkCameBack(true, 0, "Sin novedades")).toBe(false);
+    expect(linkCameBack(true, 3, "Activo")).toBe(false);
+    expect(linkCameBack(null, 3, "Sin novedades")).toBe(false);
+    expect(linkCameBack(false, 3, "Sin novedades")).toBe(false);
   });
 });

@@ -95,3 +95,15 @@ export function nextLinkState(
     (status === "Activo" || status === "Prototipo");
   return { failures: next, flag };
 }
+
+/**
+ * El link de un proyecto que el robot pasó a "Sin novedades" (venía fallando) volvió a responder:
+ * avisamos para que alguien confirme si sigue y lo reactive a mano. Pasa una sola vez, porque al
+ * responder las fallas vuelven a cero.
+ */
+export const linkCameBack = (
+  ok: boolean | null,
+  prevFailures: number,
+  status: string,
+) =>
+  ok === true && prevFailures >= FAILURES_TO_FLAG && status === "Sin novedades";
