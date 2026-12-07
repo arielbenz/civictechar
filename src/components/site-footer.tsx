@@ -132,7 +132,18 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-310 flex-wrap justify-between gap-x-6 gap-y-2 px-8 py-5 text-sm text-muted">
-          <span>{f.madeIn}</span>
+          <span>
+            {f.madeIn}{" "}
+            <a
+              href="https://www.linkedin.com/in/arielbenz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ink"
+            >
+              Ariel Benz
+            </a>
+            .
+          </span>
           <nav
             aria-label={f.legalLabel}
             className="flex flex-wrap items-center gap-x-5 gap-y-2"

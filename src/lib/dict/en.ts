@@ -96,7 +96,7 @@ export const en: Dict = {
     press: "Local press from every province",
     byProvince: "Civic tech by province",
     provincesLabel: "Provinces",
-    madeIn: "Made in Santa Fe by Ariel Benz.",
+    madeIn: "Made in Santa Fe by",
     legalLabel: "Legal",
     terms: "Terms",
     privacy: "Privacy",
