@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { publishedMail, rejectedMail, type Submission } from "./project-mails";
+import {
+  publishedMail,
+  receivedMail,
+  rejectedMail,
+  type Submission,
+} from "./project-mails";
 
 const SITE = "https://civictech.ar";
 const sub: Submission = {
@@ -66,5 +71,19 @@ describe("rejectedMail", () => {
   it("en inglés avisa que el motivo está en castellano", () => {
     const m = rejectedMail(sub, "duplicado", "en", SITE);
     expect(m.text).toContain("duplicado (in Spanish).");
+  });
+});
+
+describe("receivedMail", () => {
+  it("confirma que llegó, en su idioma y escapado", () => {
+    const es = receivedMail({ name: "Ana", project: "A <b>" }, "es", SITE);
+    expect(es.subject).toBe("Recibimos A <b>");
+    expect(es.text.startsWith("¡Hola Ana!")).toBe(true);
+    expect(es.text).toContain("Si no lo sumaste vos");
+    expect(es.html).toContain("A &lt;b&gt;");
+    expect(es.html).not.toContain("A <b>");
+    const en = receivedMail({ name: null, project: "X" }, "en", SITE);
+    expect(en.subject).toBe("We got X");
+    expect(en.text.trim().endsWith(`${SITE}/en`)).toBe(true);
   });
 });
