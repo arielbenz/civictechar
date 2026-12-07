@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DescText } from "@/components/desc-text";
 import { FixForm } from "@/components/fix-form";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { BadgeBox } from "@/components/badge-box";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -296,6 +297,24 @@ export default async function Page({
             <BadgeBox lang={lang} slug={p.slug} />
           </aside>
         </div>
+
+        {/* Casi todo el que llega desde Google entra por una ficha: el newsletter va acá también. */}
+        <section aria-labelledby="h-news" className="mt-24">
+          <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-8 rounded-4xl bg-soft px-[clamp(24px,4vw,56px)] py-12">
+            <div className="min-w-0 flex-[1_1_380px]">
+              <h2
+                id="h-news"
+                className="font-display text-[clamp(26px,3vw,32px)] leading-[1.1] font-bold tracking-[-0.03em]"
+              >
+                {pj.newsletterTitle}
+              </h2>
+              <p className="mt-3 max-w-[52ch] text-[17px] leading-[1.6] text-muted">
+                {pj.newsletterText}
+              </p>
+            </div>
+            <NewsletterForm />
+          </div>
+        </section>
 
         {related.length > 0 && (
           <section

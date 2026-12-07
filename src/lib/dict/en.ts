@@ -448,6 +448,9 @@ export const en: Dict = {
     },
     moreIn: (name: string) => `More civic tech in ${name}`,
     moreNational: "More nationwide projects",
+    newsletterTitle: "A project like this, every month",
+    newsletterText:
+      "See what people are building across Argentina: each month we pick a project from the map and tell you about it by email.",
     allIn: (name: string) => `See all projects from ${name} →`,
     keyword: "civic tech",
   },
