@@ -5,14 +5,8 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { toggleLike } from "@/app/actions";
 import { cityDots, pointKey } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
-import { countOf, estadoLabel, temaLabel, tipoLabel } from "@/lib/i18n";
-import {
-  ESTADOS,
-  type Portal,
-  type Project,
-  TIPOS,
-  normalize,
-} from "@/lib/types";
+import { countOf, temaLabel, tipoLabel } from "@/lib/i18n";
+import { type Portal, type Project, TIPOS, normalize } from "@/lib/types";
 import {
   type SavedCounts,
   loadVoter,
@@ -20,12 +14,13 @@ import {
   rememberCount,
   shownCount,
 } from "@/lib/voter";
+import { ExplorerMap } from "./explorer-map";
 import { useI18n } from "./i18n-provider";
+import { NationalList } from "./national-list";
+import { Pagination } from "./pagination";
 import { ProjectCard } from "./project-card";
 import { ShareProvince } from "./share-province";
 
-/** Escala de color por cantidad de proyectos. Los colores están en globals.css (cambian en modo oscuro). */
-const RAMP = (c: number) => (c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : 3);
 const ALL = "todas";
 
 type Toggle = "activos" | "codigo" | "ayuda";
@@ -267,7 +262,6 @@ export function Explorer({
     .sort((a, b) => Number(!a.url) - Number(!b.url));
   // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
   const dots = cityDots(shown);
-  const hoverDot = dots.find((d) => d.key === hoverPlace);
 
   // Paginación: 12 fichas por página. Cualquier cambio de filtro vuelve a la primera.
   const filterKey = [
@@ -385,21 +379,6 @@ export function Explorer({
     });
   };
 
-  const fillFor = (id: string) =>
-    id === sel ? "map-sel" : `map-r${RAMP(count(id))}`;
-  const shapes = PROVINCE_SHAPES.filter((p) => p.id !== "caba");
-  const lifted = [sel, hover]
-    .filter(
-      (id, i, a): id is string =>
-        !!id && id !== ALL && id !== "caba" && a.indexOf(id) === i,
-    )
-    .sort((a, b) => Number(a === sel) - Number(b === sel))
-    .map((id) => ({
-      id,
-      d: PROVINCE_SHAPES.find((p) => p.id === id)!.d,
-      fill: id === sel ? "map-sel" : `map-u${RAMP(count(id))}`,
-    }));
-  const hc = hover ? count(hover) : 0;
   const provPortals =
     sel === ALL ? [] : portals.filter((p) => p.province_id === sel && p.url);
 
@@ -616,177 +595,23 @@ export function Explorer({
       )}
 
       <div className="mt-14 flex flex-col items-stretch gap-18 min-[900px]:flex-row min-[900px]:items-start">
-        <div className="box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:w-115">
-          <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
-            <span className="font-display text-[17px] font-bold">
-              {hover ? nameOf(hover) : e.pickProvince}
-            </span>
-            <span className="text-[13px] text-muted">
-              {hover ? (
-                countOf(hc, words)
-              ) : (
-                <>
-                  {/* Con mouse, "Pasá el mouse…"; en pantallas táctiles no hay mouse. */}
-                  <span className="hidden [@media(hover:hover)]:inline">
-                    {e.hoverHint}
-                  </span>
-                  <span className="[@media(hover:hover)]:hidden">
-                    {e.tapHint}
-                  </span>
-                </>
-              )}
-            </span>
-          </div>
-          <svg
-            ref={mapRef}
-            className={`map-3d block h-auto max-h-205 w-full overflow-visible max-sm:max-h-[46vh] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
-            viewBox="0 -10 440 1010"
-            role="group"
-            aria-label={e.mapLabel}
-            onMouseLeave={() => {
-              setHover(null);
-              setHoverPlace("");
-            }}
-          >
-            <g
-              className="map-ext"
-              transform="translate(0 12)"
-              aria-hidden="true"
-              style={{ pointerEvents: "none" }}
-            >
-              {shapes.map((p) => (
-                <path key={p.id} d={p.d} className="map-ext1" strokeWidth={1} />
-              ))}
-            </g>
-            <g
-              className="map-ext"
-              transform="translate(0 6)"
-              aria-hidden="true"
-              style={{ pointerEvents: "none" }}
-            >
-              {shapes.map((p) => (
-                <path key={p.id} d={p.d} className="map-ext2" strokeWidth={1} />
-              ))}
-            </g>
-            {shapes.map((p) => (
-              <a
-                key={p.id}
-                href={href(`/provincia/${p.id}`)}
-                aria-label={p.name}
-                tabIndex={-1}
-                onClick={(e) => onMapClick(e, p.id)}
-              >
-                <path
-                  className={`map-prov ${fillFor(p.id)}`}
-                  d={p.d}
-                  strokeWidth={1.1}
-                  strokeLinejoin="round"
-                  style={
-                    {
-                      "--d": `${northToSouth(p.id) * 55}ms`,
-                    } as React.CSSProperties
-                  }
-                  onMouseEnter={() => setHover(p.id)}
-                />
-              </a>
-            ))}
-            {lifted.map((l) => (
-              <g key={l.id}>
-                <path className={`map-wall ${l.fill}`} d={l.d} />
-                <path
-                  className={`map-lift ${l.fill}`}
-                  d={l.d}
-                  strokeWidth={1.4}
-                  strokeLinejoin="round"
-                />
-              </g>
-            ))}
-            {/* <a> común y no <Link>: está dentro del SVG y el clic no navega, solo filtra (ver onMapClick). */}
-            <a
-              href={href("/provincia/caba")}
-              aria-label="Ciudad de Buenos Aires"
-              tabIndex={-1}
-              onClick={(e) => onMapClick(e, "caba")}
-            >
-              <circle
-                className={`map-prov map-caba ${fillFor("caba")}`}
-                cx={330}
-                cy={334}
-                r={7}
-                strokeWidth={2}
-                onMouseEnter={() => setHover("caba")}
-              />
-            </a>
-            <g aria-hidden="true" style={{ pointerEvents: "none" }}>
-              {hoverDot && (
-                <circle
-                  key={`h${hoverDot.key}`}
-                  className="map-halo"
-                  cx={hoverDot.x}
-                  cy={hoverDot.y}
-                  r={5.5}
-                />
-              )}
-              {dots.map((d, i) => {
-                const on = d.key === hoverPlace;
-                return (
-                  <circle
-                    key={d.key}
-                    className={`map-dot ${on ? "map-dot-on" : ""}`}
-                    cx={d.x}
-                    cy={d.y}
-                    r={on ? 5.5 : 3.2 + Math.min(3, Math.sqrt(d.count))}
-                    strokeWidth={1.6}
-                    style={
-                      {
-                        "--dd": `${PROVINCE_SHAPES.length * 55 + 450 + i * 35}ms`,
-                      } as React.CSSProperties
-                    }
-                  />
-                );
-              })}
-              {hoverDot && (
-                <CityPin
-                  x={hoverDot.x}
-                  y={hoverDot.y}
-                  label={`${hoverDot.name} · ${hoverDot.count}`}
-                />
-              )}
-            </g>
-            <text
-              x={342}
-              y={322}
-              fontFamily="Inter, sans-serif"
-              fontSize={12}
-              fontWeight={600}
-              className="fill-ink"
-            >
-              CABA
-            </text>
-            <text
-              x={352}
-              y={868}
-              fontFamily="Inter, sans-serif"
-              fontSize={11}
-              className="fill-muted"
-            >
-              {e.malvinas}
-            </text>
-          </svg>
-          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-1.5 pt-2.5 text-xs text-muted">
-            {[
-              [0, e.legendNone],
-              [1, "1–2"],
-              [2, "3–5"],
-              [3, e.legendMany],
-            ].map(([c, l]) => (
-              <span key={c} className="inline-flex items-center gap-1.5">
-                <span className={`size-3 rounded-[3px] swatch-r${c}`} />
-                {l}
-              </span>
-            ))}
-          </div>
-        </div>
+        <ExplorerMap
+          sel={sel === ALL ? null : sel}
+          hover={hover}
+          hoverPlace={hoverPlace}
+          dots={dots}
+          count={count}
+          nameOf={nameOf}
+          northToSouth={northToSouth}
+          mapRef={mapRef}
+          mapPhase={mapPhase}
+          onMapClick={onMapClick}
+          onHover={setHover}
+          onLeave={() => {
+            setHover(null);
+            setHoverPlace("");
+          }}
+        />
 
         <div className="min-w-0 flex-[1_1_560px]">
           {who && (
@@ -932,154 +757,9 @@ export function Explorer({
               </div>
             ))}
 
-          <div className="mt-18">
-            <h3 className="mb-1 font-display text-[22px] font-bold">
-              {e.nationalTitle}
-            </h3>
-            <p className="mb-4 text-[15px] text-muted">{e.nationalText}</p>
-            <div className="flex flex-wrap gap-2">
-              {national.map((p) => {
-                const inner = (
-                  <>
-                    {/* El punto es el estado, como en las tarjetas (antes era siempre verde). */}
-                    <span
-                      className="size-2 rounded-full"
-                      style={{ background: ESTADOS[p.status] }}
-                      title={estadoLabel(lang, p.status)}
-                    />
-                    <span className="sr-only">
-                      {estadoLabel(lang, p.status)}:
-                    </span>
-                    {p.name}
-                    {p.tema && (
-                      <span className="font-normal text-muted">
-                        · {temaLabel(lang, p.tema)}
-                      </span>
-                    )}
-                  </>
-                );
-                return (
-                  <Link
-                    key={p.id}
-                    href={href(`/proyecto/${p.slug}`)}
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-soft px-3.5 py-2 text-sm font-medium no-underline"
-                  >
-                    {inner}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-          <p className="mt-7 max-w-[70ch] text-[13px] text-muted">
-            {e.sourcesNote}
-          </p>
+          <NationalList projects={national} />
         </div>
       </div>
     </section>
-  );
-}
-
-/** Números de página compactos: 1 … 4 5 6 … 12 */
-function pageList(page: number, pages: number): (number | "…")[] {
-  const set = new Set([1, pages, page - 1, page, page + 1]);
-  const nums = [...set]
-    .filter((n) => n >= 1 && n <= pages)
-    .sort((a, b) => a - b);
-  const out: (number | "…")[] = [];
-  nums.forEach((n, i) => {
-    if (i && n - nums[i - 1] > 1) out.push("…");
-    out.push(n);
-  });
-  return out;
-}
-
-function Pagination({
-  page,
-  pages,
-  from,
-  to,
-  total,
-  onGo,
-}: {
-  page: number;
-  pages: number;
-  from: number;
-  to: number;
-  total: number;
-  onGo: (n: number) => void;
-}) {
-  const { t } = useI18n();
-  const e = t.explorer;
-  const btn = "btn min-h-11 min-w-11 px-3";
-  return (
-    <nav
-      aria-label={e.pagination}
-      className="mt-10 flex flex-wrap items-center justify-between gap-4"
-    >
-      <p className="text-sm text-muted" aria-live="polite">
-        {e.showing(from, to, total)}
-      </p>
-      <div className="flex flex-wrap items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => onGo(page - 1)}
-          disabled={page === 1}
-          aria-label={e.prevPage}
-          className={`${btn} btn-quiet`}
-        >
-          ←
-        </button>
-        {pageList(page, pages).map((n, i) =>
-          n === "…" ? (
-            <span key={`d${i}`} className="px-1 text-muted" aria-hidden="true">
-              …
-            </span>
-          ) : (
-            <button
-              key={n}
-              type="button"
-              onClick={() => onGo(n)}
-              aria-current={n === page ? "page" : undefined}
-              aria-label={e.pageN(n)}
-              className={`${btn} ${
-                n === page ? "btn-primary" : "btn-ghost text-ink"
-              }`}
-            >
-              {n}
-            </button>
-          ),
-        )}
-        <button
-          type="button"
-          onClick={() => onGo(page + 1)}
-          disabled={page === pages}
-          aria-label={e.nextPage}
-          className={`${btn} btn-quiet`}
-        >
-          →
-        </button>
-      </div>
-    </nav>
-  );
-}
-
-/** Etiqueta de la ciudad sobre el mapa: a la derecha del punto, o a la izquierda si está cerca del borde. */
-function CityPin({ x, y, label }: { x: number; y: number; label: string }) {
-  const w = Math.round(label.length * 6.9 + 22);
-  const left = x > 300;
-  const bx = left ? -w - 8 : 8;
-  return (
-    <g className="map-pin" transform={`translate(${x} ${y})`}>
-      <rect x={bx} y={-30} width={w} height={24} rx={12} />
-      <text
-        x={bx + 11}
-        y={-13.5}
-        fontFamily="Inter, sans-serif"
-        fontSize={12}
-        fontWeight={600}
-      >
-        {label}
-      </text>
-    </g>
   );
 }
