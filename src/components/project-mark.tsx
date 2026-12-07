@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { logoSite } from "@/lib/logo";
 import type { Project } from "@/lib/types";
 
 /** Iniciales del proyecto: "Cota Cero" → CC, "Maitén" → M. */
@@ -43,7 +44,7 @@ export function ProjectMark({
       } ${loaded ? "border border-line bg-white" : "bg-ink text-on-ink"}`}
     >
       {!loaded && <span aria-hidden="true">{initials(p.name)}</span>}
-      {(p.logo_url || p.url) && (
+      {logoSite(p) && (
         // eslint-disable-next-line @next/next/no-img-element -- favicon chico servido por nuestra API
         <img
           ref={check}

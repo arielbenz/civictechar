@@ -184,6 +184,7 @@ export const en: Dict = {
     clearAll: "Clear all",
     pickProvince: "Pick a province",
     hoverHint: "Hover over or tap the map",
+    tapHint: "Tap a province",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
     malvinas: "Malvinas Islands",
@@ -207,7 +208,7 @@ export const en: Dict = {
     nationalText:
       "Nationwide projects you can join from any province. The ones based in Buenos Aires also show up under CABA.",
     sourcesNote:
-      "The first batch was put together from local press across the country, the national citizen science survey and the Civic Tech Field Guide. The data still needs to be checked one by one. Project descriptions are in Spanish.",
+      "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add. Each project page shows when we last checked it.",
     descNote: "",
     seeMakerProjects: "See all their projects",
     pagination: "Project pages",
@@ -300,7 +301,10 @@ export const en: Dict = {
     problem: "What problem does it solve?",
     problemHint: "One or two lines, in plain words.",
     problemPh:
-      "Tells you when the bus is coming and how long until it gets there.",
+      "e.g. tells you when the bus is coming and how long until it gets there.",
+    namePh: "e.g. Cota Cero",
+    linkPh: "e.g. cotacerosf.com",
+    placePh: "e.g. Rosario",
     charsLeft: (n: number) => `${n} characters left`,
     province: "Province",
     place: "City or area",
@@ -314,7 +318,7 @@ export const en: Dict = {
     usesOpenData: "Uses open or public data",
     isOss: "The code is open source",
     repo: "Repository",
-    repoPh: "github.com/user/project",
+    repoPh: "e.g. github.com/user/project",
     legendWho: "Who's adding it",
     relationLabel: "Your relationship with the project",
     iMadeIt: "I made it",

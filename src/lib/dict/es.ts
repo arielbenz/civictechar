@@ -182,6 +182,7 @@ export const es = {
     clearAll: "Limpiar todo",
     pickProvince: "Elegí una provincia",
     hoverHint: "Pasá el mouse o tocá el mapa",
+    tapHint: "Tocá una provincia",
     mapLabel:
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
     malvinas: "Islas Malvinas",
@@ -205,7 +206,7 @@ export const es = {
     nationalText:
       "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. Los que tienen base en Buenos Aires también aparecen en CABA.",
     sourcesNote:
-      "Primera carga armada a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana y del Civic Tech Field Guide. Falta verificar los datos uno por uno.",
+      "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente. Cada ficha dice cuándo la revisamos por última vez.",
     descNote: "",
     seeMakerProjects: "Ver todos sus proyectos",
     pagination: "Páginas de proyectos",
@@ -298,7 +299,10 @@ export const es = {
     problem: "¿Qué problema resuelve?",
     problemHint: "Una o dos líneas, en criollo.",
     problemPh:
-      "Te avisa cuándo pasa el colectivo y cuánto falta para que llegue.",
+      "Ej.: te avisa cuándo pasa el colectivo y cuánto falta para que llegue.",
+    namePh: "Ej.: Cota Cero",
+    linkPh: "Ej.: cotacerosf.com",
+    placePh: "Ej.: Rosario",
     charsLeft: (n: number) => `${n} caracteres disponibles`,
     province: "Provincia",
     place: "Ciudad o zona",
@@ -312,7 +316,7 @@ export const es = {
     usesOpenData: "Usa datos abiertos o públicos",
     isOss: "El código es abierto",
     repo: "Repositorio",
-    repoPh: "github.com/usuario/proyecto",
+    repoPh: "Ej.: github.com/usuario/proyecto",
     legendWho: "Quién lo carga",
     relationLabel: "Tu relación con el proyecto",
     iMadeIt: "Lo hice yo",
