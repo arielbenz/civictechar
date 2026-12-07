@@ -580,6 +580,14 @@ export const es = {
       },
     },
   },
+  error: {
+    kicker: "Algo falló",
+    title: "No pudimos cargar esta página",
+    text: "Fue un error nuestro, no tuyo. Probá de nuevo en un momento.",
+    code: "Si sigue fallando, escribinos a hola@civictech.ar con este código:",
+    retry: "Probar de nuevo",
+  },
+
   notFound: {
     title: "Esta página no está en el mapa",
     text: "Puede que el link esté mal escrito o que la página se haya mudado. Si estabas buscando un proyecto que falta, mejor todavía: sumalo.",

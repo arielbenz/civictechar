@@ -582,6 +582,14 @@ export const en: Dict = {
       },
     },
   },
+  error: {
+    kicker: "Something went wrong",
+    title: "We couldn't load this page",
+    text: "It's our fault, not yours. Try again in a moment.",
+    code: "If it keeps failing, write to hola@civictech.ar with this code:",
+    retry: "Try again",
+  },
+
   notFound: {
     title: "This page isn't on the map",
     text: "The link may be mistyped or the page may have moved. If you were looking for a project that's missing, even better: add it.",

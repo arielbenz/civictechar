@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { LogoMark, Wordmark } from "@/components/brand";
 import { useI18n } from "@/components/i18n-provider";
+import { MiniHeader } from "@/components/mini-header";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 
 /** La provincia que "se perdió": Córdoba, en el centro, se lee bien fuera del mapa. */
@@ -19,17 +19,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col bg-surface text-ink">
       <title>{`${nf.title} · civictech.ar`}</title>
-      <header className="border-b border-line-soft">
-        <div className="mx-auto flex max-w-310 items-center px-8 py-5.5">
-          <Link
-            href={href("/")}
-            className="flex items-center gap-2.5 font-display text-xl font-bold tracking-[-0.03em] no-underline"
-          >
-            <LogoMark />
-            <Wordmark />
-          </Link>
-        </div>
-      </header>
+      <MiniHeader />
       <main
         id="contenido"
         className="mx-auto flex w-full max-w-310 flex-1 flex-col-reverse items-center gap-12 px-8 pt-16 pb-24 min-[900px]:flex-row min-[900px]:gap-16"
