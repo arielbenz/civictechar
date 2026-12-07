@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SumarForm } from "@/components/sumar-form";
-import { getOgVersion, getProvinces } from "@/lib/data";
+import { getOgVersion, getProjects, getProvinces } from "@/lib/data";
 import { getDict, isLang } from "@/lib/i18n";
 import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -24,7 +24,12 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps<"/[lang]/sumar">) {
   const { lang } = await params;
   if (!isLang(lang)) return null;
-  const provinces = await getProvinces();
+  const [provinces, projects] = await Promise.all([
+    getProvinces(),
+    getProjects(),
+  ]);
+  // Solo lo necesario para avisar si el proyecto ya está en el mapa.
+  const existing = projects.map(({ slug, name, url }) => ({ slug, name, url }));
   const t = getDict(lang);
   return (
     <div className="min-h-screen bg-surface text-ink">
@@ -35,7 +40,7 @@ export default async function Page({ params }: PageProps<"/[lang]/sumar">) {
         }}
       />
       <SiteHeader lang={lang} active="sumar" />
-      <SumarForm provinces={provinces} />
+      <SumarForm provinces={provinces} existing={existing} />
       <SiteFooter lang={lang} />
     </div>
   );

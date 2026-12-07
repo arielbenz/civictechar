@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { ProvincePin } from "./province-pin";
+import { type Existing, findDuplicate } from "@/lib/duplicates";
 import { type ProjectInput, submitProject } from "@/app/actions";
 import { estadoLabel, helpLabel, temaLabel, tipoLabel } from "@/lib/i18n";
 import { HELP_OPTIONS, TEMAS, TIPOS, type Tipo } from "@/lib/types";
@@ -55,7 +56,18 @@ function Pill({
   );
 }
 
-export function SumarForm({ provinces }: { provinces: Province[] }) {
+/** Borrador del formulario en el navegador: si se recarga o se cierra la pestaña, no se pierde. */
+const DRAFT_KEY = "ct_sumar_borrador";
+const DRAFT_DAYS = 7;
+
+export function SumarForm({
+  provinces,
+  existing,
+}: {
+  provinces: Province[];
+  /** Los proyectos publicados, para avisar si el que se está cargando ya está en el mapa. */
+  existing: Existing[];
+}) {
   const { lang, t: tr, href } = useI18n();
   const s = tr.sumar;
   const [f, setF] = useState(blank);
@@ -74,6 +86,40 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
   const [sent, setSent] = useState(false);
   const [done, setDone] = useState(false); // check verde antes de la pantalla de gracias
   const [pending, start] = useTransition();
+  const [restored, setRestored] = useState(false);
+
+  // Al entrar, recupera el borrador (si es de los últimos días).
+  useEffect(() => {
+    try {
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null") as {
+        f: ReturnType<typeof blank>;
+        at: number;
+      } | null;
+      if (
+        d &&
+        Date.now() - d.at < DRAFT_DAYS * 864e5 &&
+        d.f.name + d.f.description + d.f.url
+      ) {
+        // Estado que solo existe en el navegador: se lee una vez al montar.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setF({ ...blank(), ...d.f });
+        setRestored(true);
+      }
+    } catch {}
+  }, []);
+  // Guarda mientras se escribe (si hay algo escrito).
+  useEffect(() => {
+    if (sent || !(f.name + f.description + f.url + f.email)) return;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ f, at: Date.now() }));
+    } catch {}
+  }, [f, sent]);
+  const clearDraft = () => {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {}
+  };
+  const dup = findDuplicate(f.name, f.url, existing);
   const set = <K extends keyof ReturnType<typeof blank>>(
     k: K,
     v: ReturnType<typeof blank>[K],
@@ -141,6 +187,25 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
         {s.intro}
       </p>
 
+      {restored && (
+        <p
+          role="status"
+          className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-soft px-4 py-3 text-[15px]"
+        >
+          {s.draftRestored}
+          <button
+            type="button"
+            onClick={() => {
+              clearDraft();
+              setF(blank());
+              setRestored(false);
+            }}
+            className="link-quiet min-h-11 cursor-pointer border-0 bg-transparent p-0 font-semibold"
+          >
+            {s.draftClear}
+          </button>
+        </p>
+      )}
       <div className="mt-16 flex flex-col items-start gap-20 min-[1000px]:flex-row">
         <form
           noValidate
@@ -167,6 +232,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               const token = await turnstileToken(form);
               const r = await submitProject(input, token, lang);
               if (r.ok) {
+                clearDraft();
                 setDone(true);
                 const reduce = matchMedia(
                   "(prefers-reduced-motion: reduce)",
@@ -204,6 +270,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 <input
                   value={f.name}
                   {...fieldA11y("name")}
+                  aria-required="true"
                   autoComplete="off"
                   onChange={(e) => set("name", e.target.value)}
                   maxLength={50}
@@ -216,6 +283,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 <input
                   value={f.url}
                   {...fieldA11y("url")}
+                  aria-required="true"
                   autoComplete="url"
                   onChange={(e) => set("url", e.target.value)}
                   inputMode="url"
@@ -224,6 +292,21 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 />
               </label>
             </div>
+            {dup && (
+              <p
+                role="status"
+                className="m-0 rounded-xl bg-accent-soft px-4 py-3 text-[15px] leading-normal text-ink"
+              >
+                {s.dupText(dup.name)}{" "}
+                <Link
+                  href={href(`/proyecto/${dup.slug}`)}
+                  className="font-semibold text-accent"
+                >
+                  {s.dupLink}
+                </Link>
+                . {s.dupHint}
+              </p>
+            )}
             <label className="label">
               <span>
                 {s.problem}{" "}
@@ -232,6 +315,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
               <textarea
                 value={f.description}
                 {...fieldA11y("description")}
+                aria-required="true"
                 onChange={(e) => set("description", e.target.value)}
                 maxLength={160}
                 rows={3}
@@ -260,7 +344,10 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                 </select>
               </label>
               <label className="label">
-                {s.place}
+                <span>
+                  {s.place}{" "}
+                  <span className="font-normal text-muted">{s.optional}</span>
+                </span>
                 <input
                   name="place"
                   autoComplete="address-level2"
@@ -380,7 +467,10 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
             </div>
             {f.oss && (
               <label className="label">
-                {s.repo}
+                <span>
+                  {s.repo}{" "}
+                  <span className="font-normal text-muted">{s.optional}</span>
+                </span>
                 <input
                   value={f.repo}
                   {...fieldA11y("repo_url")}
@@ -418,7 +508,10 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
             </div>
             <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2">
               <label className="label">
-                {s.yourName}
+                <span>
+                  {s.yourName}{" "}
+                  <span className="font-normal text-muted">{s.optional}</span>
+                </span>
                 <input
                   name="submitter_name"
                   autoComplete="name"
@@ -434,6 +527,7 @@ export function SumarForm({ provinces }: { provinces: Province[] }) {
                   type="email"
                   value={f.email}
                   {...fieldA11y("email")}
+                  aria-required="true"
                   autoComplete="email"
                   onChange={(e) => set("email", e.target.value)}
                   placeholder={tr.newsletter.placeholder}
