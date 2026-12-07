@@ -486,7 +486,7 @@ export const es = {
     title: "Términos, privacidad y cookies",
     intro:
       "Lo escribimos en criollo para que se entienda. Si algo no queda claro, escribinos a hola@civictech.ar.",
-    updated: "Última actualización: 6 de diciembre de 2026",
+    updated: "Última actualización: 7 de diciembre de 2026",
     onThisPage: "En esta página",
     privacy: "Privacidad",
     cookies: "Cookies",
@@ -728,6 +728,8 @@ export const es = {
   errors: {
     email: "Revisá el email.",
     robot: "No pudimos verificar que no seas un robot.",
+    robotDown:
+      "No pudimos verificar el formulario (el servicio anti-spam no respondió). Probá de nuevo en un rato.",
     subscribe: "No pudimos suscribirte. Probá de nuevo.",
     missing: (fields: string[]) => `Falta completar ${fields.join(", ")}.`,
     fName: "el nombre",

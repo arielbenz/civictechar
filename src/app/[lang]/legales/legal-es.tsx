@@ -39,7 +39,11 @@ export function LegalEs() {
           </li>
           <li>
             <strong>Votos y “Me sirvió”:</strong> se cuentan sin saber quién
-            sos. Tu navegador guarda una marca para que no votes dos veces.
+            sos. Tu navegador guarda una marca para que no votes dos veces. Para
+            frenar a quien quiera inflar los votos con un programa, guardamos
+            durante 24 horas un código sacado de tu IP (un hash con una clave
+            secreta que cambia cada día): no permite saber cuál es tu IP ni
+            seguirte de un día al otro.
           </li>
           <li>
             <strong>Analítica, solo si aceptás:</strong> qué páginas mirás, de
@@ -117,6 +121,7 @@ export function LegalEs() {
             cada envío). Si te suscribís y no confirmás desde el mail que te
             llega, lo borramos a los 30 días.
           </li>
+          <li>El código sacado de tu IP para el límite de votos: 24 horas.</li>
           <li>Los datos de analítica: 14 meses, después se borran solos.</li>
         </ul>
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEMO, db } from "@/lib/db";
 import { mails, REPORTS_TO, sendEmail } from "@/lib/email";
@@ -92,7 +93,8 @@ export async function subscribeNewsletter(
   const er = errs(lang);
   const l: Lang = isLang(lang) ? lang : "es";
   if (!EMAIL_RE.test(email.trim())) return fail(er.email);
-  if (!(await humanCheck(token))) return fail(er.robot);
+  const human = await humanCheck(token);
+  if (human !== "ok") return fail(human === "caido" ? er.robotDown : er.robot);
   if (DEMO) return ok();
   try {
     const [{ token }] =
@@ -163,7 +165,8 @@ export async function submitProject(
     )
   )
     return fail(er.badHelp);
-  if (!(await humanCheck(token))) return fail(er.robot);
+  const human = await humanCheck(token);
+  if (human !== "ok") return fail(human === "caido" ? er.robotDown : er.robot);
   if (DEMO) return ok();
 
   try {
@@ -182,6 +185,32 @@ export async function submitProject(
   }
 }
 
+/** Cuántos votos por hora acepta cada IP ("Me sirvió" y votos de problemas, sumados). */
+const VOTES_PER_HOUR = 30;
+
+/**
+ * Límite de votos por IP: el id de votante lo genera el navegador, así que sin esto un script podía
+ * inventar ids y sumar votos sin fin. La base guarda solo un hash con sal que cambia cada día
+ * (ver la migración 0028). Si la base falla, deja votar: el límite no puede cortar a todos.
+ */
+async function voteAllowed() {
+  const h = await headers();
+  const ip =
+    h.get("x-forwarded-for")?.split(",")[0].trim() ||
+    h.get("x-real-ip") ||
+    "sin-ip";
+  try {
+    const [{ ok }] =
+      await db()`select vote_allowed(${ip}, ${VOTES_PER_HOUR}) as ok`;
+    return ok as boolean;
+  } catch (e) {
+    console.error(e);
+    return true;
+  }
+}
+
+const TOO_MANY_VOTES = "Demasiados votos seguidos: probá de nuevo en un rato.";
+
 /** Conteo de un voto ya guardado: lo muestra el navegador mientras la página siga con la caché de antes. */
 export type CountResult = Result & { count?: number };
 
@@ -196,6 +225,7 @@ export async function toggleLike(
   if (!UUID_RE.test(voterId)) return fail("Voto inválido.");
   if (DEMO) return ok();
   if (!UUID_RE.test(projectId)) return fail("Proyecto inválido.");
+  if (!(await voteAllowed())) return fail(TOO_MANY_VOTES);
   try {
     await db()`select toggle_project_like(${projectId}::uuid, ${voterId}::uuid)`;
     const [{ n }] =
@@ -232,7 +262,8 @@ export async function reportProject(
   if (message.length > 600) return fail(er.tooLong, ["message"]);
   const email = input.email.trim();
   if (email && !EMAIL_RE.test(email)) return fail(er.email, ["email"]);
-  if (!(await humanCheck(token))) return fail(er.robot);
+  const human = await humanCheck(token);
+  if (human !== "ok") return fail(human === "caido" ? er.robotDown : er.robot);
   if (DEMO) return ok();
   try {
     await db()`
@@ -265,7 +296,8 @@ export async function submitProblem(
     return fail(er.tellUs);
   if (input.title.length > 80 || input.description.length > 200)
     return fail(er.tooLong);
-  if (!(await humanCheck(token))) return fail(er.robot);
+  const human = await humanCheck(token);
+  if (human !== "ok") return fail(human === "caido" ? er.robotDown : er.robot);
   if (DEMO) return ok();
   try {
     await db()`select submit_problem(${input.title}, ${input.description}, ${input.province_id}, ${input.city})`;
@@ -284,6 +316,7 @@ export async function toggleProblem(
   if (!UUID_RE.test(voterId)) return fail("Voto inválido.");
   if (DEMO) return ok();
   if (!UUID_RE.test(problemId)) return fail("Problema inválido.");
+  if (!(await voteAllowed())) return fail(TOO_MANY_VOTES);
   try {
     // El conteo va en otra consulta: dentro de la misma no se ve lo que acaba de cambiar la función.
     let n: number;
