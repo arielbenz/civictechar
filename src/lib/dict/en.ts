@@ -32,10 +32,6 @@ export const en: Dict = {
     confirmarTitle: "Confirm your subscription",
     bajaTitle: "Unsubscribe from the newsletter",
     provTitle: (name: string) => `Civic tech in ${name}`,
-    provDescription: (name: string, n: number) =>
-      n > 0
-        ? `${n} civic tech ${n === 1 ? "project" : "projects"} in ${name}: maps, alerts and tools built by residents, organizations and governments.`
-        : `There are no civic tech projects from ${name} on the map yet. Add the first one.`,
   },
 
   common: {
@@ -397,8 +393,6 @@ export const en: Dict = {
   },
 
   project: {
-    metaTitle: (name: string, where: string) =>
-      `${name}, civic tech in ${where}`,
     metaFallback: (name: string, where: string) =>
       `${name}: a civic tech project from ${where}.`,
     province: "Province",

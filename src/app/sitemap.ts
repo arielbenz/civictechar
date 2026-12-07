@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { getProjects, getProvinces } from "@/lib/data";
 import { PROBLEMAS_ABIERTO } from "@/lib/flags";
 import { lp } from "@/lib/i18n";
-import { SITE } from "@/lib/seo";
+import type { Project } from "@/lib/types";
+import { SITE, lastReviewed } from "@/lib/seo";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -18,13 +19,24 @@ function both(path: string, extra: Omit<Entry, "url" | "alternates">): Entry[] {
   ];
 }
 
+/** `lastModified` con la revisión más reciente de esos proyectos (nada, si ninguno tiene fecha). */
+function touched(list: Project[]): Pick<Entry, "lastModified"> {
+  const d = lastReviewed(list);
+  return d ? { lastModified: d } : {};
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [provinces, projects] = await Promise.all([
     getProvinces(),
     getProjects(),
   ]);
   return [
-    ...both("/", { changeFrequency: "daily", priority: 1 }),
+    // La fecha es la de la revisión más reciente: le dice a Google cuándo vale la pena volver.
+    ...both("/", {
+      ...touched(projects),
+      changeFrequency: "daily",
+      priority: 1,
+    }),
     ...(PROBLEMAS_ABIERTO
       ? both("/problemas", { changeFrequency: "daily", priority: 0.8 })
       : []),
@@ -39,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((p) => projects.some((x) => x.province_id === p.id))
       .flatMap((p) =>
         both(`/provincia/${p.id}`, {
+          ...touched(projects.filter((x) => x.province_id === p.id)),
           changeFrequency: "weekly",
           priority: 0.7,
         }),

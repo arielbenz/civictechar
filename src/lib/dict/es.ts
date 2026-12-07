@@ -33,10 +33,6 @@ export const es = {
     confirmarTitle: "Confirmá tu suscripción",
     bajaTitle: "Baja del newsletter",
     provTitle: (name: string) => `Tecnología cívica en ${name}`,
-    provDescription: (name: string, n: number) =>
-      n > 0
-        ? `${n} ${n === 1 ? "proyecto" : "proyectos"} de tecnología cívica en ${name}: mapas, alertas y herramientas hechas por vecinos, organizaciones y gobiernos.`
-        : `Todavía no hay proyectos de tecnología cívica de ${name} en el mapa. Sumá el primero.`,
   },
 
   common: {
@@ -395,8 +391,6 @@ export const es = {
   },
 
   project: {
-    metaTitle: (name: string, where: string) =>
-      `${name}, tecnología cívica en ${where}`,
     metaFallback: (name: string, where: string) =>
       `${name}: proyecto de tecnología cívica de ${where}.`,
     province: "Provincia",
