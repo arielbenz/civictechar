@@ -288,6 +288,13 @@ export const es = {
     title: "¿Hiciste algo para tu ciudad?",
     intro:
       "También podés sumar un proyecto que conozcas aunque no sea tuyo. Revisamos cada uno antes de ponerlo en el mapa.",
+    optional: "(opcional)",
+    dupText: (name: string) => `${name} ya está en el mapa:`,
+    dupLink: "mirá su ficha",
+    dupHint:
+      "Si hay algo para corregir, avisalo desde ahí. Si es otro proyecto que se llama igual, seguí nomás.",
+    draftRestored: "Recuperamos lo que habías escrito.",
+    draftClear: "Empezar de cero",
     legendProject: "El proyecto",
     name: "Nombre",
     link: "Link",

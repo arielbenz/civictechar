@@ -290,6 +290,13 @@ export const en: Dict = {
     title: "Built something for your city?",
     intro:
       "You can also add a project you know even if it isn't yours. We review each one before putting it on the map.",
+    optional: "(optional)",
+    dupText: (name: string) => `${name} is already on the map:`,
+    dupLink: "see its page",
+    dupHint:
+      "If something needs fixing, report it from there. If it's a different project with the same name, go ahead.",
+    draftRestored: "We restored what you had written.",
+    draftClear: "Start over",
     legendProject: "The project",
     name: "Name",
     link: "Link",
