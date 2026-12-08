@@ -103,20 +103,31 @@ export const HELP_OPTIONS = [
   "Financiamiento",
 ] as const;
 
+/**
+ * Los temas que se ofrecen al sumar un proyecto y que usa la IA. Las fichas usan esta lista
+ * (migración 0031): un tema nuevo se suma acá, en dict (etiqueta en inglés) y en tema-icons.
+ */
 export const TEMAS = [
-  "Reclamos",
-  "Calles",
-  "Inundaciones",
   "Ambiente",
-  "Transporte",
-  "Seguridad",
-  "Patrimonio",
-  "Historia",
-  "Salud",
-  "Educación",
-  "Participación",
-  "Transparencia",
+  "Animales",
+  "Biodiversidad",
+  "Conectividad",
+  "Cultura",
   "Datos abiertos",
+  "Desinformación",
+  "Inclusión",
+  "Inteligencia artificial",
+  "Inundaciones",
+  "Participación",
+  "Patrimonio",
+  "Reclamos",
+  "Salud",
+  "Seguridad",
+  "Trabajo",
+  "Trámites",
+  "Transparencia",
+  "Transporte",
+  "Vivienda y barrios",
   "Otro",
 ];
 
