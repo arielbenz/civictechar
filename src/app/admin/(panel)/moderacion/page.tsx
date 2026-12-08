@@ -7,11 +7,8 @@ import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED } from "@/lib/email";
 import { normalize } from "@/lib/types";
-import {
-  type LogEntry,
-  ModerationPanel,
-  type QueueItem,
-} from "../moderation-panel";
+import type { LogEntry, QueueItem } from "@/lib/moderation";
+import { ModerationPanel } from "./panel";
 
 // El asistente de IA lee el sitio del proyecto: puede tardar más que una acción común.
 export const maxDuration = 120;
