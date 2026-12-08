@@ -16,6 +16,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Para links absolutos (mails, feed, sitemap) usar `SITE` de `src/lib/site.ts`, nunca otra copia de `NEXT_PUBLIC_SITE_URL`.
 - Commits, PRs, comentarios y textos van en castellano rioplatense (vos, "sumá", "mirá").
 - Si hay cambios sin commitear de otra persona, agregar al commit solo los archivos propios, nombrándolos uno por uno.
+- El cuerpo de cada PR lleva **Summary** (lo mínimo para entender el cambio: un árbol, un antes y después o un diagrama), **Evidence** (antes y después: salida de los tests, capturas, consultas) y **Merge Danger**: si se puede deshacer (_two-way_) o no (_one-way_: una migración que borra datos, un mail que sale) y qué alcanza. Si lleva migración, decirlo arriba de todo.
+- Las palabras del sitio (ficha, aviso, moderación, estado…) y en qué se diferencian están en `GLOSSARY.md`: usarlas igual en la interfaz, el código y los PRs. El porqué de las decisiones de fondo (modo demo, migraciones a mano, CSP, login, IA, borrado de datos) está en `docs/adr`: leer la que corresponda antes de cambiar algo de eso.
 
 ### Idiomas
 
