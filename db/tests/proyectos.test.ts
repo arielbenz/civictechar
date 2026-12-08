@@ -164,3 +164,37 @@ describe("report_project", () => {
       ).toMatch(/Demasiados/);
     }));
 });
+
+describe("normalize_url (links de las fichas)", () => {
+  const norm = async (tx: Tx, url: string | null) =>
+    (await tx`select normalize_url(${url}) as u`)[0].u as string | null;
+
+  it("completa https:// y deja como están los links con http o https", () =>
+    inTx(async (tx) => {
+      expect(await norm(tx, "  miproyecto.ar/mapa ")).toBe(
+        "https://miproyecto.ar/mapa",
+      );
+      expect(await norm(tx, "http://viejo.gob.ar")).toBe("http://viejo.gob.ar");
+      expect(await norm(tx, "HTTPS://Mayus.ar")).toBe("HTTPS://Mayus.ar");
+      // Un puerto no es un protocolo.
+      expect(await norm(tx, "miproyecto.ar:8080")).toBe(
+        "https://miproyecto.ar:8080",
+      );
+    }));
+
+  it("vacío queda en null", () =>
+    inTx(async (tx) => {
+      expect(await norm(tx, "   ")).toBeNull();
+      expect(await norm(tx, null)).toBeNull();
+    }));
+
+  it("rechaza otros protocolos (javascript:, data:, mailto:)", () =>
+    inTx(async (tx) => {
+      for (const bad of [
+        "javascript:alert(1)",
+        "data:text/html,hola",
+        "mailto:hola@example.org",
+      ])
+        expect(await failure(tx, (sp) => norm(sp, bad))).toMatch(/http/);
+    }));
+});

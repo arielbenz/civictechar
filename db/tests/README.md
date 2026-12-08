@@ -1,6 +1,6 @@
 # Tests de la base
 
-Prueban las funciones SQL (`submit_project`, `moderate`, `purge_old_data`, el newsletter, el límite de votos…) contra un Postgres de verdad. Cada test corre en una transacción que se deshace al final, así que no dejan nada en la base.
+Prueban las funciones SQL (`submit_project`, `moderate`, `purge_old_data`, el newsletter, los problemas, el límite de votos…) contra un Postgres de verdad. Cada test corre en una transacción que se deshace al final, así que no dejan nada en la base.
 
 En el CI corren solos, contra un Postgres armado desde cero con `npm run db:setup`. En tu máquina, con el Postgres de `docker compose`:
 
