@@ -25,11 +25,14 @@ export function ProvincePin({
   label,
   className = "",
   rings = false,
+  rest = "fill-field",
 }: {
   province: string | null;
   label: string;
   className?: string;
   rings?: boolean;
+  /** Color de las provincias que no están marcadas (sobre fondo gris, uno más oscuro). */
+  rest?: string;
 }) {
   const [x, y] = province ? (CENTER[province] ?? [230, 420]) : [230, 420];
   const on = (id: string) => !province || id === province;
@@ -44,7 +47,7 @@ export function ProvincePin({
         <path
           key={s.id}
           d={s.d}
-          className={`stroke-soft ${on(s.id) ? "fill-accent" : "fill-field"}`}
+          className={`stroke-soft ${on(s.id) ? "fill-accent" : rest}`}
           strokeWidth={3}
           strokeLinejoin="round"
         />
@@ -53,7 +56,7 @@ export function ProvincePin({
         cx={CABA_POINT[0]}
         cy={CABA_POINT[1]}
         r={9}
-        className={`stroke-soft ${on("caba") ? "fill-accent" : "fill-field"}`}
+        className={`stroke-soft ${on("caba") ? "fill-accent" : rest}`}
         strokeWidth={3}
       />
       <g key={province ?? "pais"} transform={`translate(${x} ${y})`}>

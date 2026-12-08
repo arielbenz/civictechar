@@ -7,6 +7,19 @@ import { REPORT_KINDS } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
 import { Turnstile, turnstileToken } from "./turnstile";
 
+const OPEN = "civictech:fix";
+
+/**
+ * Abre "¿Algo cambió?" con un motivo ya elegido y lleva la vista hasta ahí. Lo usa la nota de
+ * estado de la ficha ("¿Sigue activo? Avisanos").
+ */
+export function openFixForm(kind: ReportInput["kind"]) {
+  window.dispatchEvent(new CustomEvent(OPEN, { detail: kind }));
+  document
+    .getElementById("corregir")
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 const blank = (): ReportInput => ({
   kind: "",
   message: "",
@@ -38,6 +51,16 @@ export function FixForm({ slug }: { slug: string }) {
     setF((x) => ({ ...x, kind: "link" }));
   }, []);
 
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      setOpen(true);
+      setSent(false);
+      setF((x) => ({ ...x, kind: (e as CustomEvent).detail }));
+    };
+    window.addEventListener(OPEN, onOpen);
+    return () => window.removeEventListener(OPEN, onOpen);
+  }, []);
+
   const set = <K extends keyof ReportInput>(k: K, v: ReportInput[K]) => {
     setF((x) => ({ ...x, [k]: v }));
     setError("");
@@ -52,7 +75,7 @@ export function FixForm({ slug }: { slug: string }) {
     <section
       id="corregir"
       aria-labelledby="h-fix"
-      className="mt-5 scroll-mt-24 rounded-3xl border border-line p-7"
+      className="scroll-mt-24 rounded-3xl border border-line p-7"
     >
       <h2
         id="h-fix"
