@@ -3,15 +3,20 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import {
+  capitalize,
   hasLinkProblem,
   missingEnglish,
   monthLabel,
   needsReview,
   nextMonth,
+  robotDays,
+  robotLate,
+  waitLabel,
 } from "@/lib/admin-checks";
 import { currentAdmin } from "@/lib/auth";
 import { getCurrentMonth, getProjects, getProvinces } from "@/lib/data";
 import { DEMO, db } from "@/lib/db";
+import { ago } from "@/lib/moderation";
 
 export const metadata: Metadata = {
   title: "Inicio",
@@ -31,6 +36,47 @@ type Row = {
   likes: number;
 };
 
+/** Un mes de actividad: lo que entró y lo que se hizo. */
+type Month = {
+  month: string;
+  sumados: number;
+  publicados: number;
+  rechazados: number;
+  votos: number;
+  avisos: number;
+  altas: number;
+};
+
+/** Columnas de la tabla de actividad. */
+const ACTIVITY: [Exclude<keyof Month, "month">, string][] = [
+  ["sumados", "Proyectos sumados"],
+  ["publicados", "Publicados"],
+  ["rechazados", "Rechazados"],
+  ["votos", "Votos"],
+  ["avisos", "Avisos de fichas"],
+  ["altas", "Altas al newsletter"],
+];
+
+type ErrorRow = {
+  key: string;
+  message: string;
+  route: string;
+  count: number;
+  first_seen: string;
+  last_seen: string;
+};
+
+type Health = {
+  /** Último chequeo del robot de links. */
+  robot: string | null;
+  /** El envío pendiente más viejo. */
+  oldest: string | null;
+  /** Mediana entre que llega un envío del público y se decide, en horas (últimos 6 meses). */
+  median_hours: number | null;
+  decided: number;
+  subscribers: number;
+};
+
 async function Home() {
   // Fechas de hoy por pedido, no en el prerender.
   await connection();
@@ -44,6 +90,16 @@ async function Home() {
 
   let rows: Row[];
   let pending = { projects: 0, problems: 0, reports: 0 };
+  let months: Month[] = [];
+  let errors: ErrorRow[] = [];
+  let health: Health = {
+    robot: null,
+    oldest: null,
+    median_hours: null,
+    decided: 0,
+    subscribers: 0,
+  };
+  let recent: { slug: string; name: string; n: number }[] = [];
   if (DEMO) {
     rows = (await getProjects()).map((p) => ({
       slug: p.slug,
@@ -69,20 +125,69 @@ async function Home() {
       );
     }
     const sql = db();
-    const [published, [counts]] = await Promise.all([
-      sql<Row[]>`
+    const [published, [counts], monthRows, errorRows, [h], recentRows] =
+      await Promise.all([
+        sql<Row[]>`
         select p.slug, p.name, p.province_id, p.reviewed_on::text as reviewed_on, p.link_failures,
                p.link_moved_to, p.description_en, p.published_at::text as published_at,
                p.featured_month::text as featured_month,
                (select count(*) from project_likes l where l.project_id = p.id)::int as likes
         from projects p where p.review = 'publicado'`,
-      sql<{ projects: number; problems: number; reports: number }[]>`
+        sql<{ projects: number; problems: number; reports: number }[]>`
         select (select count(*) from projects where review = 'pendiente')::int as projects,
                (select count(*) from problems where review = 'pendiente')::int as problems,
                (select count(*) from project_reports where state = 'pendiente')::int as reports`,
-    ]);
+        sql<Month[]>`
+        with m as (
+          select generate_series(date_trunc('month', now()) - interval '5 months', date_trunc('month', now()), interval '1 month') as month
+        )
+        select to_char(m.month, 'YYYY-MM') as month,
+               (select count(*) from project_submissions s where date_trunc('month', s.created_at) = m.month)::int as sumados,
+               (select count(*) from moderation_log l where l.action = 'publicar' and date_trunc('month', l.created_at) = m.month)::int as publicados,
+               (select count(*) from moderation_log l where l.action = 'rechazar' and date_trunc('month', l.created_at) = m.month)::int as rechazados,
+               (select count(*) from project_likes v where date_trunc('month', v.created_at) = m.month)::int as votos,
+               (select count(*) from project_reports r where date_trunc('month', r.created_at) = m.month)::int as avisos,
+               -- Igual que en /admin/newsletter: las altas de quienes después se dieron de baja están en newsletter_unsubscribes.
+               ((select count(*) from newsletter_subscribers s where date_trunc('month', s.created_at) = m.month)
+                + (select count(*) from newsletter_unsubscribes u where date_trunc('month', u.subscribed_on) = m.month))::int as altas
+        from m order by m.month`,
+        sql<ErrorRow[]>`
+        select key, message, route, count, first_seen::text, last_seen::text
+        from error_alerts where last_seen > now() - interval '7 days'
+        order by last_seen desc limit 20`,
+        sql<Health[]>`
+        with decided as (
+          -- La primera decisión sobre cada proyecto que mandó el público (los que tienen inscripción).
+          select p.created_at, min(l.created_at) as at
+          from projects p
+          join moderation_log l on l.entity = 'project' and l.entity_id = p.id
+                               and l.action in ('publicar', 'rechazar')
+          where p.created_at > now() - interval '6 months'
+            and exists (select 1 from project_submissions s where s.project_id = p.id)
+          group by p.id, p.created_at
+        )
+        select
+          (select max(link_checked_at)::text from projects where review = 'publicado' and url is not null) as robot,
+          (select min(created_at)::text from (
+             select created_at from projects where review = 'pendiente'
+             union all select created_at from problems where review = 'pendiente') x) as oldest,
+          (select percentile_cont(0.5) within group (order by extract(epoch from at - created_at)) / 3600
+             from decided)::float as median_hours,
+          (select count(*) from decided)::int as decided,
+          (select count(*) from newsletter_subscribers
+            where confirmed_at is not null and unsubscribed_at is null)::int as subscribers`,
+        sql<{ slug: string; name: string; n: number }[]>`
+        select p.slug, p.name, count(*)::int as n
+        from project_likes l join projects p on p.id = l.project_id
+        where p.review = 'publicado' and l.created_at > now() - interval '30 days'
+        group by p.id order by n desc, p.name limit 5`,
+      ]);
     rows = published;
     pending = counts;
+    months = monthRows;
+    errors = errorRows;
+    health = h;
+    recent = recentRows;
   }
 
   const stale = rows.filter((r) => needsReview(r, today)).length;
@@ -102,6 +207,9 @@ async function Home() {
     .sort((a, b) => b.likes - a.likes)
     .slice(0, 5);
 
+  const robotAge = robotDays(health.robot);
+  const pendingTotal = pending.projects + pending.problems;
+
   const todo: {
     n: number | string;
     label: string;
@@ -110,11 +218,18 @@ async function Home() {
     alert: boolean;
   }[] = [
     {
-      n: pending.projects + pending.problems,
+      n: pendingTotal,
       label: "Envíos pendientes",
-      hint: `${pending.projects} proyectos · ${pending.problems} problemas`,
+      hint:
+        `${pending.projects} ${pending.projects === 1 ? "proyecto" : "proyectos"} · ${pending.problems} ${pending.problems === 1 ? "problema" : "problemas"}` +
+        (pendingTotal > 0 && health.oldest
+          ? `. El más viejo llegó ${ago(health.oldest)}.`
+          : "") +
+        (health.median_hours !== null
+          ? ` Se decide en ${waitLabel(health.median_hours)} (mediana de ${health.decided} ${health.decided === 1 ? "envío" : "envíos"} en 6 meses).`
+          : ""),
       href: "/admin/moderacion",
-      alert: pending.projects + pending.problems > 0,
+      alert: pendingTotal > 0,
     },
     {
       n: pending.reports,
@@ -152,6 +267,26 @@ async function Home() {
         : `Falta elegir el de ${monthLabel(month)}.`,
       href: "/admin/proyecto-del-mes",
       alert: !featuredNow || !featuredNext,
+    },
+    {
+      n: DEMO ? "—" : robotLate(robotAge) ? "!" : "✓",
+      label: "Robot de links",
+      hint: DEMO
+        ? "En modo demo no corre."
+        : robotAge === null
+          ? "Nunca corrió: revisá los Cron Jobs en Vercel."
+          : robotLate(robotAge)
+            ? `No corre hace ${robotAge} días: revisá los Cron Jobs en Vercel. Con él se frenan la limpieza de datos y los avisos de links.`
+            : `Revisó los links ${robotAge === 0 ? "hoy" : robotAge === 1 ? "ayer" : `hace ${robotAge} días`}. Corre los lunes.`,
+      href: "/admin/proyectos?filtro=links",
+      alert: !DEMO && robotLate(robotAge),
+    },
+    {
+      n: errors.length,
+      label: "Errores del servidor",
+      hint: "Distintos, en los últimos 7 días. También llegan por mail.",
+      href: "#errores",
+      alert: errors.length > 0,
     },
   ];
 
@@ -192,6 +327,88 @@ async function Home() {
           ))}
         </ul>
 
+        {errors.length > 0 && (
+          <section id="errores" className="mt-12 scroll-mt-6">
+            <h2 className="font-display text-xl font-bold tracking-[-0.02em]">
+              Errores del servidor
+            </h2>
+            <p className="mt-2 text-sm text-muted">
+              Los de la última semana. El detalle está en los logs de Vercel:
+              buscá por el mensaje o la ruta.
+            </p>
+            <ul className="mt-4 mb-0 flex list-none flex-col rounded-3xl bg-white px-6 py-2 text-[15px]">
+              {errors.map((e) => (
+                <li
+                  key={e.key}
+                  className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line-soft py-3 last:border-0"
+                >
+                  <code className="min-w-0 flex-[1_1_320px] font-mono text-sm break-words">
+                    {e.message}
+                  </code>
+                  <span className="text-sm text-muted">{e.route}</span>
+                  <span className="ml-auto text-sm text-muted">
+                    {e.count} {e.count === 1 ? "vez" : "veces"} desde el{" "}
+                    {new Date(e.first_seen).toLocaleDateString("es-AR", {
+                      day: "numeric",
+                      month: "short",
+                      timeZone: "America/Argentina/Buenos_Aires",
+                    })}{" "}
+                    · la última {ago(e.last_seen)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {months.length > 0 && (
+          <section className="mt-12">
+            <h2 className="font-display text-xl font-bold tracking-[-0.02em]">
+              Actividad
+            </h2>
+            <div className="mt-4 overflow-x-auto rounded-3xl bg-white p-6">
+              <table className="w-full min-w-140 border-collapse text-[15px]">
+                <caption className="sr-only">
+                  Actividad de los últimos 6 meses
+                </caption>
+                <thead>
+                  <tr className="text-left text-sm text-muted">
+                    <th scope="col" className="pb-2 font-semibold">
+                      Mes
+                    </th>
+                    {ACTIVITY.map(([, label]) => (
+                      <th
+                        key={label}
+                        scope="col"
+                        className="pb-2 text-right font-semibold"
+                      >
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {months.map((m) => (
+                    <tr key={m.month} className="border-t border-line-soft">
+                      <th scope="row" className="py-2 text-left font-normal">
+                        {capitalize(monthLabel(m.month))}
+                      </th>
+                      {ACTIVITY.map(([k]) => (
+                        <td
+                          key={k}
+                          className={`py-2 text-right tabular-nums ${m[k] ? "font-semibold" : "text-faint"}`}
+                        >
+                          {m[k]}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         <h2 className="mt-12 font-display text-xl font-bold tracking-[-0.02em]">
           El mapa
         </h2>
@@ -218,6 +435,18 @@ async function Home() {
                   </span>
                 ))}
               </p>
+            )}
+            {!DEMO && (
+              <>
+                <p className="mt-4 mb-0 font-display text-[40px] leading-none font-bold tracking-[-0.03em]">
+                  {health.subscribers}
+                </p>
+                <p className="mt-2 mb-0 font-semibold">
+                  <Link href="/admin/newsletter">
+                    suscriptores al newsletter
+                  </Link>
+                </p>
+              </>
             )}
           </section>
 
@@ -251,31 +480,54 @@ async function Home() {
 
           <section className="rounded-3xl bg-white p-6">
             <h3 className="m-0 text-base font-semibold">Más votadas</h3>
-            {top.length === 0 ? (
-              <p className="mt-3 mb-0 text-sm text-muted">
-                Todavía nadie votó.
-              </p>
-            ) : (
-              <ol className="mt-3 mb-0 flex list-none flex-col gap-2.5 p-0">
-                {top.map((r) => (
-                  <li
-                    key={r.slug}
-                    className="flex items-baseline justify-between gap-3"
-                  >
-                    <a href={`/proyecto/${r.slug}`} target="_blank">
-                      {r.name}
-                    </a>
-                    <span className="flex-none text-sm text-muted">
-                      {r.likes} {r.likes === 1 ? "voto" : "votos"}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+            {!DEMO && (
+              <>
+                <h4 className="mt-3 mb-0 text-sm font-semibold text-muted">
+                  Últimos 30 días
+                </h4>
+                <VoteList items={recent} empty="Nadie votó este mes." />
+              </>
             )}
+            <h4 className="mt-4 mb-0 text-sm font-semibold text-muted">
+              Desde siempre
+            </h4>
+            <VoteList
+              items={top.map((r) => ({
+                slug: r.slug,
+                name: r.name,
+                n: r.likes,
+              }))}
+              empty="Todavía nadie votó."
+            />
           </section>
         </div>
       </main>
     </>
+  );
+}
+
+function VoteList({
+  items,
+  empty,
+}: {
+  items: { slug: string; name: string; n: number }[];
+  empty: string;
+}) {
+  if (items.length === 0)
+    return <p className="mt-2 mb-0 text-sm text-muted">{empty}</p>;
+  return (
+    <ol className="mt-2 mb-0 flex list-none flex-col gap-2.5 p-0">
+      {items.map((r) => (
+        <li key={r.slug} className="flex items-baseline justify-between gap-3">
+          <a href={`/proyecto/${r.slug}`} target="_blank">
+            {r.name}
+          </a>
+          <span className="flex-none text-sm text-muted">
+            {r.n} {r.n === 1 ? "voto" : "votos"}
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
