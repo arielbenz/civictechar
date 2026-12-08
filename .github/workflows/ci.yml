@@ -1,5 +1,6 @@
-# Revisa cada PR y cada push a main: lint, formato, tests, build y una prueba de humo del sitio.
-# El build corre en modo demo (sin DATABASE_URL), así que no necesita secretos.
+# Revisa cada PR y cada push a main: lint, formato, tests, tests de la base, build y una prueba de humo.
+# Los tests de la base usan un Postgres propio del CI (sin secretos). El build corre en modo demo
+# (sin DATABASE_URL).
 name: CI
 
 on:
@@ -18,6 +19,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: civictech
+          POSTGRES_PASSWORD: civictech
+          POSTGRES_DB: civictech
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +40,12 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+      # Base nueva con todas las migraciones y el seed, y los tests de las funciones SQL (db/tests).
+      - name: Tests de la base
+        env:
+          DATABASE_URL: postgres://civictech:civictech@localhost:5432/civictech
+          TEST_DATABASE_URL: postgres://civictech:civictech@localhost:5432/civictech
+        run: npm run db:setup && npm run test:db
       - run: npm run build
       # Levanta el build de demo y le pide las rutas principales (scripts/smoke.mjs).
       - name: Prueba de humo
