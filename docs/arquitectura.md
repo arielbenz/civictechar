@@ -1,15 +1,20 @@
 # Cómo está armado civictech.ar
 
-El detalle de cada parte del código. El resumen está en el [README](../README.md#cómo-está-armado), y las convenciones para trabajar en el repo, en [AGENTS.md](../AGENTS.md).
+El detalle de cada parte del código. El resumen está en el [README](../README.md#cómo-está-armado), las convenciones para trabajar en el repo en [AGENTS.md](../AGENTS.md), el vocabulario en el [glosario](../GLOSSARY.md) y el porqué de las decisiones de fondo en [docs/adr](adr/README.md).
 
-- `db/migrations/0001_init.sql`: tablas, vistas públicas (`public_projects`, `public_problems`) y funciones que validan lo que manda la gente y lo dejan como pendiente.
+- `db/migrations`: el esquema y los cambios de datos, numerados. `0001_init.sql` tiene las tablas, las vistas públicas (`public_projects`, `public_problems`) y las funciones que validan lo que manda la gente y lo dejan como pendiente. Las funciones SQL tienen tests en `db/tests`, que corren en el CI contra un Postgres propio.
 - `src/lib/db.ts`: conexión con `postgres` (postgres.js). `prepare: false` para que funcione con el pooler de Neon.
 - `src/lib/data.ts`: lecturas con `"use cache"` y tags (`projects`, `problems`). El panel invalida con `updateTag` al publicar.
-- `src/app/actions.ts`: server actions públicas (sumar, votar, newsletter). Si un formulario falla, devuelven también qué campos tienen el error, para marcarlos y llevar el foco ahí.
+- `src/app/actions/`: server actions públicas, un archivo por tema (newsletter, proyectos, votos, avisos, problemas). Lo que acepta cada formulario está en `src/lib/validate.ts` (funciones puras, con tests). Si un formulario falla, devuelven también qué campos tienen el error, para marcarlos y llevar el foco ahí. Lo compartido (`Result`, `fail`, `ok`) está en `src/lib/action-result.ts`: en un archivo `"use server"` todo lo exportado es una acción pública.
 - `src/lib/turnstile.ts`: verifica el anti-spam de Cloudflare en los formularios públicos y en el login del panel. Sin `TURNSTILE_SECRET_KEY` no se chequea.
-- `src/lib/link-check.ts`: lógica del robot de links. 401, 403 y 429 cuentan como vivo (el sitio rechaza al robot), una demora no suma falla y tres fallas seguidas pausan un proyecto Activo o Prototipo.
-- `src/lib/auth.ts`: login del panel. Tokens de un solo uso que vencen a los 15 minutos, sesiones de 30 días en cookie `httpOnly`. En la base solo se guardan hashes.
-- `src/lib/email.ts`: mails con Brevo (por HTTP, sin dependencias). Sin clave, los muestra en la terminal.
+- **Robots** (Vercel Cron, `vercel.json`, protegidos con `CRON_SECRET`):
+  - `/api/cron/check-links` (semanal): revisa los links. La lógica está en `src/lib/link-check.ts`: 401, 403 y 429 cuentan como vivo (el sitio rechaza al robot), una demora no suma falla y tres fallas seguidas pasan un proyecto Activo o Prototipo a Sin novedades. También avisa si un link termina en otro dominio o si vuelve uno caído, y borra los datos vencidos (`purge_old_data`, [decisión 0006](adr/0006-plazos-de-borrado.md)).
+  - `/api/cron/newsletter` (días 1, 5 y 10): les recuerda a los admins elegir el proyecto del mes y mandar el newsletter, y borra las suscripciones sin confirmar de más de 30 días.
+- `src/lib/auth.ts`: login del panel con link por mail ([decisión 0004](adr/0004-login-con-link.md)). Links de un solo uso que vencen a los 15 minutos y solo sirven en el navegador donde se pidieron; sesiones que vencen a los 7 días sin uso y a los 30 como máximo, en cookie `httpOnly`. En la base solo se guardan hashes.
+- `src/lib/email.ts`: mails con Brevo (por HTTP, sin dependencias). Sin clave, los muestra en la terminal. Los mails con HTML (publicado, rechazado, recibido, newsletter) se arman en `src/lib/project-mails.ts` y `src/lib/newsletter.ts` sobre el marco de `src/lib/mail-html.ts`. Cada proyecto o problema nuevo avisa a `hola@` y, si es un proyecto, le confirma a quien lo sumó; esos mails salen con `after()`, sin hacer esperar al formulario.
+- `src/instrumentation.ts` y `src/lib/error-alerts.ts`: los errores del servidor les llegan por mail a los admins, como mucho uno por hora por error distinto (registro en `error_alerts`).
+- **SEO**: `src/lib/seo.tsx` (metadatos, `hreflang`, JSON-LD) y `src/lib/seo-text.ts` (títulos de hasta 60 caracteres con la marca y descripciones de hasta 155). Páginas por provincia, por tema (`/temas`, `/tema/[slug]`, definidos en `src/lib/temas.ts`) y por proyecto, con imagen Open Graph generada para cada una.
+- `src/lib/ai.ts`: el asistente del panel, que propone la ficha y traduce descripciones ([decisión 0005](adr/0005-la-ia-solo-propone.md)).
 - `src/app/admin/`: panel de moderación. Al publicar o rechazar un proyecto le avisa por mail a quien lo mandó.
 - **Idiomas**: las páginas públicas viven en `src/app/[lang]`. `src/proxy.ts` reescribe las rutas sin prefijo a `/es` (la URL no cambia) y redirige `/es/...` a la versión sin prefijo. Los textos están en `src/lib/dict/es.ts` y `en.ts` (TypeScript avisa si a `en.ts` le falta una clave). Las páginas del servidor usan `i18n(lang)`, los componentes del cliente `useI18n()`. Las descripciones de los proyectos quedan en castellano; los tipos, estados y temas conocidos se traducen. Cada página declara su versión en el otro idioma (`hreflang`) y el sitemap lista las dos.
 - `src/proxy.ts`: además, si no hay cookie de sesión, `/admin` manda al login (en Next 16 `middleware` se llama `proxy`). El panel tiene su propio layout raíz: siempre en castellano y en modo claro.
@@ -17,8 +22,12 @@ El detalle de cada parte del código. El resumen está en el [README](../README.
 - **Modo oscuro**: sigue la preferencia del sistema, o lo que la persona elija con el botón del header (se guarda en `ct_theme`). Los colores son variables en `globals.css` (`--color-*` y `--map-*`); en oscuro se invierten tinta y fondo, así que los botones `bg-ink` usan `text-on-ink` y los `bg-accent`, `text-on-accent`.
 - `src/lib/consent.ts` y `src/components/cookie-consent.tsx`: aviso de cookies. Google Analytics solo se carga cuando la persona acepta, y si después lo desactiva se borran las cookies `_ga`.
 - Las fuentes (Inter y Space Grotesk) están alojadas en el sitio, así no hay pedidos a Google Fonts.
-- Votos y "Me sirvió" usan un id anónimo guardado en `localStorage` (`ct_votos`).
-- **Seguridad**: `next.config.ts` manda la CSP y las demás cabeceras. La CSP va sin nonces (con nonces se pierde el prerender parcial) y limita los orígenes a Google Tag Manager/Analytics, Cloudflare Turnstile y, en los previews, `vercel.live`. Si sumás un servicio que cargue algo en el navegador, agregalo ahí.
-- **Accesibilidad**: cada página arranca con "Saltar al contenido" (va al `<main id="contenido">`). Lighthouse da 100 en modo claro y oscuro.
-- **Tests** (Vitest, `npm test`): `src/proxy.test.ts` (rutas por idioma, provincias y login) y, en `src/lib`, `link-check.test.ts` (robot de links), `cities.test.ts` (cada ciudad cae dentro de su provincia), `stats.test.ts` (números de `/estadisticas`), `seo.test.ts` (datos estructurados) y `lib.test.ts` (textos, links y diccionarios).
+- Votos y "Me sirvió" usan un id anónimo guardado en `localStorage` (`ct_votos`). Para que un script no invente ids, hay un límite de 30 votos por hora por IP: la base guarda solo un hash con una sal que cambia cada día (`vote_allowed`, migración `0028`).
+- **Seguridad**: `next.config.ts` manda la CSP y las demás cabeceras. La CSP va sin nonces ([decisión 0003](adr/0003-csp-sin-nonces.md)) y limita los orígenes a Google Tag Manager/Analytics, Cloudflare Turnstile y, en los previews, `vercel.live`. Si sumás un servicio que cargue algo en el navegador, agregalo ahí.
+- **Accesibilidad**: cada página arranca con "Saltar al contenido" (va al `<main id="contenido">`). Lighthouse da entre 97 y 100.
+- **Páginas de error**: `src/app/[lang]/not-found.tsx` (404), `src/app/[lang]/error.tsx` (una página que falla, con "Probar de nuevo" y el código para buscar en los logs) y `src/app/global-error.tsx` (si falla todo el layout).
+- **Tests** (los tres corren en el CI):
+  - `npm test` (Vitest): la lógica sin base, junto a cada módulo (`src/**/*.test.ts`).
+  - `npm run test:db`: las funciones SQL contra un Postgres de verdad ([db/tests](../db/tests/README.md)).
+  - `npm run smoke`: las rutas principales de un sitio levantado (`scripts/smoke.mjs`).
 - **Posts de X**: los posts de la barra "Lo que se dice de #civictech" se cargan en `/admin/posts` pegando el link de X: se leen con el oEmbed público de X (sin cuenta ni API paga). La barra aparece en la home cuando hay 4 posts visibles o más.
