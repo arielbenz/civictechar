@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { type ReportInput, reportProject } from "@/app/actions";
+import { type ReportInput } from "@/lib/validate";
+import { reportProject } from "@/app/actions/avisos";
 import { REPORT_KINDS } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
 import { Turnstile, turnstileToken } from "./turnstile";

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { toggleLike } from "@/app/actions";
+import { toggleLike } from "@/app/actions/votos";
 import { cityDots, pointKey } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { countOf, temaLabel, tipoLabel } from "@/lib/i18n";

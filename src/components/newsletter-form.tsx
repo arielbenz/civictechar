@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { subscribeNewsletter } from "@/app/actions";
+import { subscribeNewsletter } from "@/app/actions/newsletter";
 import { useI18n } from "./i18n-provider";
 import { Turnstile, turnstileToken } from "./turnstile";
 

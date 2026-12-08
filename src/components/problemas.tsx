@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { submitProblem, toggleProblem } from "@/app/actions";
+import { submitProblem } from "@/app/actions/problemas";
+import { toggleProblem } from "@/app/actions/votos";
 import type { Problem, Province } from "@/lib/types";
 import {
   type SavedCounts,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { toggleLike } from "@/app/actions";
+import { toggleLike } from "@/app/actions/votos";
 import {
   type SavedCounts,
   loadVoter,
