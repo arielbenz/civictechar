@@ -60,12 +60,14 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
   let months: { month: string; altas: number; bajas: number }[] = [];
   let issues: IssueRow[] = [];
   let pending = 0;
+  let gone = 0;
   const month = await getCurrentMonth();
   const featured = DEMO ? null : await loadFeatured(month);
   if (!DEMO) {
     const sql = db();
     let left: { n: number }[];
-    [subs, months, issues, left] = await Promise.all([
+    let unsubs: { n: number }[];
+    [subs, months, issues, left, unsubs] = await Promise.all([
       sql<Sub[]>`
         select email::text, lang, created_at::text, unsubscribed_at::text, confirmed_at::text
         from newsletter_subscribers order by created_at desc`,
@@ -74,21 +76,27 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
           select generate_series(date_trunc('month', now()) - interval '5 months', date_trunc('month', now()), interval '1 month') as month
         )
         select to_char(m.month, 'YYYY-MM') as month,
-               (select count(*) from newsletter_subscribers s where date_trunc('month', s.created_at) = m.month)::int as altas,
-               (select count(*) from newsletter_subscribers s where date_trunc('month', s.unsubscribed_at) = m.month)::int as bajas
+               -- Quienes se dieron de baja ya no están en la lista: sus altas salen de newsletter_unsubscribes.
+               ((select count(*) from newsletter_subscribers s where date_trunc('month', s.created_at) = m.month)
+                + (select count(*) from newsletter_unsubscribes u where date_trunc('month', u.subscribed_on) = m.month))::int as altas,
+               (select count(*) from newsletter_unsubscribes u where date_trunc('month', u.unsubscribed_on) = m.month)::int as bajas
         from m order by m.month`,
       sql<IssueRow[]>`
         select i.month::text, p.name as project, i.intro_es, i.intro_en, i.sent_by::text,
                i.finished_at::text,
-               (select count(*) from newsletter_deliveries d where d.month = i.month)::int as sent
+               i.sent
         from newsletter_issues i join projects p on p.id = i.project_id
         order by i.month desc limit 12`,
       sql<{ n: number }[]>`
         select count(*)::int as n from newsletter_subscribers s
         where s.unsubscribed_at is null and s.confirmed_at is not null and not exists (
           select 1 from newsletter_deliveries d where d.month = ${month}::date and d.email = s.email)`,
+      sql<
+        { n: number }[]
+      >`select count(*)::int as n from newsletter_unsubscribes`,
     ]);
     pending = left[0].n;
+    gone = unsubs[0].n;
   }
   const active = subs.filter((s) => !s.unsubscribed_at && s.confirmed_at);
   const unconfirmed = subs.filter((s) => !s.unsubscribed_at && !s.confirmed_at);
@@ -241,7 +249,8 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
           [active.length, "suscriptores activos"],
           [en, "en inglés"],
           [unconfirmed.length, "sin confirmar"],
-          [subs.filter((s) => s.unsubscribed_at).length, "se dieron de baja"],
+          // La baja borra el mail: de quienes se fueron solo queda la cuenta.
+          [gone, "se dieron de baja"],
         ].map(([n, label]) => (
           <section key={label} className="rounded-3xl bg-white p-6">
             <p className="m-0 font-display text-[40px] leading-none font-bold tracking-[-0.03em]">
@@ -287,20 +296,14 @@ async function Newsletter({ searchParams }: PageProps<"/admin/newsletter">) {
                 key={s.email}
                 className="flex flex-wrap items-baseline gap-x-4 border-b border-line-soft py-2.5 last:border-0"
               >
-                <span
-                  className={s.unsubscribed_at ? "text-faint line-through" : ""}
-                >
-                  {s.email}
-                </span>
+                <span>{s.email}</span>
                 <span className="text-xs font-semibold text-muted uppercase">
                   {s.lang}
                 </span>
                 <span className="ml-auto text-sm text-muted">
-                  {s.unsubscribed_at
-                    ? `Baja el ${fmt(s.unsubscribed_at)}`
-                    : !s.confirmed_at
-                      ? `Sin confirmar desde el ${fmt(s.created_at)}`
-                      : `Desde el ${fmt(s.created_at)}`}
+                  {!s.confirmed_at
+                    ? `Sin confirmar desde el ${fmt(s.created_at)}`
+                    : `Desde el ${fmt(s.created_at)}`}
                 </span>
               </li>
             ))}
