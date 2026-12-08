@@ -48,3 +48,30 @@ export function nextMonth(month: string) {
     ? `${y + 1}-01-01`
     : `${y}-${String(m + 1).padStart(2, "0")}-01`;
 }
+
+/**
+ * El robot de links corre los lunes (vercel.json). Si su último chequeo tiene más de 8 días, se
+ * saltó una corrida: con él se frenan también la limpieza de datos y los avisos de links caídos.
+ */
+export const ROBOT_LATE_DAYS = 8;
+
+/** Días desde el último chequeo del robot, o null si nunca corrió. */
+export function robotDays(lastCheck: string | null, now = Date.now()) {
+  if (!lastCheck) return null;
+  return Math.floor((now - Date.parse(lastCheck)) / 86_400_000);
+}
+
+/** El robot no corre hace más de una semana (o nunca corrió). */
+export const robotLate = (days: number | null) =>
+  days === null || days > ROBOT_LATE_DAYS;
+
+/** Un tiempo de espera en palabras: "menos de una hora", "5 horas", "3 días". */
+export function waitLabel(hours: number) {
+  if (hours < 1) return "menos de una hora";
+  if (hours < 36) {
+    const h = Math.round(hours);
+    return h === 1 ? "1 hora" : `${h} horas`;
+  }
+  const d = Math.round(hours / 24);
+  return `${d} días`;
+}
