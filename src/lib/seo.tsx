@@ -181,6 +181,11 @@ export function datasetLd(projects: Project[]) {
         encodingFormat: "application/json",
         contentUrl: `${SITE}/api/proyectos`,
       },
+      {
+        "@type": "DataDownload",
+        encodingFormat: "text/csv",
+        contentUrl: `${SITE}/api/proyectos.csv`,
+      },
     ],
   };
 }

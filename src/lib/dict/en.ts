@@ -153,6 +153,7 @@ export const en: Dict = {
     apiText:
       "The whole directory is available as JSON, no sign-up needed. Use it for your own map, a research project or a bot. CC BY-NC-SA license: credit the source and share alike.",
     apiCopy: "Copy the endpoint",
+    apiCsv: "Download as CSV",
     ctaTitle: "Built something for your city?",
     ctaText: "Add it to the map. We review every project before publishing it.",
   },
@@ -648,6 +649,7 @@ export const en: Dict = {
     intro:
       "The numbers come from the same directory as the map and update on their own. Use them for an article, a research project or to see where there's work to do.",
     download: "Download the data as JSON",
+    downloadCsv: "or as CSV, for a spreadsheet",
     tileTotal: "projects in the directory",
     tileProvinces: "provinces with at least one",
     tileActive: (n: number, total: number) =>

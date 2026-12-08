@@ -151,6 +151,7 @@ export const es = {
     apiText:
       "Todo el directorio está disponible como JSON, sin registro. Usalo para tu propio mapa, una investigación o un bot. Licencia CC BY-NC-SA: citá la fuente y compartí igual.",
     apiCopy: "Copiar el endpoint",
+    apiCsv: "Descargar en CSV",
     ctaTitle: "¿Hiciste algo para tu ciudad?",
     ctaText: "Sumalo al mapa. Revisamos cada proyecto antes de publicarlo.",
   },
@@ -646,6 +647,7 @@ export const es = {
     intro:
       "Los números salen del mismo directorio del mapa y se actualizan solos. Usalos para una nota, una investigación o para ver dónde falta hacer cosas.",
     download: "Descargar los datos en JSON",
+    downloadCsv: "o en CSV, para abrir en una planilla",
     tileTotal: "proyectos en el directorio",
     tileProvinces: "provincias con al menos uno",
     tileActive: (n: number, total: number) =>

@@ -21,6 +21,10 @@ Lo que falta hacer en civictech.ar que no es un issue de código. Los pendientes
 - [ ] Sumar `https://civictech.ar/feed.xml` en Sitemaps (la API no deja hacerlo: hay que entrar a mano).
 - [ ] Pedir la indexación de `/provincia/la-rioja`, `/temas` y las páginas de los temas principales.
 
+## Datos abiertos
+
+- [ ] Conectar el repo con [Zenodo](https://zenodo.org) para que cada copia mensual del directorio tenga un DOI y se pueda citar. Entrar con la cuenta de GitHub, ir a _GitHub_ en el menú de la cuenta, activar `arielbenz/civictechar` y correr una vez _Actions → Datos mensuales → Run workflow_: el release que se publica aparece en Zenodo con su DOI. Después, sumar el DOI al README.
+
 ## Monitoreo
 
 - [ ] Sumar un monitor externo de que el sitio responde. Los avisos de error salen del propio sitio y el inicio del panel muestra si el robot de links dejó de correr, pero si se cae Vercel entero no avisa nadie. Con [UptimeRobot](https://uptimerobot.com) (gratis): crear una cuenta, _Add New Monitor_ → HTTP(s), URL `https://civictech.ar/`, cada 5 minutos, y en _Alert Contacts_ el mail de quien tiene que enterarse. Si querés que avise también cuando la página carga pero sin datos, elegí _Keyword_ y la palabra `Cota Cero` (una ficha que siempre está en la home).

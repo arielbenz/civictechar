@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+import { COLUMNS, directoryRows, toCsv } from "./directory-export";
+import type { Project } from "./types";
+
+const project = (over: Partial<Project> = {}): Project => ({
+  id: "1",
+  slug: "cota-cero",
+  name: "Cota Cero",
+  province_id: "santa-fe",
+  place: "Santa Fe",
+  is_national: false,
+  tipo: "Vecinos",
+  tema: "Inundaciones",
+  description: "Traduce la altura del Paraná a un nivel de aviso.",
+  description_en: null,
+  url: "https://cotacero.ar",
+  maker: "Un vecino",
+  logo_url: null,
+  status: "Activo",
+  reviewed_on: "2026-11-01",
+  repo_url: null,
+  open_data: true,
+  help_wanted: ["Datos", "Difusión"],
+  featured_month: null,
+  likes: 3,
+  ...over,
+});
+
+const provinces = [{ id: "santa-fe", name: "Santa Fe" }];
+
+describe("directoryRows", () => {
+  it("usa el nombre de la provincia y filtra por provincia", () => {
+    const rows = directoryRows(
+      [project(), project({ slug: "otro", province_id: "chaco" })],
+      provinces,
+      "santa-fe",
+    );
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ provincia: "Santa Fe", slug: "cota-cero" });
+  });
+
+  it("las columnas del CSV son las del JSON, en el mismo orden", () => {
+    expect(COLUMNS).toEqual(
+      Object.keys(directoryRows([project()], provinces)[0]),
+    );
+  });
+});
+
+describe("toCsv", () => {
+  const lines = (csv: string) => csv.replace(/^﻿/, "").split("\r\n");
+
+  it("arranca con la marca BOM y el encabezado, aunque no haya filas", () => {
+    const csv = toCsv([]);
+    expect(csv.startsWith("﻿")).toBe(true);
+    expect(lines(csv)[0]).toBe(COLUMNS.join(","));
+  });
+
+  it("escribe sí/no, une listas y deja vacíos los null", () => {
+    const [, row] = lines(toCsv(directoryRows([project()], provinces)));
+    expect(row).toContain(",no,");
+    expect(row).toContain(",sí,Datos; Difusión");
+    expect(row).toContain("Un vecino,Inundaciones");
+  });
+
+  it("pone entre comillas lo que tiene comas, comillas o saltos de línea", () => {
+    const [, row] = lines(
+      toCsv(
+        directoryRows(
+          [project({ description: 'Mapa "colaborativo", con\nfotos' })],
+          provinces,
+        ),
+      ),
+    );
+    expect(row).toContain('"Mapa ""colaborativo"", con\nfotos"');
+  });
+
+  it("evita que una planilla tome un valor como fórmula", () => {
+    const [, row] = lines(
+      toCsv(directoryRows([project({ name: "=HYPERLINK(1)" })], provinces)),
+    );
+    expect(row.startsWith("'=HYPERLINK(1),")).toBe(true);
+  });
+});
