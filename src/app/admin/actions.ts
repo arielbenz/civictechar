@@ -16,12 +16,13 @@ import {
   requestLogin,
 } from "@/lib/auth";
 import { getProjects, getProvinces } from "@/lib/data";
+import type { ProblemEdit, ProjectEdit } from "@/lib/moderation";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED, sendEmail } from "@/lib/email";
 import { getDict } from "@/lib/i18n";
 import { publishedMail, rejectedMail } from "@/lib/project-mails";
 import { humanCheck } from "@/lib/turnstile";
-import { EMAIL_RE, type Estado, type Tipo } from "@/lib/types";
+import { EMAIL_RE } from "@/lib/types";
 import { SITE } from "@/lib/site";
 
 type Result =
@@ -91,30 +92,6 @@ export async function closeOtherSessions() {
       encodeURIComponent("Listo: quedó abierta solo esta sesión."),
   );
 }
-
-export type ProjectEdit = {
-  name: string;
-  url: string;
-  description: string;
-  /** Traducción para /en; vacía, la página en inglés muestra la de castellano con "(ES)". */
-  description_en: string;
-  province_id: string | null;
-  place: string;
-  tema: string;
-  tipo: Tipo;
-  status: Estado;
-  repo_url: string;
-  open_data: boolean;
-  checked: boolean;
-};
-
-export type ProblemEdit = {
-  title: string;
-  description: string;
-  province_id: string;
-  city: string;
-  tema: string;
-};
 
 const nn = (v: string) => (v.trim() ? v.trim() : null);
 

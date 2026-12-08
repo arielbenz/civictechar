@@ -18,8 +18,8 @@ import {
   needsReview,
 } from "@/lib/admin-checks";
 import { ACTIVIDAD } from "@/lib/ai-suggest";
-import { suggestFicha } from "../../actions";
-import { type Ai, AiBox } from "../moderation-panel";
+import { withSuggestion } from "@/lib/moderation";
+import { type Ai, AiBox, useAi } from "../ai-box";
 import { type PublishedEdit, unpublish, updatePublished } from "./actions";
 
 export type PublishedItem = {
@@ -99,7 +99,7 @@ export function PublishedEditor({
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [removing, setRemoving] = useState(false);
   const [reason, setReason] = useState("");
-  const [ai, setAi] = useState<Record<string, Ai>>({});
+  const { ai, analyze: analyzeWith, applied } = useAi();
   const [pending, start] = useTransition();
 
   const provName = (id: string | null) =>
@@ -223,10 +223,8 @@ export function PublishedEditor({
     });
   };
 
-  const analyzeOne = async (p: PublishedItem) => {
-    const id = p.id;
-    setAi((a) => ({ ...a, [id]: { state: "loading" } }));
-    const r = await suggestFicha({
+  const analyzeOne = (p: PublishedItem) =>
+    analyzeWith(p.id, {
       name: p.name,
       url: p.url,
       description: p.description,
@@ -235,14 +233,7 @@ export function PublishedEditor({
       tipo: p.tipo,
       tema: p.tema,
       repo_url: p.repo_url,
-    }).catch(() => ({ ok: false as const, error: "No se pudo analizar." }));
-    setAi((a) => ({
-      ...a,
-      [id]: r.ok
-        ? { state: "done", s: r.suggestion, applied: false }
-        : { state: "error", error: r.error },
-    }));
-  };
+    });
   const analyze = () => draft && analyzeOne(draft);
 
   // Revisión en lote: analiza de a una las fichas de la lista. Se puede frenar.
@@ -271,17 +262,8 @@ export function PublishedEditor({
 
   const applySuggestion = (s: Suggestion) => {
     if (!draft) return;
-    setDraft({
-      ...draft,
-      description: s.description,
-      description_en: s.description_en || draft.description_en,
-      province_id: s.province_id,
-      place: s.place,
-      tema: s.tema || draft.tema,
-      tipo: s.tipo ?? draft.tipo,
-      status: s.status ?? draft.status,
-    });
-    setAi((a) => ({ ...a, [draft.id]: { state: "done", s, applied: true } }));
+    setDraft(withSuggestion(draft, s));
+    applied(draft.id, s);
   };
 
   const inputCls = "field min-h-12! rounded-xl! py-2.75!";
