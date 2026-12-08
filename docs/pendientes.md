@@ -1,6 +1,6 @@
 # Pendientes
 
-Lo que falta hacer en civictech.ar que no es un issue de código. Los pendientes de código están en los [issues](https://github.com/arielbenz/civictechar/issues).
+Lo que falta hacer en civictech.ar que no es un issue de código. Los pendientes de código están en los [issues](https://github.com/arielbenz/civictechar/issues). Hacia dónde va el proyecto está en el [roadmap](roadmap.md).
 
 ## Antes de difundir el sitio
 
