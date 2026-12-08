@@ -131,7 +131,7 @@ Todas las páginas públicas existen también en inglés bajo `/en` (`/en/sumar`
 
 Mirá [CONTRIBUTING.md](CONTRIBUTING.md). Los issues marcados [good first issue](https://github.com/arielbenz/civictechar/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) son un buen lugar para empezar. Las vulnerabilidades se avisan en privado ([SECURITY.md](SECURITY.md)).
 
-Lo que falta hacer en el proyecto está en [docs/pendientes.md](docs/pendientes.md).
+Lo que falta hacer en el proyecto está en [docs/pendientes.md](docs/pendientes.md). Hacia dónde va, en [docs/roadmap.md](docs/roadmap.md).
 
 ## Licencia
 
