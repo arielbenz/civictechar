@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { confirmNewsletter } from "@/app/actions";
+import { confirmNewsletter } from "@/app/actions/newsletter";
 import { type Dict, type Lang, getDict, isLang, lp } from "@/lib/i18n";
 import { UUID_RE } from "@/lib/types";
 
