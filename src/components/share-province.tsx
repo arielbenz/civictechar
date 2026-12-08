@@ -39,6 +39,7 @@ export function ShareButton({
   label,
   className = "",
   below = false,
+  iconOnly = false,
   buttonClass = "btn btn-quiet btn-lg",
 }: {
   url: string;
@@ -47,6 +48,8 @@ export function ShareButton({
   label: string;
   className?: string;
   below?: boolean;
+  /** Solo el ícono (el nombre sigue en aria-label), con el menú alineado a la derecha: para la barra del celular. */
+  iconOnly?: boolean;
   buttonClass?: string;
 }) {
   const { t } = useI18n();
@@ -119,12 +122,12 @@ export function ShareButton({
         >
           <path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
         </svg>
-        {t.share.button}
+        {!iconOnly && t.share.button}
       </button>
       {open && (
         <div
           role="menu"
-          className={`share-menu absolute ${below ? "top-[calc(100%+8px)]" : "bottom-[calc(100%+8px)]"} left-0 z-20 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_20px_40px_-20px_rgba(17,24,39,.45)]`}
+          className={`share-menu absolute ${below ? "top-[calc(100%+8px)]" : "bottom-[calc(100%+8px)]"} ${iconOnly ? "right-0" : "left-0"} z-20 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_20px_40px_-20px_rgba(17,24,39,.45)]`}
         >
           <button type="button" role="menuitem" onClick={copy} className={item}>
             <svg

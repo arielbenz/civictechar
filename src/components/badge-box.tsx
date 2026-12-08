@@ -8,7 +8,7 @@ export function BadgeBox({ lang, slug }: { lang: Lang; slug: string }) {
   const b = getDict(lang).project.badge;
   const s = badgeSnippets(SITE, lang, slug);
   return (
-    <details className="group mt-4 rounded-3xl border border-line p-6">
+    <details className="group rounded-3xl border border-line p-6">
       <summary className="cursor-pointer list-none font-semibold [&::-webkit-details-marker]:hidden">
         {b.title}{" "}
         <span className="inline-block text-muted transition-transform group-open:rotate-90">

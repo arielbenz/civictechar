@@ -455,6 +455,30 @@ export const es = {
       "Para conocer lo que se hace en otras provincias: cada mes elegimos un proyecto del mapa y te lo contamos por mail.",
     allIn: (name: string) => `Ver todos los proyectos de ${name} →`,
     keyword: "tecnología cívica",
+    /** Nota arriba del botón "Visitar" cuando el proyecto no está andando. */
+    // [qué pasa, qué esperar del sitio]: la segunda parte solo si la ficha tiene link.
+    statusNote: {
+      Pausado: [
+        "Este proyecto está pausado",
+        "puede que el sitio no tenga novedades por un tiempo",
+      ],
+      "Sin novedades": [
+        "Hace tiempo que no vemos novedades de este proyecto",
+        "el sitio puede no responder",
+      ],
+      Archivado: [
+        "Este proyecto ya no se mantiene",
+        "el sitio puede no funcionar o estar desactualizado",
+      ],
+    } as Record<string, [string, string]>,
+    stillRunning: "¿Sigue activo? Avisanos",
+    moreTema: (tema: string) => `Más sobre ${tema.toLowerCase()}`,
+    moreTemaText: "Proyectos del mismo tema en otros lugares.",
+    allTema: (tema: string) => `Ver todo sobre ${tema.toLowerCase()} →`,
+    inProvince: (n: number) =>
+      n === 1 ? "1 proyecto en el mapa" : `${n} proyectos en el mapa`,
+    visitShort: "Visitar",
+    actionsLabel: "Acciones del proyecto",
   },
 
   confirmar: {

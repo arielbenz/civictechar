@@ -457,6 +457,30 @@ export const en: Dict = {
       "See what people are building across Argentina: each month we pick a project from the map and tell you about it by email.",
     allIn: (name: string) => `See all projects from ${name} →`,
     keyword: "civic tech",
+    /** Note above the "Visit" button when the project isn't running. */
+    // [what's going on, what to expect from the site]: the second part only if there's a link.
+    statusNote: {
+      Pausado: [
+        "This project is on hold",
+        "the site may go without updates for a while",
+      ],
+      "Sin novedades": [
+        "We haven't seen news from this project in a while",
+        "the site may not respond",
+      ],
+      Archivado: [
+        "This project is no longer maintained",
+        "the site may not work or may be out of date",
+      ],
+    } as Record<string, [string, string]>,
+    stillRunning: "Still running? Let us know",
+    moreTema: (tema: string) => `More on ${tema.toLowerCase()}`,
+    moreTemaText: "Projects on the same topic in other places.",
+    allTema: (tema: string) => `See everything on ${tema.toLowerCase()} →`,
+    inProvince: (n: number) =>
+      n === 1 ? "1 project on the map" : `${n} projects on the map`,
+    visitShort: "Visit",
+    actionsLabel: "Project actions",
   },
 
   confirmar: {

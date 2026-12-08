@@ -10,6 +10,8 @@ import { BadgeBox } from "@/components/badge-box";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectMark } from "@/components/project-mark";
+import { ActionBar, StillRunningButton } from "@/components/project-actions";
+import { ProvincePin } from "@/components/province-pin";
 import { getProjects } from "@/lib/data";
 import { loadProject, placeOf, whereOf } from "@/lib/project";
 import { JsonLd, SITE, pageMeta } from "@/lib/seo";
@@ -22,6 +24,7 @@ import {
   getDict,
   helpLabel,
   isLang,
+  type Lang,
   lp,
   shortMonthL,
   temaLabel,
@@ -110,18 +113,32 @@ export default async function Page({
         Number(!!b.description) - Number(!!a.description),
     )
     .slice(0, 6);
+  // El mismo tema en otros lugares: lo que más se parece, fuera de la lista de la provincia.
+  const sameTema = p.tema
+    ? projects
+        .filter(
+          (x) =>
+            x.id !== p.id &&
+            x.tema === p.tema &&
+            (prov ? x.province_id !== prov.id : !x.is_national),
+        )
+        .sort(
+          (a, b) =>
+            Number(alive(b)) - Number(alive(a)) ||
+            Number(!!b.description) - Number(!!a.description),
+        )
+        .slice(0, 3)
+    : [];
+  const inProv = prov
+    ? projects.filter((x) => x.province_id === prov.id).length
+    : 0;
+  // Pausado, Sin novedades o Archivado: el link puede no andar, se avisa antes del botón.
+  const status = pj.statusNote[p.status];
+  const note =
+    status && (p.url ? `${status[0]}: ${status[1]}.` : `${status[0]}.`);
 
+  // Lo que no está arriba: la provincia va en el mapa chico, el tipo y el estado en las etiquetas.
   const facts: [string, React.ReactNode][] = [
-    ...(prov
-      ? [
-          [
-            pj.province,
-            <Link key="p" href={href(`/provincia/${prov.id}`)}>
-              {prov.name}
-            </Link>,
-          ] as [string, React.ReactNode],
-        ]
-      : []),
     ...(placeOf(p) && placeOf(p) !== prov?.name
       ? [[pj.place, placeOf(p)] as [string, React.ReactNode]]
       : []),
@@ -143,11 +160,7 @@ export default async function Page({
           ] as [string, React.ReactNode],
         ]
       : []),
-    ...(p.tipo
-      ? [[pj.who, tipoLabel(lang, p.tipo)] as [string, React.ReactNode]]
-      : []),
     ...(p.maker ? [[pj.maker, p.maker] as [string, React.ReactNode]] : []),
-    [pj.status, estadoLabel(lang, p.status)],
     [
       pj.lastCheck,
       p.reviewed_on ? shortMonthL(lang, p.reviewed_on) : pj.neverChecked,
@@ -242,15 +255,32 @@ export default async function Page({
           </ol>
         </nav>
 
-        <div className="mt-12 flex flex-wrap items-start gap-x-20 gap-y-14">
-          <div className="min-w-0 flex-[1_1_560px]">
-            <div className="flex flex-wrap items-center gap-2.5">
+        <div className="mt-12 grid items-start gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="min-w-0 lg:col-start-1">
+            <div className="flex flex-wrap items-center gap-2">
               <span
                 className="rounded-full px-2.5 py-1.25 text-xs font-semibold"
                 style={{ color: t.ink, background: t.tint }}
               >
                 {tipoLabel(lang, p.tipo)}
               </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.25 py-1 text-xs font-semibold text-body">
+                <span
+                  className="size-1.75 rounded-full"
+                  style={{ background: ESTADOS[p.status] }}
+                />
+                {estadoLabel(lang, p.status)}
+              </span>
+              {p.repo_url && (
+                <span className="rounded-full bg-soft px-2.25 py-1 text-xs font-semibold">
+                  {tr.common.openSource}
+                </span>
+              )}
+              {p.open_data && (
+                <span className="rounded-full bg-soft px-2.25 py-1 text-xs font-semibold">
+                  {tr.common.openData}
+                </span>
+              )}
               <span className="text-sm text-muted">
                 {p.is_national && !p.province_id ? pj.wholeCountry : where}
               </span>
@@ -269,56 +299,54 @@ export default async function Page({
               )}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.25 py-1 text-xs font-semibold text-body">
+            {note && (
+              <div
+                role="note"
+                className="mt-8 flex max-w-[58ch] items-baseline gap-3 rounded-[18px] border border-line bg-soft px-5 py-4 text-[15px] leading-[1.6] text-body"
+              >
                 <span
-                  className="size-1.75 rounded-full"
+                  aria-hidden="true"
+                  className="size-2 flex-none translate-y-[-1px] rounded-full"
                   style={{ background: ESTADOS[p.status] }}
                 />
-                {estadoLabel(lang, p.status)}
-              </span>
-              {p.repo_url && (
-                <span className="rounded-full bg-soft px-2.25 py-1 text-xs font-semibold">
-                  {tr.common.openSource}
-                </span>
-              )}
-              {p.open_data && (
-                <span className="rounded-full bg-soft px-2.25 py-1 text-xs font-semibold">
-                  {tr.common.openData}
-                </span>
-              )}
-            </div>
-
-            {(p.url || p.repo_url) && (
-              <div className="mt-9 flex flex-wrap gap-3">
-                {p.url && (
-                  <a
-                    href={p.url}
-                    className="btn btn-primary arrow-link max-w-full py-3 whitespace-normal"
-                  >
-                    {tr.common.visitNamed(p.name)}{" "}
-                    <span className="arrow">↗</span>
-                  </a>
-                )}
-                {p.repo_url && (
-                  <a href={p.repo_url} className="btn btn-outline">
-                    {pj.seeCode}
-                  </a>
-                )}
-                {/* Juntos, así en el celular quedan en una fila y no suman dos renglones más. */}
-                <div className="flex gap-3">
-                  <LikeButton id={p.id} likes={p.likes} />
-                  <ShareButton
-                    url={url}
-                    title={p.name}
-                    text={tr.share.projectText(p.name)}
-                    label={tr.share.menuLabel(p.name)}
-                    buttonClass="btn btn-quiet"
-                    below
-                  />
-                </div>
+                <p className="m-0">
+                  {note} <StillRunningButton />
+                </p>
               </div>
             )}
+
+            {/* Siempre: "Me sirvió" y "Compartir" también van en las fichas sin link. */}
+            <div
+              id="acciones"
+              className={`${note ? "mt-6" : "mt-9"} flex flex-wrap gap-3`}
+            >
+              {p.url && (
+                <a
+                  href={p.url}
+                  className={`btn ${note ? "btn-outline" : "btn-primary"} arrow-link max-w-full py-3 whitespace-normal`}
+                >
+                  {tr.common.visitNamed(p.name)}{" "}
+                  <span className="arrow">↗</span>
+                </a>
+              )}
+              {p.repo_url && (
+                <a href={p.repo_url} className="btn btn-outline">
+                  {pj.seeCode}
+                </a>
+              )}
+              {/* Juntos, así en el celular quedan en una fila y no suman dos renglones más. */}
+              <div className="flex gap-3">
+                <LikeButton id={p.id} likes={p.likes} />
+                <ShareButton
+                  url={url}
+                  title={p.name}
+                  text={tr.share.projectText(p.name)}
+                  label={tr.share.menuLabel(p.name)}
+                  buttonClass="btn btn-quiet"
+                  below
+                />
+              </div>
+            </div>
 
             {p.help_wanted.length > 0 && (
               <div className="mt-10 max-w-[58ch] rounded-[18px] bg-accent-soft px-6 py-5 text-[15px] leading-[1.6]">
@@ -329,24 +357,95 @@ export default async function Page({
             )}
           </div>
 
-          <aside className="w-full flex-[0_1_380px]">
-            <dl className="m-0 rounded-3xl bg-soft p-7">
-              {facts.map(([k, v]) => (
-                <div
-                  key={k}
-                  className="flex justify-between gap-6 border-b border-line py-3.5 text-[15px] first:pt-0 last:border-0 last:pb-0"
-                >
-                  <dt className="text-muted">{k}</dt>
-                  <dd className="m-0 text-right font-medium">{v}</dd>
+          <aside className="w-full lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div className="rounded-3xl bg-soft p-7">
+              <div className="flex items-center gap-5 border-b border-line pb-5">
+                <ProvincePin
+                  province={prov?.id ?? null}
+                  label={
+                    prov ? tr.sumar.mapLabel(prov.name) : tr.sumar.mapLabelAll
+                  }
+                  className="w-16 flex-none"
+                  rest="fill-faint/30"
+                />
+                <div className="min-w-0">
+                  <p className="m-0 font-display text-xl leading-[1.15] font-bold tracking-[-0.02em]">
+                    {prov ? prov.name : pj.wholeCountry}
+                  </p>
+                  {prov && (
+                    <Link
+                      href={href(`/provincia/${prov.id}`)}
+                      className="mt-1 inline-block text-sm"
+                    >
+                      {pj.inProvince(inProv)}
+                    </Link>
+                  )}
                 </div>
-              ))}
-            </dl>
+              </div>
+              <dl className="m-0">
+                {facts.map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="flex justify-between gap-6 border-b border-line py-3.5 text-[15px] last:border-0 last:pb-0"
+                  >
+                    <dt className="flex-none text-muted">{k}</dt>
+                    <dd className="m-0 text-right font-medium">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </aside>
+
+          <div className="grid min-w-0 items-start gap-5 sm:grid-cols-2 lg:col-start-1">
             <FixForm slug={p.slug} />
             <BadgeBox lang={lang} slug={p.slug} />
-          </aside>
+          </div>
         </div>
 
-        {/* Casi todo el que llega desde Google entra por una ficha: el newsletter va acá también. */}
+        {sameTema.length > 0 && (
+          <section aria-labelledby="h-tema" className="mt-24">
+            <h2
+              id="h-tema"
+              className="font-display text-[32px] leading-[1.05] font-bold tracking-[-0.03em]"
+            >
+              {pj.moreTema(temaLabel(lang, p.tema))}
+            </h2>
+            <p className="mt-2 text-[17px] text-muted">{pj.moreTemaText}</p>
+            <RelatedList items={sameTema} lang={lang} />
+            <Link
+              href={href(`/tema/${temaSlug(p.tema!)}`)}
+              className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold"
+            >
+              {pj.allTema(temaLabel(lang, p.tema))}
+            </Link>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section
+            aria-labelledby="h-rel"
+            className="mt-24 border-t border-line-soft pt-16"
+          >
+            <h2
+              id="h-rel"
+              className="font-display text-[32px] leading-[1.05] font-bold tracking-[-0.03em]"
+            >
+              {prov ? pj.moreIn(prov.name) : pj.moreNational}
+            </h2>
+            <RelatedList items={related} lang={lang} />
+            {prov && (
+              <Link
+                href={href(`/provincia/${prov.id}`)}
+                className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold"
+              >
+                {pj.allIn(prov.name)}
+              </Link>
+            )}
+          </section>
+        )}
+
+        {/* Casi todo el que llega desde Google entra por una ficha: el newsletter va acá también,
+            al final, para no cortar el recorrido entre proyectos. */}
         <section aria-labelledby="h-news" className="mt-24">
           <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-8 rounded-4xl bg-soft px-[clamp(24px,4vw,56px)] py-12">
             <div className="min-w-0 flex-[1_1_380px]">
@@ -363,57 +462,70 @@ export default async function Page({
             <NewsletterForm />
           </div>
         </section>
-
-        {related.length > 0 && (
-          <section
-            aria-labelledby="h-rel"
-            className="mt-28 border-t border-line-soft pt-16"
-          >
-            <h2
-              id="h-rel"
-              className="font-display text-[32px] leading-[1.05] font-bold tracking-[-0.03em]"
-            >
-              {prov ? pj.moreIn(prov.name) : pj.moreNational}
-            </h2>
-            <ul className="m-0 mt-8 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5 p-0">
-              {related.map((r) => (
-                <li key={r.id}>
-                  <Link
-                    href={href(`/proyecto/${r.slug}`)}
-                    className="card-hover flex h-full flex-col gap-2 rounded-3xl border border-line p-6 no-underline"
-                  >
-                    <span className="font-display text-lg leading-[1.2] font-bold text-ink">
-                      {r.name}
-                    </span>
-                    {r.description && (
-                      <span className="line-clamp-2 text-sm leading-[1.55] text-muted">
-                        <DescText
-                          d={descOf(lang, r)}
-                          note={tr.common.inSpanish}
-                        />
-                      </span>
-                    )}
-                    <span className="mt-auto pt-1 text-[13px] text-muted">
-                      {[temaLabel(lang, r.tema), r.place]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {prov && (
-              <Link
-                href={href(`/provincia/${prov.id}`)}
-                className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold"
-              >
-                {pj.allIn(prov.name)}
-              </Link>
-            )}
-          </section>
-        )}
       </main>
       <SiteFooter lang={lang} />
+      {/* Lugar para la barra fija del celular, así no tapa el final del pie. */}
+      <div aria-hidden="true" className="h-20 sm:hidden" />
+      <ActionBar
+        watch="acciones"
+        id={p.id}
+        likes={p.likes}
+        url={p.url}
+        muted={!!note}
+        share={{
+          url,
+          title: p.name,
+          text: tr.share.projectText(p.name),
+          label: tr.share.menuLabel(p.name),
+        }}
+      />
     </div>
+  );
+}
+
+/** Tarjetas de otros proyectos, con su estado como en el mapa. */
+function RelatedList({
+  items,
+  lang,
+}: {
+  items: Awaited<ReturnType<typeof getProjects>>;
+  lang: Lang;
+}) {
+  const tr = getDict(lang);
+  return (
+    <ul className="m-0 mt-8 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5 p-0">
+      {items.map((r) => (
+        <li key={r.id}>
+          <Link
+            href={lp(lang, `/proyecto/${r.slug}`)}
+            className="card-hover flex h-full flex-col gap-2 rounded-3xl border border-line p-6 no-underline"
+          >
+            <span className="font-display text-lg leading-[1.2] font-bold text-ink">
+              {r.name}
+            </span>
+            {r.description && (
+              <span className="line-clamp-2 text-sm leading-[1.55] text-muted">
+                <DescText d={descOf(lang, r)} note={tr.common.inSpanish} />
+              </span>
+            )}
+            <span className="mt-auto flex flex-wrap items-center gap-x-1.5 pt-1 text-[13px] text-muted">
+              <span
+                aria-hidden="true"
+                className="size-1.75 rounded-full"
+                style={{ background: ESTADOS[r.status] }}
+              />
+              {[
+                estadoLabel(lang, r.status),
+                temaLabel(lang, r.tema),
+                // "Alcance nacional" se guarda en castellano: en las dos lenguas sale del diccionario.
+                r.is_national ? tr.project.wholeCountry : r.place,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
