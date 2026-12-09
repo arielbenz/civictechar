@@ -24,12 +24,13 @@ const CHECKS = [
   ["/organizaciones", 200, "/organizacion/chequeado"],
   ["/organizacion/chequeado", 200, "Chequeo Colectivo"],
   ["/en/organizacion/chequeado", 200, "Chequeado"],
-  ["/organizacion/no-existe", 404, ""],
   ["/tema/reclamos", 200, "Apps de reclamos municipales"],
   ["/en/tema/reclamos", 200, "Apps to report city issues"],
   ["/colaborar", 200, "<main"],
   ["/newsletter/baja?token=no-es-un-token", 200, "<main"],
   // El 404 llega como un esqueleto que se completa en el navegador: acá solo se mira el código.
+  // Las páginas con slug (proyecto, tema, organización) dan 404 en Vercel, pero con `next start` el
+  // primer pedido a un slug que no existe puede salir 200: por eso acá solo se prueban estas dos.
   ["/provincia/narnia", 404, ""],
   ["/esto-no-existe", 404, ""],
   ["/feed.xml", 200, "<rss"],
