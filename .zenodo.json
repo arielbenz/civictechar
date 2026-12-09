@@ -1,0 +1,26 @@
+{
+  "upload_type": "dataset",
+  "title": "Directorio de tecnología cívica de la Argentina (civictech.ar), 2026-12-09",
+  "description": "Copia del directorio de civictech.ar al 2026-12-09: 153 proyectos de tecnología cívica de la Argentina, con provincia, tema, quién los hace, estado, links y organizaciones. En JSON y CSV.",
+  "creators": [
+    {
+      "name": "Benz, Ariel"
+    }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "language": "spa",
+  "keywords": [
+    "tecnología cívica",
+    "civic tech",
+    "Argentina",
+    "datos abiertos",
+    "gobierno abierto"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://civictech.ar",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ]
+}
