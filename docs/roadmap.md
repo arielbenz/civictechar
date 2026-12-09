@@ -37,11 +37,10 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - En curso: una búsqueda de los proyectos que faltan, cruzando el Civic Tech Field Guide, el mapeo de ILDA, los portales de datos municipales y provinciales, las apps municipales y los proyectos de organizaciones conocidas, cada uno con su evidencia.
   - Después, la carga por tandas desde el panel, con el asistente de IA para revisar cada ficha.
   - De ahí en más, repetir la búsqueda cada tres meses.
-  - Primera tanda (8/12/2026, migración `0032`): 51 proyectos nuevos, entre ellos portales de datos nacionales, provinciales y municipales, presupuestos participativos y apps de transporte. Quedan 25 dudosos en revisión y sin portal ni proyecto nuevo Formosa, La Rioja, Santiago del Estero, La Pampa y Río Negro.
+  - Primera tanda (8/12/2026, migración `0032`): 51 proyectos nuevos, entre ellos portales de datos nacionales, provinciales y municipales, presupuestos participativos y apps de transporte. Quedaron 25 dudosos en revisión y sin proyecto nuevo Formosa, La Rioja, Santiago del Estero, La Pampa y Río Negro.
+  - Segunda tanda (8/12/2026, migración `0034`): 11 proyectos en esas cinco provincias (salvo La Rioja, donde lo único que apareció quedó afuera) y dos dudosos resueltos (el mapa del RENABAP y Derecho al Dato). Quedan 9 dudosos nuevos y Alerta Vial, descartado.
   - Meta: 250 proyectos.
-- [ ] **Licencia de los datos** (decisión pendiente).
-  - Hoy es CC BY-NC-SA. La cláusula NC (no comercial) frena a medios y empresas que quieran reusar los datos.
-  - La propuesta es pasar a CC BY 4.0. Hay que dejarlo en una decisión de `docs/adr` y cambiarlo en `/legales`, en la API y en estadísticas.
+- [x] **Licencia de los datos.** Se queda en CC BY-NC-SA: parte de los datos vino del Civic Tech Field Guide, que obliga a mantenerla ([decisión 0007](adr/0007-licencia-de-los-datos.md)).
 - [x] **Datos descargables y versionados.** El CSV (`/api/proyectos.csv`), la copia mensual en la rama `datos` y en Zenodo, con DOI ([10.5281/zenodo.24990587](https://doi.org/10.5281/zenodo.24990587)).
   - Descarga en CSV, además del JSON que ya existe.
   - Una copia por mes del directorio en el repo y en Zenodo, con un DOI, para que las investigaciones puedan citar una versión fija.
@@ -106,7 +105,6 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 
 ## Decisiones pendientes (del dueño del proyecto)
 
-- La licencia de los datos (etapa 1).
 - Cuándo abrir Problemas sin resolver (etapa 1).
 - Qué canal usa la comunidad (etapa 2).
 - Con quién aliarse y cómo se suman curadores (etapa 3).

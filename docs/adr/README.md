@@ -8,3 +8,4 @@ Las decisiones de fondo de civictech.ar, cada una con su porqué. Antes de cambi
 - [0004: El panel no tiene contraseñas](0004-login-con-link.md)
 - [0005: La IA propone, una persona decide](0005-la-ia-solo-propone.md)
 - [0006: Los plazos de borrado los cumple el código](0006-plazos-de-borrado.md)
+- [0007: Los datos quedan en CC BY-NC-SA](0007-licencia-de-los-datos.md)
