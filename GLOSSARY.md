@@ -14,7 +14,7 @@ Las palabras de civictech.ar y qué significa cada una: en la interfaz, en el c�
 
 **Tema**: de qué se ocupa el proyecto (Inundaciones, Trámites, Transporte…), en `tema`. Los temas con página propia (`/tema/[slug]`) están en `src/lib/temas.ts`.
 
-**Quién lo hace** (`tipo`): Vecinos, Emprendimiento, ONG, Universidad, Ciencia ciudadana, Gobierno o Espacio político. Distinto de **autor** (`maker`): el nombre concreto ("Municipalidad de Rosario").
+**Quién lo hace** (`tipo`): Vecinos, Emprendimiento, ONG, Universidad, Ciencia ciudadana, Gobierno o Espacio político. Distinto de **autor** (`maker`): el nombre concreto ("Municipalidad de Rosario"). Si el autor es una persona o un grupo sin organización, puede tener un link (`maker_url`: su sitio o LinkedIn).
 
 **Organización** (`organizations`, ligada por `project_organizations`): quien hace proyectos, como entidad con página propia (`/organizacion/[slug]`). Distinta del **autor**, que es el crédito en texto libre y puede nombrar personas: "Equipo de la concejala Katia Blanc" es autor, sin organización. Un proyecto puede tener varias organizaciones (colaboraciones) y las personas no tienen. Su tipo (`kind`: Gobierno, ONG, Universidad, Emprendimiento, Comunidad, Espacio político u Organismo internacional) no es el mismo que el **quién lo hace** del proyecto.
 

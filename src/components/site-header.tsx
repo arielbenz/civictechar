@@ -6,7 +6,8 @@ import { LangSwitch } from "./lang-switch";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 
-type Active = "explorar" | "problemas" | "colaborar" | "sumar" | null;
+type Active =
+  "explorar" | "organizaciones" | "problemas" | "colaborar" | "sumar" | null;
 
 export function SiteHeader({
   lang,
@@ -65,6 +66,7 @@ export function SiteHeader({
           className="hidden items-center gap-6 text-[15px] whitespace-nowrap md:flex"
         >
           {nav("/#mapa", t.header.explore, "explorar")}
+          {nav("/organizaciones", t.orgs.crumbs, "organizaciones")}
           {nav(
             "/problemas",
             t.header.problems,
@@ -84,6 +86,7 @@ export function SiteHeader({
           <MobileMenu label={t.header.menu}>
             <nav aria-label={t.header.navLabel} className="flex flex-col">
               {menuItem("/#mapa", t.header.explore, "explorar")}
+              {menuItem("/organizaciones", t.orgs.crumbs, "organizaciones")}
               {menuItem(
                 "/problemas",
                 <>

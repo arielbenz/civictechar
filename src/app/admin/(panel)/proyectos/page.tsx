@@ -53,6 +53,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
       tipo: p.tipo ?? "Vecinos",
       status: p.status,
       maker: p.maker ?? "",
+      maker_url: p.maker_url ?? "",
       repo_url: p.repo_url ?? "",
       open_data: p.open_data,
       help_wanted: p.help_wanted ?? [],
@@ -79,6 +80,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
       | "place"
       | "tema"
       | "maker"
+      | "maker_url"
       | "repo_url"
       | "tipo"
       | "help_wanted"
@@ -90,6 +92,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
       place: string | null;
       tema: string | null;
       maker: string | null;
+      maker_url: string | null;
       repo_url: string | null;
       tipo: PublishedItem["tipo"] | null;
       help_wanted: string[] | null;
@@ -98,7 +101,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
     const [rows, options] = await Promise.all([
       db()<Row[]>`
       select id, slug, name, url, description, description_en, province_id, place, tema, tipo, status,
-             maker, repo_url, open_data, help_wanted, reviewed_on::text as reviewed_on,
+             maker, maker_url, repo_url, open_data, help_wanted, reviewed_on::text as reviewed_on,
              link_moved_to, link_failures,
              (select array_agg(o.slug order by o.name) from project_organizations po
                 join organizations o on o.id = po.organization_id
@@ -117,6 +120,7 @@ async function Published({ searchParams }: PageProps<"/admin/proyectos">) {
       place: r.place ?? "",
       tema: r.tema ?? "",
       maker: r.maker ?? "",
+      maker_url: r.maker_url ?? "",
       repo_url: r.repo_url ?? "",
       tipo: r.tipo ?? "Vecinos",
       help_wanted: r.help_wanted ?? [],

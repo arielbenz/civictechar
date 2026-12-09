@@ -33,6 +33,8 @@ export type Project = {
   description_en: string | null;
   url: string | null;
   maker: string | null;
+  /** Link de quien lo hace, cuando es una persona o un grupo sin organización (LinkedIn, su sitio). */
+  maker_url?: string | null;
   logo_url: string | null;
   status: Estado;
   reviewed_on: string | null;
