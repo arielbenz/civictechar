@@ -28,6 +28,7 @@ export function ExplorerMap({
   onMapClick,
   onHover,
   onLeave,
+  overlay,
 }: {
   /** La provincia elegida, o null si se ve todo el país. */
   sel: string | null;
@@ -44,6 +45,8 @@ export function ExplorerMap({
   onMapClick: (e: React.MouseEvent, id: string) => void;
   onHover: (id: string) => void;
   onLeave: () => void;
+  /** Algo que va encima del mapa, abajo (la burbuja de la provincia elegida). */
+  overlay?: React.ReactNode;
 }) {
   const { t, href } = useI18n();
   const e = t.explorer;
@@ -65,7 +68,7 @@ export function ExplorerMap({
   const hoverDot = dots.find((d) => d.key === hoverPlace);
 
   return (
-    <div className="box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:w-115">
+    <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:w-115">
       <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
         <span className="font-display text-[17px] font-bold">
           {hover ? nameOf(hover) : e.pickProvince}
@@ -230,6 +233,7 @@ export function ExplorerMap({
           </span>
         ))}
       </div>
+      {overlay}
     </div>
   );
 }

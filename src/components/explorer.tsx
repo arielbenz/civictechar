@@ -1,10 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import { toggleLike } from "@/app/actions/votos";
 import { cityDots, pointKey } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
+import { POPULATION } from "@/lib/population";
 import { countOf, temaLabel, tipoLabel } from "@/lib/i18n";
 import {
   type Estado,
@@ -32,7 +40,10 @@ import { useI18n } from "./i18n-provider";
 import { NationalList } from "./national-list";
 import { Pagination } from "./pagination";
 import type { OrgLink } from "@/lib/organizations";
+import { ENGAGED } from "./newsletter-nudge";
 import { ProjectCard } from "./project-card";
+import { ProvincePopover } from "./province-popover";
+import { QuickView } from "./quick-view";
 import { ShareProvince } from "./share-province";
 
 const ALL = "todas";
@@ -171,6 +182,13 @@ export function Explorer({
   const [who, setWho] = useState("");
   const [fl, setFl] = useState<Partial<Record<Toggle, boolean>>>({});
   const [sort, setSort] = useState<Sort>("activos");
+  // Vista rápida (id del proyecto), burbuja del mapa (id de la provincia) y aviso después de votar.
+  const [qv, setQv] = useState<string | null>(null);
+  const [pop, setPop] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ n: number; prov: string | null }>({
+    n: 0,
+    prov: null,
+  });
   const [liked, setLiked] = useState<Record<string, true>>({});
   const [counts, setCounts] = useState<SavedCounts>({});
   const [, startTransition] = useTransition();
@@ -316,6 +334,7 @@ export function Explorer({
       return;
     e.preventDefault();
     pickProvince(sel === id ? ALL : id);
+    setPop(sel === id ? null : id);
   };
 
   const qn = normalize(q.trim());
@@ -410,6 +429,7 @@ export function Explorer({
   }, [page]);
 
   const goPage = (n: number) => {
+    if (n > 1) dispatchEvent(new Event(ENGAGED));
     setUrlPage(n, true);
     setPg({ key: filterKey, n });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -475,6 +495,8 @@ export function Explorer({
   // la persona (y después el que confirma el servidor) para que no vuelva atrás al recargar.
   const likesOf = (p: Project) =>
     shownCount(p.likes, !!liked[p.id], counts[`likes:${p.id}`]);
+  const qvProject = qv ? projects.find((p) => p.id === qv) : undefined;
+  const closeQv = useCallback(() => setQv(null), []);
   const like = (p: Project) => {
     const on = !liked[p.id];
     const next = { ...liked };
@@ -483,6 +505,8 @@ export function Explorer({
     setLiked(next);
     const before = likesOf(p);
     const v = markVoter("likes", p.id, on);
+    // Al votar (no al sacar el voto), un aviso abajo invita a sumar otro y se va solo.
+    if (on) setToast((x) => ({ n: x.n + 1, prov: p.province_id }));
     setCounts(
       rememberCount("likes", p.id, Math.max(0, before + (on ? 1 : -1))),
     );
@@ -758,6 +782,26 @@ export function Explorer({
             setHover(null);
             setHoverPlace("");
           }}
+          overlay={
+            pop &&
+            pop === sel && (
+              <ProvincePopover
+                key={pop}
+                id={pop}
+                name={nameOf(pop)}
+                d={PROVINCE_SHAPES.find((s) => s.id === pop)?.d ?? ""}
+                rank={
+                  1 +
+                  PROVINCE_SHAPES.filter((s) => count(s.id) > count(pop)).length
+                }
+                projects={located.filter((p) => p.province_id === pop)}
+                perMillion={count(pop) / (POPULATION[pop] ?? 1)}
+                likesOf={likesOf}
+                onOpen={(p) => setQv(p.id)}
+                onClose={() => setPop(null)}
+              />
+            )
+          }
         />
 
         <div className="min-w-0 flex-[1_1_560px]">
@@ -848,6 +892,7 @@ export function Explorer({
                     likes={likesOf(p)}
                     onLike={() => like(p)}
                     orgs={orgs[p.slug] ?? []}
+                    onOpen={() => setQv(p.id)}
                     onPickMaker={() => {
                       setWho(p.maker!);
                       pickProvince(ALL, true);
@@ -908,6 +953,38 @@ export function Explorer({
           <NationalList projects={national} />
         </div>
       </div>
+
+      {qvProject && (
+        <QuickView
+          p={qvProject}
+          orgs={orgs[qvProject.slug] ?? []}
+          liked={!!liked[qvProject.id]}
+          likes={likesOf(qvProject)}
+          onLike={() => like(qvProject)}
+          onClose={closeQv}
+        />
+      )}
+
+      {toast.n > 0 && (
+        <div
+          key={toast.n}
+          role="status"
+          onAnimationEnd={() => setToast((x) => ({ ...x, n: 0 }))}
+          className="vote-toast fixed bottom-6 left-1/2 z-55 box-border flex w-max max-w-[calc(100vw-32px)] items-center gap-3.5 rounded-full bg-ink py-3 pr-3 pl-5 text-[15px] text-on-ink shadow-[0_12px_32px_rgba(17,24,39,0.25)]"
+        >
+          <span>
+            {e.voteThanks(
+              toast.prov && toast.prov !== ALL ? nameOf(toast.prov) : null,
+            )}
+          </span>
+          <Link
+            href={href("/sumar")}
+            className="btn btn-accent btn-sm flex-none"
+          >
+            {e.voteCta} →
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

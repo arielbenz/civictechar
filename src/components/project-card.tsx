@@ -27,6 +27,7 @@ export function ProjectCard({
   onLike,
   orgs = [],
   onPickMaker,
+  onOpen,
 }: {
   p: Project;
   liked: boolean;
@@ -35,6 +36,8 @@ export function ProjectCard({
   /** Sus organizaciones: el "Por …" lleva a la página de cada una. */
   orgs?: OrgLink[];
   onPickMaker?: () => void;
+  /** Abre la vista rápida. Sin ella (o con Ctrl/⌘, clic del medio), el nombre lleva a la ficha. */
+  onOpen?: () => void;
 }) {
   // Activo y revisado este mes: el punto de estado late. El mes se mira en el navegador,
   // después de cargar, para que el HTML del servidor no dependa de la fecha.
@@ -59,6 +62,20 @@ export function ProjectCard({
           <h3 className="font-display text-xl leading-[1.15] font-bold tracking-[-0.02em]">
             <Link
               href={href(`/proyecto/${p.slug}`)}
+              onClick={(e) => {
+                if (
+                  !onOpen ||
+                  e.button !== 0 ||
+                  e.metaKey ||
+                  e.ctrlKey ||
+                  e.shiftKey ||
+                  e.altKey
+                )
+                  return;
+                e.preventDefault();
+                onOpen();
+              }}
+              aria-haspopup="dialog"
               className="text-ink no-underline hover:underline"
             >
               {p.name}
