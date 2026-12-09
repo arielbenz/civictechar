@@ -886,7 +886,7 @@ export function Explorer({
               </div>
             ) : (
               <div className="rounded-[20px] border-[1.5px] border-dashed border-field px-7 py-10 text-center">
-                <p className="m-0 font-display text-[22px] font-bold break-words">
+                <p className="m-0 font-display text-[22px] font-bold wrap-break-word">
                   {q.trim() ? e.noMatchQuery(q.trim()) : e.noMatch}
                 </p>
                 <p className="mx-auto mt-2 mb-4.5 max-w-[44ch] text-[15px] text-muted">
