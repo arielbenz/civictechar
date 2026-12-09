@@ -1,13 +1,22 @@
-# Copia mensual del directorio: el día 1 de cada mes publica un release con el JSON y el CSV
-# de ese momento (datos-AAAA-MM), para que una investigación pueda citar una versión fija.
-# Si el repo está conectado a Zenodo, cada release recibe un DOI (ver docs/pendientes.md).
-# También se puede correr a mano desde Actions → "Datos mensuales" → Run workflow.
+# Copia del directorio: el día 1 de cada mes (o a mano, desde Actions → "Datos mensuales" → Run
+# workflow) guarda el JSON y el CSV de ese momento en la rama `datos` y publica un release
+# (datos-AAAA-MM-DD) desde ahí. El repo está conectado a Zenodo: cada release es una versión nueva
+# del dataset, con su DOI (ver docs/pendientes.md y el README).
+#
+# Por qué una rama aparte: Zenodo archiva el código del commit del release, no los archivos adjuntos.
+# La rama `datos` tiene solo los datos, la licencia, un README y `.zenodo.json` (los metadatos que lee
+# Zenodo: que es un dataset, con la licencia de los datos y no la del código).
 name: Datos mensuales
 
 on:
   schedule:
     - cron: "0 12 1 * *"
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Publicar el release (y la versión en Zenodo). Sin tildar, solo actualiza la rama datos."
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -16,6 +25,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
       - name: Bajar el directorio
         run: |
           set -euo pipefail
@@ -26,20 +39,61 @@ jobs:
           if [ "$n" -lt 10 ]; then echo "El JSON trae $n proyectos: no publico."; exit 1; fi
           head -c 200 civictech-ar-proyectos.csv | grep -q "nombre,slug" || { echo "El CSV no tiene el encabezado esperado."; exit 1; }
           echo "N=$n" >> "$GITHUB_ENV"
-          echo "TAG=datos-$(date -u +%Y-%m)" >> "$GITHUB_ENV"
+          echo "DAY=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+          echo "TAG=datos-$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+
+      - name: Guardar los datos en la rama datos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir pub && cd pub
+          git init -q -b datos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Si la rama ya existe, el commit nuevo va arriba del anterior (queda el historial de copias).
+          if git fetch -q origin datos 2>/dev/null; then git reset -q --soft FETCH_HEAD; fi
+          cp ../civictech-ar-proyectos.json ../civictech-ar-proyectos.csv .
+          cp ../repo/LICENSE-DATA.md LICENSE.md
+          cat > README.md <<EOF
+          # Directorio de tecnología cívica de la Argentina
+
+          Copia del directorio de [civictech.ar](https://civictech.ar) al ${DAY}: ${N} proyectos de tecnología cívica de la Argentina, con su provincia, tema, quién los hace, estado, links y organizaciones.
+
+          - \`civictech-ar-proyectos.json\`: lo mismo que devuelve https://civictech.ar/api/proyectos
+          - \`civictech-ar-proyectos.csv\`: las mismas columnas, para abrir en una planilla
+
+          Licencia CC BY-NC-SA 4.0 (ver LICENSE.md): citá a civictech.ar, sin uso comercial y compartiendo con la misma licencia. El código del sitio está en la rama main.
+          EOF
+          jq -n --arg day "$DAY" --arg n "$N" '{
+            upload_type: "dataset",
+            title: ("Directorio de tecnología cívica de la Argentina (civictech.ar), " + $day),
+            description: ("Copia del directorio de civictech.ar al " + $day + ": " + $n + " proyectos de tecnología cívica de la Argentina, con provincia, tema, quién los hace, estado, links y organizaciones. En JSON y CSV."),
+            creators: [{ name: "Benz, Ariel" }],
+            license: "cc-by-nc-sa-4.0",
+            language: "spa",
+            keywords: ["tecnología cívica", "civic tech", "Argentina", "datos abiertos", "gobierno abierto"],
+            related_identifiers: [{ identifier: "https://civictech.ar", relation: "isSupplementTo", resource_type: "other" }]
+          }' > .zenodo.json
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios en los datos."; else git commit -q -m "Datos al ${DAY}: ${N} proyectos"; fi
+          git push -q origin datos
+          echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Publicar el release
+        if: github.event_name == 'schedule' || inputs.release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "El release $TAG ya existe: actualizo los archivos."
+            echo "El release $TAG ya existe: actualizo los archivos (Zenodo no crea otra versión)."
             gh release upload "$TAG" civictech-ar-proyectos.json civictech-ar-proyectos.csv --clobber --repo "$GITHUB_REPOSITORY"
           else
             gh release create "$TAG" civictech-ar-proyectos.json civictech-ar-proyectos.csv \
               --repo "$GITHUB_REPOSITORY" \
-              --target "$GITHUB_SHA" \
-              --title "Directorio de civictech.ar, $(date -u +%m/%Y)" \
-              --notes "Copia del directorio de tecnología cívica de la Argentina al $(date -u +%d/%m/%Y): $N proyectos, en JSON y CSV (las mismas columnas que https://civictech.ar/api/proyectos). Licencia CC BY-NC-SA 4.0: citá a civictech.ar."
+              --target "$SHA" \
+              --title "Directorio de civictech.ar, ${DAY}" \
+              --notes "Copia del directorio de tecnología cívica de la Argentina al ${DAY}: ${N} proyectos, en JSON y CSV (las mismas columnas que https://civictech.ar/api/proyectos). Licencia CC BY-NC-SA 4.0: citá a civictech.ar."
           fi

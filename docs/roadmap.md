@@ -41,7 +41,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - Segunda tanda (8/12/2026, migración `0034`): 11 proyectos en esas cinco provincias (salvo La Rioja, donde lo único que apareció quedó afuera) y dos dudosos resueltos (el mapa del RENABAP y Derecho al Dato). Quedan 9 dudosos nuevos y Alerta Vial, descartado.
   - Meta: 250 proyectos.
 - [x] **Licencia de los datos.** Se queda en CC BY-NC-SA: parte de los datos vino del Civic Tech Field Guide, que obliga a mantenerla ([decisión 0007](adr/0007-licencia-de-los-datos.md)).
-- [ ] **Datos descargables y versionados.** El CSV (`/api/proyectos.csv`) y el release mensual con JSON y CSV ya están; falta conectar Zenodo para el DOI (ver [pendientes.md](pendientes.md)).
+- [x] **Datos descargables y versionados.** El CSV (`/api/proyectos.csv`), la copia mensual en la rama `datos` y en Zenodo, con DOI ([10.5281/zenodo.24990587](https://doi.org/10.5281/zenodo.24990587)).
   - Descarga en CSV, además del JSON que ya existe.
   - Una copia por mes del directorio en el repo y en Zenodo, con un DOI, para que las investigaciones puedan citar una versión fija.
 - [ ] **Pendientes manuales** de [pendientes.md](pendientes.md):

@@ -23,7 +23,7 @@ Lo que falta hacer en civictech.ar que no es un issue de código. Los pendientes
 
 ## Datos abiertos
 
-- [ ] Conectar el repo con [Zenodo](https://zenodo.org) para que cada copia mensual del directorio tenga un DOI y se pueda citar. Entrar con la cuenta de GitHub, ir a _GitHub_ en el menú de la cuenta, activar `arielbenz/civictechar` y correr una vez _Actions → Datos mensuales → Run workflow_: el release que se publica aparece en Zenodo con su DOI. Después, sumar el DOI al README.
+- [x] Conectar el repo con [Zenodo](https://zenodo.org) para que cada copia mensual del directorio tenga un DOI y se pueda citar. Entrar con la cuenta de GitHub, ir a _GitHub_ en el menú de la cuenta, activar `arielbenz/civictechar` y correr una vez _Actions → Datos mensuales → Run workflow_: el release que se publica aparece en Zenodo con su DOI. Después, sumar el DOI al README. Hecho el 9/12/2026: DOI 10.5281/zenodo.24990587. La primera versión en Zenodo (`datos-2026-12`) guardó el código y no los datos; si querés que no confunda, se le puede corregir el título y el tipo a mano en Zenodo.
 
 ## Monitoreo
 
