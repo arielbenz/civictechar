@@ -11,7 +11,7 @@ Lo que falta hacer en civictech.ar que no es un issue de código. Los pendientes
 - [x] Probar los mails de Brevo en producción: link de acceso al panel, aviso de moderación y bienvenida del newsletter.
 - [x] Completar los 9 proyectos nacionales que venían sin descripción (migración `0004_nacionales.sql`).
 - [x] Revisar los proyectos "Sin revisar": al 8/12/2026 no queda ninguno (issue #4).
-- [ ] Sumar los links que faltan: quedan 11 de 91 al 8/12/2026 (issue #3). Algunos no tienen sitio propio (apps de uso interno, proyectos terminados): en ese caso, anotarlo en la ficha en vez de buscar más.
+- [ ] Sumar los links que faltan: quedan 11 de 153 al 9/12/2026 (issue #3). Algunos no tienen sitio propio (apps de uso interno, proyectos terminados): en ese caso, anotarlo en la ficha en vez de buscar más.
 - [ ] Probar el sitio con un lector de pantalla (VoiceOver o NVDA), sobre todo el mapa y los filtros (issue #6). Que alguien nativo lea los textos en inglés (ya tuvieron dos pasadas de corrección, en los PRs #28 y #32).
 - [ ] Cargar al menos 4 posts en `/admin/posts` para que aparezca la barra de #civictech en la home.
 - [x] `robots.txt`, `sitemap.xml`, `llms.txt` y `security.txt` publicados.
@@ -19,7 +19,7 @@ Lo que falta hacer en civictech.ar que no es un issue de código. Los pendientes
 ## Search Console
 
 - [ ] Sumar `https://civictech.ar/feed.xml` en Sitemaps (la API no deja hacerlo: hay que entrar a mano).
-- [ ] Pedir la indexación de `/provincia/la-rioja`, `/temas` y las páginas de los temas principales.
+- [ ] Pedir la indexación de `/provincia/la-rioja`, `/temas`, las páginas de los temas principales, `/organizaciones` y `/metodologia`.
 
 ## Datos abiertos
 

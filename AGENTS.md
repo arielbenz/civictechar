@@ -31,7 +31,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Base de datos
 
-- Postgres. Las migraciones van numeradas en `db/migrations` y se aplican a mano con `npm run db:migrate`: el deploy de Vercel no las corre. Al agregar una, avisar que hay que correrla en producción (Neon) antes o junto con el merge.
+- Postgres. Las migraciones van numeradas en `db/migrations` y se aplican a mano con `npm run db:migrate`: el deploy de Vercel no las corre. Al agregar una, avisar en el PR que hay que correrla en producción (Neon) **antes del merge**: el build de Vercel lee la base, y si el código pide una columna que todavía no existe, el deploy falla (pasó con #110, mergeado un minuto antes de correr la `0035`).
 - `npm run db:migrate` lee primero `.env.local` (la base local) y después `.env` (Neon), así que sin más corre contra la local. Para producción, pasar la URL de Neon en el entorno, que tiene prioridad: `DATABASE_URL="<url de Neon>" npm run db:migrate`. Después confirmar en Neon que quedó en `schema_migrations`: si falta una columna, el build de Vercel falla.
 - Sin `DATABASE_URL` el sitio corre en modo demo con datos de ejemplo (así corre el build del CI).
 - Las funciones SQL tienen tests en `db/tests` (`npm run test:db`, corren en el CI contra un Postgres propio; ver `db/tests/README.md`). Si cambiás una función o sumás una con reglas, sumá el test. `npm run db:setup` arma una base nueva desde cero.
