@@ -55,6 +55,19 @@ describe("toCsv", () => {
     expect(lines(csv)[0]).toBe(COLUMNS.join(","));
   });
 
+  it("suma las organizaciones de cada proyecto al final, unidas con ;", () => {
+    const rows = directoryRows([project()], provinces, null, {
+      "cota-cero": [
+        { slug: "a", name: "Org A" },
+        { slug: "b", name: "Org B" },
+      ],
+    });
+    expect(rows[0].organizaciones).toEqual(["Org A", "Org B"]);
+    const [, row] = lines(toCsv(rows));
+    expect(row.endsWith(",Org A; Org B")).toBe(true);
+    expect(directoryRows([project()], provinces)[0].organizaciones).toEqual([]);
+  });
+
   it("escribe sí/no, une listas y deja vacíos los null", () => {
     const [, row] = lines(toCsv(directoryRows([project()], provinces)));
     expect(row).toContain(",no,");

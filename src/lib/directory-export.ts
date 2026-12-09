@@ -2,6 +2,7 @@
  * El directorio como dato abierto: las filas que devuelven /api/proyectos (JSON) y
  * /api/proyectos.csv, y la copia mensual que publica .github/workflows/datos-mensuales.yml.
  */
+import type { OrgLink } from "./organizations";
 import type { Project, Province } from "./types";
 
 export const DATA_LICENSE = "CC BY-NC-SA 4.0 - citar civictech.ar";
@@ -10,6 +11,8 @@ export function directoryRows(
   projects: Project[],
   provinces: Province[],
   province?: string | null,
+  /** Las organizaciones de cada proyecto, por slug (orgsByProject). */
+  orgs: Record<string, OrgLink[]> = {},
 ) {
   const name = (id: string | null) =>
     id ? (provinces.find((p) => p.id === id)?.name ?? id) : null;
@@ -33,6 +36,8 @@ export function directoryRows(
       repositorio: p.repo_url,
       datos_abiertos: p.open_data,
       buscan_ayuda: p.help_wanted,
+      // Al final, así las columnas de antes no cambian de lugar en el CSV.
+      organizaciones: (orgs[p.slug] ?? []).map((o) => o.name),
     }));
 }
 
@@ -57,6 +62,7 @@ export const COLUMNS: (keyof DirectoryRow)[] = [
   "repositorio",
   "datos_abiertos",
   "buscan_ayuda",
+  "organizaciones",
 ];
 
 /** Un valor como celda de CSV (RFC 4180): comillas si hace falta y "sí"/"no" para los booleanos. */

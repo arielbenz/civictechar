@@ -1,4 +1,5 @@
-import { getProjects, getProvinces } from "@/lib/data";
+import { getOrganizations, getProjects, getProvinces } from "@/lib/data";
+import { orgsByProject } from "@/lib/organizations";
 import { DATA_LICENSE, directoryRows, toCsv } from "@/lib/directory-export";
 
 /**
@@ -7,17 +8,21 @@ import { DATA_LICENSE, directoryRows, toCsv } from "@/lib/directory-export";
  */
 export async function GET(request: Request) {
   const prov = new URL(request.url).searchParams.get("provincia");
-  const [projects, provinces] = await Promise.all([
+  const [projects, provinces, orgs] = await Promise.all([
     getProjects(),
     getProvinces(),
+    getOrganizations(),
   ]);
   const day = new Date().toISOString().slice(0, 10);
-  return new Response(toCsv(directoryRows(projects, provinces, prov)), {
-    headers: {
-      "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="civictech-ar-proyectos-${day}.csv"`,
-      "Access-Control-Allow-Origin": "*",
-      "X-License": DATA_LICENSE,
+  return new Response(
+    toCsv(directoryRows(projects, provinces, prov, orgsByProject(orgs))),
+    {
+      headers: {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": `attachment; filename="civictech-ar-proyectos-${day}.csv"`,
+        "Access-Control-Allow-Origin": "*",
+        "X-License": DATA_LICENSE,
+      },
     },
-  });
+  );
 }
