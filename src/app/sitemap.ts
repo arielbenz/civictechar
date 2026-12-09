@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getProjects, getProvinces } from "@/lib/data";
+import { getOrganizations, getProjects, getProvinces } from "@/lib/data";
 import { PROBLEMAS_ABIERTO } from "@/lib/flags";
 import { lp } from "@/lib/i18n";
+import { ORG_MIN_INDEX, withProjects } from "@/lib/organizations";
 import { TEMA_MIN_INDEX, groupByTema } from "@/lib/temas";
 import type { Project } from "@/lib/types";
 import { SITE, lastReviewed } from "@/lib/seo";
@@ -27,9 +28,10 @@ function touched(list: Project[]): Pick<Entry, "lastModified"> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [provinces, projects] = await Promise.all([
+  const [provinces, projects, orgs] = await Promise.all([
     getProvinces(),
     getProjects(),
+    getOrganizations(),
   ]);
   return [
     // La fecha es la de la revisión más reciente: le dice a Google cuándo vale la pena volver.
@@ -55,6 +57,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ...touched(g.projects),
           changeFrequency: "weekly",
           priority: 0.7,
+        }),
+      ),
+    // Organizaciones: el directorio y las que tienen más de un proyecto (las demás llevan noindex).
+    ...both("/organizaciones", { changeFrequency: "weekly", priority: 0.6 }),
+    ...withProjects(orgs, projects)
+      .filter((o) => o.projects.length >= ORG_MIN_INDEX)
+      .flatMap((o) =>
+        both(`/organizacion/${o.slug}`, {
+          ...touched(o.projects),
+          changeFrequency: "weekly",
+          priority: 0.6,
         }),
       ),
     ...both("/legales", { changeFrequency: "yearly", priority: 0.2 }),

@@ -606,6 +606,42 @@ export const en: Dict = {
       },
     },
   },
+  orgs: {
+    indexTitle: "Civic tech organizations in Argentina",
+    indexH1: "Who builds civic tech",
+    indexText:
+      "Governments, civil society organizations, universities, startups and communities behind the projects on the map, with everything each one does.",
+    crumbs: "Organizations",
+    count: (n: number) => (n === 1 ? "1 organization" : `${n} organizations`),
+    kinds: {
+      Gobierno: "Governments",
+      ONG: "Civil society organizations",
+      Universidad: "Universities and science",
+      Emprendimiento: "Startups",
+      Comunidad: "Communities",
+      "Espacio político": "Political groups",
+      "Organismo internacional": "International organizations",
+    } as Record<string, string>,
+    kind: {
+      Gobierno: "Government",
+      ONG: "Civil society organization",
+      Universidad: "University or science",
+      Emprendimiento: "Startup",
+      Comunidad: "Community",
+      "Espacio político": "Political group",
+      "Organismo internacional": "International organization",
+    } as Record<string, string>,
+    title: (name: string) => `${name}: civic tech projects`,
+    intro: (name: string, n: number) =>
+      `${n === 1 ? "The civic tech project" : `The ${n} civic tech projects`} by ${name} on the map, and the status of each one.`,
+    site: "Website",
+    projects: "Projects",
+    missing:
+      "Is a project by this organization missing, or is something wrong?",
+    missingCta: "Add it to the map",
+    label: "Organizations",
+  },
+
   error: {
     kicker: "Something went wrong",
     title: "We couldn't load this page",
