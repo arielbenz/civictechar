@@ -605,9 +605,14 @@
 }
 
 /* Hero: la ciudad que va rotando */
+/* Cada ciudad ocupa una franja de 1.3em, más alta que la ventana: las letras que bajan de la línea
+   (la j y la y de "Jujuy") llegan hasta ~1.05em y, con franjas de 1em, se colaban arriba de la ciudad
+   siguiente. La ventana mide 1.15em para no cortar las de la ciudad visible, y el margen negativo
+   le devuelve al título su alto de 1em. */
 .hero-roll {
   display: inline-block;
-  height: 1em;
+  height: 1.15em;
+  margin-bottom: -0.15em;
   overflow: hidden;
   vertical-align: bottom;
   line-height: 1;
@@ -621,7 +626,7 @@
 
 .hero-roll b {
   display: block;
-  height: 1em;
+  height: 1.3em;
   font-weight: 700;
 }
 
@@ -632,34 +637,34 @@
   }
   12.50%,
   22.75% {
-    transform: translateY(-1em);
+    transform: translateY(-1.3em);
   }
   25.00%,
   35.25% {
-    transform: translateY(-2em);
+    transform: translateY(-2.6em);
   }
   37.50%,
   47.75% {
-    transform: translateY(-3em);
+    transform: translateY(-3.9em);
   }
   50.00%,
   60.25% {
-    transform: translateY(-4em);
+    transform: translateY(-5.2em);
   }
   62.50%,
   72.75% {
-    transform: translateY(-5em);
+    transform: translateY(-6.5em);
   }
   75.00%,
   85.25% {
-    transform: translateY(-6em);
+    transform: translateY(-7.8em);
   }
   87.50%,
   97.75% {
-    transform: translateY(-7em);
+    transform: translateY(-9.1em);
   }
   100% {
-    transform: translateY(-8em);
+    transform: translateY(-10.4em);
   }
 }
 
