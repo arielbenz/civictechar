@@ -4,6 +4,8 @@ import { DEMO, db } from "./db";
 import { PROVINCE_SHAPES } from "./geo";
 import { ogVersion } from "./seo";
 import demoProjects from "./demo-projects.json";
+import demoOrganizations from "./demo-organizations.json";
+import type { Organization } from "./organizations";
 import type { Portal, Post, Problem, Project, Province } from "./types";
 
 const DEMO_PROBLEMS: Problem[] = [
@@ -186,6 +188,27 @@ export async function getProjects(): Promise<Project[]> {
            status, reviewed_on, repo_url, open_data, help_wanted, featured_month, likes,
            published_at::text as published_at
     from public_projects order by name`,
+  );
+}
+
+/**
+ * Las organizaciones con los slugs de sus proyectos publicados (migración 0033). Mismo tag que los
+ * proyectos: se invalida cuando se modera o se edita uno.
+ */
+export async function getOrganizations(): Promise<Organization[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("projects");
+  if (DEMO) return demoOrganizations as Organization[];
+  return plain(
+    await db()<Organization[]>`
+    select o.slug, o.name, o.kind, o.url,
+           array_agg(p.slug order by p.name) as projects
+    from organizations o
+    join project_organizations po on po.organization_id = o.id
+    join projects p on p.id = po.project_id and p.review = 'publicado'
+    group by o.id
+    order by o.name`,
   );
 }
 

@@ -1,0 +1,489 @@
+[
+  {
+    "slug": "gobierno-de-la-ciudad-de-buenos-aires",
+    "name": "Gobierno de la Ciudad de Buenos Aires",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": [
+      "ba-colaborativa",
+      "boti",
+      "buenos-aires-data",
+      "mapa-colaborativo-ba",
+      "calidad-del-aire-en-escuelas-portenas"
+    ]
+  },
+  {
+    "slug": "municipio-de-bahia-blanca",
+    "name": "Municipio de Bahía Blanca",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["datos-abiertos-bahia-blanca"]
+  },
+  {
+    "slug": "municipio-de-general-pueyrredon",
+    "name": "Municipio de General Pueyrredon",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["datos-abiertos-mar-del-plata"]
+  },
+  {
+    "slug": "municipalidad-de-san-fernando-del-valle-de-catamarca",
+    "name": "Municipalidad de San Fernando del Valle de Catamarca",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["cerca"]
+  },
+  {
+    "slug": "municipalidad-de-cordoba",
+    "name": "Municipalidad de Córdoba",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["app-ciudadana"]
+  },
+  {
+    "slug": "gobierno-de-corrientes",
+    "name": "Gobierno de Corrientes",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["mi-corrientes"]
+  },
+  {
+    "slug": "municipalidad-de-corrientes",
+    "name": "Municipalidad de Corrientes",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["app-de-arbolado"]
+  },
+  {
+    "slug": "gobierno-de-jujuy",
+    "name": "Gobierno de Jujuy",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["el-vecino-avisa"]
+  },
+  {
+    "slug": "gobierno-de-mendoza",
+    "name": "Gobierno de Mendoza",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["portal-de-zonas-inundadas"]
+  },
+  {
+    "slug": "municipalidad-de-la-ciudad-de-mendoza",
+    "name": "Municipalidad de la Ciudad de Mendoza",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["geoportal-ciudadano"]
+  },
+  {
+    "slug": "gobierno-del-neuquen",
+    "name": "Gobierno del Neuquén",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["maiten"]
+  },
+  {
+    "slug": "rio-negro-innova",
+    "name": "Río Negro INNOVA",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["mapa-tecnologico-rionegrino"]
+  },
+  {
+    "slug": "municipalidad-de-salta",
+    "name": "Municipalidad de Salta",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["salta-activa"]
+  },
+  {
+    "slug": "gobierno-de-san-juan",
+    "name": "Gobierno de San Juan",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["cortes-de-calle"]
+  },
+  {
+    "slug": "gobierno-de-santa-cruz",
+    "name": "Gobierno de Santa Cruz",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["situ-santa-cruz"]
+  },
+  {
+    "slug": "municipalidad-de-santa-fe",
+    "name": "Municipalidad de Santa Fe",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["la-muni-en-tu-celu"]
+  },
+  {
+    "slug": "concejo-municipal-de-santa-fe",
+    "name": "Concejo Municipal de Santa Fe",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["yo-resuelvo"]
+  },
+  {
+    "slug": "municipalidad-de-rosario",
+    "name": "Municipalidad de Rosario",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["rosario-participa"]
+  },
+  {
+    "slug": "gobierno-de-santiago-del-estero",
+    "name": "Gobierno de Santiago del Estero",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["serviciosgo"]
+  },
+  {
+    "slug": "municipalidad-de-santa-rosa",
+    "name": "Municipalidad de Santa Rosa",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["ide-santa-rosa"]
+  },
+  {
+    "slug": "municipalidad-de-rio-grande",
+    "name": "Municipalidad de Río Grande",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["rga-ciudadana"]
+  },
+  {
+    "slug": "municipalidad-de-ushuaia",
+    "name": "Municipalidad de Ushuaia",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["waia"]
+  },
+  {
+    "slug": "municipalidad-de-san-miguel-de-tucuman",
+    "name": "Municipalidad de San Miguel de Tucumán",
+    "kind": "Gobierno",
+    "url": null,
+    "projects": ["ciudad-smt"]
+  },
+  {
+    "slug": "pnud-argentina",
+    "name": "PNUD Argentina",
+    "kind": "Organismo internacional",
+    "url": null,
+    "projects": ["calidad-del-aire-en-escuelas-portenas"]
+  },
+  {
+    "slug": "chequeado",
+    "name": "Chequeado",
+    "kind": "ONG",
+    "url": "https://chequeado.com",
+    "projects": ["chequeo-colectivo", "tuits-borrados"]
+  },
+  {
+    "slug": "democracia-en-red",
+    "name": "Democracia en Red",
+    "kind": "ONG",
+    "url": "https://www.democraciaenred.org",
+    "projects": ["democraciaos", "democracyos"]
+  },
+  {
+    "slug": "acij",
+    "name": "ACIJ",
+    "kind": "ONG",
+    "url": "https://acij.org.ar",
+    "projects": ["caminos-de-la-villa"]
+  },
+  {
+    "slug": "poder-ciudadano",
+    "name": "Poder Ciudadano",
+    "kind": "ONG",
+    "url": "https://www.poderciudadano.org",
+    "projects": ["dinero-y-politica"]
+  },
+  {
+    "slug": "fundacion-conocimiento-abierto",
+    "name": "Fundación Conocimiento Abierto",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["yo-voto-informado"]
+  },
+  {
+    "slug": "datos-concepcion",
+    "name": "Datos Concepción",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["datos-concepcion", "desconfio"]
+  },
+  {
+    "slug": "fundacion-cenit",
+    "name": "Fundación CENIT",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["bioleft", "coact"]
+  },
+  {
+    "slug": "farn",
+    "name": "FARN",
+    "kind": "ONG",
+    "url": "https://farn.org.ar",
+    "projects": ["coact"]
+  },
+  {
+    "slug": "wingu",
+    "name": "Wingu",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["caminos-de-la-villa"]
+  },
+  {
+    "slug": "fundacion-via-libre",
+    "name": "Fundación Vía Libre",
+    "kind": "ONG",
+    "url": "https://www.vialibre.org.ar",
+    "projects": ["edia"]
+  },
+  {
+    "slug": "fundacion-vida-silvestre-argentina",
+    "name": "Fundación Vida Silvestre Argentina",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["argentinat"]
+  },
+  {
+    "slug": "aves-argentinas",
+    "name": "Aves Argentinas",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["ebird-argentina"]
+  },
+  {
+    "slug": "congreso-interactivo",
+    "name": "Congreso Interactivo",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["congreso-interactivo"]
+  },
+  {
+    "slug": "newsdata",
+    "name": "NewsData",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["radar-de-datos-abiertos"]
+  },
+  {
+    "slug": "observatorio-del-derecho-a-la-ciudad",
+    "name": "Observatorio del Derecho a la Ciudad",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["habitapp"]
+  },
+  {
+    "slug": "mp-la-dignidad",
+    "name": "MP La Dignidad",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["habitapp"]
+  },
+  {
+    "slug": "destapiadas",
+    "name": "Destapiadas",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["habitapp"]
+  },
+  {
+    "slug": "redcicladores",
+    "name": "RedCicladores",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["mapa-de-microbasurales"]
+  },
+  {
+    "slug": "red-mar-del-plata-entre-todos",
+    "name": "Red Mar del Plata Entre Todos",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["playas-sostenibles"]
+  },
+  {
+    "slug": "fundacion-ushuaia-xxi",
+    "name": "Fundación Ushuaia XXI",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["waia"]
+  },
+  {
+    "slug": "turba",
+    "name": "TURBA (Talleres de Urbanismo Barrial)",
+    "kind": "ONG",
+    "url": null,
+    "projects": ["mapa-abierto-de-la-villa-31"]
+  },
+  {
+    "slug": "conicet",
+    "name": "CONICET",
+    "kind": "Universidad",
+    "url": null,
+    "projects": [
+      "geovin",
+      "caza-mosquitos",
+      "tucanes-en-mi-jujuy",
+      "cazadores-de-crecidas",
+      "mapa-de-la-solidaridad",
+      "mapa-de-homenajes-a-malvinas",
+      "poblaciones"
+    ]
+  },
+  {
+    "slug": "universidad-nacional-de-cordoba",
+    "name": "Universidad Nacional de Córdoba",
+    "kind": "Universidad",
+    "url": null,
+    "projects": [
+      "presupuesto-participativo-raiz",
+      "cazadores-de-crecidas",
+      "edia"
+    ]
+  },
+  {
+    "slug": "universidad-nacional-de-la-plata",
+    "name": "Universidad Nacional de La Plata",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["geovin", "caza-mosquitos"]
+  },
+  {
+    "slug": "universidad-nacional-de-jujuy",
+    "name": "Universidad Nacional de Jujuy",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["tucanes-en-mi-jujuy"]
+  },
+  {
+    "slug": "universidad-nacional-de-rosario",
+    "name": "Universidad Nacional de Rosario",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["mapa-de-homenajes-a-malvinas"]
+  },
+  {
+    "slug": "universidad-nacional-del-litoral",
+    "name": "Universidad Nacional del Litoral",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["geoportal-socio-territorial"]
+  },
+  {
+    "slug": "universidad-nacional-de-entre-rios",
+    "name": "Universidad Nacional de Entre Ríos",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["mapa-de-entrerrianos-desaparecidos"]
+  },
+  {
+    "slug": "utn-frt",
+    "name": "UTN Facultad Regional Tucumán",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["separapp"]
+  },
+  {
+    "slug": "universidad-catolica-de-cordoba",
+    "name": "Universidad Católica de Córdoba",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["reporta-ciudad"]
+  },
+  {
+    "slug": "universidad-catolica-argentina",
+    "name": "Universidad Católica Argentina",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["poblaciones"]
+  },
+  {
+    "slug": "universidad-nacional-de-mar-del-plata",
+    "name": "Universidad Nacional de Mar del Plata",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["playas-sostenibles"]
+  },
+  {
+    "slug": "universidad-nacional-de-rio-negro",
+    "name": "Universidad Nacional de Río Negro",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["mapa-tecnologico-rionegrino"]
+  },
+  {
+    "slug": "universidad-nacional-del-comahue",
+    "name": "Universidad Nacional del Comahue",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["mapa-tecnologico-rionegrino"]
+  },
+  {
+    "slug": "universidad-nacional-de-tierra-del-fuego",
+    "name": "Universidad Nacional de Tierra del Fuego",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["waia"]
+  },
+  {
+    "slug": "cornell-lab-of-ornithology",
+    "name": "Laboratorio de Ornitología de Cornell",
+    "kind": "Universidad",
+    "url": null,
+    "projects": ["ebird-argentina"]
+  },
+  {
+    "slug": "god-studio",
+    "name": "God Studio",
+    "kind": "Emprendimiento",
+    "url": null,
+    "projects": ["reporty"]
+  },
+  {
+    "slug": "garagelab",
+    "name": "GarageLab",
+    "kind": "Emprendimiento",
+    "url": null,
+    "projects": ["dinero-y-politica"]
+  },
+  {
+    "slug": "cooperativa-animus",
+    "name": "Cooperativa ANIMUS",
+    "kind": "Emprendimiento",
+    "url": null,
+    "projects": ["mapa-tecnologico-rionegrino"]
+  },
+  {
+    "slug": "rlyeh-hacklab",
+    "name": "R'lyeh Hacklab",
+    "kind": "Comunidad",
+    "url": null,
+    "projects": ["eter"]
+  },
+  {
+    "slug": "the-things-network-santa-rosa",
+    "name": "The Things Network Santa Rosa",
+    "kind": "Comunidad",
+    "url": null,
+    "projects": ["the-things-network-santa-rosa"]
+  },
+  {
+    "slug": "ciudad-futura",
+    "name": "Ciudad Futura",
+    "kind": "Espacio político",
+    "url": null,
+    "projects": ["mapa-de-calles-rotas-de-rosario"]
+  },
+  {
+    "slug": "encuentro",
+    "name": "Encuentro",
+    "kind": "Espacio político",
+    "url": null,
+    "projects": ["caries-urbanas"]
+  }
+]

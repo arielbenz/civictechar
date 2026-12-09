@@ -16,6 +16,8 @@ Las palabras de civictech.ar y qué significa cada una: en la interfaz, en el c�
 
 **Quién lo hace** (`tipo`): Vecinos, Emprendimiento, ONG, Universidad, Ciencia ciudadana, Gobierno o Espacio político. Distinto de **autor** (`maker`): el nombre concreto ("Municipalidad de Rosario").
 
+**Organización** (`organizations`, ligada por `project_organizations`): quien hace proyectos, como entidad con página propia (`/organizacion/[slug]`). Distinta del **autor**, que es el crédito en texto libre y puede nombrar personas: "Equipo de la concejala Katia Blanc" es autor, sin organización. Un proyecto puede tener varias organizaciones (colaboraciones) y las personas no tienen. Su tipo (`kind`: Gobierno, ONG, Universidad, Emprendimiento, Comunidad, Espacio político u Organismo internacional) no es el mismo que el **quién lo hace** del proyecto.
+
 **Estado** (`status`): si el proyecto sigue andando. Activo, Prototipo, Pausado, Sin novedades, Archivado o Sin revisar.
 
 - _Sin novedades_: no hay señales recientes, pero tampoco de que terminó. También lo pone el robot de links después de tres fallas seguidas.
