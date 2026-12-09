@@ -161,7 +161,7 @@ export async function Home({
                       className="btn btn-primary arrow-link"
                     >
                       {t.common.visitNamed(featured.name)}{" "}
-                      <span className="arrow">↗</span>
+                      <span className="arrow arrow-out">↗</span>
                     </a>
                   )}
                   <Link

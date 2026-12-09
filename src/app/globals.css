@@ -766,8 +766,8 @@
     animation: bump 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
-  /* Links "Visitar ↗": la flecha se corre en diagonal. Como es inline-block, no hereda el subrayado
-     del link, salvo que el link sea flex (inline-flex): ahí el subrayado pasa a todos sus hijos. */
+  /* Flechas de los links ("Quiero ayudar →", "Visitar ↗"). Como son inline-block, no heredan el
+     subrayado del link, salvo que el link sea flex (inline-flex): ahí el subrayado pasa a todos sus hijos. */
   .arrow-link svg,
   .arrow-link .arrow {
     display: inline-block;
@@ -779,10 +779,16 @@
     margin-left: 0.35em;
   }
 
-  .arrow-link:hover svg,
-  .arrow-link:focus-visible svg,
+  /* La flecha → solo se corre un poco hacia la derecha; la ↗ (sale del sitio), en diagonal. */
   .arrow-link:hover .arrow,
   .arrow-link:focus-visible .arrow {
+    transform: translateX(3px);
+  }
+
+  .arrow-link:hover svg,
+  .arrow-link:focus-visible svg,
+  .arrow-link:hover .arrow-out,
+  .arrow-link:focus-visible .arrow-out {
     transform: translate(2px, -2px);
   }
 

@@ -369,7 +369,7 @@ export default async function Page({
                   className={`btn ${note ? "btn-outline" : "btn-primary"} arrow-link max-w-full py-3 whitespace-normal`}
                 >
                   {tr.common.visitNamed(p.name)}{" "}
-                  <span className="arrow">↗</span>
+                  <span className="arrow arrow-out">↗</span>
                 </a>
               )}
               {p.repo_url && (

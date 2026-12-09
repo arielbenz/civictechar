@@ -156,7 +156,7 @@ export default async function Page({
                       {p.url && (
                         <a href={p.url} className="btn btn-primary arrow-link">
                           {t.common.visitNamed(p.name)}{" "}
-                          <span className="arrow">↗</span>
+                          <span className="arrow arrow-out">↗</span>
                         </a>
                       )}
                     </div>

@@ -188,9 +188,12 @@ export function ProjectCard({
           </ul>
           <Link
             href={href(`/proyecto/${p.slug}`)}
-            className="arrow-link inline-flex items-center gap-1 self-start text-[13px] font-semibold text-accent no-underline hover:underline"
+            className="arrow-link inline-block self-start text-[13px] font-semibold text-accent no-underline hover:underline"
           >
-            {tr.common.wantToHelp} <span className="arrow">→</span>
+            {/* inline-block, no flex: así el subrayado no le llega a la flecha. Sin espacio antes,
+                que también se subrayaría: la separa el margen. */}
+            {tr.common.wantToHelp}
+            <span className="arrow ml-[0.3em]">→</span>
           </Link>
         </div>
       )}
