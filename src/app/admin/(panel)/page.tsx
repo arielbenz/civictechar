@@ -342,7 +342,7 @@ async function Home() {
                   key={e.key}
                   className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line-soft py-3 last:border-0"
                 >
-                  <code className="min-w-0 flex-[1_1_320px] font-mono text-sm break-words">
+                  <code className="min-w-0 flex-[1_1_320px] font-mono text-sm wrap-break-word">
                     {e.message}
                   </code>
                   <span className="text-sm text-muted">{e.route}</span>

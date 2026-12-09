@@ -38,6 +38,9 @@ export const en: Dict = {
   },
 
   common: {
+    helpWantedTitle: "Looking for help",
+    wantToHelp: "I want to help",
+    nationwide: "Nationwide",
     liveThisMonth: "active this month",
     project: ["project", "projects"],
     problem: ["problem", "problems"],
@@ -48,8 +51,6 @@ export const en: Dict = {
     addLink: "Add the link",
     addLinkTitle: "This project has no link. If you know it, let us know.",
     inSpanish: "Not translated yet: shown in Spanish",
-    by: "By",
-    and: "and",
     visitNamed: (name: string) => `Visit ${name}`,
     backToMap: "Back to the map",
     allArgentina: "All of Argentina",
@@ -107,7 +108,6 @@ export const en: Dict = {
     explore: "Explore the map →",
     statProjects: (local: number, national: number) =>
       `projects on the map: ${local} local and ${national} national`,
-    statProvinces: "provinces with projects",
     statNational: "you can join from anywhere in the country",
     provTitleA: "Civic tech",
     provTitleB: "in",
@@ -164,6 +164,13 @@ export const en: Dict = {
   },
 
   explorer: {
+    sortLabel: "Sort",
+    sorts: {
+      activos: "Active first",
+      votos: "Most voted",
+      recientes: "Newest",
+      az: "A–Z",
+    },
     showingAll: (local: number, national: number) =>
       `Showing the whole country: ${local} local projects and ${national} national`,
     inProvince: (n: string) => `${n} in the province`,
@@ -236,17 +243,12 @@ export const en: Dict = {
     shareText:
       "Which Argentine province builds the most civic tech? See the ranking on civictech.ar",
     gapKicker: "Challenge",
-    gapTitle: (n: number) =>
-      n === 1
-        ? "1 province left to complete the map"
-        : `${n} provinces left to complete the map`,
-    gapProgress: (n: number) => `${n} of 24 provinces have projects`,
-    gapText:
-      "Nobody has added a project from these provinces yet. The first one from each stays on the map as a founder.",
-    gapZero: "0 projects",
-    gapCta: "Be the first",
+    gapTitle: "No province with fewer than 3",
+    gapProgress: (n: number) => `${n} of 24 already have 3 or more`,
+    gapAlmost: "Almost there:",
+    gapCta: "Add one from your province",
     gapOr: "Know one that already exists? Add it anyway, it counts too.",
-    complete: "All 24 provinces have projects!",
+    complete: "All 24 provinces have 3 or more!",
   },
 
   buzz: {
