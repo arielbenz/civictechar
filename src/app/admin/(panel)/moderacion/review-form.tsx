@@ -7,6 +7,7 @@ import {
   shortMonth,
 } from "@/lib/types";
 import { ago, type Draft, maxDescription } from "@/lib/moderation";
+import { type OrgOption, OrgPicker } from "../org-picker";
 
 const NATIONAL = "__pais";
 const inputCls = "field min-h-12! rounded-xl! py-2.75!";
@@ -15,11 +16,13 @@ const inputCls = "field min-h-12! rounded-xl! py-2.75!";
 export function ReviewForm({
   cur,
   provinces,
+  orgOptions,
   aiEnabled,
   upd,
 }: {
   cur: Draft;
   provinces: Province[];
+  orgOptions: OrgOption[];
   aiEnabled: boolean;
   upd: <K extends keyof Draft>(k: K, v: Draft[K]) => void;
 }) {
@@ -206,6 +209,15 @@ export function ReviewForm({
             />
             Lo chequeé (marca «revisado» con la fecha de hoy)
           </label>
+        </div>
+      )}
+      {isProject && (
+        <div className="mt-5">
+          <OrgPicker
+            all={orgOptions}
+            value={cur.organizations}
+            onChange={(v) => upd("organizations", v)}
+          />
         </div>
       )}
     </div>

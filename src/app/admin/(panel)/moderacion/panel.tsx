@@ -15,6 +15,7 @@ import { SITE } from "@/lib/site";
 import type { Province } from "@/lib/types";
 import { decide } from "../../actions";
 import { AiBox, useAi } from "../ai-box";
+import type { OrgOption } from "../org-picker";
 import { Decision } from "./decision";
 import { History } from "./history";
 import { Queue } from "./queue";
@@ -30,8 +31,11 @@ export function ModerationPanel({
   demo = false,
   emailEnabled = false,
   aiEnabled = false,
+  orgOptions = [],
 }: {
   queue: QueueItem[];
+  /** Todas las organizaciones, para elegir las de cada proyecto al publicarlo. */
+  orgOptions?: OrgOption[];
   log: LogEntry[];
   provinces: Province[];
   demo?: boolean;
@@ -40,7 +44,7 @@ export function ModerationPanel({
   aiEnabled?: boolean;
 }) {
   const [items, setItems] = useState<Draft[]>(() =>
-    queue.map((q) => ({ ...q, checked: false })),
+    queue.map((q) => ({ ...q, checked: false, organizations: [] })),
   );
   const [log, setLog] = useState(initialLog);
   const [tab, setTab] = useState<Tab>("project");
@@ -300,6 +304,7 @@ export function ModerationPanel({
                 <ReviewForm
                   cur={cur}
                   provinces={provinces}
+                  orgOptions={orgOptions}
                   aiEnabled={aiEnabled}
                   upd={upd}
                 />

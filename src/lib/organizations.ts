@@ -2,7 +2,7 @@
  * Organizaciones: quién hace los proyectos, como entidad (migración 0033). Sin base ni React,
  * para poder testearlo. La carga está en data.ts (getOrganizations).
  */
-import type { Project } from "./types";
+import { badLink, normalize, type Project } from "./types";
 
 export const ORG_KINDS = [
   "Gobierno",
@@ -21,6 +21,8 @@ export type Organization = {
   name: string;
   kind: OrgKind;
   url: string | null;
+  /** Una o dos frases sobre qué hace; se muestra en su página. */
+  description?: string | null;
   projects: string[];
 };
 
@@ -85,4 +87,34 @@ export function orgsByProject(orgs: Organization[]) {
     for (const p of o.projects)
       (out[p] ??= []).push({ slug: o.slug, name: o.name });
   return out;
+}
+
+/** El slug de una organización a partir de su nombre: "Fundación Vía Libre" → "fundacion-via-libre". */
+export const orgSlug = (name: string) =>
+  normalize(name)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Lo que se carga o se edita desde el panel. */
+export type OrgInput = {
+  name: string;
+  kind: string;
+  url: string;
+  description: string;
+};
+
+/** Valida una organización del panel; devuelve el primer error, o null. Las mismas reglas que la tabla. */
+export function checkOrg(o: OrgInput): string | null {
+  const name = o.name.trim();
+  if (name.length < 2 || name.length > 120)
+    return "El nombre tiene que tener entre 2 y 120 caracteres.";
+  if (!orgSlug(name)) return "El nombre necesita al menos una letra o número.";
+  if (!(ORG_KINDS as readonly string[]).includes(o.kind))
+    return "Elegí el tipo.";
+  // Sin protocolo se completa con https:// al guardar (normalize_url); otro protocolo, no.
+  if (badLink(o.url))
+    return "El sitio tiene que empezar con http:// o https://.";
+  if (o.description.trim().length > 280)
+    return "La descripción tiene más de 280 caracteres.";
+  return null;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getProjects, getProvinces } from "@/lib/data";
+import { getOrganizations, getProjects, getProvinces } from "@/lib/data";
+import type { OrgOption } from "../org-picker";
 import Link from "next/link";
 import { AI_ENABLED } from "@/lib/ai";
 import { currentAdmin } from "@/lib/auth";
@@ -126,6 +127,13 @@ async function Admin() {
           provinces={provinces}
           demo
           aiEnabled={AI_ENABLED}
+          orgOptions={(await getOrganizations()).map(
+            ({ slug, name, kind }) => ({
+              slug,
+              name,
+              kind,
+            }),
+          )}
         />
       </>
     );
@@ -168,6 +176,8 @@ async function Admin() {
     submitter_name: string | null;
     role: QueueItem["role"];
   };
+  const orgOptions = await sql<OrgOption[]>`
+    select slug, name, kind from organizations order by name`;
   const [pp, pb, lg] = await Promise.all([
     sql<Row[]>`
       select p.id, p.name, p.url, p.description, p.description_en, p.province_id, p.place, p.tema, p.tipo, p.status, p.repo_url,
@@ -265,6 +275,7 @@ async function Admin() {
         provinces={provinces}
         emailEnabled={EMAIL_ENABLED}
         aiEnabled={AI_ENABLED}
+        orgOptions={orgOptions}
       />
     </>
   );

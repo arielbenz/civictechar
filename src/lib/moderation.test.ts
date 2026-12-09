@@ -30,6 +30,7 @@ const draft = (over: Partial<Draft> = {}): Draft => ({
   created_at: "2026-12-01T12:00:00Z",
   dupOf: null,
   checked: false,
+  organizations: [],
   ...over,
 });
 
@@ -65,6 +66,7 @@ describe("editsFor", () => {
       repo_url: "",
       open_data: true,
       checked: false,
+      organizations: [],
     });
   });
 

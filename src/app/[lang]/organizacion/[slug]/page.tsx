@@ -43,7 +43,7 @@ export async function generateMetadata({
     ...pageMeta({
       lang,
       title: t.orgs.title(o.name),
-      description: t.orgs.intro(o.name, o.projects.length),
+      description: o.description || t.orgs.intro(o.name, o.projects.length),
       path: `/organizacion/${slug}`,
     }),
     // Con un solo proyecto la página es flaca: se puede visitar, pero no se indexa.
@@ -101,6 +101,7 @@ export default async function Page({
                     : "Organization",
                 name: o.name,
                 ...(o.url && { url: o.url }),
+                ...(o.description && { description: o.description }),
                 owns: o.projects.map((p) => ({
                   "@type": "CreativeWork",
                   name: p.name,
@@ -144,8 +145,9 @@ export default async function Page({
           <h1 className="max-w-[22ch] font-display text-[clamp(36px,5.5vw,60px)] leading-[1.02] font-bold tracking-[-0.04em]">
             {o.name}
           </h1>
+          {/* La descripción, si alguien la cargó en el panel; si no, el texto general. */}
           <p className="mt-6 max-w-[62ch] text-[19px] leading-[1.65] text-muted">
-            {ot.intro(o.name, o.projects.length)}
+            {o.description || ot.intro(o.name, o.projects.length)}
           </p>
           <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-semibold">
             <span>

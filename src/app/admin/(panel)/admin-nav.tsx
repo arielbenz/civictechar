@@ -7,6 +7,7 @@ const SECTIONS = [
   { href: "/admin", label: "Inicio" },
   { href: "/admin/moderacion", label: "Moderación" },
   { href: "/admin/proyectos", label: "Proyectos publicados" },
+  { href: "/admin/organizaciones", label: "Organizaciones" },
   { href: "/admin/proyecto-del-mes", label: "Proyecto del mes" },
   { href: "/admin/reportes", label: "Avisos de fichas" },
   { href: "/admin/posts", label: "Posts de la home" },
