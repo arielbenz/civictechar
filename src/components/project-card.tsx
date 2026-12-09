@@ -155,43 +155,43 @@ export function ProjectCard({
         <DescText d={descOf(lang, p)} note={tr.common.inSpanish} />
       </p>
       {p.help_wanted.length > 0 && (
-        <div className="flex flex-col gap-2.5 rounded-2xl bg-accent-soft px-4 py-3.5">
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink">
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M19 8v6M22 11h-6" />
-              </svg>
-              {tr.common.helpWantedTitle}
-            </span>
-            <Link
-              href={href(`/proyecto/${p.slug}`)}
-              className="text-[13px] font-semibold whitespace-nowrap text-ink no-underline hover:underline"
+        // Buscan ayuda: el título en una línea, las áreas como etiquetas chicas y, abajo, la acción.
+        <div className="flex flex-col gap-3 rounded-2xl bg-accent-soft p-4">
+          <p className="m-0 inline-flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap text-accent">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="flex-none"
             >
-              {tr.common.wantToHelp} →
-            </Link>
-          </div>
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M19 8v6M22 11h-6" />
+            </svg>
+            {tr.common.helpWantedTitle}
+          </p>
           <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
             {p.help_wanted.map((h) => (
               <li
                 key={h}
-                className="rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-ink"
+                className="rounded-md bg-surface px-2 py-0.75 text-xs font-medium text-ink"
               >
                 {helpLabel(lang, h)}
               </li>
             ))}
           </ul>
+          <Link
+            href={href(`/proyecto/${p.slug}`)}
+            className="arrow-link inline-flex items-center gap-1 self-start text-[13px] font-semibold text-accent no-underline hover:underline"
+          >
+            {tr.common.wantToHelp} <span className="arrow">→</span>
+          </Link>
         </div>
       )}
       {/* Pie en una línea: estado (con el mes de la última revisión) a la izquierda y el voto a la derecha. */}

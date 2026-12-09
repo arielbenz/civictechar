@@ -40,7 +40,9 @@ export function NewsletterNudge() {
 
   useEffect(() => {
     if (seen()) return;
-    const open = () => setShow(true);
+    // Mira de nuevo antes de abrir: después de cerrarlo (o suscribirse) quedan escuchando el
+    // scroll y la página 2, y sin esto lo volvían a abrir al primer movimiento.
+    const open = () => !seen() && setShow(true);
     const onScroll = () => {
       const d = document.documentElement;
       if ((scrollY + innerHeight) / Math.max(1, d.scrollHeight) > 0.6) open();
