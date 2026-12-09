@@ -55,7 +55,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 
 ## Etapa 2 · Actores y agenda: motivos para volver (febrero – abril 2027)
 
-- [ ] **Organizaciones.**
+- [ ] **Organizaciones.** Primera parte hecha (migración `0033`): 99 organizaciones, sus páginas, el directorio y el link desde cada ficha. Falta editarlas desde el panel.
   - Una página por organización (`/organizacion/[slug]`) con sus proyectos, y un directorio `/organizaciones`.
   - "Hecho por" deja de ser un texto y pasa a ser un link.
   - Las organizaciones que aparezcan en la búsqueda de cobertura son la primera carga.

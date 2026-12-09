@@ -12,7 +12,8 @@ import { SiteHeader } from "@/components/site-header";
 import { ProjectMark } from "@/components/project-mark";
 import { ActionBar, StillRunningButton } from "@/components/project-actions";
 import { ProvincePin } from "@/components/province-pin";
-import { getProjects } from "@/lib/data";
+import { getOrganizations, getProjects } from "@/lib/data";
+import { orgsOf } from "@/lib/organizations";
 import { loadProject, placeOf, whereOf } from "@/lib/project";
 import { JsonLd, SITE, pageMeta } from "@/lib/seo";
 import { projectDescription, projectTitle } from "@/lib/seo-text";
@@ -85,9 +86,13 @@ export default async function Page({
   const tr = getDict(lang);
   const pj = tr.project;
   const href = (path: string) => lp(lang, path);
-  const data = await loadProject(slug);
+  const [data, allOrgs] = await Promise.all([
+    loadProject(slug),
+    getOrganizations(),
+  ]);
   if (!data) notFound();
   const { p, prov, projects } = data;
+  const orgs = orgsOf(p.slug, allOrgs);
   const desc = descOf(lang, p);
   const t = p.tipo
     ? TIPOS[p.tipo]
@@ -161,6 +166,27 @@ export default async function Page({
         ]
       : []),
     ...(p.maker ? [[pj.maker, p.maker] as [string, React.ReactNode]] : []),
+    // Las organizaciones, como links a su página: "Hecho por" queda como el crédito tal cual.
+    ...(orgs.length > 0
+      ? [
+          [
+            tr.orgs.label,
+            <span key="orgs">
+              {orgs.map((o, i) => (
+                <span key={o.slug}>
+                  {i > 0 && ", "}
+                  <Link
+                    href={href(`/organizacion/${o.slug}`)}
+                    className="underline decoration-line underline-offset-4"
+                  >
+                    {o.name}
+                  </Link>
+                </span>
+              ))}
+            </span>,
+          ] as [string, React.ReactNode],
+        ]
+      : []),
     [
       pj.lastCheck,
       p.reviewed_on ? shortMonthL(lang, p.reviewed_on) : pj.neverChecked,

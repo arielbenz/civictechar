@@ -76,6 +76,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/temas")} className="no-underline">
             {t.temas.crumbs}
           </Link>
+          <Link href={href("/organizaciones")} className="no-underline">
+            {t.orgs.crumbs}
+          </Link>
           <Link href={href("/estadisticas")} className="no-underline">
             {f.stats}
           </Link>

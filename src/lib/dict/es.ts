@@ -605,6 +605,43 @@ export const es = {
       },
     },
   },
+  orgs: {
+    indexTitle: "Organizaciones de tecnología cívica en la Argentina",
+    indexH1: "Quién hace la tecnología cívica",
+    indexText:
+      "Gobiernos, organizaciones, universidades, emprendimientos y comunidades que hacen los proyectos del mapa, con todo lo que hace cada una.",
+    crumbs: "Organizaciones",
+    count: (n: number) => (n === 1 ? "1 organización" : `${n} organizaciones`),
+    kinds: {
+      Gobierno: "Gobiernos",
+      ONG: "Organizaciones de la sociedad civil",
+      Universidad: "Universidades y ciencia",
+      Emprendimiento: "Emprendimientos",
+      Comunidad: "Comunidades",
+      "Espacio político": "Espacios políticos",
+      "Organismo internacional": "Organismos internacionales",
+    } as Record<string, string>,
+    kind: {
+      Gobierno: "Gobierno",
+      ONG: "Organización de la sociedad civil",
+      Universidad: "Universidad o ciencia",
+      Emprendimiento: "Emprendimiento",
+      Comunidad: "Comunidad",
+      "Espacio político": "Espacio político",
+      "Organismo internacional": "Organismo internacional",
+    } as Record<string, string>,
+    title: (name: string) => `${name}: proyectos de tecnología cívica`,
+    intro: (name: string, n: number) =>
+      n === 1
+        ? `El proyecto de tecnología cívica de ${name} en el mapa y en qué estado está.`
+        : `Los ${n} proyectos de tecnología cívica de ${name} en el mapa y en qué estado está cada uno.`,
+    site: "Sitio web",
+    projects: "Proyectos",
+    missing: "¿Falta un proyecto de esta organización, o un dato está mal?",
+    missingCta: "Sumalo al mapa",
+    label: "Organizaciones",
+  },
+
   error: {
     kicker: "Algo falló",
     title: "No pudimos cargar esta página",
