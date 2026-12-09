@@ -33,11 +33,12 @@ Más formas de ayudar en [civictech.ar/colaborar](https://civictech.ar/colaborar
 
 ## Usar los datos
 
-Todo el directorio está disponible como JSON, sin registro:
+Todo el directorio está disponible como JSON y CSV, sin registro:
 
 ```bash
 curl https://civictech.ar/api/proyectos.json
 curl "https://civictech.ar/api/proyectos.json?provincia=santa-fe"
+curl -o proyectos.csv https://civictech.ar/api/proyectos.csv
 ```
 
 Los datos tienen licencia [CC BY-NC-SA 4.0](LICENSE-DATA.md): citá "civictech.ar" como fuente, sin uso comercial y compartiendo con la misma licencia. En [civictech.ar/estadisticas](https://civictech.ar/estadisticas) están los números por provincia, estado, tema y quién hace cada proyecto.
@@ -98,22 +99,22 @@ El detalle de cada parte está en [docs/arquitectura.md](docs/arquitectura.md).
 
 ## Páginas
 
-| Ruta                    | Qué es                                                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/`                     | Home: proyecto del mes, newsletter, mapa 3D con filtros, API                                           |
-| `/provincia/[id]`       | La home con la provincia elegida, con título y descripción propios para Google                         |
-| `/sumar`                | Formulario para sumar un proyecto (queda pendiente de moderación)                                      |
-| `/colaborar`            | Formas de ayudar: sumar datos, meter código (link al repo) y difundir                                  |
-| `/problemas`            | Problemas sin resolver. Por ahora "Próximamente" (ver `src/lib/flags.ts`)                              |
-| `/proyecto-del-mes`     | Archivo con todos los proyectos del mes, del más nuevo al más viejo                                    |
-| `/estadisticas`         | Estadísticas abiertas: proyectos por provincia (total y cada 100 mil habitantes), estado, quién y tema |
-| `/recursos`             | Charlas, datos abiertos (con los portales provinciales de la base), guías y comunidad                  |
-| `/legales`              | Privacidad, cookies y términos                                                                         |
-| `/admin`                | Panel de moderación (login por link mágico, solo admins)                                               |
-| `/admin/posts`          | Posts con #civictech que se muestran en la home (se eligen a mano)                                     |
-| `/newsletter/baja`      | Baja del newsletter (link que va en cada mail)                                                         |
-| `/api/proyectos`        | API pública en JSON (`/api/proyectos.json` también anda). Filtro: `?provincia=santa-fe`                |
-| `/api/cron/check-links` | Robot semanal que revisa los links (Vercel Cron, ver `vercel.json`)                                    |
+| Ruta                    | Qué es                                                                                                                  |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `/`                     | Home: proyecto del mes, newsletter, mapa 3D con filtros, API                                                            |
+| `/provincia/[id]`       | La home con la provincia elegida, con título y descripción propios para Google                                          |
+| `/sumar`                | Formulario para sumar un proyecto (queda pendiente de moderación)                                                       |
+| `/colaborar`            | Formas de ayudar: sumar datos, meter código (link al repo) y difundir                                                   |
+| `/problemas`            | Problemas sin resolver. Por ahora "Próximamente" (ver `src/lib/flags.ts`)                                               |
+| `/proyecto-del-mes`     | Archivo con todos los proyectos del mes, del más nuevo al más viejo                                                     |
+| `/estadisticas`         | Estadísticas abiertas: proyectos por provincia (total y cada 100 mil habitantes), estado, quién y tema                  |
+| `/recursos`             | Charlas, datos abiertos (con los portales provinciales de la base), guías y comunidad                                   |
+| `/legales`              | Privacidad, cookies y términos                                                                                          |
+| `/admin`                | Panel de moderación (login por link mágico, solo admins)                                                                |
+| `/admin/posts`          | Posts con #civictech que se muestran en la home (se eligen a mano)                                                      |
+| `/newsletter/baja`      | Baja del newsletter (link que va en cada mail)                                                                          |
+| `/api/proyectos`        | API pública en JSON (`/api/proyectos.json` también anda) y en CSV (`/api/proyectos.csv`). Filtro: `?provincia=santa-fe` |
+| `/api/cron/check-links` | Robot semanal que revisa los links (Vercel Cron, ver `vercel.json`)                                                     |
 
 Todas las páginas públicas existen también en inglés bajo `/en` (`/en/sumar`, `/en/provincia/jujuy`, etc.).
 

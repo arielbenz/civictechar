@@ -215,10 +215,18 @@ export async function Home({
               <p className="mt-4 max-w-[46ch] text-[17px] leading-[1.65] text-muted">
                 {t.home.apiText}
               </p>
-              <CopyButton
-                text={`${SITE}/api/proyectos`}
-                label={t.home.apiCopy}
-              />
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <CopyButton
+                  text={`${SITE}/api/proyectos`}
+                  label={t.home.apiCopy}
+                />
+                <a
+                  href="/api/proyectos.csv"
+                  className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold"
+                >
+                  {t.home.apiCsv}
+                </a>
+              </div>
             </div>
             <pre className="m-0 min-w-0 flex-[1_1_520px] overflow-x-auto rounded-3xl bg-[#0b0f1a] p-7 font-mono text-[13px] leading-[1.7] text-[#e5e7eb] dark:ring-1 dark:ring-line">
               {API_SAMPLE}

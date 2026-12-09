@@ -1,0 +1,45 @@
+# Copia mensual del directorio: el día 1 de cada mes publica un release con el JSON y el CSV
+# de ese momento (datos-AAAA-MM), para que una investigación pueda citar una versión fija.
+# Si el repo está conectado a Zenodo, cada release recibe un DOI (ver docs/pendientes.md).
+# También se puede correr a mano desde Actions → "Datos mensuales" → Run workflow.
+name: Datos mensuales
+
+on:
+  schedule:
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar el directorio
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 https://civictech.ar/api/proyectos -o civictech-ar-proyectos.json
+          curl -fsS --retry 3 https://civictech.ar/api/proyectos.csv -o civictech-ar-proyectos.csv
+          # Que no se publique una copia vacía si el sitio respondió mal.
+          n=$(jq length civictech-ar-proyectos.json)
+          if [ "$n" -lt 10 ]; then echo "El JSON trae $n proyectos: no publico."; exit 1; fi
+          head -c 200 civictech-ar-proyectos.csv | grep -q "nombre,slug" || { echo "El CSV no tiene el encabezado esperado."; exit 1; }
+          echo "N=$n" >> "$GITHUB_ENV"
+          echo "TAG=datos-$(date -u +%Y-%m)" >> "$GITHUB_ENV"
+
+      - name: Publicar el release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "El release $TAG ya existe: actualizo los archivos."
+            gh release upload "$TAG" civictech-ar-proyectos.json civictech-ar-proyectos.csv --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" civictech-ar-proyectos.json civictech-ar-proyectos.csv \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Directorio de civictech.ar, $(date -u +%m/%Y)" \
+              --notes "Copia del directorio de tecnología cívica de la Argentina al $(date -u +%d/%m/%Y): $N proyectos, en JSON y CSV (las mismas columnas que https://civictech.ar/api/proyectos). Licencia CC BY-NC-SA 4.0: citá a civictech.ar."
+          fi

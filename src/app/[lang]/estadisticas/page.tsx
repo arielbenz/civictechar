@@ -135,6 +135,9 @@ export default async function Page({
         <p className="mt-3.5 text-sm">
           <a href="/api/proyectos.json" className="link">
             {s.download}
+          </a>{" "}
+          <a href="/api/proyectos.csv" className="link">
+            {s.downloadCsv}
           </a>
         </p>
 

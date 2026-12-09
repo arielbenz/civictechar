@@ -67,7 +67,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [{ source: "/api/proyectos.json", destination: "/api/proyectos" }];
+    return [
+      { source: "/api/proyectos.json", destination: "/api/proyectos" },
+      { source: "/api/proyectos.csv", destination: "/api/proyectos/csv" },
+    ];
   },
   turbopack: {
     rules: {

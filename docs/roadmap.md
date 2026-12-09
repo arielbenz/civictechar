@@ -41,7 +41,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 - [ ] **Licencia de los datos** (decisión pendiente).
   - Hoy es CC BY-NC-SA. La cláusula NC (no comercial) frena a medios y empresas que quieran reusar los datos.
   - La propuesta es pasar a CC BY 4.0. Hay que dejarlo en una decisión de `docs/adr` y cambiarlo en `/legales`, en la API y en estadísticas.
-- [ ] **Datos descargables y versionados.**
+- [ ] **Datos descargables y versionados.** El CSV (`/api/proyectos.csv`) y el release mensual con JSON y CSV ya están; falta conectar Zenodo para el DOI (ver [pendientes.md](pendientes.md)).
   - Descarga en CSV, además del JSON que ya existe.
   - Una copia por mes del directorio en el repo y en Zenodo, con un DOI, para que las investigaciones puedan citar una versión fija.
 - [ ] **Pendientes manuales** de [pendientes.md](pendientes.md):
