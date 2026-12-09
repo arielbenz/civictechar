@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   type Organization,
   groupByKind,
+  orgsByProject,
   orgsOf,
   withProjects,
 } from "./organizations";
@@ -72,5 +73,20 @@ describe("groupByKind", () => {
     const g = groupByKind(withProjects(orgs, published));
     expect(g.map((x) => x.kind)).toEqual(["ONG", "Universidad"]);
     expect(g[0].orgs.map((o) => o.slug)).toEqual(["chequeado", "acij"]);
+  });
+});
+
+describe("orgsByProject", () => {
+  it("arma, por proyecto, sus organizaciones en orden alfabético", () => {
+    const two: Organization[] = [
+      { ...orgs[0], projects: ["caminos"] },
+      orgs[1],
+    ];
+    expect(orgsByProject(two)).toEqual({
+      caminos: [
+        { slug: "acij", name: "ACIJ" },
+        { slug: "chequeado", name: "Chequeado" },
+      ],
+    });
   });
 });

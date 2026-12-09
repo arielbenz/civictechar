@@ -71,3 +71,18 @@ export function groupByKind(orgs: OrgWithProjects[]) {
       ),
   })).filter((g) => g.orgs.length > 0);
 }
+
+/** Una organización, lo justo para enlazarla desde una tarjeta. */
+export type OrgLink = { slug: string; name: string };
+
+/**
+ * Las organizaciones de cada proyecto, por slug del proyecto y en orden alfabético: lo que necesitan
+ * las tarjetas del mapa para el "Por …" con links.
+ */
+export function orgsByProject(orgs: Organization[]) {
+  const out: Record<string, OrgLink[]> = {};
+  for (const o of [...orgs].sort((a, b) => a.name.localeCompare(b.name, "es")))
+    for (const p of o.projects)
+      (out[p] ??= []).push({ slug: o.slug, name: o.name });
+  return out;
+}

@@ -25,6 +25,7 @@ import {
 import { useI18n } from "./i18n-provider";
 import { NationalList } from "./national-list";
 import { Pagination } from "./pagination";
+import type { OrgLink } from "@/lib/organizations";
 import { ProjectCard } from "./project-card";
 import { ShareProvince } from "./share-province";
 
@@ -123,10 +124,13 @@ function setUrlPage(n: number, push = false) {
 export function Explorer({
   projects,
   portals,
+  orgs,
   initialProvince = ALL,
 }: {
   projects: Project[];
   portals: Portal[];
+  /** Las organizaciones de cada proyecto, por slug: el "Por …" de las tarjetas las enlaza. */
+  orgs: Record<string, OrgLink[]>;
   initialProvince?: string;
 }) {
   const { lang, t, href } = useI18n();
@@ -778,6 +782,7 @@ export function Explorer({
                     liked={!!liked[p.id]}
                     likes={likesOf(p)}
                     onLike={() => like(p)}
+                    orgs={orgs[p.slug] ?? []}
                     onPickMaker={() => {
                       setWho(p.maker!);
                       pickProvince(ALL, true);

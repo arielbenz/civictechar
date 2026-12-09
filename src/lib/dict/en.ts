@@ -46,6 +46,7 @@ export const en: Dict = {
     addLinkTitle: "This project has no link. If you know it, let us know.",
     inSpanish: "Not translated yet: shown in Spanish",
     by: "By",
+    and: "and",
     visitNamed: (name: string) => `Visit ${name}`,
     backToMap: "Back to the map",
     allArgentina: "All of Argentina",
