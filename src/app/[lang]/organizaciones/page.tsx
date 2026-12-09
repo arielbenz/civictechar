@@ -77,7 +77,7 @@ export default async function Page({
           ],
         }}
       />
-      <SiteHeader lang={lang} />
+      <SiteHeader lang={lang} active="organizaciones" />
       <main id="contenido" className="mx-auto max-w-310 px-8 pt-26 pb-32">
         <Kicker>{ot.crumbs}</Kicker>
         <h1 className="max-w-[18ch] font-display text-[clamp(40px,6vw,64px)] leading-[0.98] font-bold tracking-[-0.04em]">

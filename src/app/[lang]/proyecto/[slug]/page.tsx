@@ -165,7 +165,24 @@ export default async function Page({
           ] as [string, React.ReactNode],
         ]
       : []),
-    ...(p.maker ? [[pj.maker, p.maker] as [string, React.ReactNode]] : []),
+    ...(p.maker
+      ? [
+          [
+            pj.maker,
+            p.maker_url ? (
+              <a
+                key="maker"
+                href={p.maker_url}
+                className="underline decoration-line underline-offset-4"
+              >
+                {p.maker}
+              </a>
+            ) : (
+              p.maker
+            ),
+          ] as [string, React.ReactNode],
+        ]
+      : []),
     // Las organizaciones, como links a su página: "Hecho por" queda como el crédito tal cual.
     ...(orgs.length > 0
       ? [

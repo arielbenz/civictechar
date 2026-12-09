@@ -79,6 +79,16 @@ export function ProjectCard({
                 <span className="text-faint"> +{orgRest.length}</span>
               )}
             </p>
+          ) : p.maker && p.maker_url ? (
+            // Una persona con link (su sitio o LinkedIn): el nombre lleva ahí.
+            <p className="m-0 mt-1 truncate text-[13px] text-muted">
+              <a
+                href={p.maker_url}
+                className="text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
+              >
+                {p.maker}
+              </a>
+            </p>
           ) : p.maker && onPickMaker ? (
             <button
               type="button"

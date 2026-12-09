@@ -36,6 +36,8 @@ export type PublishedItem = {
   tipo: Tipo;
   status: Estado;
   maker: string;
+  /** Link de quien lo hace, si es una persona o un grupo sin organización. */
+  maker_url: string;
   repo_url: string;
   open_data: boolean;
   help_wanted: string[];
@@ -66,6 +68,7 @@ const fields: (keyof PublishedEdit & keyof PublishedItem)[] = [
   "tipo",
   "status",
   "maker",
+  "maker_url",
   "repo_url",
   "open_data",
   "help_wanted",
@@ -179,6 +182,7 @@ export function PublishedEditor({
       tipo: draft.tipo,
       status: draft.status,
       maker: draft.maker,
+      maker_url: draft.maker_url,
       repo_url: draft.repo_url,
       open_data: draft.open_data,
       help_wanted: draft.help_wanted,
@@ -603,6 +607,15 @@ export function PublishedEditor({
                     value={draft.maker}
                     onChange={(e) => upd("maker", e.target.value)}
                     placeholder="Organización o personas"
+                    className={inputCls}
+                  />
+                </label>
+                <label className="label">
+                  Link de quien lo hace
+                  <input
+                    value={draft.maker_url}
+                    onChange={(e) => upd("maker_url", e.target.value)}
+                    placeholder="Solo personas: su sitio o LinkedIn"
                     className={inputCls}
                   />
                 </label>

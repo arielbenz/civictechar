@@ -28,6 +28,7 @@ export type PublishedEdit = {
   tipo: Tipo;
   status: Estado;
   maker: string;
+  maker_url: string;
   repo_url: string;
   open_data: boolean;
   help_wanted: string[];
@@ -42,7 +43,7 @@ const nn = (v: string) => (v.trim() ? v.trim() : null);
 /** Errores de validación, en el orden en que aparecen en el formulario. */
 function checkEdit(e: PublishedEdit): string | null {
   if (!e.name.trim()) return "Falta el nombre.";
-  if (badLink(e.url) || badLink(e.repo_url))
+  if (badLink(e.url) || badLink(e.repo_url) || badLink(e.maker_url))
     return "Los links tienen que empezar con http:// o https://.";
   if (!e.description.trim()) return "Falta la descripción.";
   if (e.description.length > 280)
@@ -95,6 +96,7 @@ export async function updatePublished(
           tipo = ${e.tipo}::project_type,
           status = ${e.status}::project_status,
           maker = ${nn(e.maker)},
+          maker_url = normalize_url(${e.maker_url}),
           repo_url = normalize_url(${e.repo_url}),
           open_data = ${e.open_data},
           help_wanted = ${e.help_wanted}::text[],
