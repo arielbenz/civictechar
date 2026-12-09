@@ -110,13 +110,11 @@ const h1 =
 export function HeroNational({
   lang,
   total,
-  provsWith,
   national,
   fresh = [],
 }: {
   lang: Lang;
   total: number;
-  provsWith: number;
   national: number;
   /** Los últimos proyectos publicados, del más nuevo al más viejo. */
   fresh?: { name: string; place: string }[];
@@ -151,15 +149,6 @@ export function HeroNational({
           {
             value: <CountUp to={total} />,
             label: t.hero.statProjects(total - national, national),
-          },
-          {
-            value: (
-              <>
-                <CountUp to={provsWith} />
-                <span className="text-faint">/24</span>
-              </>
-            ),
-            label: t.hero.statProvinces,
           },
           {
             value: <CountUp to={national} />,

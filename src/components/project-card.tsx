@@ -7,6 +7,7 @@ import {
   estadoLabel,
   helpLabel,
   shortMonthL,
+  temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
 import { ESTADOS, type Project, TIPOS } from "@/lib/types";
@@ -44,18 +45,55 @@ export function ProjectCard({
   const t = p.tipo
     ? TIPOS[p.tipo]
     : { ink: "#374151", tint: "#f3f4f6", dot: "#9ca3af" };
+  // Quién lo hace, en una línea bajo el nombre: la primera organización (con link a su página)
+  // y "+N" si hay más; si no hay organizaciones, quien lo hizo (filtra el mapa por esa persona).
+  const [org1, ...orgRest] = orgs;
+  const month0 = p.reviewed_on
+    ? tr.months.short[Number(p.reviewed_on.slice(5, 7)) - 1]
+    : "";
   return (
-    <article className="card-hover relative flex flex-col gap-3.5 rounded-3xl border border-line bg-surface p-7">
+    <article className="card-hover relative flex flex-col gap-5 rounded-3xl border border-line bg-surface p-7">
       <div className="flex items-center gap-3.5">
         <ProjectMark p={p} />
-        <h3 className="min-w-0 font-display text-xl leading-[1.15] font-bold tracking-[-0.02em]">
-          <Link
-            href={href(`/proyecto/${p.slug}`)}
-            className="text-ink no-underline hover:underline"
-          >
-            {p.name}
-          </Link>
-        </h3>
+        <div className="min-w-0">
+          <h3 className="font-display text-xl leading-[1.15] font-bold tracking-[-0.02em]">
+            <Link
+              href={href(`/proyecto/${p.slug}`)}
+              className="text-ink no-underline hover:underline"
+            >
+              {p.name}
+            </Link>
+          </h3>
+          {org1 ? (
+            <p
+              className="m-0 mt-1 truncate text-[13px] text-muted"
+              title={orgs.map((o) => o.name).join(", ")}
+            >
+              <Link
+                href={href(`/organizacion/${org1.slug}`)}
+                className="text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
+              >
+                {org1.name}
+              </Link>
+              {orgRest.length > 0 && (
+                <span className="text-faint"> +{orgRest.length}</span>
+              )}
+            </p>
+          ) : p.maker && onPickMaker ? (
+            <button
+              type="button"
+              onClick={onPickMaker}
+              title={tr.explorer.seeMakerProjects}
+              className="mt-1 block max-w-full cursor-pointer truncate border-0 bg-transparent p-0 text-left text-[13px] text-muted hover:text-ink"
+            >
+              {p.maker}
+            </button>
+          ) : p.maker ? (
+            <p className="m-0 mt-1 truncate text-[13px] text-muted">
+              {p.maker}
+            </p>
+          ) : null}
+        </div>
       </div>
       <div className="flex flex-wrap gap-1.5">
         <span
@@ -69,9 +107,14 @@ export function ProjectCard({
           />
           {tipoLabel(lang, p.tipo)}
         </span>
-        {p.place && (
+        {(p.is_national || p.place) && (
           <span className="max-w-full truncate rounded-full bg-soft px-2.5 py-1.25 text-xs font-semibold text-body">
-            {p.place}
+            {p.is_national ? tr.common.nationwide : p.place}
+          </span>
+        )}
+        {p.tema && (
+          <span className="rounded-full bg-soft px-2.5 py-1.25 text-xs font-semibold whitespace-nowrap text-body">
+            {temaLabel(lang, p.tema)}
           </span>
         )}
       </div>
@@ -79,89 +122,87 @@ export function ProjectCard({
         <DescText d={descOf(lang, p)} note={tr.common.inSpanish} />
       </p>
       {p.help_wanted.length > 0 && (
-        <div className="flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2.5 text-[13px] text-ink">
-          <b className="font-semibold">{tr.common.helpWanted}</b>{" "}
-          {p.help_wanted.map((h) => helpLabel(lang, h)).join(", ")}
+        <div className="flex flex-col gap-2.5 rounded-2xl bg-accent-soft px-4 py-3.5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M19 8v6M22 11h-6" />
+              </svg>
+              {tr.common.helpWantedTitle}
+            </span>
+            <Link
+              href={href(`/proyecto/${p.slug}`)}
+              className="text-[13px] font-semibold whitespace-nowrap text-ink no-underline hover:underline"
+            >
+              {tr.common.wantToHelp} →
+            </Link>
+          </div>
+          <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+            {p.help_wanted.map((h) => (
+              <li
+                key={h}
+                className="rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-ink"
+              >
+                {helpLabel(lang, h)}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
-      <div className="mt-1 flex flex-col gap-3.5">
-        <div className="flex items-center justify-between gap-3">
+      {/* Pie en una línea: estado (con el mes de la última revisión) a la izquierda y el voto a la derecha. */}
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-4">
+        <span
+          className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-body ${p.reviewed_on ? "cursor-help underline decoration-faint decoration-dotted underline-offset-4" : ""}`}
+          title={
+            p.reviewed_on
+              ? tr.common.verifiedOn(shortMonthL(lang, p.reviewed_on))
+              : undefined
+          }
+        >
           <span
-            className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-muted"
-            title={live ? tr.common.liveThisMonth : undefined}
+            className={`size-1.75 rounded-full ${live ? "live-dot" : ""}`}
+            style={{ background: ESTADOS[p.status] }}
+          />
+          {estadoLabel(lang, p.status)}
+          {month0 && ` · ${month0}`}
+        </span>
+        <button
+          type="button"
+          onClick={onLike}
+          aria-pressed={liked}
+          aria-label={tr.common.likeLabel}
+          className={`pop inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold ${
+            liked ? "text-accent" : "text-body"
+          }`}
+        >
+          {/* El número va antes de la flecha, siempre (también en 0): se lee como un contador. */}
+          <span className="pop-num tabular-nums">{likes}</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={liked ? 3 : 2.2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            <span
-              className={`size-1.75 rounded-full ${live ? "live-dot" : ""}`}
-              style={{ background: ESTADOS[p.status] }}
-            />
-            {estadoLabel(lang, p.status)}
-          </span>
-          <button
-            type="button"
-            onClick={onLike}
-            aria-pressed={liked}
-            aria-label={tr.common.likeLabel}
-            className={`pop inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold ${
-              liked ? "text-accent" : "text-body"
-            }`}
-          >
-            {/* El voto es una flecha hacia arriba, a la derecha del estado. */}
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={liked ? 3 : 2.2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 19V5M5 12l7-7 7 7" />
-            </svg>
-            {/* Sin votos no se muestra el número: un 0 no le dice nada a nadie. */}
-            {likes > 0 && <span className="pop-num">{likes}</span>}
-          </button>
-        </div>
-        {(orgs.length > 0 || p.maker || p.reviewed_on) && (
-          <div className="flex flex-col gap-1 border-t border-line-soft pt-3 text-[13px] text-faint">
-            {(orgs.length > 0 || p.maker) && (
-              <p className="m-0 min-w-0">
-                {tr.common.by}{" "}
-                {orgs.length > 0 ? (
-                  orgs.map((o, i) => (
-                    <span key={o.slug}>
-                      {i > 0 &&
-                        (i === orgs.length - 1 ? ` ${tr.common.and} ` : ", ")}
-                      <Link
-                        href={href(`/organizacion/${o.slug}`)}
-                        className="text-body underline underline-offset-2"
-                      >
-                        {o.name}
-                      </Link>
-                    </span>
-                  ))
-                ) : onPickMaker ? (
-                  <button
-                    type="button"
-                    onClick={onPickMaker}
-                    title={tr.explorer.seeMakerProjects}
-                    className="cursor-pointer border-0 bg-transparent p-0 text-left text-[13px] text-body underline underline-offset-2"
-                  >
-                    {p.maker}
-                  </button>
-                ) : (
-                  <span className="text-body">{p.maker}</span>
-                )}
-              </p>
-            )}
-            {p.reviewed_on && (
-              <p className="m-0">
-                {tr.common.verifiedOn(shortMonthL(lang, p.reviewed_on))}
-              </p>
-            )}
-          </div>
-        )}
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
       </div>
     </article>
   );

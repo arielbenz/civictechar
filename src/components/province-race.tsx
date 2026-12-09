@@ -5,19 +5,15 @@ import { useState } from "react";
 import { useI18n } from "./i18n-provider";
 
 export type RaceRow = { id: string; name: string; count: number; pop: number };
-export type Gap = {
-  id: string;
-  name: string;
-  d: string;
-  viewBox: string;
-  stroke: number;
-};
+
+/** La meta del desafío: que cada provincia tenga al menos estos proyectos. */
+const GOAL = 3;
 
 /**
- * "La carrera por provincia": ranking (total o por habitante) y, al lado, las provincias
- * que todavía no tienen proyectos, como desafío.
+ * "La carrera por provincia": ranking (total o por habitante) y, al lado, el desafío: que
+ * ninguna provincia tenga menos de 3 proyectos, con las que todavía no llegan.
  */
-export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
+export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
   const { lang, t, href } = useI18n();
   const r = t.race;
   const [perPerson, setPerPerson] = useState(false);
@@ -39,7 +35,10 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
     maximumFractionDigits: 1,
     minimumFractionDigits: 1,
   });
-  const withProjects = 24 - gaps.length;
+  const low = rows
+    .filter((x) => x.count < GOAL)
+    .sort((a, b) => a.count - b.count || a.name.localeCompare(b.name, "es"));
+  const reached = rows.length - low.length;
 
   const share = async () => {
     const url = `${location.origin}${href("/")}#ranking`;
@@ -184,63 +183,49 @@ export function ProvinceRace({ rows, gaps }: { rows: RaceRow[]; gaps: Gap[] }) {
             {r.gapKicker}
           </p>
           <h3 className="font-display text-[34px] leading-[1.05] font-bold tracking-[-0.03em]">
-            {gaps.length ? r.gapTitle(gaps.length) : r.complete}
+            {low.length ? r.gapTitle : r.complete}
           </h3>
           <div
             role="img"
-            aria-label={r.gapProgress(withProjects)}
+            aria-label={r.gapProgress(reached)}
             className="mt-6 grid grid-cols-[repeat(24,1fr)] gap-1"
           >
             {Array.from({ length: 24 }, (_, i) => (
               <span
                 key={i}
-                className={`h-2.5 rounded-[3px] ${i < withProjects ? "bg-accent" : "bg-[rgba(127,140,160,0.35)]"}`}
+                className={`h-2.5 rounded-[3px] ${i < reached ? "bg-accent" : "bg-[rgba(127,140,160,0.35)]"}`}
               />
             ))}
           </div>
           <p className="mt-2.5 text-sm text-on-ink-muted">
-            {r.gapProgress(withProjects)}
+            {r.gapProgress(reached)}
           </p>
-          {gaps.length > 0 && (
+          {low.length > 0 && (
             <>
-              <p className="mt-5 text-base leading-[1.6] text-on-ink-muted">
-                {r.gapText}
+              <p className="mt-6 mb-3 text-[15px] text-on-ink-muted">
+                {r.gapAlmost}
               </p>
-              <ul className="mt-6 flex flex-col gap-3">
-                {gaps.map((g) => (
-                  <li
-                    key={g.id}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[20px] border border-dashed border-[rgba(127,140,160,0.45)] p-3.5"
-                  >
-                    <svg
-                      width="56"
-                      height="56"
-                      viewBox={g.viewBox}
-                      aria-hidden="true"
-                      className="flex-none overflow-visible"
-                    >
-                      <path
-                        className="gap-outline"
-                        d={g.d}
-                        pathLength={1}
-                        strokeWidth={g.stroke}
-                      />
-                    </svg>
-                    <div className="min-w-32 flex-1">
-                      <p className="font-display text-xl font-bold">{g.name}</p>
-                      <p className="mt-0.5 text-[13px] text-on-ink-muted">
-                        {r.gapZero}
-                      </p>
-                    </div>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {low.map((x) => (
+                  <li key={x.id}>
                     <Link
-                      href={href("/sumar")}
-                      className="btn btn-accent btn-sm arrow-link flex-none"
+                      href={href(`/provincia/${x.id}`)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[rgba(166,174,187,0.55)] px-3 py-1.75 text-sm font-semibold text-on-ink no-underline hover:border-solid hover:text-on-ink"
                     >
-                      {r.gapCta} <span className="arrow">→</span>
+                      {x.name}
+                      <span className="font-medium text-on-ink-muted tabular-nums">
+                        {x.count}/{GOAL}
+                      </span>
                     </Link>
                   </li>
                 ))}
               </ul>
+              <Link
+                href={href("/sumar")}
+                className="btn btn-accent arrow-link mt-7"
+              >
+                {r.gapCta} <span className="arrow">→</span>
+              </Link>
               <p className="mt-5 text-sm text-on-ink-muted">{r.gapOr}</p>
             </>
           )}

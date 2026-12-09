@@ -1184,12 +1184,6 @@
 .rk-r2 {
   background: var(--map-r2);
 }
-.gap-outline {
-  fill: none;
-  stroke: var(--color-on-ink);
-  stroke-dasharray: 0.04 0.025;
-  stroke-linejoin: round;
-}
 
 /* ───── Barra de posts con #civictech ───── */
 .bz-row {
@@ -1224,9 +1218,6 @@
   .gap-dot {
     animation: gap-blink 1.6s ease-in-out infinite;
   }
-  .gap-outline {
-    animation: gap-march 6s linear infinite;
-  }
   .bz-track {
     animation: bz-scroll 70s linear infinite;
   }
@@ -1259,11 +1250,6 @@
 @keyframes gap-blink {
   50% {
     opacity: 0.25;
-  }
-}
-@keyframes gap-march {
-  to {
-    stroke-dashoffset: -1;
   }
 }
 @keyframes bz-scroll {

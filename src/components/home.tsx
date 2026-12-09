@@ -19,7 +19,6 @@ import { cityDots } from "@/lib/cities";
 import { NewsletterForm } from "./newsletter-form";
 import { Buzz } from "./buzz";
 import { ProvinceRace } from "./province-race";
-import { fitOutline } from "@/lib/outline";
 import { POPULATION } from "@/lib/population";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -56,21 +55,12 @@ export async function Home({
     getOrganizations(),
   ]);
   const located = projects.filter((p) => p.province_id);
-  const provsWith = new Set(located.map((p) => p.province_id)).size;
   const nationalCount = projects.filter((p) => p.is_national).length;
   const raceRows = PROVINCE_SHAPES.map((s) => ({
     id: s.id,
     name: s.id === "caba" ? "CABA" : s.name,
     count: located.filter((p) => p.province_id === s.id).length,
     pop: POPULATION[s.id] ?? 1,
-  }));
-  const gaps = PROVINCE_SHAPES.filter(
-    (s) => !located.some((p) => p.province_id === s.id),
-  ).map((s) => ({
-    id: s.id,
-    name: s.name,
-    d: s.d,
-    ...fitOutline(s.d, 56, 1.6),
   }));
   // El destacado del mes actual o, si no hay, el último anterior. Los meses futuros esperan su turno.
   const featured = projects
@@ -140,7 +130,6 @@ export async function Home({
           <HeroNational
             lang={lang}
             total={projects.length}
-            provsWith={provsWith}
             national={nationalCount}
             fresh={fresh}
           />
@@ -194,7 +183,7 @@ export async function Home({
           initialProvince={initialProvince}
         />
 
-        <ProvinceRace rows={raceRows} gaps={gaps} />
+        <ProvinceRace rows={raceRows} />
 
         <Buzz lang={lang} posts={posts} demo={DEMO} />
 

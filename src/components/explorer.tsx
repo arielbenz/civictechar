@@ -6,7 +6,13 @@ import { toggleLike } from "@/app/actions/votos";
 import { cityDots, pointKey } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { countOf, temaLabel, tipoLabel } from "@/lib/i18n";
-import { type Portal, type Project, TIPOS, normalize } from "@/lib/types";
+import {
+  type Estado,
+  type Portal,
+  type Project,
+  TIPOS,
+  normalize,
+} from "@/lib/types";
 import {
   type SavedCounts,
   loadVoter,
@@ -32,6 +38,17 @@ import { ShareProvince } from "./share-province";
 const ALL = "todas";
 
 type Toggle = "activos" | "codigo" | "ayuda";
+const SORT_KEYS = ["activos", "votos", "recientes", "az"] as const;
+type Sort = (typeof SORT_KEYS)[number];
+/** "Activos primero": el orden de los estados en la lista. */
+const STATUS_ORDER: Estado[] = [
+  "Activo",
+  "Prototipo",
+  "Sin novedades",
+  "Pausado",
+  "Sin revisar",
+  "Archivado",
+];
 const TOGGLES: [Toggle, (p: Project) => boolean][] = [
   ["activos", (p) => p.status === "Activo"],
   ["codigo", (p) => !!p.repo_url],
@@ -153,6 +170,7 @@ export function Explorer({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [who, setWho] = useState("");
   const [fl, setFl] = useState<Partial<Record<Toggle, boolean>>>({});
+  const [sort, setSort] = useState<Sort>("activos");
   const [liked, setLiked] = useState<Record<string, true>>({});
   const [counts, setCounts] = useState<SavedCounts>({});
   const [, startTransition] = useTransition();
@@ -331,10 +349,29 @@ export function Explorer({
   ];
   const tsel = tipos.includes(tipo) ? tipo : "Todos";
   const byTipo = inSel.filter((p) => tsel === "Todos" || p.tipo === tsel);
-  // Primero los que tienen link: los que no, se pueden visitar recién cuando alguien nos lo pase.
+  // Orden elegido arriba de la lista. "Activos primero" (el de siempre) ordena por estado y, dentro
+  // de cada estado, primero los que tienen link: los que no, se visitan recién cuando alguien nos lo pase.
+  const az = (a: Project, b: Project) =>
+    a.name
+      .replace(/^[^\p{L}\p{N}]+/u, "")
+      .localeCompare(b.name.replace(/^[^\p{L}\p{N}]+/u, ""), "es");
+  const byStatus = (a: Project, b: Project) =>
+    STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) ||
+    Number(!a.url) - Number(!b.url) ||
+    az(a, b);
+  const votes = (p: Project) =>
+    shownCount(p.likes, !!liked[p.id], counts[`likes:${p.id}`]);
+  const SORTS: Record<Sort, (a: Project, b: Project) => number> = {
+    activos: byStatus,
+    votos: (a, b) => votes(b) - votes(a) || byStatus(a, b),
+    recientes: (a, b) =>
+      (b.published_at ?? "").localeCompare(a.published_at ?? "") ||
+      byStatus(a, b),
+    az,
+  };
   const shown = byTipo
     .filter((p) => TOGGLES.every(([k, f]) => !fl[k] || f(p)))
-    .sort((a, b) => Number(!a.url) - Number(!b.url));
+    .sort(SORTS[sort]);
   // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
   const dots = cityDots(shown);
 
@@ -345,6 +382,7 @@ export function Explorer({
     tipo,
     q.trim(),
     who,
+    sort,
     ...TOGGLES.map(([k]) => (fl[k] ? k : "")),
   ].join("|");
   const [pg, setPg] = useState({ key: filterKey, n: 1 });
@@ -644,9 +682,36 @@ export function Explorer({
               </button>
             ))}
           </div>
-          <span role="status" className="font-display text-[17px] font-bold">
-            {countOf(shown.length, words)}
-          </span>
+          <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+            <div
+              role="group"
+              aria-label={e.sortLabel}
+              className="inline-flex items-center gap-1 rounded-full bg-soft p-0.75"
+            >
+              {SORT_KEYS.filter(
+                // Sin fechas de publicación (datos de demo) "Recientes" no ordena nada.
+                (k) =>
+                  k !== "recientes" || projects.some((p) => p.published_at),
+              ).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={sort === k}
+                  onClick={() => setSort(k)}
+                  className={`min-h-8.5 cursor-pointer rounded-full border-0 px-3 text-[13px] font-semibold whitespace-nowrap ${
+                    sort === k
+                      ? "bg-surface text-ink shadow-[0_1px_3px_rgba(17,24,39,0.15)]"
+                      : "bg-transparent text-muted hover:text-ink"
+                  }`}
+                >
+                  {e.sorts[k]}
+                </button>
+              ))}
+            </div>
+            <span role="status" className="font-display text-[17px] font-bold">
+              {countOf(shown.length, words)}
+            </span>
+          </div>
         </div>
       </div>
 

@@ -39,6 +39,9 @@ export const es = {
   },
 
   common: {
+    helpWantedTitle: "Buscan ayuda",
+    wantToHelp: "Quiero ayudar",
+    nationwide: "Nacional",
     liveThisMonth: "activo este mes",
     project: ["proyecto", "proyectos"] as [string, string],
     problem: ["problema", "problemas"] as [string, string],
@@ -49,8 +52,6 @@ export const es = {
     addLink: "Sumá el link",
     addLinkTitle: "Este proyecto no tiene link. Si lo conocés, avisanos.",
     inSpanish: "Todavía sin traducir: está en castellano",
-    by: "Por",
-    and: "y",
     visitNamed: (name: string) => `Visitar ${name}`,
     backToMap: "Volver al mapa",
     allArgentina: "Toda la Argentina",
@@ -108,7 +109,6 @@ export const es = {
     explore: "Explorar el mapa →",
     statProjects: (local: number, national: number) =>
       `proyectos en el mapa: ${local} locales y ${national} nacionales`,
-    statProvinces: "provincias con proyectos",
     statNational: "para participar desde todo el país",
     provTitleA: "Tecnología cívica",
     provTitleB: "en",
@@ -162,6 +162,13 @@ export const es = {
   },
 
   explorer: {
+    sortLabel: "Ordenar",
+    sorts: {
+      activos: "Activos primero",
+      votos: "Más votados",
+      recientes: "Recientes",
+      az: "A–Z",
+    },
     showingAll: (local: number, national: number) =>
       `Mostrando todo el país: ${local} proyectos locales y ${national} nacionales`,
     inProvince: (n: string) => `${n} en la provincia`,
@@ -234,17 +241,12 @@ export const es = {
     shareText:
       "¿Qué provincia construye más tecnología cívica? Mirá el ranking en civictech.ar",
     gapKicker: "Desafío",
-    gapTitle: (n: number) =>
-      n === 1
-        ? "Falta 1 provincia para completar el mapa"
-        : `Faltan ${n} provincias para completar el mapa`,
-    gapProgress: (n: number) => `${n} de 24 provincias con proyectos`,
-    gapText:
-      "Todavía nadie cargó un proyecto de estas provincias. El primero de cada una queda en el mapa como fundador.",
-    gapZero: "0 proyectos",
-    gapCta: "Sé el primero",
+    gapTitle: "Que ninguna provincia tenga menos de 3",
+    gapProgress: (n: number) => `${n} de 24 ya tienen 3 o más`,
+    gapAlmost: "Les falta poco:",
+    gapCta: "Sumá uno de tu provincia",
     gapOr: "¿Conocés uno que ya exista? Sumalo igual, también cuenta.",
-    complete: "¡Las 24 provincias tienen proyectos!",
+    complete: "¡Las 24 provincias tienen 3 o más!",
   },
 
   buzz: {
