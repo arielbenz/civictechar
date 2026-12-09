@@ -27,6 +27,8 @@ const CHECKS = [
   ["/tema/reclamos", 200, "Apps de reclamos municipales"],
   ["/en/tema/reclamos", 200, "Apps to report city issues"],
   ["/colaborar", 200, "<main"],
+  ["/metodologia", 200, 'id="estados"'],
+  ["/en/metodologia", 200, "How we build the map"],
   ["/newsletter/baja?token=no-es-un-token", 200, "<main"],
   // El 404 llega como un esqueleto que se completa en el navegador: acá solo se mira el código.
   // Las páginas con slug (proyecto, tema, organización) dan 404 en Vercel, pero con `next start` el

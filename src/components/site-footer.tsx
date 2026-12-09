@@ -51,6 +51,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/#que-es")} className="no-underline">
             {f.whatGoesIn}
           </Link>
+          <Link href={href("/metodologia")} className="no-underline">
+            {t.meta.metodologiaTitle}
+          </Link>
           <Link
             href={href("/problemas")}
             className="inline-flex items-center gap-1.5 no-underline"

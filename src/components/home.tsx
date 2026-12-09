@@ -209,6 +209,12 @@ export async function Home({
                 <p className="m-0 text-[15px] leading-[1.55] text-muted">{d}</p>
               </div>
             ))}
+            <Link
+              href={href("/metodologia")}
+              className="link arrow-link col-span-full inline-block justify-self-start text-[15px] font-semibold"
+            >
+              {t.home.howWeWork} <span className="arrow">→</span>
+            </Link>
           </div>
         </section>
 

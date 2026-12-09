@@ -21,6 +21,9 @@ export const en: Dict = {
     archivoDescription:
       "Every Argentine civic tech project we've featured, month by month: what it does, who makes it and where to see it.",
     colaborarTitle: "Get involved",
+    metodologiaTitle: "How we work",
+    metodologiaDescription:
+      "How the map of Argentine civic tech is built: what goes in, where projects come from, how they are reviewed and kept up to date, and how to use the data.",
     colaborarDescription:
       "civictech.ar is free and open source. Help the map grow: add projects, fix listings, contribute code or spread the word.",
     estadisticasTitle: "Open statistics",
@@ -131,6 +134,7 @@ export const en: Dict = {
     featuredLabel: "Project of the month",
     featuredArchive: "See previous ones",
     whatTitle: "What goes on the map",
+    howWeWork: "How we build the map, step by step",
     what: [
       [
         "It solves a local problem",
@@ -146,7 +150,7 @@ export const en: Dict = {
       ],
       [
         "We check it automatically",
-        "Once a week a bot checks that every link still works. If a project stops responding, it's marked “paused” until someone confirms it's still alive.",
+        "Once a week a bot checks that every link still works. If an active project's link fails three weeks in a row, it's marked “activity unknown” until someone confirms it's still alive.",
       ],
     ] as [string, string][],
     apiKicker: "Open API",
@@ -662,6 +666,111 @@ export const en: Dict = {
     addIt: "Shall we add it?",
     mapLabel: (name: string) =>
       `Map of Argentina with ${name} missing, floating off to the side`,
+  },
+
+  metodologia: {
+    kicker: "How we work",
+    title: "How we build the map",
+    intro:
+      "What goes in, where each project comes from, how we review it and keep it up to date, and how to use the data. So you know what's behind every project page.",
+    numbers: (projects: number, orgs: number) =>
+      `Today: ${projects} projects and ${orgs} organizations, each one reviewed by hand.`,
+    tocLabel: "On this page",
+    sections: [
+      {
+        id: "que-entra",
+        title: "What goes on the map",
+        body: ["A project goes in if it meets all four conditions:"],
+        list: [
+          "It solves something concrete in a place in Argentina, a city or a province, or it works nationwide.",
+          "It is online and open: anyone can use it or look it up for free.",
+          "We know who builds it: residents, startups, organizations, universities, governments or political groups. All of them are welcome, with a label that says so.",
+          "It is a tool: a map, an app, a portal, a bot, a platform or a data archive.",
+        ],
+        after:
+          "Organizations without a concrete tool, events, courses, news stories and consumer services don't go in. Organizations have their own page, with all their projects.",
+      },
+      {
+        id: "de-donde",
+        title: "Where projects come from",
+        body: [
+          "From two places. Anyone can add one with the form: it goes in as pending and nobody sees it until we review it.",
+          "The rest come from surveys: press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide, provincial and city open data portals, and city apps. Every project added this way keeps its source, and the surveys are repeated to find what's missing.",
+        ],
+      },
+      {
+        id: "revision",
+        title: "How each submission is reviewed",
+        body: [
+          "Nothing is published without a person approving it. The moderator checks that the project exists, meets the conditions and isn't a duplicate, and fixes the name, description, place or topic if needed.",
+          "To help with that, an AI assistant reads the project's site and suggests the entry. It only suggests: the person decides, and the assistant never gets the email or name of whoever submitted it.",
+          "If a submission doesn't qualify, it is rejected with a reason, and the person who submitted it gets an email with the answer.",
+        ],
+      },
+      {
+        id: "estados",
+        title: "What each project's status means",
+        body: [
+          "Every project page shows its status and when we last checked it.",
+        ],
+      },
+      {
+        id: "al-dia",
+        title: "How we keep it up to date",
+        body: [
+          "Pages that go more than six months without a review, or that have link problems, are flagged in the admin panel to be checked again.",
+          "On top of that, a bot checks every link once a week. If a site blocks the bot, as some government sites do, it counts as alive. If an active project's link fails three weeks in a row, it is marked “activity unknown”; if it comes back later, the bot lets us know so someone can confirm it's still running. It also flags links that end up on a different site, for example when a domain expires.",
+        ],
+      },
+      {
+        id: "correcciones",
+        title: "How to fix a project page",
+        body: [
+          "Every project page has a “Report a change” button, to tell us a project closed, changed its link, has wrong information or is still active. The report stays pending until we review it and, if you leave your email, we let you know when the page is updated.",
+        ],
+      },
+      {
+        id: "datos",
+        title: "The data",
+        body: [
+          "The whole directory is open data: JSON and CSV, no sign-up, with each project's organizations. On the 1st of every month a copy is saved to Zenodo with a DOI, so research can cite a fixed version.",
+          "The license is CC BY-NC-SA 4.0: you can use the data crediting civictech.ar, for non-commercial purposes, sharing what you make under the same license. It's that one because part of the information comes from the Civic Tech Field Guide, which is published that way.",
+        ],
+      },
+      {
+        id: "quien",
+        title: "Who builds it",
+        body: [
+          "civictech.ar is maintained by Ariel Benz, from Santa Fe, as a spare-time project. The code is open source (AGPL-3.0) and on GitHub: anyone can see how it works and suggest changes.",
+          "If you want to help, found a mistake or know a missing project, write to hola@civictech.ar.",
+        ],
+      },
+    ] as {
+      id: string;
+      title: string;
+      body: string[];
+      list?: string[];
+      after?: string;
+    }[],
+    estados: {
+      Activo: "It works and there are recent signs that someone maintains it.",
+      Prototipo: "A first version or a pilot, not finished yet.",
+      Pausado: "Its team has put it on hold; the site may still be online.",
+      "Sin novedades":
+        "We haven't seen news in a while, or its link failed three weeks in a row.",
+      Archivado: "No longer maintained. It stays on the map as a record.",
+      "Sin revisar": "We haven't checked it yet.",
+    } as Record<string, string>,
+    links: {
+      sumar: "Add a project",
+      orgs: "See the organizations",
+      json: "Data as JSON",
+      csv: "Data as CSV",
+      doi: "Copies on Zenodo (DOI)",
+      legales: "License and privacy",
+      repo: "The code on GitHub",
+      colaborar: "How to get involved",
+    },
   },
 
   colaborar: {

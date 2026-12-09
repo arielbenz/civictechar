@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/proyecto-del-mes", { changeFrequency: "monthly", priority: 0.6 }),
     ...both("/sumar", { changeFrequency: "monthly", priority: 0.6 }),
     ...both("/colaborar", { changeFrequency: "yearly", priority: 0.5 }),
+    ...both("/metodologia", { changeFrequency: "monthly", priority: 0.5 }),
     ...both("/estadisticas", { changeFrequency: "weekly", priority: 0.6 }),
     ...both("/recursos", { changeFrequency: "monthly", priority: 0.5 }),
     // Temas: el índice y los que tienen suficientes proyectos (los demás llevan noindex).
