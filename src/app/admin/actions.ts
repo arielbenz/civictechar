@@ -17,6 +17,7 @@ import {
 } from "@/lib/auth";
 import { getProjects, getProvinces } from "@/lib/data";
 import type { ProblemEdit, ProjectEdit } from "@/lib/moderation";
+import { setProjectOrgs } from "./org-links";
 import { DEMO, db } from "@/lib/db";
 import { EMAIL_ENABLED, sendEmail } from "@/lib/email";
 import { getDict } from "@/lib/i18n";
@@ -131,6 +132,13 @@ export async function decide(
 ): Promise<Result> {
   if (action === "rechazado" && !note?.trim())
     return { ok: false, error: "Elegí o escribí un motivo." };
+  const orgs = (edits as ProjectEdit | null)?.organizations;
+  if (
+    entity === "project" &&
+    orgs !== undefined &&
+    (!Array.isArray(orgs) || orgs.some((x) => typeof x !== "string"))
+  )
+    return { ok: false, error: "Hay una organización inválida." };
   if (DEMO) return { ok: true };
   const admin = await currentAdmin();
   if (!admin)
@@ -171,6 +179,7 @@ export async function decide(
               repo_url = normalize_url(${e.repo_url}),
               open_data = ${e.open_data}
             where id = ${id}::uuid`;
+          await setProjectOrgs(tx, id, e.organizations ?? []);
         } else {
           const e = edits as ProblemEdit;
           await tx`

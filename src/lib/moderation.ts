@@ -30,7 +30,11 @@ export type QueueItem = {
 };
 
 /** El envío mientras se edita en el panel: suma si quien modera lo chequeó. */
-export type Draft = QueueItem & { checked: boolean };
+export type Draft = QueueItem & {
+  checked: boolean;
+  /** Slugs de las organizaciones que se le suman al publicar. */
+  organizations: string[];
+};
 
 export type LogEntry = {
   id: string;
@@ -56,6 +60,8 @@ export type ProjectEdit = {
   repo_url: string;
   open_data: boolean;
   checked: boolean;
+  /** Slugs de sus organizaciones. */
+  organizations: string[];
 };
 
 /** Lo que se guarda al publicar un problema. */
@@ -113,6 +119,7 @@ export function editsFor(d: Draft): ProjectEdit | ProblemEdit {
         repo_url: d.repo_url,
         open_data: d.open_data,
         checked: d.checked,
+        organizations: d.organizations,
       }
     : {
         title: d.title,

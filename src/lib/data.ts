@@ -202,7 +202,7 @@ export async function getOrganizations(): Promise<Organization[]> {
   if (DEMO) return demoOrganizations as Organization[];
   return plain(
     await db()<Organization[]>`
-    select o.slug, o.name, o.kind, o.url,
+    select o.slug, o.name, o.kind, o.url, o.description,
            array_agg(p.slug order by p.name) as projects
     from organizations o
     join project_organizations po on po.organization_id = o.id

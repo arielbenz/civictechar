@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   type Organization,
+  checkOrg,
   groupByKind,
+  orgSlug,
   orgsByProject,
   orgsOf,
   withProjects,
@@ -88,5 +90,28 @@ describe("orgsByProject", () => {
         { slug: "chequeado", name: "Chequeado" },
       ],
     });
+  });
+});
+
+describe("orgSlug y checkOrg", () => {
+  it("arma el slug sin tildes ni signos", () => {
+    expect(orgSlug("Fundación Vía Libre")).toBe("fundacion-via-libre");
+    expect(orgSlug("R'lyeh Hacklab")).toBe("r-lyeh-hacklab");
+  });
+
+  const ok = { name: "Chequeado", kind: "ONG", url: "", description: "" };
+  it("acepta una organización bien cargada, con o sin sitio", () => {
+    expect(checkOrg(ok)).toBeNull();
+    expect(checkOrg({ ...ok, url: "https://chequeado.com" })).toBeNull();
+    // Sin protocolo se completa al guardar.
+    expect(checkOrg({ ...ok, url: "chequeado.com" })).toBeNull();
+  });
+
+  it("rechaza nombre, tipo, sitio o descripción inválidos", () => {
+    expect(checkOrg({ ...ok, name: " A " })).toMatch(/nombre/);
+    expect(checkOrg({ ...ok, name: "¡¿!" })).toMatch(/letra/);
+    expect(checkOrg({ ...ok, kind: "Empresa" })).toMatch(/tipo/);
+    expect(checkOrg({ ...ok, url: "javascript:alert(1)" })).toMatch(/http/);
+    expect(checkOrg({ ...ok, description: "x".repeat(281) })).toMatch(/280/);
   });
 });

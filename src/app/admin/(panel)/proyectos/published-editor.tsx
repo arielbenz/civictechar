@@ -20,6 +20,7 @@ import {
 import { ACTIVIDAD } from "@/lib/ai-suggest";
 import { withSuggestion } from "@/lib/moderation";
 import { type Ai, AiBox, useAi } from "../ai-box";
+import { type OrgOption, OrgPicker } from "../org-picker";
 import { type PublishedEdit, unpublish, updatePublished } from "./actions";
 
 export type PublishedItem = {
@@ -38,6 +39,8 @@ export type PublishedItem = {
   repo_url: string;
   open_data: boolean;
   help_wanted: string[];
+  /** Slugs de sus organizaciones. */
+  organizations: string[];
   reviewed_on: string | null;
   /** Adónde redirige el link, según el robot semanal. */
   link_moved_to: string | null;
@@ -66,6 +69,7 @@ const fields: (keyof PublishedEdit & keyof PublishedItem)[] = [
   "repo_url",
   "open_data",
   "help_wanted",
+  "organizations",
 ];
 
 const toDraft = (p: PublishedItem): Draft => ({ ...p, verified: false });
@@ -77,8 +81,11 @@ export function PublishedEditor({
   aiEnabled,
   today,
   initialFilter = "todas",
+  orgOptions,
 }: {
   items: PublishedItem[];
+  /** Todas las organizaciones, para elegir las de cada ficha. */
+  orgOptions: OrgOption[];
   provinces: Province[];
   demo: boolean;
   aiEnabled: boolean;
@@ -175,6 +182,7 @@ export function PublishedEditor({
       repo_url: draft.repo_url,
       open_data: draft.open_data,
       help_wanted: draft.help_wanted,
+      organizations: draft.organizations,
       verified: draft.verified,
     };
     start(async () => {
@@ -619,6 +627,14 @@ export function PublishedEditor({
                     className={inputCls}
                   />
                 </label>
+              </div>
+
+              <div className="mt-5">
+                <OrgPicker
+                  all={orgOptions}
+                  value={draft.organizations}
+                  onChange={(v) => upd("organizations", v)}
+                />
               </div>
 
               <fieldset className="mt-5 border-0 p-0">

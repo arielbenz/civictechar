@@ -3,6 +3,7 @@
 import { updateTag } from "next/cache";
 import { currentAdmin } from "@/lib/auth";
 import { DEMO, db } from "@/lib/db";
+import { setProjectOrgs } from "../../org-links";
 import {
   ESTADOS,
   type Estado,
@@ -30,6 +31,8 @@ export type PublishedEdit = {
   repo_url: string;
   open_data: boolean;
   help_wanted: string[];
+  /** Slugs de sus organizaciones: quedan exactamente estas. */
+  organizations: string[];
   /** Marca la ficha como verificada hoy (y reinicia las fallas del robot de links). */
   verified: boolean;
 };
@@ -50,6 +53,11 @@ function checkEdit(e: PublishedEdit): string | null {
     e.help_wanted.some((h) => !(HELP_OPTIONS as readonly string[]).includes(h))
   )
     return "Hay una opción de ayuda inválida.";
+  if (
+    !Array.isArray(e.organizations) ||
+    e.organizations.some((s) => typeof s !== "string" || s.length > 120)
+  )
+    return "Hay una organización inválida.";
   return null;
 }
 
@@ -96,6 +104,7 @@ export async function updatePublished(
         where id = ${id}::uuid and review = 'publicado'
         returning id`;
       if (!row) throw new Error("La ficha ya no está publicada.");
+      await setProjectOrgs(tx, id, e.organizations);
       await tx`
         insert into moderation_log (entity, entity_id, action, note, actor)
         values ('project', ${id}::uuid, 'editar',
