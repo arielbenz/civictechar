@@ -3,6 +3,7 @@
 [![CI](https://github.com/arielbenz/civictechar/actions/workflows/ci.yml/badge.svg)](https://github.com/arielbenz/civictechar/actions/workflows/ci.yml)
 [![Código: AGPL-3.0](https://img.shields.io/badge/c%C3%B3digo-AGPL--3.0-blue)](LICENSE)
 [![Datos: CC BY-NC-SA 4.0](https://img.shields.io/badge/datos-CC%20BY--NC--SA%204.0-blue)](LICENSE-DATA.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24990587.svg)](https://doi.org/10.5281/zenodo.24990587)
 [![Good first issues](https://img.shields.io/github/issues/arielbenz/civictechar/good%20first%20issue?label=good%20first%20issues)](https://github.com/arielbenz/civictechar/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 **[civictech.ar](https://civictech.ar)** es el mapa de la tecnología cívica argentina: un directorio abierto de mapas, alertas, archivos y herramientas que vecinos, organizaciones, universidades y gobiernos hicieron para su ciudad o su provincia.
@@ -40,6 +41,8 @@ curl https://civictech.ar/api/proyectos.json
 curl "https://civictech.ar/api/proyectos.json?provincia=santa-fe"
 curl -o proyectos.csv https://civictech.ar/api/proyectos.csv
 ```
+
+Para citar una versión fija: el día 1 de cada mes se publica una copia en JSON y CSV en la rama [`datos`](https://github.com/arielbenz/civictechar/tree/datos) y en Zenodo, con DOI. [10.5281/zenodo.24990587](https://doi.org/10.5281/zenodo.24990587) apunta siempre a la última versión.
 
 Los datos tienen licencia [CC BY-NC-SA 4.0](LICENSE-DATA.md): citá "civictech.ar" como fuente, sin uso comercial y compartiendo con la misma licencia. En [civictech.ar/estadisticas](https://civictech.ar/estadisticas) están los números por provincia, estado, tema y quién hace cada proyecto.
 
