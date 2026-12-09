@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   descOf,
   estadoLabel,
   helpLabel,
-  shortMonthL,
+  longMonthL,
   temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
@@ -190,12 +196,11 @@ export function ProjectCard({
       )}
       {/* Pie en una línea: estado (con el mes de la última revisión) a la izquierda y el voto a la derecha. */}
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-4">
-        <span
-          className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-body ${p.reviewed_on ? "cursor-help underline decoration-faint decoration-dotted underline-offset-4" : ""}`}
-          title={
+        <StatusTip
+          tip={
             p.reviewed_on
-              ? tr.common.verifiedOn(shortMonthL(lang, p.reviewed_on))
-              : undefined
+              ? tr.common.verifiedOn(longMonthL(lang, p.reviewed_on))
+              : null
           }
         >
           <span
@@ -204,7 +209,7 @@ export function ProjectCard({
           />
           {estadoLabel(lang, p.status)}
           {month0 && ` · ${month0}`}
-        </span>
+        </StatusTip>
         <button
           type="button"
           onClick={onLike}
@@ -232,5 +237,67 @@ export function ProjectCard({
         </button>
       </div>
     </article>
+  );
+}
+
+/**
+ * El estado del pie, con un globo que dice cuándo se revisó por última vez. Se abre al pasar el
+ * mouse, con el teclado y al tocarlo (el atributo title no se ve en el celular ni con teclado).
+ */
+function StatusTip({
+  tip,
+  children,
+}: {
+  tip: string | null;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const box = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) =>
+      box.current && !box.current.contains(e.target as Node) && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  const cls =
+    "inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-body";
+  if (!tip) return <span className={cls}>{children}</span>;
+  return (
+    <span
+      ref={box}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        type="button"
+        aria-describedby={open ? id : undefined}
+        // Abre (en el celular, el toque); se cierra tocando afuera, con Esc o al salir.
+        onClick={() => setOpen(true)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        className={`${cls} min-h-8 cursor-pointer border-0 bg-transparent p-0 underline decoration-faint decoration-dotted underline-offset-4`}
+      >
+        {children}
+      </button>
+      {open && (
+        <span
+          id={id}
+          role="tooltip"
+          className="absolute bottom-[calc(100%+6px)] left-0 z-10 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-on-ink shadow-[0_8px_20px_rgba(17,24,39,0.2)]"
+        >
+          {tip}
+        </span>
+      )}
+    </span>
   );
 }
