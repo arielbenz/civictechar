@@ -13,6 +13,7 @@ import { ESTADOS, type Project, TIPOS } from "@/lib/types";
 import { DescText } from "./desc-text";
 import { useI18n } from "./i18n-provider";
 import { ProjectMark } from "./project-mark";
+import type { OrgLink } from "@/lib/organizations";
 
 const noop = () => () => {};
 const thisMonth = () => new Date().toISOString().slice(0, 7);
@@ -23,12 +24,15 @@ export function ProjectCard({
   liked,
   likes,
   onLike,
+  orgs = [],
   onPickMaker,
 }: {
   p: Project;
   liked: boolean;
   likes: number;
   onLike: () => void;
+  /** Sus organizaciones: el "Por …" lleva a la página de cada una. */
+  orgs?: OrgLink[];
   onPickMaker?: () => void;
 }) {
   // Activo y revisado este mes: el punto de estado late. El mes se mira en el navegador,
@@ -82,81 +86,62 @@ export function ProjectCard({
       )}
       <div className="mt-1 flex flex-col gap-3.5">
         <div className="flex items-center justify-between gap-3">
-          <span className="flex min-w-0 items-center gap-3.5">
+          <span
+            className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-muted"
+            title={live ? tr.common.liveThisMonth : undefined}
+          >
             <span
-              className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-muted"
-              title={live ? tr.common.liveThisMonth : undefined}
-            >
-              <span
-                className={`size-1.75 rounded-full ${live ? "live-dot" : ""}`}
-                style={{ background: ESTADOS[p.status] }}
-              />
-              {estadoLabel(lang, p.status)}
-            </span>
-            <button
-              type="button"
-              onClick={onLike}
-              aria-pressed={liked}
-              aria-label={tr.common.likeLabel}
-              className={`pop inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold ${
-                liked ? "text-accent" : "text-body"
-              }`}
-            >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill={liked ? "currentColor" : "none"}
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 11v9H4v-9h3zm0 0 4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7" />
-              </svg>
-              <span className="pop-num">{likes}</span>
-            </button>
+              className={`size-1.75 rounded-full ${live ? "live-dot" : ""}`}
+              style={{ background: ESTADOS[p.status] }}
+            />
+            {estadoLabel(lang, p.status)}
           </span>
-          {!p.url ? (
-            // Sin link la ficha no lleva a ningún lado: invitamos a quien lo conozca a pasarlo.
-            <Link
-              href={`${href(`/proyecto/${p.slug}`)}?avisar=link#corregir`}
-              title={tr.common.addLinkTitle}
-              className="arrow-link inline-flex items-center gap-1.5 text-[15px] font-semibold whitespace-nowrap text-muted no-underline underline-offset-[3px] hover:text-ink hover:underline"
+          <button
+            type="button"
+            onClick={onLike}
+            aria-pressed={liked}
+            aria-label={tr.common.likeLabel}
+            className={`pop inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold ${
+              liked ? "text-accent" : "text-body"
+            }`}
+          >
+            {/* El voto es una flecha hacia arriba, a la derecha del estado. */}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={liked ? 3 : 2.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              {tr.common.addLink}
-              <span aria-hidden="true" className="arrow">
-                +
-              </span>
-            </Link>
-          ) : (
-            <a
-              href={p.url}
-              className="arrow-link inline-flex items-center gap-1.5 text-[15px] font-semibold whitespace-nowrap text-ink no-underline underline-offset-[3px] hover:text-ink hover:underline"
-            >
-              {tr.common.visit}
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                aria-hidden="true"
-                className="arrow"
-              >
-                <path d="M7 17 17 7M9 7h8v8" />
-              </svg>
-            </a>
-          )}
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+            {/* Sin votos no se muestra el número: un 0 no le dice nada a nadie. */}
+            {likes > 0 && <span className="pop-num">{likes}</span>}
+          </button>
         </div>
-        {(p.maker || p.reviewed_on) && (
+        {(orgs.length > 0 || p.maker || p.reviewed_on) && (
           <div className="flex flex-col gap-1 border-t border-line-soft pt-3 text-[13px] text-faint">
-            {p.maker && (
+            {(orgs.length > 0 || p.maker) && (
               <p className="m-0 min-w-0">
                 {tr.common.by}{" "}
-                {onPickMaker ? (
+                {orgs.length > 0 ? (
+                  orgs.map((o, i) => (
+                    <span key={o.slug}>
+                      {i > 0 &&
+                        (i === orgs.length - 1 ? ` ${tr.common.and} ` : ", ")}
+                      <Link
+                        href={href(`/organizacion/${o.slug}`)}
+                        className="text-body underline underline-offset-2"
+                      >
+                        {o.name}
+                      </Link>
+                    </span>
+                  ))
+                ) : onPickMaker ? (
                   <button
                     type="button"
                     onClick={onPickMaker}

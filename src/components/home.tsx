@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { getCurrentMonth, getPortals, getPosts, getProjects } from "@/lib/data";
+import {
+  getCurrentMonth,
+  getOrganizations,
+  getPortals,
+  getPosts,
+  getProjects,
+} from "@/lib/data";
+import { orgsByProject } from "@/lib/organizations";
 import { DEMO } from "@/lib/db";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { SITE } from "@/lib/seo";
@@ -41,11 +48,12 @@ export async function Home({
   initialProvince?: string;
 }) {
   const { t, href } = i18n(lang);
-  const [projects, portals, month, posts] = await Promise.all([
+  const [projects, portals, month, posts, orgs] = await Promise.all([
     getProjects(),
     getPortals(),
     getCurrentMonth(),
     getPosts(),
+    getOrganizations(),
   ]);
   const located = projects.filter((p) => p.province_id);
   const provsWith = new Set(located.map((p) => p.province_id)).size;
@@ -182,6 +190,7 @@ export async function Home({
         <Explorer
           projects={projects}
           portals={portals}
+          orgs={orgsByProject(orgs)}
           initialProvince={initialProvince}
         />
 

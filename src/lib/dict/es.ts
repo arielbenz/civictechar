@@ -47,6 +47,7 @@ export const es = {
     addLinkTitle: "Este proyecto no tiene link. Si lo conocés, avisanos.",
     inSpanish: "Todavía sin traducir: está en castellano",
     by: "Por",
+    and: "y",
     visitNamed: (name: string) => `Visitar ${name}`,
     backToMap: "Volver al mapa",
     allArgentina: "Toda la Argentina",
