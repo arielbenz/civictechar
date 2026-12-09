@@ -70,7 +70,7 @@ export function ActionBar({
             href={url}
             className={`btn ${muted ? "btn-outline" : "btn-primary"} btn-sm arrow-link flex-1 justify-center`}
           >
-            {t.project.visitShort} <span className="arrow">↗</span>
+            {t.project.visitShort} <span className="arrow arrow-out">↗</span>
           </a>
         )}
         <LikeButton id={id} likes={likes} size="sm" />
