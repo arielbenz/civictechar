@@ -22,6 +22,9 @@ export const es = {
     archivoDescription:
       "Todos los proyectos de tecnología cívica argentina que destacamos, mes a mes: qué hacen, quién los hace y dónde verlos.",
     colaborarTitle: "Colaborar",
+    metodologiaTitle: "Cómo trabajamos",
+    metodologiaDescription:
+      "Cómo se arma el mapa de la tecnología cívica argentina: qué entra, de dónde salen los proyectos, cómo se revisan y se mantienen al día, y cómo usar los datos.",
     colaborarDescription:
       "civictech.ar es gratis y de código abierto. Ayudá a que el mapa crezca: sumá proyectos, corregí fichas, metele código o difundilo.",
     estadisticasTitle: "Estadísticas abiertas",
@@ -129,6 +132,7 @@ export const es = {
     featuredLabel: "Proyecto del mes",
     featuredArchive: "Ver los anteriores",
     whatTitle: "Qué entra en el mapa",
+    howWeWork: "Cómo armamos el mapa, paso a paso",
     what: [
       [
         "Resuelve algo de un lugar",
@@ -144,7 +148,7 @@ export const es = {
       ],
       [
         "Lo chequeamos solos",
-        "Una vez por semana un robot revisa que cada link responda. Si un proyecto deja de responder, pasa a “pausado” hasta que alguien confirme que sigue vivo.",
+        "Una vez por semana un robot revisa que cada link responda. Si el de un proyecto activo falla tres semanas seguidas, pasa a “sin novedades” hasta que alguien confirme que sigue vivo.",
       ],
     ] as [string, string][],
     apiKicker: "API abierta",
@@ -661,6 +665,112 @@ export const es = {
     addIt: "¿Lo sumamos?",
     mapLabel: (name: string) =>
       `Mapa de Argentina al que le falta ${name}, que flota afuera`,
+  },
+
+  metodologia: {
+    kicker: "Cómo trabajamos",
+    title: "Cómo armamos el mapa",
+    intro:
+      "Qué entra, de dónde sale cada proyecto, cómo lo revisamos y lo mantenemos al día, y cómo usar los datos. Para que sepas qué hay detrás de cada ficha.",
+    numbers: (projects: number, orgs: number) =>
+      `Hoy: ${projects} proyectos y ${orgs} organizaciones, revisados uno por uno.`,
+    tocLabel: "En esta página",
+    sections: [
+      {
+        id: "que-entra",
+        title: "Qué entra en el mapa",
+        body: ["Un proyecto entra si cumple las cuatro condiciones:"],
+        list: [
+          "Resuelve algo concreto de un lugar de la Argentina, una ciudad o una provincia, o tiene alcance nacional.",
+          "Está online y es abierto: cualquiera puede usarlo o consultarlo sin pagar.",
+          "Se sabe quién lo hace: vecinos, emprendimientos, organizaciones, universidades, gobiernos o espacios políticos. Todos entran, con una etiqueta que lo dice.",
+          "Es una herramienta: un mapa, una app, un portal, un bot, una plataforma o un archivo de datos.",
+        ],
+        after:
+          "No entran las organizaciones sin una herramienta concreta, los eventos, los cursos, las notas periodísticas ni los servicios de consumo. Las organizaciones tienen su propia página, con todos sus proyectos.",
+      },
+      {
+        id: "de-donde",
+        title: "De dónde salen los proyectos",
+        body: [
+          "De dos lados. Cualquiera puede sumar uno desde el formulario: entra como pendiente y nadie lo ve hasta que lo revisamos.",
+          "El resto sale de relevamientos: notas de prensa de todo el país, el mapeo nacional de ciencia ciudadana, el Civic Tech Field Guide, los portales de datos abiertos de provincias y municipios, y las apps de los municipios. Cada proyecto que se carga así lleva su fuente, y los relevamientos se repiten para encontrar lo que falta.",
+        ],
+      },
+      {
+        id: "revision",
+        title: "Cómo se revisa cada envío",
+        body: [
+          "Nada se publica sin que lo apruebe una persona. Quien modera chequea que el proyecto exista, que cumpla las condiciones y que no esté repetido, y corrige el nombre, la descripción, el lugar o el tema si hace falta.",
+          "Para eso hay un asistente de inteligencia artificial que lee el sitio del proyecto y propone la ficha. Solo propone: decide la persona, y al asistente no le llegan ni el mail ni el nombre de quien lo sumó.",
+          "Si un envío no entra, se rechaza con un motivo, y a quien lo sumó le llega un mail con la respuesta.",
+        ],
+      },
+      {
+        id: "estados",
+        title: "Qué dice el estado de cada proyecto",
+        body: [
+          "Cada ficha muestra en qué estado está el proyecto y cuándo lo revisamos por última vez.",
+        ],
+      },
+      {
+        id: "al-dia",
+        title: "Cómo lo mantenemos al día",
+        body: [
+          "Las fichas que pasan más de seis meses sin revisar, o que tienen problemas con el link, quedan marcadas en el panel para volver a mirarlas.",
+          "Además, un robot revisa una vez por semana que cada link responda. Si un sitio rechaza al robot, como hacen algunos de gobierno, cuenta como vivo. Si el link de un proyecto activo falla tres semanas seguidas, pasa a “sin novedades”; si después vuelve a responder, nos avisa para que alguien confirme que sigue. También avisa cuando un link termina en otro sitio, por ejemplo si se venció el dominio.",
+        ],
+      },
+      {
+        id: "correcciones",
+        title: "Cómo se corrige una ficha",
+        body: [
+          "Cada ficha tiene un botón “Avisar un cambio”, para contar que un proyecto cerró, cambió el link, tiene un dato mal o sigue activo. El aviso queda pendiente hasta que lo revisamos y, si dejás tu mail, te contamos cuando actualizamos la ficha.",
+        ],
+      },
+      {
+        id: "datos",
+        title: "Los datos",
+        body: [
+          "Todo el directorio es un dato abierto: está en JSON y en CSV, sin registro, con las organizaciones de cada proyecto. El día 1 de cada mes se guarda una copia en Zenodo con un DOI, para que una investigación pueda citar una versión fija.",
+          "La licencia es CC BY-NC-SA 4.0: podés usar los datos citando a civictech.ar, sin fines comerciales y compartiendo lo que hagas con la misma licencia. Es esa porque parte de la información viene del Civic Tech Field Guide, que se publica así.",
+        ],
+      },
+      {
+        id: "quien",
+        title: "Quién lo hace",
+        body: [
+          "civictech.ar lo mantiene Ariel Benz, desde Santa Fe, en sus ratos libres. El código es abierto (AGPL-3.0) y está en GitHub: cualquiera puede ver cómo funciona y proponer cambios.",
+          "Si querés dar una mano, encontraste un error o conocés un proyecto que falta, escribinos a hola@civictech.ar.",
+        ],
+      },
+    ] as {
+      id: string;
+      title: string;
+      body: string[];
+      list?: string[];
+      after?: string;
+    }[],
+    estados: {
+      Activo: "Funciona y hay señales recientes de que lo mantienen.",
+      Prototipo: "Una primera versión o una prueba, todavía sin terminar.",
+      Pausado:
+        "Sus responsables lo frenaron por un tiempo; el sitio puede seguir en línea.",
+      "Sin novedades":
+        "Hace tiempo que no vemos novedades, o el link dejó de responder tres semanas seguidas.",
+      Archivado: "Ya no se mantiene. Queda en el mapa como registro.",
+      "Sin revisar": "Todavía no lo chequeamos.",
+    } as Record<string, string>,
+    links: {
+      sumar: "Sumá un proyecto",
+      orgs: "Ver las organizaciones",
+      json: "Datos en JSON",
+      csv: "Datos en CSV",
+      doi: "Copias en Zenodo (DOI)",
+      legales: "Licencia y privacidad",
+      repo: "El código en GitHub",
+      colaborar: "Cómo colaborar",
+    },
   },
 
   colaborar: {
