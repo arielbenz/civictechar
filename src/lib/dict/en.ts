@@ -201,6 +201,9 @@ export const en: Dict = {
     clearSearch: "Clear the search",
     clearFilters: "Remove the filters",
     nationalTitle: "Nationwide",
+    nationalCount: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
+    nationalAll: (n: number) => `See all ${n}`,
+    nationalLess: "See fewer",
     nationalText:
       "Nationwide projects you can join from any province. The ones based in Buenos Aires also show up under CABA.",
     sourcesNote:
