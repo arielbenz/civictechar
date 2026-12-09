@@ -1610,3 +1610,77 @@
     stroke-dashoffset: -24;
   }
 }
+
+/* Ventanitas: vista rápida, burbuja del mapa, recuadro de novedades y aviso al votar. */
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in {
+    animation: pop-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .qv-backdrop {
+    animation: qv-fade 0.2s ease both;
+  }
+  .qv-panel {
+    animation: qv-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @media (min-width: 640px) {
+    .qv-panel {
+      animation-name: qv-slide;
+    }
+  }
+}
+.vote-toast {
+  translate: -50% 0;
+  animation: vote-toast 4.2s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vote-toast {
+    animation-name: vote-toast-still;
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+@keyframes qv-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes qv-slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes qv-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes vote-toast {
+  0% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  8%,
+  88% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+@keyframes vote-toast-still {
+  0%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

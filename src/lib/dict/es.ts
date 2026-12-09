@@ -161,7 +161,35 @@ export const es = {
     ctaText: "Sumalo al mapa. Revisamos cada proyecto antes de publicarlo.",
   },
 
+  quickView: {
+    close: "Cerrar",
+    status: "Estado",
+    checked: "Revisado",
+    notYet: "Todavía no",
+    code: "Código abierto",
+    seeCode: "Sí, ver el código",
+    data: "Datos abiertos",
+    yes: "Sí",
+    notKnown: "No que sepamos",
+    full: "Ficha completa",
+    visit: "Visitar el sitio",
+    noUrl: "Todavía sin link",
+  },
+
   explorer: {
+    popover: {
+      rank: (n: number) => `Puesto ${n} de 24`,
+      projects: "Proyectos",
+      active: "Activos",
+      perMillion: "Por millón",
+      top: "Los más votados",
+      see: "Ver la provincia",
+      copy: "Copiar el link",
+      copied: "¡Link copiado!",
+    },
+    voteThanks: (prov: string | null) =>
+      `¡Gracias por votar! ¿Conocés otro de ${prov ?? "tu provincia"}?`,
+    voteCta: "Sumalo",
     sortLabel: "Ordenar",
     sorts: {
       activos: "Activos primero",
@@ -272,6 +300,9 @@ export const es = {
   },
 
   newsletter: {
+    nudgeTitle: "¿Te mandamos un proyecto por mes?",
+    nudgeText:
+      "Cada mes elegimos un proyecto del mapa y te lo contamos por mail. Cortás cuando quieras.",
     label: "Un proyecto por mes, en tu mail",
     hint: "Sin spam. Cortás cuando quieras.",
     privacy: "Privacidad",

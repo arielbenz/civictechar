@@ -17,6 +17,7 @@ import { Explorer } from "./explorer";
 import { HeroNational, HeroProvince } from "./hero";
 import { cityDots } from "@/lib/cities";
 import { NewsletterForm } from "./newsletter-form";
+import { NewsletterNudge } from "./newsletter-nudge";
 import { Buzz } from "./buzz";
 import { ProvinceRace } from "./province-race";
 import { POPULATION } from "@/lib/population";
@@ -256,6 +257,7 @@ export async function Home({
       </main>
 
       <SiteFooter lang={lang} />
+      <NewsletterNudge />
     </div>
   );
 }

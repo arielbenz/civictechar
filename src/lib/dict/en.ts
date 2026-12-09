@@ -163,7 +163,35 @@ export const en: Dict = {
     ctaText: "Add it to the map. We review every project before publishing it.",
   },
 
+  quickView: {
+    close: "Close",
+    status: "Status",
+    checked: "Last checked",
+    notYet: "Not yet",
+    code: "Open source",
+    seeCode: "Yes, see the code",
+    data: "Open data",
+    yes: "Yes",
+    notKnown: "Not that we know",
+    full: "Full page",
+    visit: "Visit the site",
+    noUrl: "No link yet",
+  },
+
   explorer: {
+    popover: {
+      rank: (n: number) => `#${n} of 24 provinces`,
+      projects: "Projects",
+      active: "Active",
+      perMillion: "Per million",
+      top: "Most voted",
+      see: "See the province",
+      copy: "Copy the link",
+      copied: "Link copied!",
+    },
+    voteThanks: (prov: string | null) =>
+      `Thanks for voting! Know another one from ${prov ?? "your province"}?`,
+    voteCta: "Add it",
     sortLabel: "Sort",
     sorts: {
       activos: "Active first",
@@ -274,6 +302,9 @@ export const en: Dict = {
   },
 
   newsletter: {
+    nudgeTitle: "One project a month in your inbox?",
+    nudgeText:
+      "Every month we pick a project from the map and tell you about it by email. Unsubscribe anytime.",
     label: "One project a month, in your inbox",
     hint: "No spam. Unsubscribe anytime.",
     privacy: "Privacy",

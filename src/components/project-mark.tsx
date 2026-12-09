@@ -21,18 +21,20 @@ function initials(name: string) {
 
 /**
  * Logo del proyecto (el suyo o el favicon de su sitio, vía /api/logo). Si no
- * hay logo, las iniciales sobre fondo oscuro. "md" para las tarjetas, "lg" para la ficha.
+ * hay logo, las iniciales sobre fondo oscuro. "sm" para listas chicas, "md" para las tarjetas,
+ * "lg" para la ficha.
  */
 export function ProjectMark({
   p,
   size = "md",
 }: {
   p: Pick<Project, "slug" | "name" | "logo_url" | "url">;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
 }) {
   // Arranca con las iniciales; si el logo carga, lo muestra en un fondo blanco.
   const [loaded, setLoaded] = useState(false);
   const lg = size === "lg";
+  const sm = size === "sm";
   const check = (img: HTMLImageElement | null) => {
     // La imagen puede terminar de cargar antes de que React escuche onLoad.
     if (img?.complete && img.naturalWidth > 0) setLoaded(true);
@@ -40,7 +42,11 @@ export function ProjectMark({
   return (
     <span
       className={`relative grid flex-none place-items-center font-display font-bold ${
-        lg ? "size-20 rounded-3xl text-3xl" : "size-14 rounded-2xl text-xl"
+        lg
+          ? "size-20 rounded-3xl text-3xl"
+          : sm
+            ? "size-8.5 rounded-[10px] text-[13px]"
+            : "size-14 rounded-2xl text-xl"
       } ${loaded ? "border border-line bg-white" : "bg-ink text-on-ink"}`}
     >
       {!loaded && <span aria-hidden="true">{initials(p.name)}</span>}
@@ -50,11 +56,11 @@ export function ProjectMark({
           ref={check}
           src={`/api/logo/${p.slug}`}
           alt=""
-          width={lg ? 48 : 32}
-          height={lg ? 48 : 32}
+          width={lg ? 48 : sm ? 20 : 32}
+          height={lg ? 48 : sm ? 20 : 32}
           loading={lg ? "eager" : "lazy"}
           onLoad={(e) => e.currentTarget.naturalWidth > 0 && setLoaded(true)}
-          className={`${lg ? "size-12 rounded-lg" : "size-8 rounded-md"} object-contain ${loaded ? "" : "absolute opacity-0"}`}
+          className={`${lg ? "size-12 rounded-lg" : sm ? "size-5 rounded" : "size-8 rounded-md"} object-contain ${loaded ? "" : "absolute opacity-0"}`}
         />
       )}
     </span>
