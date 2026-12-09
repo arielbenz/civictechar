@@ -199,6 +199,9 @@ export const es = {
     clearSearch: "Borrar la búsqueda",
     clearFilters: "Sacar los filtros",
     nationalTitle: "En todo el país",
+    nationalCount: (n: number) => (n === 1 ? "1 proyecto" : `${n} proyectos`),
+    nationalAll: (n: number) => `Ver los ${n}`,
+    nationalLess: "Ver menos",
     nationalText:
       "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. Los que tienen base en Buenos Aires también aparecen en CABA.",
     sourcesNote:
