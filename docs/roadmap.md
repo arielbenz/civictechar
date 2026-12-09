@@ -37,6 +37,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - En curso: una búsqueda de los proyectos que faltan, cruzando el Civic Tech Field Guide, el mapeo de ILDA, los portales de datos municipales y provinciales, las apps municipales y los proyectos de organizaciones conocidas, cada uno con su evidencia.
   - Después, la carga por tandas desde el panel, con el asistente de IA para revisar cada ficha.
   - De ahí en más, repetir la búsqueda cada tres meses.
+  - Primera tanda (8/12/2026, migración `0032`): 51 proyectos nuevos, entre ellos portales de datos de 15 provincias y municipios, presupuestos participativos y apps de transporte. Quedan 25 dudosos en revisión y sin portal ni proyecto nuevo Formosa, La Rioja, Santiago del Estero, La Pampa y Río Negro.
   - Meta: 250 proyectos.
 - [ ] **Licencia de los datos** (decisión pendiente).
   - Hoy es CC BY-NC-SA. La cláusula NC (no comercial) frena a medios y empresas que quieran reusar los datos.
