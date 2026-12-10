@@ -29,6 +29,8 @@ const blank = () => ({
   open_data: false,
   oss: false,
   repo: "",
+  maker: "",
+  maker_url: "",
   role: "autor" as "autor" | "conocido",
   submitter: "",
   email: "",
@@ -73,7 +75,7 @@ export function SumarForm({
   const s = tr.sumar;
   const [f, setF] = useState(blank);
   const [error, setError] = useState("");
-  // Campos con error (nombres del servidor: name, url, description, repo_url, email).
+  // Campos con error (nombres del servidor: name, url, description, repo_url, maker_url, email).
   const [invalid, setInvalid] = useState<string[]>([]);
   /** Props de accesibilidad de un campo: nombre, si tiene error y a qué mensaje está asociado. */
   const fieldA11y = (key: string) => {
@@ -225,6 +227,8 @@ export function SumarForm({
               help_wanted: f.help,
               open_data: f.open_data,
               repo_url: f.oss ? f.repo : "",
+              maker: f.maker,
+              maker_url: f.maker_url,
               role: f.role,
               submitter_name: f.submitter,
               email: f.email,
@@ -395,6 +399,38 @@ export function SumarForm({
                   </Pill>
                 ))}
               </div>
+            </div>
+            <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2">
+              <label className="label">
+                <span>
+                  {s.maker}{" "}
+                  <span className="font-normal text-muted">{s.optional}</span>
+                </span>
+                <input
+                  name="maker"
+                  autoComplete="off"
+                  value={f.maker}
+                  onChange={(e) => set("maker", e.target.value)}
+                  maxLength={120}
+                  placeholder={s.makerPh}
+                  className="field"
+                />
+              </label>
+              <label className="label">
+                <span>
+                  {s.makerUrl}{" "}
+                  <span className="font-normal text-muted">{s.optional}</span>
+                </span>
+                <input
+                  value={f.maker_url}
+                  {...fieldA11y("maker_url")}
+                  autoComplete="url"
+                  onChange={(e) => set("maker_url", e.target.value)}
+                  inputMode="url"
+                  placeholder={s.makerUrlPh}
+                  className="field"
+                />
+              </label>
             </div>
             <div className="flex flex-col gap-2.5">
               <span className="text-sm font-medium text-body">{s.status}</span>

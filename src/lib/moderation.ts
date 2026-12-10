@@ -20,6 +20,9 @@ export type QueueItem = {
   tipo: Tipo | null;
   status: Estado;
   repo_url: string;
+  /** Solo proyectos: quién lo hace y su link, como los mandaron. */
+  maker: string;
+  maker_url: string;
   open_data: boolean;
   help_wanted: string[];
   email: string | null;
@@ -58,6 +61,8 @@ export type ProjectEdit = {
   tipo: Tipo;
   status: Estado;
   repo_url: string;
+  maker: string;
+  maker_url: string;
   open_data: boolean;
   checked: boolean;
   /** Slugs de sus organizaciones. */
@@ -117,6 +122,8 @@ export function editsFor(d: Draft): ProjectEdit | ProblemEdit {
         tipo: d.tipo ?? "Vecinos",
         status: d.status,
         repo_url: d.repo_url,
+        maker: d.maker,
+        maker_url: d.maker_url,
         open_data: d.open_data,
         checked: d.checked,
         organizations: d.organizations,

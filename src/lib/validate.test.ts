@@ -23,6 +23,8 @@ const project: ProjectInput = {
   help_wanted: [],
   open_data: false,
   repo_url: "",
+  maker: "",
+  maker_url: "",
   role: "autor",
   submitter_name: "",
   email: "ana@example.org",
@@ -54,10 +56,15 @@ describe("checkProject", () => {
   it("marca los links que no son http(s)", () => {
     expect(
       checkProject(
-        { ...project, url: "javascript:alert(1)", repo_url: "ftp://x.org" },
+        {
+          ...project,
+          url: "javascript:alert(1)",
+          repo_url: "ftp://x.org",
+          maker_url: "data:text/html,hola",
+        },
         er,
       ),
-    ).toEqual({ error: er.badLink, fields: ["url", "repo_url"] });
+    ).toEqual({ error: er.badLink, fields: ["url", "repo_url", "maker_url"] });
   });
 
   it("rechaza tipos y pedidos de ayuda que no existen", () => {

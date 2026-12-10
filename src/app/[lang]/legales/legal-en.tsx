@@ -25,8 +25,10 @@ export function LegalEn() {
         <ul>
           <li>
             <strong>When you add a project:</strong> your email, the project’s
-            name, link, description, province and city, topic, status and
-            whether you made it. We publish everything except your email.
+            name, link, description, province and city, topic, status, who makes
+            it and their link (if you add them), whether you made it and your
+            name (if you add it). We publish everything except your email and
+            your name.
           </li>
           <li>
             <strong>Newsletter:</strong> your email.

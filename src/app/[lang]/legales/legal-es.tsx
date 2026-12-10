@@ -22,7 +22,8 @@ export function LegalEs() {
           <li>
             <strong>Cuando sumás un proyecto:</strong> tu email, el nombre del
             proyecto, el link, la descripción, provincia y ciudad, el tema, el
-            estado y si lo hiciste vos. Publicamos todo menos tu email.
+            estado, quién lo hace y su link (si los dejás), si lo hiciste vos y
+            tu nombre (si lo dejás). Publicamos todo menos tu email y tu nombre.
           </li>
           <li>
             <strong>Newsletter:</strong> tu email.

@@ -177,6 +177,8 @@ export async function decide(
               status = ${e.checked ? e.status : "Sin revisar"}::project_status,
               reviewed_on = ${e.checked ? new Date().toISOString().slice(0, 10) : null}::date,
               repo_url = normalize_url(${e.repo_url}),
+              maker = ${nn(e.maker)},
+              maker_url = normalize_url(${e.maker_url}),
               open_data = ${e.open_data}
             where id = ${id}::uuid`;
           await setProjectOrgs(tx, id, e.organizations ?? []);
