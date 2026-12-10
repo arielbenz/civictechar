@@ -7,6 +7,8 @@ import {
   ogImageUrl,
   ogVersion,
   pageMeta,
+  projectOgImage,
+  projectOgVersion,
 } from "./seo";
 import type { Project } from "./types";
 
@@ -65,5 +67,39 @@ describe("datos estructurados", () => {
       `${SITE}/en`,
       `${SITE}/en/recursos`,
     ]);
+  });
+});
+
+describe("versión de la imagen de una ficha", () => {
+  const ficha = {
+    name: "¿Cuanto deben?",
+    tipo: "Vecinos",
+    place: "Alcance nacional",
+    province_id: null,
+    is_national: true,
+    description: "Monitoreo del estado crediticio de funcionarios.",
+    description_en: null,
+    status: "Activo",
+    open_data: false,
+    repo_url: null,
+  } as const;
+
+  it("cambia si cambia algo que se dibuja", () => {
+    const v = projectOgVersion(ficha);
+    expect(projectOgVersion({ ...ficha })).toBe(v);
+    expect(projectOgVersion({ ...ficha, name: "¿Cuánto deben?" })).not.toBe(v);
+    expect(
+      projectOgVersion({
+        ...ficha,
+        province_id: "santa-fe",
+        is_national: false,
+      }),
+    ).not.toBe(v);
+  });
+
+  it("la imagen apunta a la de la ficha, en su idioma y con ?v=", () => {
+    expect(projectOgImage("en", "cuanto-deben", ficha, "x").url).toBe(
+      `/en/proyecto/cuanto-deben/opengraph-image?v=${projectOgVersion(ficha)}`,
+    );
   });
 });

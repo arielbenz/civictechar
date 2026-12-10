@@ -40,10 +40,70 @@ export function ogVersion(projects: Pick<Project, "province_id">[]) {
       .sort()
       .map((id) => `|${id}:${counts[id]}`)
       .join("");
-  // djb2: corto y estable, alcanza para distinguir versiones.
+  return `${projects.length}-${djb2(key)}`;
+}
+
+/** djb2: corto y estable, alcanza para distinguir versiones. */
+function djb2(key: string) {
   let h = 5381;
   for (let i = 0; i < key.length; i++) h = (h * 33) ^ key.charCodeAt(i);
-  return `${projects.length}-${(h >>> 0).toString(36)}`;
+  return (h >>> 0).toString(36);
+}
+
+export const PROJECT_OG_ALT =
+  "Ficha del proyecto en el mapa de la tecnología cívica argentina";
+
+/** Lo que dibuja la imagen de una ficha ([lang]/proyecto/[slug]/opengraph-image.tsx). */
+export type ProjectOgFields = Pick<
+  Project,
+  | "name"
+  | "tipo"
+  | "place"
+  | "province_id"
+  | "is_national"
+  | "description"
+  | "description_en"
+  | "status"
+  | "open_data"
+  | "repo_url"
+>;
+
+/**
+ * Versión de la imagen de una ficha. Next le pone a la imagen un hash del código, no de los datos: si se
+ * corrige el nombre o el lugar, la dirección sigue igual y X muestra la imagen vieja. Con `?v=` cambia
+ * cada vez que cambia algo de lo que se dibuja.
+ */
+export function projectOgVersion(p: ProjectOgFields) {
+  return djb2(
+    JSON.stringify([
+      p.name,
+      p.tipo,
+      p.place,
+      p.province_id,
+      p.is_national,
+      p.description,
+      p.description_en,
+      p.status,
+      p.open_data,
+      !!p.repo_url,
+    ]),
+  );
+}
+
+/** La imagen de una ficha, versionada, para `openGraph.images` y `twitter.images`. */
+export function projectOgImage(
+  lang: Lang,
+  slug: string,
+  p: ProjectOgFields,
+  alt: string,
+) {
+  return {
+    url: `/${lang}/proyecto/${slug}/opengraph-image?v=${projectOgVersion(p)}`,
+    width: 1200,
+    height: 630,
+    alt,
+    type: "image/png",
+  };
 }
 
 /** Dirección de la imagen principal; sin versión, la de siempre. */

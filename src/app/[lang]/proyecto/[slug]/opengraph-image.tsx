@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { getProjects } from "@/lib/data";
 import { OG_SIZE, ogImage } from "@/lib/og";
+import { PROJECT_OG_ALT } from "@/lib/seo";
 import { placePoint } from "@/lib/cities";
 import { descOf, estadoLabel, getDict, isLang, tipoLabel } from "@/lib/i18n";
 import { ESTADOS } from "@/lib/types";
 import { clip, loadProject, whereOf } from "@/lib/project";
 
-export const alt =
-  "Ficha del proyecto en el mapa de la tecnología cívica argentina";
+export const alt = PROJECT_OG_ALT;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

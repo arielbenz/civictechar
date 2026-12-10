@@ -13,6 +13,8 @@ const CHECKS = [
   ["/en", 200, '<html lang="en"'],
   ["/proyecto/cota-cero", 200, "Cota Cero"],
   ["/en/proyecto/cota-cero", 200, "Cota Cero"],
+  // La imagen de la ficha va versionada con los datos: si no, X muestra la vieja.
+  ["/proyecto/cota-cero", 200, "/es/proyecto/cota-cero/opengraph-image?v="],
   ["/provincia/santa-fe", 200, "Santa Fe"],
   ["/en/provincia/santa-fe", 200, "Santa Fe"],
   ["/sumar", 200, "<form"],
