@@ -34,6 +34,8 @@ const DEMO_QUEUE: QueueItem[] = [
     tipo: "Vecinos",
     status: "Prototipo",
     repo_url: "",
+    maker: "",
+    maker_url: "",
     open_data: true,
     help_wanted: ["Diseño"],
     email: "lu@mail.com",
@@ -56,6 +58,8 @@ const DEMO_QUEUE: QueueItem[] = [
     tipo: "Vecinos",
     status: "Activo",
     repo_url: "",
+    maker: "",
+    maker_url: "",
     open_data: false,
     help_wanted: [],
     email: "nico@mail.com",
@@ -78,6 +82,8 @@ const DEMO_QUEUE: QueueItem[] = [
     tipo: null,
     status: "Sin revisar",
     repo_url: "",
+    maker: "",
+    maker_url: "",
     open_data: false,
     help_wanted: [],
     email: null,
@@ -169,6 +175,8 @@ async function Admin() {
     tipo: QueueItem["tipo"];
     status: QueueItem["status"];
     repo_url: string | null;
+    maker: string | null;
+    maker_url: string | null;
     open_data: boolean;
     help_wanted: string[];
     created_at: string;
@@ -181,7 +189,7 @@ async function Admin() {
   const [pp, pb, lg] = await Promise.all([
     sql<Row[]>`
       select p.id, p.name, p.url, p.description, p.description_en, p.province_id, p.place, p.tema, p.tipo, p.status, p.repo_url,
-             p.open_data, p.help_wanted, p.created_at, s.email::text as email, s.name as submitter_name, s.role
+             p.maker, p.maker_url, p.open_data, p.help_wanted, p.created_at, s.email::text as email, s.name as submitter_name, s.role
       from projects p left join project_submissions s on s.project_id = p.id
       where p.review = 'pendiente' order by p.created_at`,
     sql<
@@ -228,6 +236,8 @@ async function Admin() {
       tipo: p.tipo,
       status: p.status,
       repo_url: p.repo_url ?? "",
+      maker: p.maker ?? "",
+      maker_url: p.maker_url ?? "",
       open_data: p.open_data,
       help_wanted: p.help_wanted ?? [],
       email: p.email,
@@ -249,6 +259,8 @@ async function Admin() {
       tipo: null,
       status: "Sin revisar" as const,
       repo_url: "",
+      maker: "",
+      maker_url: "",
       open_data: false,
       help_wanted: [],
       email: null,

@@ -32,6 +32,9 @@ export type ProjectInput = {
   help_wanted: string[];
   open_data: boolean;
   repo_url: string;
+  /** Quién lo hace (organización o personas) y su link, si lo dejan. */
+  maker: string;
+  maker_url: string;
   role: "autor" | "conocido";
   submitter_name: string;
   email: string;
@@ -51,7 +54,7 @@ export function checkProject(input: ProjectInput, er: Errors): Invalid | null {
     };
   if (input.description.length > 160)
     return { error: er.descLong, fields: ["description"] };
-  const badLinks = (["url", "repo_url"] as const).filter((k) =>
+  const badLinks = (["url", "repo_url", "maker_url"] as const).filter((k) =>
     badLink(input[k]),
   );
   if (badLinks.length) return { error: er.badLink, fields: [...badLinks] };

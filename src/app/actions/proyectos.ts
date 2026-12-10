@@ -31,7 +31,8 @@ export async function submitProject(
         ${input.name}, ${input.url}, ${input.description}, ${input.province_id}, ${input.place},
         ${input.tema}, ${input.tipo}::project_type, ${input.status}::project_status,
         ${input.help_wanted}::text[], ${input.open_data}, ${input.repo_url},
-        ${input.email}, ${input.role}::submitter_role, ${input.submitter_name}
+        ${input.email}, ${input.role}::submitter_role, ${input.submitter_name},
+        ${input.maker}, ${input.maker_url}
       ) as id`;
     await db()`update project_submissions set lang = ${isLang(lang) ? lang : "es"} where project_id = ${id}::uuid`;
   } catch (e) {

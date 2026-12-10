@@ -185,6 +185,24 @@ export function ReviewForm({
                 className={inputCls}
               />
             </label>
+            <label className="label">
+              Hecho por
+              <input
+                value={cur.maker}
+                onChange={(e) => upd("maker", e.target.value)}
+                placeholder="Organización o personas"
+                className={inputCls}
+              />
+            </label>
+            <label className="label">
+              Link de quien lo hace
+              <input
+                value={cur.maker_url}
+                onChange={(e) => upd("maker_url", e.target.value)}
+                placeholder="Solo personas: su sitio o LinkedIn"
+                className={inputCls}
+              />
+            </label>
           </>
         )}
       </div>

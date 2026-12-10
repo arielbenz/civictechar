@@ -5,13 +5,19 @@ afterAll(() => sql.end());
 
 const submit = (
   tx: Tx,
-  over: { name?: string; description?: string; status?: string } = {},
+  over: {
+    name?: string;
+    description?: string;
+    status?: string;
+    maker?: string;
+    maker_url?: string;
+  } = {},
 ) => tx`
   select submit_project(
     ${over.name ?? "Mapa de prueba"}, 'ejemplo.org/mapa', ${over.description ?? "Un mapa para probar."},
     'santa-fe', ' Rosario ', 'Reclamos', 'Vecinos'::project_type,
     ${over.status ?? "Activo"}::project_status, '{}'::text[], false, '', ' Ana@Example.org ',
-    'autor'::submitter_role, 'Ana'
+    'autor'::submitter_role, 'Ana', ${over.maker ?? ""}, ${over.maker_url ?? ""}
   ) as id`;
 
 describe("submit_project", () => {
@@ -35,6 +41,42 @@ describe("submit_project", () => {
       });
       const visible = await tx`select 1 from public_projects where id = ${id}`;
       expect(visible).toHaveLength(0);
+    }));
+
+  it("guarda quién lo hace y su link; vacíos quedan en null", () =>
+    inTx(async (tx) => {
+      const [{ id: a }] = await submit(tx, {
+        maker: " Ana Pérez ",
+        maker_url: "linkedin.com/in/anaperez",
+      });
+      const [{ id: b }] = await submit(tx);
+      const rows =
+        await tx`select id, maker, maker_url from projects where id in (${a}, ${b})`;
+      const by = Object.fromEntries(rows.map((r) => [r.id, r]));
+      expect(by[a]).toMatchObject({
+        maker: "Ana Pérez",
+        maker_url: "https://linkedin.com/in/anaperez",
+      });
+      expect(by[b]).toMatchObject({ maker: null, maker_url: null });
+    }));
+
+  it("sin los parámetros nuevos (la llamada vieja de 14) sigue andando", () =>
+    inTx(async (tx) => {
+      const [{ id }] = await tx`
+        select submit_project(
+          'Viejo', 'ejemplo.org', 'Desc.', 'santa-fe', '', 'Reclamos', 'Vecinos'::project_type,
+          'Activo'::project_status, '{}'::text[], false, '', 'a@b.org', 'autor'::submitter_role, null
+        ) as id`;
+      expect(id).toBeTruthy();
+    }));
+
+  it("rechaza un link de autor que no es http(s)", () =>
+    inTx(async (tx) => {
+      expect(
+        await failure(tx, (sp) =>
+          submit(sp, { maker_url: "javascript:alert(1)" }),
+        ),
+      ).toMatch(/http/);
     }));
 
   it("si el nombre se repite, el slug igual es único", () =>
