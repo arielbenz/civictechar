@@ -15,7 +15,13 @@ import { ProvincePin } from "@/components/province-pin";
 import { getOrganizations, getProjects } from "@/lib/data";
 import { orgsOf } from "@/lib/organizations";
 import { loadProject, placeOf, whereOf } from "@/lib/project";
-import { JsonLd, SITE, pageMeta } from "@/lib/seo";
+import {
+  JsonLd,
+  PROJECT_OG_ALT,
+  SITE,
+  pageMeta,
+  projectOgImage,
+} from "@/lib/seo";
 import { projectDescription, projectTitle } from "@/lib/seo-text";
 import { temaSlug } from "@/lib/temas";
 import {
@@ -60,19 +66,25 @@ export async function generateMetadata({
   const description = text
     ? projectDescription(lang, text, p.maker, full)
     : tr.project.metaFallback(p.name, full);
-  return {
-    ...pageMeta({
+  const meta = pageMeta({
+    lang,
+    title: projectTitle(
       lang,
-      title: projectTitle(
-        lang,
-        p.name,
-        p.tema ? temaLabel(lang, p.tema) : null,
-        where,
-      ),
-      description,
-      path: `/proyecto/${p.slug}`,
-      ownImage: true,
-    }),
+      p.name,
+      p.tema ? temaLabel(lang, p.tema) : null,
+      where,
+    ),
+    description,
+    path: `/proyecto/${p.slug}`,
+    ownImage: true,
+  });
+  // La imagen de opengraph-image.tsx, con `?v=` según los datos (ver projectOgVersion). Una `images`
+  // explícita le gana a la del archivo; `twitter` se repite entero porque el de la página reemplaza al del layout.
+  const image = projectOgImage(lang, p.slug, p, PROJECT_OG_ALT);
+  return {
+    ...meta,
+    openGraph: { ...meta.openGraph, images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
     // Sin descripción la ficha es solo un nombre: no vale la pena que se indexe hasta que alguien la complete.
     ...(!p.description && { robots: { index: false, follow: true } }),
   };
