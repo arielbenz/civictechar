@@ -64,7 +64,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/proyecto-del-mes")} className="no-underline">
             {f.archive}
           </Link>
-          <Link href={href("/#api")} className="no-underline">
+          <Link href={href("/datos")} className="no-underline">
             {f.openApi}
           </Link>
           <a href={feedPath(lang)} className="no-underline">

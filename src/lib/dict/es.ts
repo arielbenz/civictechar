@@ -25,6 +25,9 @@ export const es = {
     metodologiaTitle: "Cómo trabajamos",
     metodologiaDescription:
       "Cómo se arma el mapa de la tecnología cívica argentina: qué entra, de dónde salen los proyectos, cómo se revisan y se mantienen al día, y cómo usar los datos.",
+    datosTitle: "Datos abiertos",
+    datosDescription:
+      "El directorio de tecnología cívica argentina como dato abierto: API en JSON, CSV, copias mensuales con DOI, qué trae cada campo, ejemplos y cómo citarlo.",
     colaborarDescription:
       "civictech.ar es gratis y de código abierto. Ayudá a que el mapa crezca: sumá proyectos, corregí fichas, metele código o difundilo.",
     estadisticasTitle: "Estadísticas abiertas",
@@ -157,6 +160,7 @@ export const es = {
       "Todo el directorio está disponible como JSON, sin registro. Usalo para tu propio mapa, una investigación o un bot. Licencia CC BY-NC-SA: citá la fuente y compartí igual.",
     apiCopy: "Copiar el endpoint",
     apiCsv: "Descargar en CSV",
+    apiDocs: "Cómo usar los datos",
     ctaTitle: "¿Hiciste algo para tu ciudad?",
     ctaText: "Sumalo al mapa. Revisamos cada proyecto antes de publicarlo.",
   },
@@ -807,6 +811,107 @@ export const es = {
       legales: "Licencia y privacidad",
       repo: "El código en GitHub",
       colaborar: "Cómo colaborar",
+      datos: "Cómo usar los datos",
+    },
+  },
+
+  datos: {
+    kicker: "Datos abiertos",
+    title: "Usá los datos del mapa",
+    intro:
+      "Todo el directorio es un dato abierto: cada proyecto, con su provincia, su tema, quién lo hace y en qué estado está. Sin registro y sin clave. Usalo para una investigación, una nota, tu propio mapa o un bot.",
+    numbers: (projects: number) =>
+      `Hoy: ${projects} proyectos, actualizados cada vez que se publica o se corrige una ficha.`,
+    tocLabel: "En esta página",
+    sections: {
+      descargar: "Descargar",
+      campos: "Qué trae cada campo",
+      ejemplos: "Ejemplos",
+      licencia: "Licencia y cómo citar",
+      contanos: "¿Hiciste algo con los datos?",
+    },
+    descargar: {
+      json: "API en JSON",
+      jsonText:
+        "Todos los proyectos publicados, en una lista. Con CORS abierto, así se puede pedir desde una página web.",
+      csv: "CSV",
+      csvText:
+        "Las mismas columnas, para abrir en una planilla. Los sí/no salen como “sí” y “no”, y las listas, separadas por punto y coma.",
+      zenodo: "Copias mensuales en Zenodo",
+      zenodoText:
+        "El día 1 de cada mes se guarda una copia con un DOI, para que una investigación pueda citar una versión fija.",
+      github: "Historial en GitHub",
+      githubText:
+        "Las mismas copias, una por mes, en la rama datos del repositorio.",
+      filtro:
+        "Para traer una sola provincia, sumá ?provincia= con su id, el mismo que en la dirección de su página. Funciona en el JSON y en el CSV.",
+      ids: "Los ids de las provincias",
+    },
+    campos: {
+      intro:
+        "El JSON y el CSV traen las mismas columnas, en este orden. Los nombres de los campos están en castellano también en la versión en inglés del sitio.",
+      field: "Campo",
+      type: "Tipo",
+      desc: "Qué es",
+      types: {
+        texto: "texto",
+        "texto o null": "texto o null",
+        "sí/no": "sí/no",
+        "fecha o null": "fecha o null",
+        lista: "lista",
+      } as Record<string, string>,
+      rows: {
+        nombre: "El nombre del proyecto.",
+        slug: "Su identificador: la ficha está en civictech.ar/proyecto/[slug].",
+        provincia:
+          "El nombre de la provincia. Puede estar vacío si el proyecto es nacional.",
+        provincia_id:
+          "El id de la provincia, el que usa el filtro ?provincia=.",
+        lugar:
+          "La ciudad o la zona, si el proyecto es de un lugar más chico que la provincia.",
+        alcance_nacional: "Si sirve para todo el país.",
+        quien:
+          "Quién lo hace: Vecinos, Emprendimiento, ONG, Universidad, Ciencia ciudadana, Gobierno o Espacio político.",
+        hecho_por: "El nombre de quien lo hace, como figura en la ficha.",
+        tema: "El problema que resuelve, por ejemplo Inundaciones o Transporte.",
+        descripcion: "Qué hace, en castellano.",
+        descripcion_en:
+          "Qué hace, en inglés. Vacío si todavía no está traducido.",
+        estado:
+          "Activo, Prototipo, Pausado, Sin novedades, Archivado o Sin revisar. Qué quiere decir cada uno está en Cómo trabajamos.",
+        revisado:
+          "La fecha de la última vez que revisamos la ficha (AAAA-MM-DD).",
+        url: "El link al proyecto.",
+        repositorio: "El link al código, si es abierto.",
+        datos_abiertos: "Si el proyecto publica sus datos.",
+        buscan_ayuda:
+          "En qué buscan ayuda, por ejemplo Programación, Datos o Difusión. Vacío si no buscan.",
+        organizaciones:
+          "Las organizaciones que lo hacen, con su página en el sitio.",
+      } as Record<string, string>,
+      estadosLink: "Qué quiere decir cada estado",
+    },
+    ejemplos: {
+      intro:
+        "Tres formas de empezar. Cambiá santa-fe por la provincia que quieras, o sacá el filtro para traer todo el país.",
+      curl: "En la terminal, con curl y jq: los proyectos activos de Santa Fe",
+      python: "En Python, con pandas: cuántos proyectos hay por provincia",
+      js: "En JavaScript, desde el navegador o Node: los que buscan ayuda",
+    },
+    licencia: {
+      body: [
+        "Los datos se publican con la licencia CC BY-NC-SA 4.0. Podés usarlos, copiarlos y transformarlos si cumplís tres condiciones: citar a civictech.ar, no usarlos con fines comerciales y publicar lo que hagas con la misma licencia.",
+        "Es esa licencia porque parte de la información viene del Civic Tech Field Guide, que publica así.",
+        "Para citar el directorio en una investigación, usá el DOI: apunta siempre a la última copia, y desde Zenodo podés elegir la de una fecha.",
+      ],
+      cite: (year: number, doi: string) =>
+        `civictech.ar (${year}). Directorio de tecnología cívica de la Argentina [Conjunto de datos]. Zenodo. ${doi}`,
+      copy: "Copiar la cita",
+      legales: "El texto completo de la licencia",
+    },
+    contanos: {
+      body: "Si usaste los datos para una investigación, una nota, un mapa o una app, contanos: queremos mostrar lo que se hace con ellos y saber qué datos te faltaron.",
+      cta: "Escribinos a hola@civictech.ar",
     },
   },
 

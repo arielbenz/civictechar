@@ -34,7 +34,7 @@ Más formas de ayudar en [civictech.ar/colaborar](https://civictech.ar/colaborar
 
 ## Usar los datos
 
-Todo el directorio está disponible como JSON y CSV, sin registro:
+Todo el directorio está disponible como JSON y CSV, sin registro. Qué trae cada campo, ejemplos y cómo citarlo: [civictech.ar/datos](https://civictech.ar/datos).
 
 ```bash
 curl https://civictech.ar/api/proyectos.json
@@ -112,6 +112,7 @@ El detalle de cada parte está en [docs/arquitectura.md](docs/arquitectura.md).
 | `/proyecto-del-mes`     | Archivo con todos los proyectos del mes, del más nuevo al más viejo                                                     |
 | `/estadisticas`         | Estadísticas abiertas: proyectos por provincia (total y cada 100 mil habitantes), estado, quién y tema                  |
 | `/recursos`             | Charlas, datos abiertos (con los portales provinciales de la base), guías y comunidad                                   |
+| `/datos`                | Cómo usar los datos abiertos: descargas, qué trae cada campo, ejemplos, licencia y cómo citar                           |
 | `/legales`              | Privacidad, cookies y términos                                                                                          |
 | `/admin`                | Panel de moderación (login por link mágico, solo admins)                                                                |
 | `/admin/posts`          | Posts con #civictech que se muestran en la home (se eligen a mano)                                                      |

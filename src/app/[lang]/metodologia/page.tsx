@@ -3,14 +3,12 @@ import Link from "next/link";
 import { Kicker } from "@/components/brand";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { DATA_DOI } from "@/lib/directory-export";
 import { getOgVersion, getOrganizations, getProjects } from "@/lib/data";
 import { estadoLabel, getDict, isLang, lp } from "@/lib/i18n";
 import { withProjects } from "@/lib/organizations";
 import { JsonLd, REPO_URL, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { ESTADOS, type Estado } from "@/lib/types";
-
-/** El DOI de concepto de Zenodo: apunta siempre a la última copia del directorio. */
-const DOI = "https://doi.org/10.5281/zenodo.24990587";
 
 export async function generateMetadata({
   params,
@@ -55,9 +53,10 @@ export default async function Page({
     ],
     "de-donde": [{ label: m.links.sumar, href: href("/sumar") }],
     datos: [
+      { label: m.links.datos, href: href("/datos") },
       { label: m.links.json, href: "/api/proyectos.json", ext: true },
       { label: m.links.csv, href: "/api/proyectos.csv", ext: true },
-      { label: m.links.doi, href: DOI, ext: true },
+      { label: m.links.doi, href: DATA_DOI, ext: true },
       { label: m.links.legales, href: href("/legales") },
     ],
     quien: [
