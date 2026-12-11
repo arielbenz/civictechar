@@ -20,6 +20,8 @@ Las palabras de civictech.ar y qué significa cada una: en la interfaz, en el c�
 
 **Estado** (`status`): si el proyecto sigue andando. Activo, Prototipo, Pausado, Sin novedades, Archivado o Sin revisar.
 
+**Historial de estados** (`project_status_changes`): cada cambio de estado de un proyecto, con el de antes, el nuevo y la fecha. Lo guarda un trigger, venga el cambio del panel, del robot de links o de una migración. Empieza el 11/12/2026: la primera fila de cada proyecto (con `from_status` vacío) es el estado que tenía ese día, o con el que entró si es posterior. No confundir con `moderation_log`, que es el historial de la moderación.
+
 - _Sin novedades_: no hay señales recientes, pero tampoco de que terminó. También lo pone el robot de links después de tres fallas seguidas.
 - _Sin revisar_: nadie lo chequeó todavía.
 - _Archivado_: terminó. La ficha queda, y su descripción va en pasado.

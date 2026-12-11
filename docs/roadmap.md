@@ -66,10 +66,11 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - Enlazada desde el pie, `/metodologia`, el README y `llms.txt`.
   - Sumarla a la prueba de humo.
 - [ ] **La imagen para compartir en inglés** en `/en`: hoy sale siempre la de castellano, y el público que llega por el Field Guide lee en inglés.
-- [ ] **Guardar el historial de estados.**
+- [x] **Guardar el historial de estados.**
   - Qué estado tenía cada proyecto y desde cuándo, para poder medir cuántos siguen funcionando y cuánto duran.
-  - Hoy está el historial de moderación (`moderation_log`), pero no hay una tabla para los cambios de estado. Revisar si alcanza con lo que ya hay o si hace falta una tabla nueva, que llevaría migración.
-  - Conviene empezar ya: el informe anual de la etapa 2 lo necesita.
+  - Hecho con la migración `0040`: la tabla `project_status_changes` y un trigger que guarda cada cambio, venga del panel, del robot de links o de una migración. `moderation_log` no alcanzaba: solo guarda la moderación.
+  - Arranca el 11/12/2026 con el estado de ese día de cada proyecto. Lo anterior no se sabe.
+  - Lo usa el informe anual de la etapa 2.
 - [ ] **Pendientes manuales** de [pendientes.md](pendientes.md):
   - Search Console;
   - UptimeRobot;
