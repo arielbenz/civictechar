@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { COLUMNS, directoryRows, toCsv } from "./directory-export";
+import { en } from "./dict/en";
+import { es } from "./dict/es";
+import {
+  COLUMNS,
+  COLUMN_TYPES,
+  directoryRows,
+  toCsv,
+} from "./directory-export";
 import type { Project } from "./types";
 
 const project = (over: Partial<Project> = {}): Project => ({
@@ -92,5 +99,23 @@ describe("toCsv", () => {
       toCsv(directoryRows([project({ name: "=HYPERLINK(1)" })], provinces)),
     );
     expect(row.startsWith("'=HYPERLINK(1),")).toBe(true);
+  });
+});
+
+describe("la tabla de campos de /datos", () => {
+  it("describe cada columna, y solo esas, en los dos idiomas", () => {
+    for (const dict of [es, en]) {
+      expect(Object.keys(dict.datos.campos.rows).sort()).toEqual(
+        [...COLUMNS].sort(),
+      );
+    }
+  });
+
+  it("tiene el nombre de cada tipo en los dos idiomas", () => {
+    for (const dict of [es, en]) {
+      for (const type of Object.values(COLUMN_TYPES)) {
+        expect(dict.datos.campos.types[type]).toBeTruthy();
+      }
+    }
   });
 });

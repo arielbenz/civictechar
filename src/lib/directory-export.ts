@@ -7,6 +7,9 @@ import type { Project, Province } from "./types";
 
 export const DATA_LICENSE = "CC BY-NC-SA 4.0 - citar civictech.ar";
 
+/** El DOI de concepto de Zenodo: apunta siempre a la última copia mensual del directorio. */
+export const DATA_DOI = "https://doi.org/10.5281/zenodo.24990587";
+
 export function directoryRows(
   projects: Project[],
   provinces: Province[],
@@ -64,6 +67,31 @@ export const COLUMNS: (keyof DirectoryRow)[] = [
   "buscan_ayuda",
   "organizaciones",
 ];
+
+/** El tipo de cada columna, para la tabla de /datos (los textos salen del diccionario). */
+export const COLUMN_TYPES: Record<
+  keyof DirectoryRow,
+  "texto" | "texto o null" | "sí/no" | "fecha o null" | "lista"
+> = {
+  nombre: "texto",
+  slug: "texto",
+  provincia: "texto o null",
+  provincia_id: "texto o null",
+  lugar: "texto o null",
+  alcance_nacional: "sí/no",
+  quien: "texto o null",
+  hecho_por: "texto o null",
+  tema: "texto o null",
+  descripcion: "texto o null",
+  descripcion_en: "texto o null",
+  estado: "texto",
+  revisado: "fecha o null",
+  url: "texto o null",
+  repositorio: "texto o null",
+  datos_abiertos: "sí/no",
+  buscan_ayuda: "lista",
+  organizaciones: "lista",
+};
 
 /** Un valor como celda de CSV (RFC 4180): comillas si hace falta y "sí"/"no" para los booleanos. */
 function cell(v: unknown) {

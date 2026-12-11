@@ -24,6 +24,9 @@ export const en: Dict = {
     metodologiaTitle: "How we work",
     metodologiaDescription:
       "How the map of Argentine civic tech is built: what goes in, where projects come from, how they are reviewed and kept up to date, and how to use the data.",
+    datosTitle: "Open data",
+    datosDescription:
+      "The directory of Argentine civic tech as open data: a JSON API, CSV, monthly copies with a DOI, what each field holds, examples and how to cite it.",
     colaborarDescription:
       "civictech.ar is free and open source. Help the map grow: add projects, fix listings, contribute code or spread the word.",
     estadisticasTitle: "Open statistics",
@@ -159,6 +162,7 @@ export const en: Dict = {
       "The whole directory is available as JSON, no sign-up needed. Use it for your own map, a research project or a bot. CC BY-NC-SA license: credit the source and share alike.",
     apiCopy: "Copy the endpoint",
     apiCsv: "Download as CSV",
+    apiDocs: "How to use the data",
     ctaTitle: "Built something for your city?",
     ctaText: "Add it to the map. We review every project before publishing it.",
   },
@@ -807,6 +811,105 @@ export const en: Dict = {
       legales: "License and privacy",
       repo: "The code on GitHub",
       colaborar: "How to get involved",
+      datos: "How to use the data",
+    },
+  },
+
+  datos: {
+    kicker: "Open data",
+    title: "Use the map's data",
+    intro:
+      "The whole directory is open data: every project, with its province, topic, who makes it and its status. No sign-up, no key. Use it for research, a story, your own map or a bot.",
+    numbers: (projects: number) =>
+      `Today: ${projects} projects, updated every time a listing is published or corrected.`,
+    tocLabel: "On this page",
+    sections: {
+      descargar: "Download",
+      campos: "What each field holds",
+      ejemplos: "Examples",
+      licencia: "License and how to cite",
+      contanos: "Built something with the data?",
+    },
+    descargar: {
+      json: "JSON API",
+      jsonText:
+        "Every published project, in one list. CORS is open, so you can request it from a web page.",
+      csv: "CSV",
+      csvText:
+        "The same columns, to open in a spreadsheet. Yes/no values come out as “sí” and “no”, and lists are separated by semicolons.",
+      zenodo: "Monthly copies on Zenodo",
+      zenodoText:
+        "On the 1st of every month a copy is saved with a DOI, so research can cite a fixed version.",
+      github: "History on GitHub",
+      githubText:
+        "The same copies, one per month, on the repository's datos branch.",
+      filtro:
+        "To get a single province, add ?provincia= with its id, the same one as in its page's address. It works for both JSON and CSV.",
+      ids: "Province ids",
+    },
+    campos: {
+      intro:
+        "The JSON and the CSV have the same columns, in this order. Field names are in Spanish, and so are the values of quien, tema and estado.",
+      field: "Field",
+      type: "Type",
+      desc: "What it is",
+      types: {
+        texto: "text",
+        "texto o null": "text or null",
+        "sí/no": "yes/no",
+        "fecha o null": "date or null",
+        lista: "list",
+      } as Record<string, string>,
+      rows: {
+        nombre: "The project's name.",
+        slug: "Its identifier: the listing is at civictech.ar/en/proyecto/[slug].",
+        provincia:
+          "The province's name. It may be empty if the project is national.",
+        provincia_id: "The province's id, the one the ?provincia= filter uses.",
+        lugar:
+          "The city or area, if the project covers somewhere smaller than the province.",
+        alcance_nacional: "Whether it serves the whole country.",
+        quien:
+          "Who makes it: Vecinos (residents), Emprendimiento (startup), ONG (NGO), Universidad (university), Ciencia ciudadana (citizen science), Gobierno (government) or Espacio político (political group).",
+        hecho_por: "The name of whoever makes it, as shown on the listing.",
+        tema: "The problem it tackles, for example Inundaciones (floods) or Transporte (transport).",
+        descripcion: "What it does, in Spanish.",
+        descripcion_en:
+          "What it does, in English. Empty if not translated yet.",
+        estado:
+          "Activo (active), Prototipo (prototype), Pausado (paused), Sin novedades (no news), Archivado (archived) or Sin revisar (unreviewed). What each means is in How we work.",
+        revisado: "The date we last reviewed the listing (YYYY-MM-DD).",
+        url: "The link to the project.",
+        repositorio: "The link to its code, if it's open source.",
+        datos_abiertos: "Whether the project publishes its data.",
+        buscan_ayuda:
+          "What they need help with, for example Programación (coding), Datos (data) or Difusión (outreach). Empty if they don't.",
+        organizaciones:
+          "The organizations behind it, each with its own page on the site.",
+      } as Record<string, string>,
+      estadosLink: "What each status means",
+    },
+    ejemplos: {
+      intro:
+        "Three ways to get started. Swap santa-fe for any province, or drop the filter to get the whole country.",
+      curl: "In the terminal, with curl and jq: active projects in Santa Fe",
+      python: "In Python, with pandas: how many projects each province has",
+      js: "In JavaScript, in the browser or Node: the ones looking for help",
+    },
+    licencia: {
+      body: [
+        "The data is published under CC BY-NC-SA 4.0. You can use, copy and adapt it on three conditions: credit civictech.ar, don't use it for commercial purposes, and publish what you make under the same license.",
+        "It's that license because part of the information comes from the Civic Tech Field Guide, which publishes that way.",
+        "To cite the directory in research, use the DOI: it always points to the latest copy, and on Zenodo you can pick the one from a given date.",
+      ],
+      cite: (year: number, doi: string) =>
+        `civictech.ar (${year}). Directorio de tecnología cívica de la Argentina [Data set]. Zenodo. ${doi}`,
+      copy: "Copy the citation",
+      legales: "The full license text",
+    },
+    contanos: {
+      body: "If you used the data for research, a story, a map or an app, tell us: we want to show what people build with it and learn what data you were missing.",
+      cta: "Write to hola@civictech.ar",
     },
   },
 
