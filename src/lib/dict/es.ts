@@ -1152,6 +1152,14 @@ export const es = {
   },
 
   og: {
+    homeAlt:
+      "civictech.ar: mapa de la tecnología cívica argentina, provincia por provincia",
+    homeTitle: "El mapa de la tecnología cívica",
+    homeAccent: "argentina",
+    homeSubtitle:
+      "Lo que vecinos, ONG, universidades y gobiernos construyen para su ciudad.",
+    homeProjects: "proyectos",
+    homeProvinces: "provincias",
     provSubtitle: (n: number) =>
       n > 0
         ? `${n === 1 ? "1 proyecto hecho" : `${n} proyectos hechos`} por vecinos, organizaciones y gobiernos`

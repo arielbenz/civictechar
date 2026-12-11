@@ -11,6 +11,11 @@ const BASE = process.env.SMOKE_URL || "http://localhost:3000";
 const CHECKS = [
   ["/", 200, 'id="mapa"'],
   ["/en", 200, '<html lang="en"'],
+  // En inglés, la imagen para compartir es la de los textos en inglés (y la de castellano sigue en la raíz).
+  ["/en", 200, "/en/opengraph-image?v="],
+  ["/en/sumar", 200, "/en/opengraph-image?v="],
+  ["/en/opengraph-image", 200, ""],
+  ["/opengraph-image", 200, ""],
   ["/proyecto/cota-cero", 200, "Cota Cero"],
   ["/en/proyecto/cota-cero", 200, "Cota Cero"],
   // La imagen de la ficha va versionada con los datos: si no, X muestra la vieja.

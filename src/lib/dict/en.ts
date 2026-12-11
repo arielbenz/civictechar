@@ -1149,6 +1149,14 @@ export const en: Dict = {
   },
 
   og: {
+    homeAlt:
+      "civictech.ar: a map of civic tech in Argentina, province by province",
+    homeTitle: "The map of civic tech",
+    homeAccent: "in Argentina",
+    homeSubtitle:
+      "What residents, NGOs, universities and governments build for their cities.",
+    homeProjects: "projects",
+    homeProvinces: "provinces",
     provSubtitle: (n: number) =>
       n > 0
         ? `${n === 1 ? "1 project" : `${n} projects`} built by residents, organizations and governments`
