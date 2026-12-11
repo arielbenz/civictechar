@@ -1,3 +1,4 @@
+import { DATA_DOI } from "./directory-export";
 import { feedPath } from "./feed";
 import type { Metadata } from "next";
 import { type Lang, OG_LOCALE, lp } from "./i18n";
@@ -202,8 +203,8 @@ export function lastReviewed(projects: Project[]) {
 }
 
 /**
- * El directorio como Dataset (Google Dataset Search). Va en la home y en /estadisticas con el mismo @id:
- * es un solo dataset, y su página principal es la de estadísticas.
+ * El directorio como Dataset (Google Dataset Search). Va en la home, en /estadisticas y en /datos con el
+ * mismo @id: es un solo dataset, y su página principal es /datos, la que explica cómo usarlo.
  */
 export function datasetLd(projects: Project[]) {
   const modified = lastReviewed(projects);
@@ -212,7 +213,9 @@ export function datasetLd(projects: Project[]) {
     "@id": `${SITE}/#dataset`,
     name: "Directorio de tecnología cívica de la Argentina",
     description: `Listado abierto de ${projects.length} proyectos de tecnología cívica de la Argentina, provincia por provincia: mapas, alertas, archivos y herramientas hechas por vecinos, organizaciones, universidades y gobiernos. Incluye provincia, lugar, tema, quién lo hace, estado y link de cada proyecto.`,
-    url: `${SITE}/estadisticas`,
+    url: `${SITE}/datos`,
+    // El DOI de Zenodo: apunta siempre a la última copia mensual.
+    identifier: DATA_DOI,
     license: DATA_LICENSE,
     isAccessibleForFree: true,
     inLanguage: "es-AR",

@@ -56,6 +56,12 @@ describe("datos estructurados", () => {
     expect("dateModified" in datasetLd([p(null)])).toBe(false);
   });
 
+  it("el Dataset apunta a /datos y lleva el DOI", () => {
+    const d = datasetLd([p("2026-11-30")]);
+    expect(d.url).toBe(`${SITE}/datos`);
+    expect(d.identifier).toMatch(/^https:\/\/doi\.org\/10\.5281\/zenodo\./);
+  });
+
   it("breadcrumbLd arma las migas con la ruta en el idioma de la página", () => {
     const es = breadcrumbLd("es", "Recursos", "/recursos");
     const en = breadcrumbLd("en", "Resources", "/recursos");
