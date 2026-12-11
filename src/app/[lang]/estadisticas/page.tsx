@@ -15,6 +15,7 @@ import {
   tipoLabel,
 } from "@/lib/i18n";
 import { JsonLd, breadcrumbLd, datasetLd, pageMeta } from "@/lib/seo";
+import { DESAFIO_META, byRunning, provinceChallenge } from "@/lib/desafio";
 import { projectStats } from "@/lib/stats";
 import { ESTADOS } from "@/lib/types";
 
@@ -89,6 +90,8 @@ export default async function Page({
     local && first && second
       ? Math.round(((first.count + second.count) / local) * 100)
       : 0;
+  const challenge = provinceChallenge(projects, provinces).sort(byRunning);
+  const reached = challenge.filter((r) => r.missing === 0).length;
   const temasShown = st.temas.slice(0, 10);
   const listFmt = new Intl.ListFormat(lang === "en" ? "en" : "es", {
     type: "conjunction",
@@ -164,6 +167,91 @@ export default async function Page({
               topPct > 0 ? s.mapSubTotal(first.name, second.name, topPct) : null
             }
           />
+        </section>
+
+        <section id="desafio" className="mt-30 scroll-mt-24">
+          <p className={kicker}>{s.challengeKicker}</p>
+          <h2 className={h2}>{s.challengeTitle}</h2>
+          <p className="mt-3 max-w-[60ch] text-[17px] leading-[1.6] text-muted">
+            {s.challengeText(reached)}
+          </p>
+          <div className="mt-9 overflow-x-auto">
+            <table className="w-full max-w-200 border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-line text-[13px] text-muted">
+                  <th scope="col" className="py-2 pr-4 font-semibold">
+                    {s.challengeProvince}
+                  </th>
+                  <th
+                    scope="col"
+                    className="py-2 pr-4 text-right font-semibold"
+                  >
+                    {s.challengeRunning}
+                  </th>
+                  <th
+                    scope="col"
+                    className="py-2 pr-4 text-right font-semibold"
+                  >
+                    {s.challengeTotal}
+                  </th>
+                  <th scope="col" className="py-2 font-semibold">
+                    {s.challengeState}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {challenge.map((r) => (
+                  <tr key={r.id} className="border-b border-line">
+                    <th scope="row" className="py-2.5 pr-4 font-medium">
+                      <Link href={href(`/provincia/${r.id}`)} className="link">
+                        {r.name}
+                      </Link>
+                    </th>
+                    <td className="py-2.5 pr-4 text-right font-semibold tabular-nums">
+                      {r.running}
+                    </td>
+                    <td className="py-2.5 pr-4 text-right text-muted tabular-nums">
+                      {r.total}
+                    </td>
+                    <td className="py-2.5">
+                      {r.missing === 0 ? (
+                        <span className="inline-flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="size-2 rounded-full"
+                            style={{ background: ESTADOS.Activo }}
+                          />
+                          {s.challengeDone}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-2 text-muted">
+                          <span
+                            aria-hidden="true"
+                            className="flex gap-0.5"
+                            title={`${r.running}/${DESAFIO_META}`}
+                          >
+                            {Array.from({ length: DESAFIO_META }, (_, i) => (
+                              <span
+                                key={i}
+                                className={`h-2 w-3 rounded-[2px] ${i < r.running ? "bg-accent" : "bg-line"}`}
+                              />
+                            ))}
+                          </span>
+                          {s.challengeMissing(r.missing)}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {reached < challenge.length && (
+            <Link href={href("/sumar")} className={arrowLink}>
+              {s.challengeCta}
+              <span className="arrow">→</span>
+            </Link>
+          )}
         </section>
 
         <section className="mt-30">

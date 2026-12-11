@@ -96,7 +96,9 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - "Buscan ayuda" de cada proyecto, con más visibilidad en `/colaborar` (hoy hay 4).
 - [ ] **El desafío de las provincias, a la vista.**
   - Una tabla en la home o en `/estadisticas`: qué provincias tienen al menos tres proyectos activos y cuáles no.
+    - Hecho: la tabla de las 24 en `/estadisticas#desafio`. El desafío cuenta los proyectos en marcha (activos o en prototipo, `src/lib/desafio.ts`), también en la home, que antes contaba todos: con los datos locales del 11/12/2026, llegan 14 provincias en vez de 15 (baja Jujuy).
   - En cada provincia que no llega: "faltan N para el mínimo, ¿conocés alguno?", con link a `/sumar`.
+    - Hecho: el aviso va en el hero de la provincia, arriba del botón "Sumá un proyecto".
   - Una imagen para compartir por provincia ("Córdoba: 12 proyectos activos"), pensada para municipios y medios locales.
 - [ ] **Un servidor MCP de civictech.ar.**
   - Para buscar proyectos por provincia, tema, estado u organización desde un asistente de IA, sobre la API que ya existe.

@@ -121,6 +121,8 @@ export const es = {
       `Todavía no tenemos proyectos de ${name} en el mapa. Si conocés un mapa, una alerta o una herramienta hecha para la provincia, sumala.`,
     provStat: (n: number, name: string) =>
       `${n === 1 ? "proyecto" : "proyectos"} en ${name}`,
+    provGoal: (name: string, running: number, missing: number) =>
+      `${name} tiene ${running === 1 ? "1 proyecto en marcha" : `${running} proyectos en marcha`}: ${missing === 1 ? "le falta 1" : `le faltan ${missing}`} para llegar a 3, la meta del desafío de las provincias. ¿Conocés alguno?`,
     fresh: "Recién sumado",
     rank: (n: number) => `${n}.º`,
     rankCount: "de 24 en cantidad",
@@ -273,12 +275,14 @@ export const es = {
     shareText:
       "¿Qué provincia construye más tecnología cívica? Mirá el ranking en civictech.ar",
     gapKicker: "Desafío",
-    gapTitle: "Que ninguna provincia tenga menos de 3",
-    gapProgress: (n: number) => `${n} de 24 ya tienen 3 o más`,
+    gapTitle: "Que cada provincia tenga 3 proyectos en marcha",
+    gapProgress: (n: number) => `${n} de 24 ya tienen 3 o más en marcha`,
+    gapRule: "En marcha: activos o en prototipo.",
+    gapTable: "Ver las 24 provincias",
     gapAlmost: "Les falta poco:",
     gapCta: "Sumá uno de tu provincia",
     gapOr: "¿Conocés uno que ya exista? Sumalo igual, también cuenta.",
-    complete: "¡Las 24 provincias tienen 3 o más!",
+    complete: "¡Las 24 provincias tienen 3 o más en marcha!",
   },
 
   buzz: {
@@ -972,6 +976,17 @@ export const es = {
     temaTitle: "De qué se ocupan",
     temaRest: (n: number) =>
       `Y ${n} ${n === 1 ? "tema más" : "temas más"} con menos proyectos.`,
+    challengeKicker: "El desafío de las provincias",
+    challengeTitle: "¿Qué provincias tienen 3 proyectos en marcha?",
+    challengeText: (n: number) =>
+      `La meta es que cada provincia tenga al menos 3 proyectos en marcha, es decir, activos o en prototipo. Hoy llegan ${n} de 24.`,
+    challengeProvince: "Provincia",
+    challengeRunning: "En marcha",
+    challengeTotal: "En total",
+    challengeState: "Desafío",
+    challengeDone: "Llegó",
+    challengeMissing: (n: number) => (n === 1 ? "Falta 1" : `Faltan ${n}`),
+    challengeCta: "Sumá uno de tu provincia",
     gapsKicker: "Lo que falta",
     gapsTitle: "Dónde hay lugar para hacer cosas",
     gapEmpty: (n: number, names: string) =>
