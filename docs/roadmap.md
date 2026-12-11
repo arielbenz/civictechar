@@ -18,6 +18,18 @@ Las tareas de código que salen de acá van a los [issues](https://github.com/ar
 | Cobertura | A mitad de camino | 153 proyectos (44 nacionales) en las 24 provincias y 20 temas, y 105 organizaciones. Faltan muchos portales municipales, laboratorios de gobierno y proyectos de universidades y hackatones |
 | Comunidad | Floja             | 6 clics y 636 impresiones desde Google en 28 días. Lo mantiene una sola persona. Fuera de buscar un proyecto, no hay motivo para volver                                                     |
 
+## Lo que dejó la nota del Civic Tech Field Guide (11/12/2026)
+
+El newsletter del Civic Tech Field Guide presentó a civictech.ar en "New Launches". Destacó cuatro cosas: que cataloga el campo (con más proyectos argentinos que su propia colección), que los datos son abiertos y se puede construir encima, que los estados son honestos gracias al robot de links, y la competencia entre provincias por tener al menos tres proyectos activos.
+
+De ahí salen estos cambios al roadmap:
+
+- La sincronización con el Field Guide pasa de la etapa 3 a la 1: ahora nos tienen presentes.
+- Se suman tareas para que otros puedan usar los datos (página `/datos`, servidor MCP, "hecho con estos datos") y para hacer visible la competencia entre provincias.
+- El historial de estados pasa a ser la base del informe anual.
+
+La captura del newsletter mostraba 77 proyectos porque guardaron la imagen antes de las tandas del 8/12. Desde #120 la imagen cambia de versión con los datos.
+
 ## Cómo medimos si vamos bien
 
 Se revisa el primer día de cada mes, con el inicio del panel y Search Console. Las metas a 6 meses son una propuesta para ajustar con los primeros datos.
@@ -44,6 +56,20 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 - [x] **Datos descargables y versionados.** El CSV (`/api/proyectos.csv`), la copia mensual en la rama `datos` y en Zenodo, con DOI ([10.5281/zenodo.24990587](https://doi.org/10.5281/zenodo.24990587)).
   - Descarga en CSV, además del JSON que ya existe.
   - Una copia por mes del directorio en el repo y en Zenodo, con un DOI, para que las investigaciones puedan citar una versión fija.
+- [ ] **Sincronizar con el Civic Tech Field Guide** (adelantado de la etapa 3 por su nota).
+  - Un script que cruce el directorio con su API REST: lo que tienen ellos y falta acá sirve para la cobertura, y lo que hay acá y les falta a ellos se lo mandamos.
+  - Que cada ficha enlace a su registro allá: suma confianza y un dominio que enlaza al sitio.
+  - Mandarles la tanda de proyectos que les falta.
+  - Después, Wikidata (sigue en la etapa 3).
+- [ ] **Una página `/datos` para quien quiera usar los datos.**
+  - Los campos de la API y del CSV, ejemplos con `curl`, la licencia (con el aviso del NC) y cómo citar con el DOI.
+  - Enlazada desde el pie, `/metodologia`, el README y `llms.txt`.
+  - Sumarla a la prueba de humo.
+- [ ] **La imagen para compartir en inglés** en `/en`: hoy sale siempre la de castellano, y el público que llega por el Field Guide lee en inglés.
+- [ ] **Guardar el historial de estados.**
+  - Qué estado tenía cada proyecto y desde cuándo, para poder medir cuántos siguen funcionando y cuánto duran.
+  - Hoy está el historial de moderación (`moderation_log`), pero no hay una tabla para los cambios de estado. Revisar si alcanza con lo que ya hay o si hace falta una tabla nueva, que llevaría migración.
+  - Conviene empezar ya: el informe anual de la etapa 2 lo necesita.
 - [ ] **Pendientes manuales** de [pendientes.md](pendientes.md):
   - Search Console;
   - UptimeRobot;
@@ -66,10 +92,19 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 - [ ] **Oportunidades.**
   - Fondos, becas y voluntariados.
   - "Buscan ayuda" de cada proyecto, con más visibilidad en `/colaborar` (hoy hay 4).
+- [ ] **El desafío de las provincias, a la vista.**
+  - Una tabla en la home o en `/estadisticas`: qué provincias tienen al menos tres proyectos activos y cuáles no.
+  - En cada provincia que no llega: "faltan N para el mínimo, ¿conocés alguno?", con link a `/sumar`.
+  - Una imagen para compartir por provincia ("Córdoba: 12 proyectos activos"), pensada para municipios y medios locales.
+- [ ] **Un servidor MCP de civictech.ar.**
+  - Para buscar proyectos por provincia, tema, estado u organización desde un asistente de IA, sobre la API que ya existe.
+  - Es lo que el Field Guide celebra en su nota: lanzaron el suyo para que otros construyan con sus datos.
+  - Documentarlo en `/datos` y en `llms.txt`.
 - [ ] **Un canal de la comunidad** (decisión pendiente: Telegram, Discord o un foro).
   - Enlazado desde `/colaborar` y desde el newsletter.
 - [ ] **Informe anual: "Estado de la tecnología cívica en Argentina 2026".**
   - Sale de las estadísticas que ya hay, más la cobertura nueva.
+  - Lo que más llama la atención es cuántos proyectos siguen funcionando y cuánto duran, que sale del historial de estados (etapa 1). Eso no lo publica nadie más.
   - Lanzarlo en Open Data Day, con una página propia, PDF y envío a la prensa.
   - Es la mejor excusa para conseguir notas y links.
 
@@ -85,9 +120,13 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 - [ ] **Mapa para insertar.**
   - Un `<iframe>` con el mapa de una provincia o de un tema, para municipios, medios y universidades.
   - Más la insignia para organizaciones (la de proyectos ya existe).
-- [ ] **Sincronizar con otros directorios.**
-  - Mandar los proyectos al Civic Tech Field Guide, que ya lista a civictech.ar, y a Wikidata.
+- [ ] **Sincronizar con Wikidata**, como con el Civic Tech Field Guide en la etapa 1.
   - Que cada ficha enlace a su registro allá.
+- [ ] **"Hecho con estos datos."**
+  - Una sección en `/datos` con quienes usan el directorio: investigaciones, notas, otros mapas.
+  - Al principio va vacía y con una invitación a contar qué hicieron.
+- [ ] **"Nos nombraron."**
+  - Las notas que hablan del sitio, empezando por la del Civic Tech Field Guide (diciembre de 2026).
 - [ ] **Una historia por mes.**
   - Cómo se hizo el proyecto del mes, con quienes lo hacen.
   - Le da contenido al newsletter y trae búsquedas desde Google.
