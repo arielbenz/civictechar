@@ -12,6 +12,7 @@
     "db:migrate": "node scripts/migrate.mjs",
     "db:setup": "node scripts/migrate.mjs --seed",
     "admin:add": "node scripts/add-admin.mjs",
+    "cruce:field-guide": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cruce-field-guide.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
