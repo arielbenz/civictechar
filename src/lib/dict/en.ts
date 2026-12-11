@@ -932,6 +932,11 @@ export const en: Dict = {
     read: "Read the article",
     keepExploring: "Keep exploring",
     items: {
+      "tecnologia-civica-argentina-2026": {
+        title: "Civic tech in Argentina in 2026: the report",
+        description:
+          "160 projects, who builds them, where and how long they last: the state builds 41%, fewer than half of NGO projects are still running and, per person, the provinces beat Buenos Aires.",
+      },
       "que-es-la-civic-tech": {
         title: "What is civic tech?",
         description:

@@ -41,6 +41,7 @@ const CHECKS = [
   ["/articulos", 200, "/articulos/que-es-la-civic-tech"],
   ["/articulos/que-es-la-civic-tech", 200, '"@type":"Article"'],
   ["/en/articulos/que-es-la-civic-tech", 200, "What is civic tech?"],
+  ["/articulos/tecnologia-civica-argentina-2026", 200, "Tierra del Fuego"],
   ["/en/datos", 200, "Use the map&#x27;s data"],
   ["/newsletter/baja?token=no-es-un-token", 200, "<main"],
   // El 404 llega como un esqueleto que se completa en el navegador: acá solo se mira el código.

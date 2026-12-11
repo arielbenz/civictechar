@@ -99,3 +99,82 @@ export function Examples({
     </ul>
   );
 }
+
+/** Las cifras principales, en recuadros: el número grande y qué cuenta. */
+export function Figures({
+  items,
+  label,
+}: {
+  items: { value: string; text: string }[];
+  label: string;
+}) {
+  return (
+    <dl
+      aria-label={label}
+      className="m-0 my-8 grid grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] gap-4"
+    >
+      {items.map((x) => (
+        <div
+          key={x.text}
+          className="flex flex-col-reverse gap-1 rounded-3xl bg-soft p-6"
+        >
+          <dt className="text-[15px] leading-snug text-muted">{x.text}</dt>
+          <dd className="m-0 font-display text-[40px] leading-none font-bold tracking-[-0.03em] text-ink">
+            {x.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Una tabla de números, con la primera columna como encabezado de cada fila. */
+export function NumbersTable({
+  caption,
+  head,
+  rows,
+}: {
+  caption: string;
+  head: string[];
+  rows: (string | number)[][];
+}) {
+  return (
+    <div className="my-8 max-w-[68ch] overflow-x-auto">
+      <table className="w-full border-collapse text-left text-[15px] leading-[1.5]">
+        <caption className="mb-3 text-left text-[15px] font-semibold text-ink">
+          {caption}
+        </caption>
+        <thead>
+          <tr className="border-b border-line text-[13px] text-muted">
+            {head.map((h, i) => (
+              <th
+                key={h}
+                scope="col"
+                className={`py-2 pr-4 font-semibold ${i > 0 ? "text-right" : ""}`}
+              >
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([first, ...rest]) => (
+            <tr key={String(first)} className="border-b border-line">
+              <th scope="row" className="py-2.5 pr-4 font-normal text-ink">
+                {first}
+              </th>
+              {rest.map((c, i) => (
+                <td
+                  key={i}
+                  className="py-2.5 pr-4 text-right text-body tabular-nums"
+                >
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
