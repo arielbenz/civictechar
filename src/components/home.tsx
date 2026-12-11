@@ -20,6 +20,7 @@ import { NewsletterForm } from "./newsletter-form";
 import { NewsletterNudge } from "./newsletter-nudge";
 import { Buzz } from "./buzz";
 import { ProvinceRace } from "./province-race";
+import { DESAFIO_META, enMarcha } from "@/lib/desafio";
 import { POPULATION } from "@/lib/population";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -61,6 +62,8 @@ export async function Home({
     id: s.id,
     name: s.id === "caba" ? "CABA" : s.name,
     count: located.filter((p) => p.province_id === s.id).length,
+    running: located.filter((p) => p.province_id === s.id && enMarcha(p.status))
+      .length,
     pop: POPULATION[s.id] ?? 1,
   }));
   // El destacado del mes actual o, si no hay, el último anterior. Los meses futuros esperan su turno.
@@ -115,6 +118,8 @@ export async function Home({
             id={prov.id}
             rank={rank}
             rankCap={rankCap}
+            running={me?.running ?? 0}
+            missing={Math.max(0, DESAFIO_META - (me?.running ?? 0))}
             cities={
               prov.id === "caba"
                 ? []

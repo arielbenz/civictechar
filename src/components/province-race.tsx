@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { DESAFIO_META as GOAL } from "@/lib/desafio";
 import { useI18n } from "./i18n-provider";
 
-export type RaceRow = { id: string; name: string; count: number; pop: number };
-
-/** La meta del desafío: que cada provincia tenga al menos estos proyectos. */
-const GOAL = 3;
+export type RaceRow = {
+  id: string;
+  name: string;
+  /** Todos los proyectos: es lo que ordena el ranking. */
+  count: number;
+  /** Los proyectos en marcha (activos o prototipos): es lo que cuenta para el desafío. */
+  running: number;
+  pop: number;
+};
 
 /**
- * "La carrera por provincia": ranking (total o por habitante) y, al lado, el desafío: que
- * ninguna provincia tenga menos de 3 proyectos, con las que todavía no llegan.
+ * "La carrera por provincia": ranking (total o por habitante) y, al lado, el desafío: que cada
+ * provincia tenga al menos 3 proyectos en marcha, con las que todavía no llegan (ver lib/desafio.ts).
  */
 export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
   const { lang, t, href } = useI18n();
@@ -36,8 +42,10 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
     minimumFractionDigits: 1,
   });
   const low = rows
-    .filter((x) => x.count < GOAL)
-    .sort((a, b) => a.count - b.count || a.name.localeCompare(b.name, "es"));
+    .filter((x) => x.running < GOAL)
+    .sort(
+      (a, b) => a.running - b.running || a.name.localeCompare(b.name, "es"),
+    );
   const reached = rows.length - low.length;
 
   const share = async () => {
@@ -200,6 +208,15 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
           <p className="mt-2.5 text-sm text-on-ink-muted">
             {r.gapProgress(reached)}
           </p>
+          <p className="mt-1 text-sm text-on-ink-muted">
+            {r.gapRule}{" "}
+            <Link
+              href={href("/estadisticas#desafio")}
+              className="font-semibold text-on-ink"
+            >
+              {r.gapTable}
+            </Link>
+          </p>
           {low.length > 0 && (
             <>
               <p className="mt-6 mb-3 text-[15px] text-on-ink-muted">
@@ -214,7 +231,7 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
                     >
                       {x.name}
                       <span className="font-medium text-on-ink-muted tabular-nums">
-                        {x.count}/{GOAL}
+                        {x.running}/{GOAL}
                       </span>
                     </Link>
                   </li>

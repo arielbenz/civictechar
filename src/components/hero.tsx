@@ -206,6 +206,8 @@ export function HeroProvince({
   national,
   rank,
   rankCap,
+  running,
+  missing,
   cities = [],
   share,
 }: {
@@ -217,6 +219,9 @@ export function HeroProvince({
   /** Puesto entre las 24 por cantidad y cada 100 mil habitantes (null si no tiene proyectos). */
   rank: number;
   rankCap: number | null;
+  /** Proyectos en marcha y cuántos le faltan para la meta del desafío (lib/desafio.ts). */
+  running: number;
+  missing: number;
   cities?: CityDot[];
   share?: React.ReactNode;
 }) {
@@ -234,6 +239,13 @@ export function HeroProvince({
           <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-muted">
             {count > 0 ? t.hero.provText(name) : t.hero.provEmpty(name)}
           </p>
+          {/* Sin proyectos ya lo dice provEmpty; con alguno, el desafío dice cuántos faltan. El botón
+              "Sumá un proyecto" está justo abajo, así que el texto no lleva link propio. */}
+          {count > 0 && missing > 0 && (
+            <p className="mt-4 max-w-[56ch] border-l-2 border-accent pl-4 text-[16px] leading-[1.6] text-body">
+              {t.hero.provGoal(name, running, missing)}
+            </p>
+          )}
           <div className="flex flex-wrap items-end gap-3">
             <Actions lang={lang} />
             {share}

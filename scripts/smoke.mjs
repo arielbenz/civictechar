@@ -25,6 +25,7 @@ const CHECKS = [
   ["/sumar", 200, "<form"],
   ["/legales", 200, 'id="cookies"'],
   ["/estadisticas", 200, "CABA"],
+  ["/estadisticas", 200, 'id="desafio"'],
   ["/proyecto-del-mes", 200, "<main"],
   ["/recursos", 200, "<main"],
   ["/temas", 200, "/tema/reclamos"],
