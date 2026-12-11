@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ARTICULOS, articuloModified } from "@/lib/articulos";
 import { getOrganizations, getProjects, getProvinces } from "@/lib/data";
 import { PROBLEMAS_ABIERTO } from "@/lib/flags";
 import { lp } from "@/lib/i18n";
@@ -50,6 +51,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/datos", { changeFrequency: "monthly", priority: 0.6 }),
     ...both("/estadisticas", { changeFrequency: "weekly", priority: 0.6 }),
     ...both("/recursos", { changeFrequency: "monthly", priority: 0.5 }),
+    // Artículos: el índice cambia cuando sale uno nuevo, y cada uno cuando se revisa.
+    ...both("/articulos", {
+      lastModified: ARTICULOS[0].published,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }),
+    ...ARTICULOS.flatMap((a) =>
+      both(`/articulos/${a.slug}`, {
+        lastModified: articuloModified(a),
+        changeFrequency: "yearly",
+        priority: 0.7,
+      }),
+    ),
     // Temas: el índice y los que tienen suficientes proyectos (los demás llevan noindex).
     ...both("/temas", { changeFrequency: "weekly", priority: 0.6 }),
     ...groupByTema(projects)

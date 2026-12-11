@@ -159,9 +159,7 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
                     <td className="hidden py-3 pr-4 whitespace-nowrap text-muted sm:table-cell">
                       {d.campos.types[COLUMN_TYPES[c]]}
                     </td>
-                    <td className="py-3 [overflow-wrap:anywhere]">
-                      {d.campos.rows[c]}
-                    </td>
+                    <td className="py-3 wrap-anywhere">{d.campos.rows[c]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -200,7 +198,7 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
               {p}
             </p>
           ))}
-          <blockquote className="m-0 mt-2 rounded-2xl border border-line bg-soft p-5 text-[15px] leading-[1.6] [overflow-wrap:anywhere] text-ink">
+          <blockquote className="m-0 mt-2 rounded-2xl border border-line bg-soft p-5 text-[15px] leading-[1.6] wrap-anywhere text-ink">
             {citation}
           </blockquote>
           <p className="mt-0 mb-0 flex flex-wrap items-center gap-x-6 gap-y-2">

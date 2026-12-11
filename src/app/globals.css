@@ -522,6 +522,75 @@
     }
   }
 
+  /* Texto de los artículos */
+  .articulo .lead {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+
+  .articulo h2 {
+    margin: 56px 0 16px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 30ch;
+  }
+
+  .articulo p,
+  .articulo ul:not(.cards) li {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-body);
+  }
+
+  .articulo p {
+    margin: 0 0 16px;
+    max-width: 68ch;
+  }
+
+  .articulo ul:not(.cards) {
+    margin: 0 0 16px;
+    max-width: 66ch;
+    padding-left: 22px;
+    list-style: disc;
+  }
+
+  .articulo ul:not(.cards) li {
+    margin-bottom: 10px;
+  }
+
+  /* Links dentro del texto: subrayados, para que se vean sin ser tan fuertes como .link. */
+  .articulo p a,
+  .articulo ul:not(.cards) a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    text-underline-offset: 3px;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  .articulo p a:hover,
+  .articulo ul:not(.cards) a:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+
+  .articulo strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .articulo section {
+    scroll-margin-top: 32px;
+  }
+
   /* Textos legales */
   .legal h3 {
     margin: 48px 0 12px;

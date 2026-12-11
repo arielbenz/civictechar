@@ -34,6 +34,8 @@ Las palabras de civictech.ar y qué significa cada una: en la interfaz, en el c�
 
 **Proyecto del mes** (`featured_month`): el destacado de cada mes, que también es el tema del newsletter.
 
+**Artículo**: un texto propio que explica algo del tema del sitio con los datos del directorio (`/articulos/[slug]`, registro en `src/lib/articulos.ts`). Distinto de una **nota**, que es lo que publica la prensa: "las notas que hablan del sitio" son de otros, los artículos son nuestros.
+
 **Insignia**: la imagen "Estamos en civictech.ar" (`/insignia.svg`) que un proyecto pone en su sitio con un link a su ficha.
 
 ## Lo que manda la gente

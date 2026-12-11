@@ -1,3 +1,5 @@
+import type { ArticuloSlug } from "../articulos";
+
 /**
  * Textos del sitio en castellano. Es la fuente: en.ts tiene que tener exactamente las mismas claves
  * (TypeScript avisa si falta alguna).
@@ -38,6 +40,9 @@ export const es = {
       "Charlas, datos abiertos, guías para pedir información pública y comunidades para arrancar un proyecto de tecnología cívica.",
     confirmarTitle: "Confirmá tu suscripción",
     bajaTitle: "Baja del newsletter",
+    articulosTitle: "Artículos",
+    articulosDescription:
+      "Qué es la tecnología cívica, cómo funciona y quién la hace en la Argentina, contado con los datos del directorio.",
     provTitle: (name: string) => `Tecnología cívica en ${name}`,
   },
 
@@ -90,6 +95,7 @@ export const es = {
     archive: "Proyecto del mes",
     stats: "Estadísticas",
     resources: "Recursos",
+    articles: "Artículos",
     contact: "Contacto",
     sources: "Fuentes",
     naturalEarth: "Natural Earth (límites provinciales)",
@@ -917,6 +923,25 @@ export const es = {
       body: "Si usaste los datos para una investigación, una nota, un mapa o una app, contanos: queremos mostrar lo que se hace con ellos y saber qué datos te faltaron.",
       cta: "Escribinos a hola@civictech.ar",
     },
+  },
+
+  articulos: {
+    kicker: "Artículos",
+    title: "Para entender la tecnología cívica",
+    intro:
+      "Qué es la tecnología cívica, cómo funciona y quién la hace en la Argentina, contado con los números del directorio.",
+    crumbs: "Artículos",
+    published: (date: string) => `Publicado el ${date}`,
+    updated: (date: string) => `Actualizado el ${date}`,
+    read: "Leer el artículo",
+    keepExploring: "Seguí explorando",
+    items: {
+      "que-es-la-civic-tech": {
+        title: "Qué es la civic tech (tecnología cívica)",
+        description:
+          "La civic tech son herramientas digitales para entender y mejorar lo público: mapas, apps de reclamos, alertas y datos abiertos. Qué es, quién la hace y ejemplos de la Argentina.",
+      },
+    } as Record<ArticuloSlug, { title: string; description: string }>,
   },
 
   colaborar: {
