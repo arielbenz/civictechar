@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { getOgVersion, getProjects, getProvinces } from "@/lib/data";
 import { COLUMNS, COLUMN_TYPES, DATA_DOI } from "@/lib/directory-export";
 import { getDict, isLang, lp } from "@/lib/i18n";
-import { JsonLd, REPO_URL, breadcrumbLd, pageMeta } from "@/lib/seo";
+import { JsonLd, REPO_URL, breadcrumbLd, datasetLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export async function generateMetadata({
@@ -234,32 +234,9 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          ...breadcrumbLd(lang, t.meta.datosTitle, "/datos"),
-        }}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Dataset",
-          name: "Directorio de tecnología cívica de la Argentina",
-          description: t.meta.datosDescription,
-          url: `${SITE}${lp(lang, "/datos")}`,
-          identifier: DATA_DOI,
-          license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-          isAccessibleForFree: true,
-          creator: { "@type": "Organization", name: "civictech.ar", url: SITE },
-          spatialCoverage: { "@type": "Place", name: "Argentina" },
-          distribution: [
-            {
-              "@type": "DataDownload",
-              encodingFormat: "application/json",
-              contentUrl: `${SITE}/api/proyectos.json`,
-            },
-            {
-              "@type": "DataDownload",
-              encodingFormat: "text/csv",
-              contentUrl: `${SITE}/api/proyectos.csv`,
-            },
+          "@graph": [
+            breadcrumbLd(lang, t.meta.datosTitle, "/datos"),
+            datasetLd(projects),
           ],
         }}
       />
