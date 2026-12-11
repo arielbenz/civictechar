@@ -37,6 +37,9 @@ export const en: Dict = {
       "Talks, open data, guides to request public information and communities to get a civic tech project started.",
     confirmarTitle: "Confirm your subscription",
     bajaTitle: "Unsubscribe from the newsletter",
+    articulosTitle: "Articles",
+    articulosDescription:
+      "What civic tech is, how it works and who builds it in Argentina, told with the directory's data.",
     provTitle: (name: string) => `Civic tech in ${name}`,
   },
 
@@ -89,6 +92,7 @@ export const en: Dict = {
     archive: "Project of the month",
     stats: "Statistics",
     resources: "Resources",
+    articles: "Articles",
     contact: "Contact",
     sources: "Sources",
     naturalEarth: "Natural Earth (province borders)",
@@ -910,6 +914,25 @@ export const en: Dict = {
     contanos: {
       body: "If you used the data for research, a story, a map or an app, tell us: we want to show what people build with it and learn what data you were missing.",
       cta: "Write to hola@civictech.ar",
+    },
+  },
+
+  articulos: {
+    kicker: "Articles",
+    title: "Understanding civic tech",
+    intro:
+      "What civic tech is, how it works and who builds it in Argentina, told with the directory's numbers.",
+    crumbs: "Articles",
+    published: (date: string) => `Published ${date}`,
+    updated: (date: string) => `Updated ${date}`,
+    read: "Read the article",
+    keepExploring: "Keep exploring",
+    items: {
+      "que-es-la-civic-tech": {
+        title: "What is civic tech?",
+        description:
+          "Civic tech is digital tools to understand and improve public life: maps, apps to report city issues, alerts and open data. What it is, who builds it and examples from Argentina.",
+      },
     },
   },
 

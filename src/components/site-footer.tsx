@@ -88,6 +88,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Link href={href("/recursos")} className="no-underline">
             {f.resources}
           </Link>
+          <Link href={href("/articulos")} className="no-underline">
+            {f.articles}
+          </Link>
         </nav>
         <div className="flex flex-[0_1_200px] flex-col gap-3 text-[15px]">
           <span className="text-[13px] font-semibold text-muted">
