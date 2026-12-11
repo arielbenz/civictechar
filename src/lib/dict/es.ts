@@ -837,6 +837,7 @@ export const es = {
       descargar: "Descargar",
       campos: "Qué trae cada campo",
       ejemplos: "Ejemplos",
+      mcp: "Desde un asistente de IA",
       licencia: "Licencia y cómo citar",
       contanos: "¿Hiciste algo con los datos?",
     },
@@ -907,6 +908,22 @@ export const es = {
       curl: "En la terminal, con curl y jq: los proyectos activos de Santa Fe",
       python: "En Python, con pandas: cuántos proyectos hay por provincia",
       js: "En JavaScript, desde el navegador o Node: los que buscan ayuda",
+    },
+    mcp: {
+      intro:
+        "civictech.ar tiene un servidor MCP (Model Context Protocol): conectalo a Claude, ChatGPT, Cursor u otro asistente y va a poder buscar en el directorio por su cuenta. Es público, de solo lectura y sin clave, con los mismos datos que la API.",
+      claude: "En Claude Code, con un comando:",
+      other: "En otros clientes, con esta dirección (transporte HTTP):",
+      tools: "Qué puede hacer el asistente:",
+      list: {
+        buscar_proyectos:
+          "buscar proyectos por texto, provincia, tema, estado o quién los hace;",
+        ver_proyecto: "ver la ficha completa de un proyecto;",
+        provincias:
+          "ver las 24 provincias, con sus proyectos y cómo van en el desafío;",
+        temas: "ver los temas y cuántos proyectos tiene cada uno;",
+        organizaciones: "buscar las organizaciones y sus proyectos.",
+      } as Record<string, string>,
     },
     licencia: {
       body: [

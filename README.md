@@ -118,6 +118,7 @@ El detalle de cada parte está en [docs/arquitectura.md](docs/arquitectura.md).
 | `/admin`                | Panel de moderación (login por link mágico, solo admins)                                                                |
 | `/admin/posts`          | Posts con #civictech que se muestran en la home (se eligen a mano)                                                      |
 | `/newsletter/baja`      | Baja del newsletter (link que va en cada mail)                                                                          |
+| `/mcp`                  | Servidor MCP (para asistentes de IA): buscar proyectos, provincias, temas y organizaciones. Ver `/datos#mcp`            |
 | `/api/proyectos`        | API pública en JSON (`/api/proyectos.json` también anda) y en CSV (`/api/proyectos.csv`). Filtro: `?provincia=santa-fe` |
 | `/api/cron/check-links` | Robot semanal que revisa los links (Vercel Cron, ver `vercel.json`)                                                     |
 

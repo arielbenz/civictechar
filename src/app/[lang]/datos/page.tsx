@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { getOgVersion, getProjects, getProvinces } from "@/lib/data";
 import { COLUMNS, COLUMN_TYPES, DATA_DOI } from "@/lib/directory-export";
 import { getDict, isLang, lp } from "@/lib/i18n";
+import { TOOLS } from "@/lib/mcp";
 import { JsonLd, REPO_URL, breadcrumbLd, datasetLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -186,6 +187,35 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
               <pre className={codeCls}>{EXAMPLES[k]}</pre>
             </figure>
           ))}
+        </>
+      ),
+    },
+    {
+      id: "mcp",
+      body: (
+        <>
+          <p className="mt-0 mb-6">{d.mcp.intro}</p>
+          <p className="mt-0 mb-3 text-[15px] font-semibold text-ink">
+            {d.mcp.claude}
+          </p>
+          <pre className={codeCls}>
+            {`claude mcp add --transport http civictech-ar ${SITE}/mcp`}
+          </pre>
+          <p className="mt-6 mb-3 text-[15px] font-semibold text-ink">
+            {d.mcp.other}
+          </p>
+          <pre className={codeCls}>{`${SITE}/mcp`}</pre>
+          <p className="mt-6 mb-2">{d.mcp.tools}</p>
+          <ul className="m-0 flex list-disc flex-col gap-1.5 pl-6 marker:text-accent">
+            {TOOLS.map((tool) => (
+              <li key={tool.name}>
+                <code className="font-mono text-[13px] font-semibold text-ink">
+                  {tool.name}
+                </code>
+                : {d.mcp.list[tool.name]}
+              </li>
+            ))}
+          </ul>
         </>
       ),
     },

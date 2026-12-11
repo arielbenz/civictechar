@@ -835,6 +835,7 @@ export const en: Dict = {
       descargar: "Download",
       campos: "What each field holds",
       ejemplos: "Examples",
+      mcp: "From an AI assistant",
       licencia: "License and how to cite",
       contanos: "Built something with the data?",
     },
@@ -903,6 +904,22 @@ export const en: Dict = {
       curl: "In the terminal, with curl and jq: active projects in Santa Fe",
       python: "In Python, with pandas: how many projects each province has",
       js: "In JavaScript, in the browser or Node: the ones looking for help",
+    },
+    mcp: {
+      intro:
+        "civictech.ar has an MCP server (Model Context Protocol): connect it to Claude, ChatGPT, Cursor or another assistant and it can search the directory on its own. It's public, read-only and needs no key, with the same data as the API.",
+      claude: "In Claude Code, with one command:",
+      other: "In other clients, with this address (HTTP transport):",
+      tools: "What the assistant can do:",
+      list: {
+        buscar_proyectos:
+          "search projects by text, province, topic, status or who makes them;",
+        ver_proyecto: "see a project's full listing;",
+        provincias:
+          "see the 24 provinces, with their projects and how they're doing in the challenge;",
+        temas: "see the topics and how many projects each one has;",
+        organizaciones: "search organizations and their projects.",
+      } as Record<string, string>,
     },
     licencia: {
       body: [

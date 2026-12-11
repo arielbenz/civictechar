@@ -54,6 +54,8 @@ const CHECKS = [
   ["/llms.txt", 200, "civictech.ar"],
   ["/insignia.svg", 200, "<svg"],
   ["/api/proyectos", 200, '"nombre"'],
+  // El servidor MCP responde por POST; un GET da 405 con un texto que lo explica.
+  ["/mcp", 405, "POST"],
   ["/api/proyectos.csv", 200, "nombre,slug,provincia"],
   // Redirecciones: sin barra final y sin el prefijo /es.
   ["/sumar/", 308, "/sumar"],

@@ -100,7 +100,8 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - En cada provincia que no llega: "faltan N para el mínimo, ¿conocés alguno?", con link a `/sumar`.
     - Hecho: el aviso va en el hero de la provincia, arriba del botón "Sumá un proyecto".
   - Una imagen para compartir por provincia ("Córdoba: 12 proyectos activos"), pensada para municipios y medios locales.
-- [ ] **Un servidor MCP de civictech.ar.**
+- [x] **Un servidor MCP de civictech.ar.**
+  - Hecho: `https://civictech.ar/mcp` (`src/app/mcp/route.ts` y `src/lib/mcp.ts`), con cinco herramientas: `buscar_proyectos`, `ver_proyecto`, `provincias`, `temas` y `organizaciones`. Documentado en `/datos#mcp` y en `llms.txt`.
   - Para buscar proyectos por provincia, tema, estado u organización desde un asistente de IA, sobre la API que ya existe.
   - Es lo que el Field Guide celebra en su nota: lanzaron el suyo para que otros construyan con sus datos.
   - Documentarlo en `/datos` y en `llms.txt`.
