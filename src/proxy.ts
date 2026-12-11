@@ -61,9 +61,9 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo menos la API, el login por mail, los archivos de Next y los que tienen extensión (íconos, imágenes,
+  // Todo menos la API, el servidor MCP, el login por mail, los archivos de Next y los que tienen extensión (íconos, imágenes,
   // sitemap.xml, robots.txt) y las imágenes generadas para compartir.
   matcher: [
-    "/((?!api|auth|_next|favicon.ico|icon|apple-icon|manifest|opengraph-image|.*\\..*).*)",
+    "/((?!api|auth|mcp|_next|favicon.ico|icon|apple-icon|manifest|opengraph-image|.*\\..*).*)",
   ],
 };
