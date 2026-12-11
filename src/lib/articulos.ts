@@ -18,6 +18,11 @@ export type Articulo = {
 /** Del más nuevo al más viejo. */
 export const ARTICULOS = [
   {
+    slug: "tecnologia-civica-argentina-2026",
+    published: "2026-12-11",
+    examples: [],
+  },
+  {
     slug: "que-es-la-civic-tech",
     published: "2026-12-11",
     examples: [

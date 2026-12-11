@@ -22,7 +22,7 @@ Los proyectos los suma la gente y se publican después de moderarlos. Si citás 
 - [Sumar un proyecto](https://civictech.ar/sumar): formulario para proponer un proyecto nuevo.
 - [Temas](https://civictech.ar/temas): los proyectos agrupados por el problema que resuelven, con una página por tema en `/tema/[slug]` (por ejemplo `reclamos`, `datos-abiertos`, `inundaciones`).
 - [Estadísticas](https://civictech.ar/estadisticas): los números del directorio por provincia (total y cada 100 mil habitantes), estado, quién lo hace y tema.
-- [Artículos](https://civictech.ar/articulos): textos propios que explican la tecnología cívica con los datos del directorio, como [Qué es la civic tech](https://civictech.ar/articulos/que-es-la-civic-tech).
+- [Artículos](https://civictech.ar/articulos): textos propios que explican la tecnología cívica con los datos del directorio, como [Qué es la civic tech](https://civictech.ar/articulos/que-es-la-civic-tech) y el informe anual [La tecnología cívica en la Argentina en 2026](https://civictech.ar/articulos/tecnologia-civica-argentina-2026), con números fijos al 11/12/2026.
 - [Recursos](https://civictech.ar/recursos): charlas, portales de datos abiertos, guías para pedir información pública y comunidades.
 - [Colaborar](https://civictech.ar/colaborar): cómo ayudar con datos, con código (el sitio es open source, AGPL-3.0: https://github.com/arielbenz/civictechar) o difundiéndolo.
 
