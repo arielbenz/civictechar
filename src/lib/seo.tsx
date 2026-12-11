@@ -106,9 +106,13 @@ export function projectOgImage(
   };
 }
 
-/** Dirección de la imagen principal; sin versión, la de siempre. */
-export function ogImageUrl(version?: string) {
-  return version ? `/opengraph-image?v=${version}` : "/opengraph-image";
+/**
+ * Dirección de la imagen principal; sin versión, la de siempre. En castellano es /opengraph-image (la de
+ * siempre, que ya guardaron X y WhatsApp) y en inglés /en/opengraph-image, con los textos traducidos.
+ */
+export function ogImageUrl(version?: string, lang: Lang = "es") {
+  const path = lang === "en" ? "/en/opengraph-image" : "/opengraph-image";
+  return version ? `${path}?v=${version}` : path;
 }
 
 /**
@@ -154,7 +158,7 @@ export function pageMeta({
       ...(!ownImage && {
         images: [
           {
-            url: ogImageUrl(ogVersion),
+            url: ogImageUrl(ogVersion, lang),
             width: 1200,
             height: 630,
             alt: SITE_NAME,

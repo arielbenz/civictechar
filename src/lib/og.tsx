@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { PROVINCE_SHAPES } from "./geo";
+import type { Dict } from "./i18n";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -347,6 +348,28 @@ export async function ogImage({
     </div>,
     { ...OG_SIZE, fonts: FONTS },
   );
+}
+
+/**
+ * La imagen principal (la de la home y de las páginas sin imagen propia): totales y mapa por provincia.
+ * La dibujan app/opengraph-image.tsx (castellano, /opengraph-image) y app/[lang]/opengraph-image.tsx
+ * (/en/opengraph-image). La versión de `ogVersion` sirve para las dos: los números son los mismos.
+ */
+export function homeOgImage(
+  t: Dict,
+  projects: { province_id: string | null }[],
+) {
+  const counts = countByProvince(projects);
+  return ogImage({
+    title: t.og.homeTitle,
+    accent: t.og.homeAccent,
+    subtitle: t.og.homeSubtitle,
+    counts,
+    stats: [
+      { value: projects.length, label: t.og.homeProjects },
+      { value: Object.keys(counts).length, label: t.og.homeProvinces },
+    ],
+  });
 }
 
 export function countByProvince(projects: { province_id: string | null }[]) {

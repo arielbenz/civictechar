@@ -43,7 +43,7 @@ export async function generateMetadata({
       locale: OG_LOCALE[l],
       images: [
         {
-          url: ogImageUrl(await getOgVersion()),
+          url: ogImageUrl(await getOgVersion(), l),
           width: 1200,
           height: 630,
           alt: SITE_NAME,

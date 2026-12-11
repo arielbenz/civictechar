@@ -39,6 +39,20 @@ describe("versión de la imagen Open Graph", () => {
     ).toBeUndefined();
     expect(ogImageUrl()).toBe("/opengraph-image");
   });
+
+  it("en inglés usa la imagen con los textos en inglés", () => {
+    expect(ogImageUrl("84-x", "en")).toBe("/en/opengraph-image?v=84-x");
+    expect(ogImageUrl("84-x", "es")).toBe("/opengraph-image?v=84-x");
+    const images = pageMeta({
+      lang: "en",
+      description: "d",
+      path: "/sumar",
+      ogVersion: "84-x",
+    }).openGraph as { images?: { url: string }[] };
+    expect(images.images).toEqual([
+      expect.objectContaining({ url: "/en/opengraph-image?v=84-x" }),
+    ]);
+  });
 });
 
 const p = (reviewed_on: string | null) => ({ reviewed_on }) as Project;
