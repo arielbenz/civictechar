@@ -58,6 +58,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - Una copia por mes del directorio en el repo y en Zenodo, con un DOI, para que las investigaciones puedan citar una versión fija.
 - [ ] **Sincronizar con el Civic Tech Field Guide** (adelantado de la etapa 3 por su nota).
   - Un script que cruce el directorio con su API REST: lo que tienen ellos y falta acá sirve para la cobertura, y lo que hay acá y les falta a ellos se lo mandamos.
+    - Hecho: `npm run cruce:field-guide` (con la URL de Neon, para los datos de producción). Contra la base local, el 11/12/2026: de sus 50 fichas de la Argentina, 25 coinciden con proyectos u organizaciones de acá, 1 hay que revisarla y 24 no están (sobre todo organizaciones, eventos y guías, que no entran como proyecto). De este lado, 128 proyectos no están allá.
   - Que cada ficha enlace a su registro allá: suma confianza y un dominio que enlaza al sitio.
   - Mandarles la tanda de proyectos que les falta.
   - Después, Wikidata (sigue en la etapa 3).
@@ -148,6 +149,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 - Qué canal usa la comunidad (etapa 2).
 - Con quién aliarse y cómo se suman curadores (etapa 3).
 - Cómo se financia (etapa 4).
+- Si se revisa la licencia de los datos: la [decisión 0007](adr/0007-licencia-de-los-datos.md) mantiene CC BY-NC-SA porque el Civic Tech Field Guide publicaba así, pero hoy sus términos dicen CC BY 4.0 (uso comercial permitido, con atribución). Habría que confirmar con ellos desde cuándo y si alcanza para lo que ya se tomó, y consultarlo con un abogado antes de cambiarla.
 
 ## Lo que por ahora no hacemos
 

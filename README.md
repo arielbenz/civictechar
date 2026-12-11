@@ -66,15 +66,16 @@ cp .env.example .env.local
 3. Hacete admin: `npm run admin:add -- tu@mail.com "Ariel"`.
 4. Corré `npm run dev` y entrá a http://localhost:3000/admin. Pedí el link: sin `BREVO_API_KEY`, el mail con el link aparece en la terminal.
 
-| Script                                | Qué hace                                                                    |
-| ------------------------------------- | --------------------------------------------------------------------------- |
-| `npm run db:up`                       | Postgres 17 en Docker (`docker-compose.yml`)                                |
-| `npm run db:migrate`                  | Aplica las migraciones de `db/migrations` que falten                        |
-| `npm run db:setup`                    | Migraciones + datos iniciales (`db/seed.sql`), solo si la base está vacía   |
-| `npm run admin:add -- email "Nombre"` | Agrega o actualiza un admin                                                 |
-| `npm run validate`                    | Lint, formato y tests: correlo antes de abrir un PR (es lo mismo que el CI) |
-| `npm test`                            | Tests con Vitest (`src/**/*.test.ts`)                                       |
-| `npm run format`                      | Formatea todo con Prettier                                                  |
+| Script                                | Qué hace                                                                          |
+| ------------------------------------- | --------------------------------------------------------------------------------- |
+| `npm run db:up`                       | Postgres 17 en Docker (`docker-compose.yml`)                                      |
+| `npm run db:migrate`                  | Aplica las migraciones de `db/migrations` que falten                              |
+| `npm run db:setup`                    | Migraciones + datos iniciales (`db/seed.sql`), solo si la base está vacía         |
+| `npm run admin:add -- email "Nombre"` | Agrega o actualiza un admin                                                       |
+| `npm run cruce:field-guide`           | Cruza el directorio con el Civic Tech Field Guide y escribe un informe (solo lee) |
+| `npm run validate`                    | Lint, formato y tests: correlo antes de abrir un PR (es lo mismo que el CI)       |
+| `npm test`                            | Tests con Vitest (`src/**/*.test.ts`)                                             |
+| `npm run format`                      | Formatea todo con Prettier                                                        |
 
 Después de traer cambios, corré `npm run db:migrate`: aplica las migraciones de `db/migrations` que le falten a tu base.
 
