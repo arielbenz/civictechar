@@ -1,0 +1,327 @@
+---
+name: civictech.ar
+description: El mapa de la tecnología cívica argentina.
+colors:
+  tinta: "#111827"
+  tinta-cuerpo: "#374151"
+  tinta-apagada: "#4b5563"
+  tinta-tenue: "#6b7280"
+  azul-mapa: "#1d4ed8"
+  azul-mapa-suave: "#eef3ff"
+  papel: "#ffffff"
+  papel-grisaceo: "#f5f6f8"
+  linea: "#e3e6ea"
+  linea-suave: "#eceef1"
+  borde-campo: "#d6dae0"
+  rojo-error: "#b91c1c"
+  rojo-error-suave: "#fef2f2"
+  verde-confirmacion: "#166534"
+  verde-confirmacion-suave: "#f0fdf4"
+typography:
+  display:
+    fontFamily: "Space Grotesk, Inter, sans-serif"
+    fontSize: "clamp(52px, 10.5vw, 124px)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.055em"
+  headline:
+    fontFamily: "Space Grotesk, Inter, sans-serif"
+    fontSize: "clamp(40px, 6vw, 64px)"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  title:
+    fontFamily: "Space Grotesk, Inter, sans-serif"
+    fontSize: "30px"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
+  card-title:
+    fontFamily: "Space Grotesk, Inter, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
+  body-long:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.7
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+  meta:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+  tag:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+  eyebrow:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    letterSpacing: "0.04em"
+rounded:
+  etiqueta: "6px"
+  globo: "8px"
+  campo: "14px"
+  panel: "16px"
+  tarjeta: "24px"
+  pastilla: "9999px"
+spacing:
+  pagina-x-movil: "20px"
+  pagina-x: "32px"
+  contenedor: "1240px"
+  contenedor-ancho: "1360px"
+  contenedor-angosto: "1040px"
+  tarjeta-padding: "28px"
+  tarjeta-gap: "20px"
+components:
+  button-primary:
+    backgroundColor: "{colors.tinta}"
+    textColor: "{colors.papel}"
+    rounded: "{rounded.pastilla}"
+    padding: "0 22px"
+    height: "48px"
+  button-accent:
+    backgroundColor: "{colors.azul-mapa}"
+    textColor: "{colors.papel}"
+    rounded: "{rounded.pastilla}"
+    padding: "0 22px"
+    height: "48px"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.tinta}"
+    rounded: "{rounded.pastilla}"
+    padding: "0 22px"
+    height: "48px"
+  button-quiet:
+    backgroundColor: "{colors.papel}"
+    textColor: "{colors.tinta}"
+    rounded: "{rounded.pastilla}"
+    padding: "0 22px"
+    height: "48px"
+  button-toggle-on:
+    backgroundColor: "{colors.tinta}"
+    textColor: "{colors.papel}"
+    rounded: "{rounded.pastilla}"
+    padding: "0 22px"
+    height: "48px"
+  field:
+    backgroundColor: "{colors.papel}"
+    textColor: "{colors.tinta}"
+    rounded: "{rounded.campo}"
+    padding: "12px 14px"
+    height: "50px"
+  project-card:
+    backgroundColor: "{colors.papel}"
+    textColor: "{colors.tinta}"
+    rounded: "{rounded.tarjeta}"
+    padding: "28px"
+  tag:
+    backgroundColor: "{colors.papel-grisaceo}"
+    textColor: "{colors.tinta-cuerpo}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.pastilla}"
+    padding: "5px 10px"
+  help-panel:
+    backgroundColor: "{colors.azul-mapa-suave}"
+    textColor: "{colors.azul-mapa}"
+    rounded: "{rounded.panel}"
+    padding: "16px"
+  tooltip:
+    backgroundColor: "{colors.tinta}"
+    textColor: "{colors.papel}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.globo}"
+    padding: "6px 10px"
+---
+
+# Design System: civictech.ar
+
+## Overview
+
+**Creative North Star: "El Atlas Vivo"**
+
+civictech.ar es un atlas cívico que late. El mapa de las 24 provincias es el protagonista, y todo lo demás (tarjetas, fichas, estadísticas) se lee como la leyenda de ese mapa: qué hay en cada lugar, quién lo hace y si sigue andando. Lo "vivo" no es decoración: el punto de estado que late en una tarjeta significa que el proyecto está Activo y se verificó este mes. El movimiento existe para decir algo que es verdad.
+
+La base es tinta casi negra sobre papel blanco, con un solo azul que viene del mapa. Los titulares en Space Grotesk, grandes y muy apretados, dan la voz. Inter, chico y cómodo, lleva la información. La superficie es plana: líneas finas, grises muy suaves y casi nada de sombra, hasta que algo se toca. Ahí aparecen el levante, el rebote y el dibujo de un contorno.
+
+Rechaza cuatro mundos, confirmados: el **SaaS genérico** (gradientes violetas, glassmorphism, íconos 3D), el **portal de gobierno** (denso, burocrático, con banners institucionales), el **dashboard corporativo** (KPIs fríos por todos lados) y el **activismo estridente** (colores saturados, mayúsculas que gritan, tono de panfleto).
+
+**Key Characteristics:**
+
+- Tinta sobre papel, con un único acento: el Azul Mapa.
+- Titulares de display muy apretados (tracking negativo de -0.02em a -0.055em) y con medida corta (12 a 18ch).
+- Plano por defecto: líneas de 1px y fondos tonales, sombra solo al interactuar.
+- Formas redondeadas y amables: pastillas para acciones y etiquetas, tarjetas de 24px.
+- Movimiento con significado y siempre detrás de `prefers-reduced-motion`.
+- Modo claro y oscuro con los mismos tokens: el oscuro cambia los valores, no los nombres.
+
+## Colors
+
+Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del mapa.
+
+### Primary
+
+- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (hero, newsletter). La escala del mapa (de #e4e7ec a #3e6ee8, cuatro pasos por cantidad de proyectos) es la misma familia.
+- **Azul Mapa Suave** (#eef3ff; en oscuro #15223d): fondo de lo que invita a participar ("Buscan ayuda") y halo del foco en los campos.
+
+### Neutral
+
+- **Tinta de Imprenta** (#111827; en oscuro #eef0f4): titulares, texto principal, botón principal y bloques invertidos.
+- **Tinta de Cuerpo** (#374151): texto de etiquetas y de los párrafos largos.
+- **Tinta Apagada** (#4b5563): descripciones y datos secundarios.
+- **Tinta Tenue** (#6b7280): placeholders y subrayados discretos.
+- **Papel** (#ffffff; en oscuro #0c1017): fondo de página y de tarjetas.
+- **Papel Grisáceo** (#f5f6f8; en oscuro #151a24): etiquetas de lugar y tema, campos deshabilitados, bandas suaves.
+- **Línea** (#e3e6ea) y **Línea Suave** (#eceef1): bordes de tarjeta y separadores internos.
+- **Borde de Campo** (#d6dae0): bordes de inputs y botones suaves.
+
+### Estados del sistema
+
+- **Rojo Error** (#b91c1c) y **Verde Confirmación** (#166534), cada uno con su fondo suave: solo para errores, acciones destructivas y confirmaciones (publicar, aprobar). No son decoración.
+
+### Colores de dato (fijos, fuera del tema)
+
+- **Quién lo hace** (`TIPOS` en `src/lib/types.ts`): cada tipo tiene tinta, tinte y punto propios (Vecinos naranja, Emprendimiento celeste, ONG violeta, Universidad verde azulado, Ciencia ciudadana verde, Gobierno pizarra, Espacio político rosa). Son las únicas etiquetas con color, y el color codifica una categoría.
+- **Estado** (`ESTADOS`): Activo #16a34a, Prototipo #2563eb, Pausado #d97706, Sin novedades #a78bfa, Archivado #9ca3af, Sin revisar #d1d5db. Siempre como un punto de 7px junto a la palabra, nunca solo.
+
+### Named Rules
+
+**The One Blue Rule.** El Azul Mapa es el único acento de la interfaz. Si una pantalla necesita otro color, tiene que ser un color de dato (tipo o estado) o un estado del sistema (error, confirmación).
+
+**The Token Rule.** Todo color de interfaz sale de un token del tema (`text-ink`, `bg-soft`, `border-line`…). Un hex fijo queda mal en modo oscuro. Las excepciones existentes (los colores de dato y el borde del hover de tarjeta, que tiene su propio override oscuro) no son precedente.
+
+**The Color Means Data Rule.** El color con significado (tipo, estado, escala del mapa) siempre va acompañado de una palabra. Nadie tiene que distinguir colores para entender una ficha.
+
+## Typography
+
+**Display Font:** Space Grotesk (fallback Inter, sans-serif), servida local con `next/font`. Grotesca geométrica con carácter: en peso 700 y muy apretada, es la voz del sitio.
+**Body Font:** Inter (fallback system-ui, sans-serif). Neutra y legible en tamaños chicos, lleva todo el dato.
+
+### Hierarchy
+
+- **Display** (700, clamp(52px, 10.5vw, 124px), interlineado 1, -0.055em): solo el titular del hero de la home.
+- **Headline** (700, clamp(40px, 6vw, 56–64px), interlineado 0.98, -0.04em, medida de 12 a 18ch): el h1 de cada página.
+- **Title** (700, 30px, 1.15, -0.02em, hasta 30ch): los h2 de artículos y secciones.
+- **Card title** (700, 20px, 1.15, -0.02em): el nombre del proyecto en la tarjeta.
+- **Body long** (400, 17px, 1.7, hasta 68ch): artículos, metodología y textos legales. La entrada de un artículo va en 20px.
+- **Body** (400, 15px, 1.6): descripciones en tarjetas y listas.
+- **Label** (500, 14px): etiquetas de formulario y textos de error.
+- **Meta** (600, 13px): autor, "Buscan ayuda", links de acción chicos.
+- **Tag** (600, 12px): etiquetas en pastilla y el estado al pie de la tarjeta.
+- **Eyebrow** (600, 13px, 0.04em, mayúsculas): rótulos sobre bloques, con moderación.
+
+### Named Rules
+
+**The Tight Display Rule.** Todo titular en Space Grotesk lleva tracking negativo y medida corta. Un titular de display con tracking normal o en una sola línea larga no es de este sistema.
+
+**The Two Voices Rule.** Space Grotesk titula, Inter informa. Ningún párrafo va en la fuente de display y ningún h1 va en Inter.
+
+## Layout
+
+- **Contenedor:** 1240px de ancho máximo, centrado, con 20px de margen lateral en celular y 32px desde `sm`. Hay variantes de 1360px (el explorador del mapa) y 1040px (páginas de lectura).
+- **Medida de lectura:** los párrafos se limitan a 58–68ch.
+- **Ritmo:** la tarjeta usa 28px de padding y 20px entre bloques; las etiquetas, 6px entre sí. Las secciones respiran con márgenes grandes (56px antes de un h2 de artículo, 80px antes de las cifras del hero).
+- **Grillas:** tarjetas en grilla fluida; las cifras usan `flex: 1 1 220px` con un filete de tinta de 1.5px arriba de cada una.
+- **Breakpoints:** los de Tailwind (`sm` 640px, `md` 768px, `lg` 1024px), más uno propio en 1400px para el contorno de provincia que acompaña al hero.
+
+## Elevation & Depth
+
+Plano y tonal. La profundidad sale de líneas de 1px y de fondos grisáceos, no de sombras. La sombra aparece solo como respuesta a la interacción o para separar algo que flota.
+
+**Shadow Vocabulary:**
+
+- **Levante de tarjeta** (`0 22px 40px -26px rgba(17, 24, 39, 0.5)`; en oscuro `0 14px 30px -22px rgba(0, 0, 0, 0.8)`): solo en hover, junto con subir 4px.
+- **Globo** (`0 8px 20px rgba(17, 24, 39, 0.2)`): tooltips y menús que flotan.
+- **Provincia levantada** (`drop-shadow(0 10px 8px rgba(17, 24, 39, 0.28))`, subiendo 8px): la provincia bajo el cursor en el mapa 3D.
+- **Halo de foco** (`0 0 0 4px` Azul Mapa Suave): campos con foco.
+
+### Named Rules
+
+**The Flat Until Touched Rule.** En reposo, nada tiene sombra. Si un elemento tiene sombra sin que nadie lo esté tocando, tiene que estar flotando de verdad (un globo, un menú).
+
+## Shapes
+
+Formas redondeadas y amables, en una escala corta:
+
+- **Pastilla** (9999px): todos los botones, las etiquetas de tipo, lugar y tema, y el "Saltar al contenido".
+- **Tarjeta** (24px): tarjetas de proyecto y bloques grandes.
+- **Panel** (16px): paneles dentro de una tarjeta ("Buscan ayuda").
+- **Campo** (14px): inputs, textareas y selects.
+- **Globo** (8px): tooltips.
+- **Etiqueta chica** (6px): las áreas de ayuda dentro del panel.
+
+Los bordes son de 1px en tarjetas y separadores, y de 1.5px en campos y botones. El mapa 3D se inclina con `perspective(1500px) rotateX(18deg)`.
+
+## Components
+
+### Buttons
+
+Pastillas firmes: oscuras para la acción principal, azules solo para la que tiene que destacar sobre todo.
+
+- **Forma:** pastilla, 48px de alto (40px chico, 56px grande), 22px de padding lateral, 15px en peso 600, borde de 1.5px.
+- **Variantes:** principal (tinta), acento (Azul Mapa), secundario (borde tinta), suave (borde gris, para filtros y "Cancelar"), fantasma (sin borde hasta el hover), peligro y confirmación, y dos para fondos de tinta (`btn-on-ink`, `btn-on-ink-solid`).
+- **Estados:** el hover mezcla el fondo hacia la tinta o el papel con `color-mix` en oklab; al apretar se hunde 1px y se achica al 98%; el foco es un anillo de 3px de Azul Mapa separado 2px; deshabilitado baja al 55% de opacidad y no reacciona.
+- **Toggle:** apagado es como el suave; encendido (`aria-pressed`, `data-on` o un input marcado) se pone en tinta, o en Azul Mapa Suave con la variante `btn-toggle-soft`.
+
+### Inputs
+
+- **Forma:** 50px de alto, 12px × 14px de padding, borde de 1.5px en Borde de Campo, radio de 14px, texto de 16px (para que iOS no haga zoom).
+- **Estados:** el hover oscurece el borde; el foco pone el borde en Azul Mapa con un halo suave de 4px; el error (`aria-invalid="true"`) va en Rojo Error, también el halo; deshabilitado pasa a Papel Grisáceo.
+- **Etiqueta:** encima, 14px en peso 500, a 7px del campo. El error va debajo, en 14px rojo.
+
+### Links
+
+- **En el texto** (`.link`): Azul Mapa, peso 600, subrayado de 1.5px separado 4px, que engorda a 2px en el hover.
+- **Discreto** (`.link-quiet`): gris, subrayado solo al pasar.
+- **Navegación:** hereda el color y se pone azul al pasar.
+- **Con flecha** (`.arrow-link`): la flecha se corre al pasar; el subrayado no la alcanza.
+
+### Project Card (componente distintivo)
+
+La entrada del atlas: qué es, quién lo hace, dónde, y si sigue vivo.
+
+- **Anatomía:** logo o iniciales, nombre (card title) y autor (meta, con link a su organización), etiquetas en pastilla (tipo con su color, lugar y tema en Papel Grisáceo), descripción (body en Tinta Apagada), el panel "Buscan ayuda" si corresponde, y un pie separado por Línea Suave con el estado y el voto "Me sirvió".
+- **Forma:** radio de 24px, borde de 1px, 28px de padding, sin sombra en reposo.
+- **Hover:** sube 4px, aparece el levante y el punto del tipo crece 1.6× con rebote.
+- **Estado vivo:** si el proyecto está Activo y se verificó este mes, el punto de estado late. Al tocar el estado se abre un globo con la fecha de verificación.
+
+### Tags
+
+Pastillas de 12px en peso 600, con 5px × 10px de padding. El tipo lleva su tinte y un punto de 6px; lugar y tema van en Papel Grisáceo con Tinta de Cuerpo.
+
+### Signature: el mapa
+
+El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de proyectos, la provincia seleccionada en Azul Mapa y trazos en el color del papel. Al entrar, las provincias caen en cascada; al pasar, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** usar los tokens del tema (`text-ink`, `text-muted`, `bg-soft`, `border-line`, `bg-accent`…) para todo color de interfaz, así el modo oscuro funciona solo.
+- **Do** usar las clases `.btn`, `.field`, `.link` y `.label` de `globals.css` (catálogo en `/design`) en vez de rearmar botones y campos con utilidades sueltas.
+- **Do** poner todo titular en Space Grotesk 700 con tracking negativo y medida corta.
+- **Do** acompañar cada color con significado (tipo, estado, escala del mapa) con su palabra.
+- **Do** envolver cada animación en `prefers-reduced-motion: no-preference`, o apagarla con `reduce`.
+- **Do** usar las curvas del sistema: `cubic-bezier(0.2, 0.8, 0.2, 1)` para entrar y `cubic-bezier(0.3, 1.6, 0.5, 1)` para el rebote de lo que se toca.
+- **Do** mantener el foco visible con el anillo de 3px de Azul Mapa.
+
+### Don't:
+
+- **Don't** sumar un segundo color de acento ni gradientes violetas, glassmorphism o íconos 3D: es el look de SaaS genérico.
+- **Don't** armar pantallas densas, con banners y colores institucionales, como un portal de gobierno.
+- **Don't** llenar las páginas de KPIs y gráficos fríos como un dashboard corporativo: los números van grandes, pocos y con su frase.
+- **Don't** usar colores saturados ni mayúsculas que griten: el tono es honesto, no de panfleto.
+- **Don't** poner sombra en reposo en tarjetas, botones ni campos.
+- **Don't** escribir colores con hex en los componentes, salvo los de dato que ya existen en `src/lib/types.ts`.
+- **Don't** animar algo vivo que no lo esté: el latido del estado solo va si el proyecto está Activo y verificado este mes.
