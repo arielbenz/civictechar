@@ -10,11 +10,14 @@ export function ShareProvince({
   name,
   count,
   className = "",
+  iconOnly = false,
 }: {
   id: string;
   name: string;
   count: number;
   className?: string;
+  /** Solo el ícono (el nombre queda en aria-label): para pantallas angostas. */
+  iconOnly?: boolean;
 }) {
   const { t, href } = useI18n();
   return (
@@ -24,6 +27,8 @@ export function ShareProvince({
       text={t.share.text(name, count)}
       label={t.share.menuLabel(name)}
       className={className}
+      iconOnly={iconOnly}
+      buttonClass={iconOnly ? "btn btn-quiet size-12 px-0" : undefined}
     />
   );
 }

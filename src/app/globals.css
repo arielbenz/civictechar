@@ -305,6 +305,17 @@
     --btn-bd-hover: var(--btn-bg-hover);
   }
 
+  /* Sobre la superficie inversa (bg-inverse): sigue oscura en modo oscuro, así que el texto va claro siempre. */
+  .btn-on-inverse {
+    --btn-fg: var(--color-on-inverse);
+    --btn-bd: var(--color-on-inverse);
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-on-inverse) 14%,
+      transparent
+    );
+  }
+
   /* Sobre fondo oscuro (bloques bg-ink): borde y texto claros. */
   .btn-on-ink {
     --btn-fg: var(--color-on-ink);
@@ -754,6 +765,17 @@
   .hero-roll > span {
     animation: none;
   }
+}
+
+/* "Pausar la animación" del hero (HeroSync): frena todo junto, así al seguir quedan alineadas. */
+.hero-paused
+  :is(
+    .hero-roll > span,
+    .hero-outline > div,
+    .hero-outline path,
+    .fresh-roll > span
+  ) {
+  animation-play-state: paused;
 }
 
 /* ───── Animaciones de la home (todas se apagan con "reducir movimiento") ───── */

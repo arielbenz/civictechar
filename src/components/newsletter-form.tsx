@@ -60,7 +60,7 @@ export function NewsletterForm() {
         />
       </label>
       <Turnstile />
-      <button type="submit" disabled={pending} className="btn btn-accent">
+      <button type="submit" disabled={pending} className="btn btn-primary">
         {pending ? n.sending : n.submit}
       </button>
       {error && (

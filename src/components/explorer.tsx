@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -166,6 +167,9 @@ export function Explorer({
   initialProvince?: string;
 }) {
   const { lang, t, href } = useI18n();
+  const router = useRouter();
+  // En /provincia/[id] el hero es de esa provincia: cambiar de provincia ahí es ir a otra página.
+  const onProvincePage = initialProvince !== ALL;
   const e = t.explorer;
   const toggleLabel: Record<Toggle, string> = {
     activos: e.onlyActive,
@@ -255,12 +259,17 @@ export function Explorer({
         ...(f.codigo && { codigo: true }),
         ...(f.ayuda && { ayuda: true }),
       });
+      // En la home la provincia elegida viaja como ?provincia= (ver pickProvince).
+      if (!onProvincePage) {
+        const pv = new URLSearchParams(location.search).get("provincia");
+        setSel(pv && PROVINCE_SHAPES.some((s) => s.id === pv) ? pv : ALL);
+      }
     };
     // Estado que vive en la URL: se lee una vez al montar.
     read();
     addEventListener("popstate", read);
     return () => removeEventListener("popstate", read);
-  }, [knownTemas]);
+  }, [knownTemas, onProvincePage]);
   // La primera vez no se escribe: todavía están los valores por defecto y se borrarían los de la URL.
   const urlWritten = useRef(false);
   useEffect(() => {
@@ -321,18 +330,25 @@ export function Explorer({
     // vista y la lista vacía ofrece sacarlo, en lugar de perderlo sin avisar.
     setSel(id);
     if (!keepWho) setWho("");
-    // Link compartible sin recargar la página. Los filtros (?q=, ?tema=…) siguen en la URL; la
-    // página vuelve a la primera.
-    const u = new URL(
-      href(id === ALL ? "/#mapa" : `/provincia/${id}`),
-      location.href,
-    );
-    // Se escribe acá de una vez: el router de Next se queda con esta URL, y si después el efecto
-    // de los filtros la cambia, la vuelve a poner. Por eso "Limpiar todo" pasa los filtros vacíos.
-    u.search = location.search;
+    // Los filtros (?q=, ?tema=…) siguen en la URL; la página vuelve a la primera.
+    const u = new URL(location.href);
     u.searchParams.delete("pagina");
     if (!keepWho) u.searchParams.delete("por");
     if (filters) writeFilters(u, filters);
+    if (onProvincePage) {
+      // El hero, el título y la imagen son de la provincia de la página: se va a la de la otra.
+      u.searchParams.delete("provincia");
+      router.push(
+        `${href(id === ALL ? "/" : `/provincia/${id}`)}${u.search}#mapa`,
+        { scroll: false },
+      );
+      return;
+    }
+    // En la home, la provincia va como ?provincia=: la URL sigue siendo la home (el mismo hero y el
+    // mismo título), y el link compartido muestra lo mismo. Se escribe acá de una vez: el router de
+    // Next se queda con esta URL. Por eso "Limpiar todo" pasa los filtros vacíos.
+    if (id === ALL) u.searchParams.delete("provincia");
+    else u.searchParams.set("provincia", id);
     window.history.replaceState(null, "", u);
   };
 
@@ -348,8 +364,8 @@ export function Explorer({
 
   const qn = normalize(q.trim());
   // En todo el país entran todos (también los nacionales sin provincia), así el total coincide con el del inicio.
-  const matches = (p: Project) =>
-    (tema === "todos" || p.tema === tema) &&
+  const temaOk = (p: Project) => tema === "todos" || p.tema === tema;
+  const restOk = (p: Project) =>
     (!who || p.maker === who) &&
     (!qn ||
       matchesQuery(
@@ -369,6 +385,8 @@ export function Explorer({
         ].join(" "),
         qn,
       ));
+  const matches = (p: Project) => temaOk(p) && restOk(p);
+  const inProv = (p: Project) => sel === ALL || p.province_id === sel;
   const inSel = projects.filter(
     (p) => (sel === ALL || p.province_id === sel) && matches(p),
   );
@@ -379,7 +397,8 @@ export function Explorer({
     ),
   ];
   const tsel = tipos.includes(tipo) ? tipo : "Todos";
-  const byTipo = inSel.filter((p) => tsel === "Todos" || p.tipo === tsel);
+  const tipoOk = (p: Project) => tsel === "Todos" || p.tipo === tsel;
+  const byTipo = inSel.filter(tipoOk);
   // Orden elegido arriba de la lista. "Activos primero" (el de siempre) ordena por estado y, dentro
   // de cada estado, primero los que tienen link: los que no, se visitan recién cuando alguien nos lo pase.
   const az = (a: Project, b: Project) =>
@@ -400,16 +419,36 @@ export function Explorer({
       byStatus(a, b),
     az,
   };
-  const togglesOk = (p: Project) => TOGGLES.every(([k, f]) => !fl[k] || f(p));
-  const shown = byTipo.filter(togglesOk).sort(SORTS[sort]);
+  /** Las casillas activas; `skip` deja una afuera (para contar cuántos daría prenderla). */
+  const togglesOk = (p: Project, skip?: Toggle) =>
+    TOGGLES.every(([k, f]) => k === skip || !fl[k] || f(p));
+  const shown = byTipo.filter((p) => togglesOk(p)).sort(SORTS[sort]);
+  // Cada control cuenta con todos los demás filtros aplicados: así el número de cada opción es lo que
+  // aparece al elegirla, y lo que da 0 se deshabilita en todos los controles por igual.
+  const tipoCount = (tp: string) =>
+    inSel.filter((p) => togglesOk(p) && (tp === "Todos" || p.tipo === tp))
+      .length;
+  const toggleCount = (k: Toggle, f: (p: Project) => boolean) =>
+    byTipo.filter((p) => togglesOk(p, k) && f(p)).length;
+  const filtering =
+    tema !== "todos" ||
+    tsel !== "Todos" ||
+    !!who ||
+    !!qn ||
+    TOGGLES.some(([k]) => fl[k]);
+  // Lo filtrado, por provincia: el mapa se colorea con esto (es la leyenda de lo que se ve).
+  const filteredBy: Record<string, number> = {};
+  for (const p of projects)
+    if (p.province_id && matches(p) && tipoOk(p) && togglesOk(p))
+      filteredBy[p.province_id] = (filteredBy[p.province_id] || 0) + 1;
+  const fcount = (id: string) => filteredBy[id] || 0;
+  // El total sobre el que se filtra: la provincia elegida o todo el país.
+  const base = sel === ALL ? projects.length : count(sel);
   // Con una provincia elegida y nada que mostrar: cuántos habría con los mismos filtros en todo el país.
   const elsewhere =
     sel === ALL
       ? 0
-      : projects.filter(
-          (p) =>
-            matches(p) && (tsel === "Todos" || p.tipo === tsel) && togglesOk(p),
-        ).length;
+      : projects.filter((p) => matches(p) && tipoOk(p) && togglesOk(p)).length;
   // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
   const dots = cityDots(shown);
 
@@ -459,12 +498,11 @@ export function Explorer({
   const temas = Array.from(
     new Set(projects.map((p) => p.tema).filter(Boolean) as string[]),
   ).sort((a, b) => temaLabel(lang, a).localeCompare(temaLabel(lang, b), lang));
-  // Cuántos hay de cada tema en la provincia elegida (y de la persona, si hay): un tema que acá no
-  // tiene proyectos queda deshabilitado, en lugar de llevar a una lista vacía.
-  const inPlace = projects.filter(
-    (p) => (sel === ALL || p.province_id === sel) && (!who || p.maker === who),
-  );
-  const temaCount = (tm: string) => inPlace.filter((p) => p.tema === tm).length;
+  const temaCount = (tm: string) =>
+    projects.filter(
+      (p) =>
+        p.tema === tm && inProv(p) && restOk(p) && tipoOk(p) && togglesOk(p),
+    ).length;
 
   const chips = [
     ...(sel !== ALL
@@ -481,6 +519,7 @@ export function Explorer({
           },
         ]
       : []),
+    ...(who ? [{ label: who, remove: () => setWho("") }] : []),
     ...(q.trim() ? [{ label: `“${q.trim()}”`, remove: () => setQ("") }] : []),
     ...TOGGLES.filter(([k]) => fl[k]).map(([k]) => ({
       label: toggleLabel[k],
@@ -564,26 +603,37 @@ export function Explorer({
       className="mx-auto max-w-310 scroll-mt-6 px-5 pt-6 pb-32 sm:px-8"
     >
       <div>
-        <p className="mb-2 text-sm text-muted">
-          {sel === ALL
-            ? e.showingAll(projects.length - national.length, national.length)
-            : e.inProvince(countOf(inSel.length, words))}
+        {/* El alto queda reservado: al elegir una provincia, el mapa no se corre. */}
+        <p className="mb-2 min-h-5 text-sm text-muted">
+          {sel !== ALL && e.inProvince(countOf(count(sel), words))}
         </p>
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        {/* Nombre y "Compartir" en una sola fila (en el celular, solo el ícono): al elegir una
+            provincia el botón no baja a otra línea y el mapa no se corre. */}
+        <div className="flex min-h-12 items-center justify-between gap-4">
           <h2
             key={sel}
-            className="swap-in font-display text-[40px] leading-none font-bold tracking-[-0.03em]"
+            className="swap-in min-w-0 font-display text-[30px] leading-none font-bold tracking-[-0.03em] sm:text-[40px]"
           >
             {nameOf(sel)}
           </h2>
           {sel !== ALL && (
-            <ShareProvince
-              key={`share-${sel}`}
-              id={sel}
-              name={nameOf(sel)}
-              count={count(sel)}
-              className="share-below"
-            />
+            <>
+              <ShareProvince
+                key={`share-${sel}`}
+                id={sel}
+                name={nameOf(sel)}
+                count={count(sel)}
+                className="hidden flex-none sm:block"
+              />
+              <ShareProvince
+                key={`share-icon-${sel}`}
+                id={sel}
+                name={nameOf(sel)}
+                count={count(sel)}
+                className="flex-none sm:hidden"
+                iconOnly
+              />
+            </>
           )}
         </div>
       </div>
@@ -672,15 +722,15 @@ export function Explorer({
               onChange={(e) => setTipo(e.target.value)}
             >
               {tipos.map((tp) => (
-                <option key={tp} value={tp}>
+                <option
+                  key={tp}
+                  value={tp}
+                  disabled={tp !== tsel && tipoCount(tp) === 0}
+                >
                   {tp === "Todos"
                     ? e.all
                     : tipoLabel(lang, tp as Project["tipo"])}{" "}
-                  (
-                  {tp === "Todos"
-                    ? inSel.length
-                    : inSel.filter((p) => p.tipo === tp).length}
-                  )
+                  ({tipoCount(tp)})
                 </option>
               ))}
             </FilterSelect>
@@ -710,8 +760,9 @@ export function Explorer({
                 key={k}
                 type="button"
                 aria-pressed={!!fl[k]}
+                disabled={!fl[k] && toggleCount(k, f) === 0}
                 onClick={() => setFl({ ...fl, [k]: !fl[k] })}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-[15px] font-medium text-ink"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-[15px] font-medium text-ink disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <span
                   className="box-border grid size-4.5 place-items-center rounded-md border-[1.5px]"
@@ -739,7 +790,7 @@ export function Explorer({
                   </svg>
                 </span>
                 {toggleLabel[k]}{" "}
-                <span className="text-muted">{byTipo.filter(f).length}</span>
+                <span className="text-muted">{toggleCount(k, f)}</span>
               </button>
             ))}
           </div>
@@ -781,7 +832,9 @@ export function Explorer({
               ))}
             </div>
             <span role="status" className="font-display text-[17px] font-bold">
-              {countOf(shown.length, words)}
+              {filtering
+                ? e.ofTotal(shown.length, base)
+                : countOf(shown.length, words)}
             </span>
           </div>
         </div>
@@ -829,7 +882,9 @@ export function Explorer({
           hover={hover}
           hoverPlace={hoverPlace}
           dots={dots}
-          count={count}
+          count={filtering ? fcount : count}
+          total={count}
+          filtering={filtering}
           nameOf={nameOf}
           northToSouth={northToSouth}
           mapRef={mapRef}
@@ -863,7 +918,7 @@ export function Explorer({
 
         <div className="min-w-0 flex-[1_1_560px]">
           {who && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-ink px-5.5 py-4.5 text-on-ink">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-inverse px-5.5 py-4.5 text-on-inverse">
               <span className="text-[15px]">
                 {e.profile} · <b className="font-display text-lg">{who}</b> ·{" "}
                 {countOf(inSel.length, words)}
@@ -871,14 +926,14 @@ export function Explorer({
               <button
                 type="button"
                 onClick={() => setWho("")}
-                className="btn btn-on-ink btn-sm px-3.5"
+                className="btn btn-on-inverse btn-sm px-3.5"
               >
                 {e.seeAll}
               </button>
             </div>
           )}
 
-          {sel !== ALL && (
+          {provPortals.length > 0 && (
             <div className="mb-7 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 rounded-[18px] border border-line px-5.5 py-5">
               <span className="inline-flex items-center gap-2 text-sm font-semibold">
                 <svg
@@ -896,18 +951,17 @@ export function Explorer({
                 </svg>
                 {e.openDataFor(nameOf(sel))}
               </span>
-              {[
-                ...provPortals.map((p) => ({ n: p.name, href: p.url! })),
-                { n: e.nationPortal, href: "https://datos.gob.ar" },
-              ].map((o) => (
-                <a
-                  key={o.href}
-                  href={o.href}
-                  className="rounded-full bg-soft px-3 py-1.5 text-sm font-medium no-underline"
-                >
-                  {o.n} ↗
-                </a>
-              ))}
+              {provPortals
+                .map((p) => ({ n: p.name, href: p.url! }))
+                .map((o) => (
+                  <a
+                    key={o.href}
+                    href={o.href}
+                    className="rounded-full bg-soft px-3 py-1.5 text-sm font-medium no-underline"
+                  >
+                    {o.n} ↗
+                  </a>
+                ))}
             </div>
           )}
 
@@ -930,11 +984,12 @@ export function Explorer({
                 key={p.id}
                 className="reveal"
                 style={{ "--j": i % 2 } as React.CSSProperties}
-                onMouseEnter={() => {
+                onPointerEnter={(ev) => {
+                  if (ev.pointerType !== "mouse") return;
                   if (p.province_id) setHover(p.province_id);
                   setHoverPlace(pointKey(p));
                 }}
-                onMouseLeave={() => {
+                onPointerLeave={() => {
                   setHover(null);
                   setHoverPlace("");
                 }}

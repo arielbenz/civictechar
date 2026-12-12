@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type Project } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
 
@@ -54,7 +54,18 @@ export function ProvincePopover({
   const { lang, t, href } = useI18n();
   const b = t.explorer.popover;
   const [copied, setCopied] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   const shape = fit(d);
+
+  // En el celular el mapa ocupa la pantalla y la burbuja queda debajo: se la trae a la vista.
+  useEffect(() => {
+    if (!matchMedia("(max-width: 899px)").matches) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.current?.scrollIntoView({
+      block: "nearest",
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, []);
   const fmt = new Intl.NumberFormat(lang === "en" ? "en" : "es-AR", {
     maximumFractionDigits: 1,
   });
@@ -75,10 +86,12 @@ export function ProvincePopover({
   };
 
   return (
+    // Debajo del mapa y no encima: así no tapa la Patagonia y se puede elegir otra provincia sin cerrarla.
     <div
-      role="dialog"
+      ref={box}
+      role="region"
       aria-label={name}
-      className="pop-in absolute inset-x-3 bottom-3 z-5 overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_1px_2px_rgba(17,24,39,0.06),0_20px_48px_rgba(17,24,39,0.18)]"
+      className="pop-in mt-4 scroll-mb-4 overflow-hidden rounded-3xl border border-line bg-surface"
     >
       <div className="flex items-center gap-3.5 px-4.5 pt-4.5 pb-4">
         <span className="grid size-13 flex-none place-items-center rounded-2xl bg-accent-soft">
