@@ -7,7 +7,13 @@ import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 type Active =
-  "explorar" | "organizaciones" | "problemas" | "colaborar" | "sumar" | null;
+  | "explorar"
+  | "organizaciones"
+  | "temas"
+  | "problemas"
+  | "colaborar"
+  | "sumar"
+  | null;
 
 export function SiteHeader({
   lang,
@@ -17,19 +23,13 @@ export function SiteHeader({
   active?: Active;
 }) {
   const { t, href } = i18n(lang);
-  const nav = (
-    path: string,
-    label: React.ReactNode,
-    key: Active,
-    soon = false,
-  ) => (
+  const nav = (path: string, label: React.ReactNode, key: Active) => (
     <Link
       href={href(path)}
       aria-current={key && active === key ? "page" : undefined}
       className={`inline-flex items-center gap-1.5 no-underline ${key && active === key ? "font-semibold text-ink" : "text-muted"}`}
     >
       {label}
-      {soon && <SoonTag label={t.header.soon} />}
     </Link>
   );
   const sumar = active !== "sumar" && (
@@ -65,14 +65,12 @@ export function SiteHeader({
           aria-label={t.header.navLabel}
           className="hidden items-center gap-6 text-[15px] whitespace-nowrap md:flex"
         >
+          {/* "Problemas" entra al menú recién cuando la sección abre: antes ocupaba un lugar con "Pronto". */}
           {nav("/#mapa", t.header.explore, "explorar")}
+          {nav("/temas", t.temas.crumbs, "temas")}
           {nav("/organizaciones", t.orgs.crumbs, "organizaciones")}
-          {nav(
-            "/problemas",
-            t.header.problems,
-            "problemas",
-            !PROBLEMAS_ABIERTO,
-          )}
+          {PROBLEMAS_ABIERTO &&
+            nav("/problemas", t.header.problems, "problemas")}
           {nav("/colaborar", t.header.collaborate, "colaborar")}
         </nav>
         <div className="hidden items-center gap-6 md:flex">
@@ -86,17 +84,11 @@ export function SiteHeader({
           <MobileMenu label={t.header.menu}>
             <nav aria-label={t.header.navLabel} className="flex flex-col">
               {menuItem("/#mapa", t.header.explore, "explorar")}
+              {menuItem("/temas", t.temas.crumbs, "temas")}
               {menuItem("/organizaciones", t.orgs.crumbs, "organizaciones")}
-              {menuItem(
-                "/problemas",
-                <>
-                  {t.header.problems}
-                  {!PROBLEMAS_ABIERTO && <SoonTag label={t.header.soon} />}
-                </>,
-                "problemas",
-              )}
+              {PROBLEMAS_ABIERTO &&
+                menuItem("/problemas", t.header.problems, "problemas")}
               {menuItem("/colaborar", t.header.collaborate, "colaborar")}
-              {menuItem("/temas", t.temas.crumbs, null)}
             </nav>
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-line-soft px-3 pt-3 pb-1">
               <LangSwitch className="flex min-h-11 items-center rounded-full border border-line px-3.5 text-[13px] font-semibold text-muted" />
@@ -112,7 +104,7 @@ export function SiteHeader({
 /** Etiqueta "Pronto" para las secciones que todavía no abrieron. */
 export function SoonTag({ label }: { label: string }) {
   return (
-    <span className="rounded-full bg-soft px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.02em] text-muted uppercase sm:px-2 sm:text-[11px]">
+    <span className="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold tracking-[0.02em] text-muted uppercase">
       {label}
     </span>
   );

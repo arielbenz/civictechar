@@ -118,7 +118,8 @@ export const es = {
     explore: "Explorar el mapa →",
     statProjects: (local: number, national: number) =>
       `proyectos en el mapa: ${local} locales y ${national} nacionales`,
-    statNational: "para participar desde todo el país",
+    statRunning: "siguen en marcha: activos o en prototipo",
+    provRunning: (name: string) => `en marcha en ${name}`,
     provTitleA: "Tecnología cívica",
     provTitleB: "en",
     provText: (name: string) =>
@@ -141,6 +142,7 @@ export const es = {
 
   home: {
     featuredLabel: "Proyecto del mes",
+    featuredLast: "El último proyecto del mes",
     featuredArchive: "Ver los anteriores",
     whatTitle: "Qué entra en el mapa",
     howWeWork: "Cómo armamos el mapa, paso a paso",
@@ -158,7 +160,7 @@ export const es = {
         "Vecinos, emprendimientos, organizaciones, universidades, gobiernos o espacios políticos: todos entran, con una etiqueta clara. Cada ficha muestra si está activa, pausada o archivada, y cuándo la revisamos.",
       ],
       [
-        "Lo chequeamos solos",
+        "Un robot revisa los links",
         "Una vez por semana un robot revisa que cada link responda. Si el de un proyecto activo falla tres semanas seguidas, pasa a “sin novedades” hasta que alguien confirme que sigue vivo.",
       ],
     ] as [string, string][],
@@ -186,6 +188,7 @@ export const es = {
     full: "Ficha completa",
     visit: "Visitar el sitio",
     noUrl: "Todavía sin link",
+    report: "Avisar un cambio",
   },
 
   explorer: {
@@ -193,8 +196,7 @@ export const es = {
       rank: (n: number) => `Puesto ${n} de 24`,
       projects: "Proyectos",
       active: "Activos",
-      perMillion: "Por millón",
-      top: "Los más votados",
+      per100k: "Cada 100 mil hab.",
       see: "Ver la provincia",
       copy: "Copiar el link",
       copied: "¡Link copiado!",
@@ -247,6 +249,11 @@ export const es = {
     noMatch: "Ningún proyecto coincide con estos filtros",
     noMatchIn: (name: string) => `Buscamos en ${name}.`,
     noMatchText: "Probá con otras palabras o sacá algún filtro.",
+    noMatchFilters: "Sacá algún filtro para ver más.",
+    seeNationwide: (n: number) =>
+      n === 1 ? "Ver 1 en todo el país" : `Ver ${n} en todo el país`,
+    knowOne: (name: string) => `¿Conocés uno de ${name}?`,
+    skipToRanking: "Saltar al ranking de provincias",
     clearSearch: "Borrar la búsqueda",
     clearFilters: "Sacar los filtros",
     nationalTitle: "En todo el país",
@@ -267,25 +274,26 @@ export const es = {
 
   race: {
     kicker: "La carrera por provincia",
-    title: "¿Qué provincia construye más para su gente?",
-    text: "Contamos los proyectos de cada provincia. Por habitante, las provincias chicas también pueden ganar.",
+    title: "¿De qué provincia conocemos más proyectos?",
+    text: "Contamos los proyectos de cada provincia que hay en el mapa: mide lo que encontramos, no todo lo que existe. Por habitante, las provincias chicas también pueden ganar.",
     mode: "Cómo contar",
     total: "Total",
     perPerson: "Por habitante",
-    perMillion: "por millón",
+    per100k: "c/100 mil hab.",
     seeAll: (n: number) => `Ver las ${n} provincias`,
     seeLess: "Ver menos",
     source: "Población: Censo 2022 (INDEC).",
     share: "Compartir el ranking",
     copied: "¡Link copiado!",
     shareText:
-      "¿Qué provincia construye más tecnología cívica? Mirá el ranking en civictech.ar",
+      "¿De qué provincia hay más tecnología cívica en el mapa? Mirá el ranking en civictech.ar",
     gapKicker: "Desafío",
     gapTitle: "Que cada provincia tenga 3 proyectos en marcha",
     gapProgress: (n: number) => `${n} de 24 ya tienen 3 o más en marcha`,
     gapRule: "En marcha: activos o en prototipo.",
     gapTable: "Ver las 24 provincias",
-    gapAlmost: "Les falta poco:",
+    gapAlmost: "Ya tienen alguno en marcha:",
+    gapNone: "Todavía sin proyectos en marcha:",
     gapCta: "Sumá uno de tu provincia",
     gapOr: "¿Conocés uno que ya exista? Sumalo igual, también cuenta.",
     complete: "¡Las 24 provincias tienen 3 o más en marcha!",
@@ -317,9 +325,6 @@ export const es = {
   },
 
   newsletter: {
-    nudgeTitle: "¿Te mandamos un proyecto por mes?",
-    nudgeText:
-      "Cada mes elegimos un proyecto del mapa y te lo contamos por mail. Cortás cuando quieras.",
     label: "Un proyecto por mes, en tu mail",
     hint: "Sin spam. Cortás cuando quieras.",
     privacy: "Privacidad",

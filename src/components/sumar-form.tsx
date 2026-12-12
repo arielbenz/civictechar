@@ -7,7 +7,7 @@ import { type Existing, findDuplicate } from "@/lib/duplicates";
 import { type ProjectInput } from "@/lib/validate";
 import { submitProject } from "@/app/actions/proyectos";
 import { estadoLabel, helpLabel, temaLabel, tipoLabel } from "@/lib/i18n";
-import { HELP_OPTIONS, TEMAS, TIPOS, type Tipo } from "@/lib/types";
+import { HELP_OPTIONS, TEMAS, TIPOS, type Tipo, tipoVars } from "@/lib/types";
 import { Kicker } from "./brand";
 import { useI18n } from "./i18n-provider";
 import { Turnstile, turnstileToken } from "./turnstile";
@@ -135,7 +135,6 @@ export function SumarForm({
     f.province === NATIONAL
       ? s.wholeCountryLower
       : (provinces.find((p) => p.id === f.province)?.name ?? "");
-  const t = TIPOS[f.tipo];
 
   if (sent)
     return (
@@ -639,8 +638,8 @@ export function SumarForm({
           <article className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-5">
             <div className="flex items-center justify-between gap-2.5">
               <span
-                className="rounded-full px-2.5 py-1.25 text-xs font-semibold whitespace-nowrap"
-                style={{ color: t.ink, background: t.tint }}
+                className="tipo-chip rounded-full px-2.5 py-1.25 text-xs font-semibold whitespace-nowrap"
+                style={tipoVars(f.tipo)}
               >
                 {tipoLabel(lang, f.tipo)}
               </span>
@@ -649,7 +648,7 @@ export function SumarForm({
                   (f.province === NATIONAL ? s.wholeCountry : provName)}
               </span>
             </div>
-            <h3 className="mt-1 font-display text-[21px] leading-[1.15] font-bold tracking-[-0.02em]">
+            <h3 className="mt-1 font-display text-[22px] leading-[1.15] font-bold tracking-[-0.02em]">
               {f.name || s.previewName}
             </h3>
             <p className="m-0 text-[15px] leading-normal text-muted">

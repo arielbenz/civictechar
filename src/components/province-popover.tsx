@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { estadoLabel, temaLabel } from "@/lib/i18n";
-import { ESTADOS, type Project } from "@/lib/types";
+import { type Project } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
-import { ProjectMark } from "./project-mark";
 
 /** Recuadro que encierra el contorno de una provincia, para dibujarla chica. */
 function fit(d: string) {
@@ -29,8 +27,8 @@ function fit(d: string) {
 }
 
 /**
- * La burbuja del mapa: al elegir una provincia, su resumen (puesto, cantidad, activos y por
- * millón de habitantes) y los más votados, que abren la vista rápida.
+ * La burbuja del mapa: al elegir una provincia, su resumen (puesto, cantidad, activos y cada 100 mil
+ * habitantes). Los proyectos no se repiten acá: son las mismas tarjetas que están al lado del mapa.
  */
 export function ProvincePopover({
   id,
@@ -38,9 +36,8 @@ export function ProvincePopover({
   d,
   rank,
   projects,
-  perMillion,
-  likesOf,
-  onOpen,
+  per100k,
+  onPage,
   onClose,
 }: {
   id: string;
@@ -49,30 +46,22 @@ export function ProvincePopover({
   d: string;
   rank: number;
   projects: Project[];
-  perMillion: number;
-  likesOf: (p: Project) => number;
-  onOpen: (p: Project) => void;
+  per100k: number;
+  /** Ya estamos en la página de la provincia: "Ver la provincia" no llevaría a ningún lado. */
+  onPage: boolean;
   onClose: () => void;
 }) {
   const { lang, t, href } = useI18n();
   const b = t.explorer.popover;
   const [copied, setCopied] = useState(false);
   const shape = fit(d);
-  const top = [...projects]
-    .sort(
-      (a, c) =>
-        likesOf(c) - likesOf(a) ||
-        Number(c.status === "Activo") - Number(a.status === "Activo") ||
-        a.name.localeCompare(c.name, "es"),
-    )
-    .slice(0, 3);
   const fmt = new Intl.NumberFormat(lang === "en" ? "en" : "es-AR", {
     maximumFractionDigits: 1,
   });
   const stats: [string, string][] = [
     [b.projects, String(projects.length)],
     [b.active, String(projects.filter((p) => p.status === "Activo").length)],
-    [b.perMillion, fmt.format(perMillion)],
+    [b.per100k, fmt.format(per100k)],
   ];
 
   const copy = async () => {
@@ -149,63 +138,15 @@ export function ProvincePopover({
           </div>
         ))}
       </dl>
-      {top.length > 0 && (
-        <div className="px-2.5 pt-3.5 pb-1.5">
-          <p className="mx-2 mb-1.5 text-xs font-semibold tracking-[0.04em] text-muted uppercase">
-            {b.top}
-          </p>
-          <ol className="m-0 list-none p-0">
-            {top.map((p) => (
-              <li key={p.id}>
-                <button
-                  type="button"
-                  onClick={() => onOpen(p)}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-[14px] border-0 bg-transparent p-2 text-left text-ink hover:bg-soft"
-                >
-                  <ProjectMark p={p} size="sm" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold">
-                      {p.name}
-                    </span>
-                    <span className="mt-0.5 inline-flex items-center gap-1.25 text-xs text-muted">
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full"
-                        style={{ background: ESTADOS[p.status] }}
-                      />
-                      {estadoLabel(lang, p.status)}
-                      {p.tema && ` · ${temaLabel(lang, p.tema)}`}
-                    </span>
-                  </span>
-                  <span className="inline-flex flex-none items-center gap-1 text-[13px] font-semibold text-muted tabular-nums">
-                    {likesOf(p)}
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 19V5M5 12l7-7 7 7" />
-                    </svg>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
       <div className="flex gap-2 px-4.5 pt-2.5 pb-4.5">
-        <Link
-          href={href(`/provincia/${id}`)}
-          className="btn btn-primary arrow-link min-h-11.5 flex-1 justify-center"
-        >
-          {b.see} <span className="arrow">→</span>
-        </Link>
+        {!onPage && (
+          <Link
+            href={href(`/provincia/${id}`)}
+            className="btn btn-primary arrow-link min-h-11.5 flex-1 justify-center"
+          >
+            {b.see} <span className="arrow">→</span>
+          </Link>
+        )}
         <button
           type="button"
           onClick={copy}
@@ -219,7 +160,8 @@ export function ProvincePopover({
               height="17"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#16a34a"
+              stroke="currentColor"
+              className="text-success"
               strokeWidth="2.6"
               strokeLinecap="round"
               strokeLinejoin="round"

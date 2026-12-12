@@ -17,6 +17,10 @@
   --color-on-ink-muted: #cbd2dc;
   --color-on-accent: #ffffff;
   --color-dot: #1d4ed8;
+  /* Superficie invertida (el panel del desafío, la banda "¿Hiciste algo…?"): oscura en los dos modos. */
+  --color-inverse: #111827;
+  --color-on-inverse: #ffffff;
+  --color-on-inverse-muted: #cbd2dc;
   /* Estados: errores y acciones destructivas, y confirmaciones. */
   --color-danger: #b91c1c;
   --color-danger-soft: #fef2f2;
@@ -41,6 +45,15 @@
 
   a {
     color: inherit;
+  }
+
+  /* Títulos con líneas parejas y párrafos sin una palabra sola en la última línea. */
+  :where(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  :where(p, li, dd) {
+    text-wrap: pretty;
   }
 
   a:hover {
@@ -506,7 +519,7 @@
   }
 
   .card-hover:hover {
-    border-color: #c7cbd3;
+    border-color: color-mix(in oklab, var(--color-line), var(--color-ink) 15%);
     box-shadow: 0 22px 40px -26px rgba(17, 24, 39, 0.5);
   }
 
@@ -525,7 +538,7 @@
   /* Texto de los artículos */
   .articulo .lead {
     margin: 0 0 8px;
-    font-size: 20px;
+    font-size: 19px;
     line-height: 1.65;
     color: var(--color-ink);
   }
@@ -951,6 +964,21 @@
   stroke-width: 2px;
 }
 
+/* La provincia elegida: borde de tinta, así no se confunde con el escalón "6 o más" de la escala. */
+.map-3d .map-sel-edge {
+  stroke: var(--color-ink);
+}
+
+/* Etiqueta de "quién lo hace": en claro, sus colores tal cual; en oscuro se mezclan con el fondo (abajo). */
+.tipo-chip {
+  color: var(--tp-ink);
+  background: var(--tp-tint);
+}
+
+.tipo-chip .tipo-dot {
+  background: var(--tp-dot);
+}
+
 .map-r0 {
   fill: var(--map-r0);
 }
@@ -1018,6 +1046,9 @@
     --color-on-ink-muted: #3b4354;
     --color-on-accent: #0b1220;
     --color-dot: #5b93ff;
+    --color-inverse: #1b2230;
+    --color-on-inverse: #eef0f4;
+    --color-on-inverse-muted: #a6aebb;
     --color-danger: #f87171;
     --color-danger-soft: #2a1517;
     --color-on-danger: #0c1017;
@@ -1040,8 +1071,12 @@
   }
 
   :root:not(.light) .card-hover:hover {
-    border-color: #3b4354;
     box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.8);
+  }
+
+  :root:not(.light) .tipo-chip {
+    color: color-mix(in oklab, var(--tp-dot) 55%, white);
+    background: color-mix(in oklab, var(--tp-dot) 22%, var(--color-surface));
   }
 }
 
@@ -1063,6 +1098,9 @@
   --color-on-ink-muted: #3b4354;
   --color-on-accent: #0b1220;
   --color-dot: #5b93ff;
+  --color-inverse: #1b2230;
+  --color-on-inverse: #eef0f4;
+  --color-on-inverse-muted: #a6aebb;
   --color-danger: #f87171;
   --color-danger-soft: #2a1517;
   --color-on-danger: #0c1017;
@@ -1085,8 +1123,12 @@
 }
 
 :root.dark .card-hover:hover {
-  border-color: #3b4354;
   box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.8);
+}
+
+:root.dark .tipo-chip {
+  color: color-mix(in oklab, var(--tp-dot) 55%, white);
+  background: color-mix(in oklab, var(--tp-dot) 22%, var(--color-surface));
 }
 
 /* Botón de tema: muestra la luna en claro y el sol en oscuro, sin esperar a JS. */

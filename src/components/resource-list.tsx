@@ -134,7 +134,7 @@ export function ResourceList({
                       {v.src}
                     </span>
                   </span>
-                  <span className="font-display text-[21px] leading-[1.2] font-bold tracking-[-0.015em] group-hover:underline">
+                  <span className="font-display text-[22px] leading-[1.2] font-bold tracking-[-0.015em] group-hover:underline">
                     {v.t}
                   </span>
                   <span className="text-[15px] leading-[1.55] text-muted">

@@ -11,7 +11,7 @@ import {
   tipoLabel,
 } from "@/lib/i18n";
 import type { OrgLink } from "@/lib/organizations";
-import { ESTADOS, type Project, TIPOS } from "@/lib/types";
+import { ESTADOS, type Project, statusDotRing, tipoVars } from "@/lib/types";
 import { DescText } from "./desc-text";
 import { useI18n } from "./i18n-provider";
 import { ProjectMark } from "./project-mark";
@@ -25,6 +25,7 @@ export function QuickView({
   orgs,
   liked,
   likes,
+  showCount = true,
   onLike,
   onClose,
 }: {
@@ -32,6 +33,8 @@ export function QuickView({
   orgs: OrgLink[];
   liked: boolean;
   likes: number;
+  /** Con pocos votos en todo el directorio no se muestra el número (ver Explorer). */
+  showCount?: boolean;
   onLike: () => void;
   onClose: () => void;
 }) {
@@ -71,10 +74,6 @@ export function QuickView({
     };
   }, [onClose]);
 
-  const tp = p.tipo
-    ? TIPOS[p.tipo]
-    : { ink: "#374151", tint: "#f3f4f6", dot: "#9ca3af" };
-  const who = orgs.length ? orgs.map((o) => o.name).join(", ") : p.maker;
   const chip =
     "rounded-full bg-soft px-2.5 py-1.25 text-xs font-semibold text-body";
 
@@ -90,7 +89,7 @@ export function QuickView({
         role="dialog"
         aria-modal="true"
         aria-labelledby="qv-title"
-        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex h-[88vh] flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-4 sm:h-auto sm:w-[min(480px,calc(100vw-32px))] sm:rounded-[28px]"
+        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex h-[88vh] flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-4 sm:h-auto sm:w-[min(540px,calc(100vw-32px))] sm:rounded-[28px]"
       >
         <div className="flex flex-col gap-5.5 p-7">
           <div className="flex items-start justify-between gap-3">
@@ -123,17 +122,34 @@ export function QuickView({
             >
               {p.name}
             </h2>
-            {who && <p className="m-0 mt-2 text-[15px] text-muted">{who}</p>}
+            {orgs.length > 0 ? (
+              <p className="m-0 mt-2 text-[15px] text-muted">
+                {orgs.map((o, i) => (
+                  <span key={o.slug}>
+                    {i > 0 && ", "}
+                    <Link
+                      href={href(`/organizacion/${o.slug}`)}
+                      className="text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
+                    >
+                      {o.name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            ) : (
+              p.maker && (
+                <p className="m-0 mt-2 text-[15px] text-muted">{p.maker}</p>
+              )
+            )}
           </div>
           <div className="flex flex-wrap gap-1.5">
             <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.25 text-xs font-semibold"
-              style={{ color: tp.ink, background: tp.tint }}
+              className="tipo-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.25 text-xs font-semibold"
+              style={tipoVars(p.tipo)}
             >
               <span
                 aria-hidden="true"
-                className="size-1.5 rounded-full"
-                style={{ background: tp.dot }}
+                className="tipo-dot size-1.5 rounded-full"
               />
               {tipoLabel(lang, p.tipo)}
             </span>
@@ -152,7 +168,7 @@ export function QuickView({
             <dd className="m-0 inline-flex items-center gap-1.75 font-semibold">
               <span
                 aria-hidden="true"
-                className="size-2 rounded-full"
+                className={`size-2 rounded-full ${statusDotRing(p.status)}`}
                 style={{ background: ESTADOS[p.status] }}
               />
               {estadoLabel(lang, p.status)}
@@ -176,6 +192,13 @@ export function QuickView({
               {p.open_data ? q.yes : q.notKnown}
             </dd>
           </dl>
+          {/* "Avisar un cambio" a un paso, como promete el sitio: abre el formulario de la ficha. */}
+          <Link
+            href={href(`/proyecto/${p.slug}?avisar=1#corregir`)}
+            className="link-quiet arrow-link -mt-2 self-start text-sm font-semibold"
+          >
+            {q.report} <span className="arrow">→</span>
+          </Link>
           {p.help_wanted.length > 0 && (
             <div className="flex flex-col gap-2.5 rounded-[18px] bg-accent-soft p-4">
               <p className="m-0 text-sm font-semibold text-ink">
@@ -200,15 +223,12 @@ export function QuickView({
             type="button"
             onClick={onLike}
             aria-pressed={liked}
-            aria-label={t.common.likeLabel}
-            title={t.common.likeLabel}
             className={`pop inline-flex min-h-12 cursor-pointer items-center gap-1.75 rounded-full border-[1.5px] px-4 text-[15px] font-semibold ${
               liked
                 ? "border-accent bg-accent-soft text-accent"
                 : "border-line bg-surface text-ink"
             }`}
           >
-            <span className="pop-num tabular-nums">{likes}</span>
             <svg
               width="16"
               height="16"
@@ -222,6 +242,10 @@ export function QuickView({
             >
               <path d="M12 19V5M5 12l7-7 7 7" />
             </svg>
+            {t.common.likeLabel}
+            {showCount && (
+              <span className="pop-num tabular-nums">· {likes}</span>
+            )}
           </button>
           <Link
             href={href(`/proyecto/${p.slug}`)}

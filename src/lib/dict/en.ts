@@ -115,7 +115,8 @@ export const en: Dict = {
     explore: "Explore the map →",
     statProjects: (local: number, national: number) =>
       `projects on the map: ${local} local and ${national} national`,
-    statNational: "you can join from anywhere in the country",
+    statRunning: "still running: active or in prototype",
+    provRunning: (name: string) => `running in ${name}`,
     provTitleA: "Civic tech",
     provTitleB: "in",
     provText: (name: string) =>
@@ -141,6 +142,7 @@ export const en: Dict = {
 
   home: {
     featuredLabel: "Project of the month",
+    featuredLast: "The latest project of the month",
     featuredArchive: "See previous ones",
     whatTitle: "What goes on the map",
     howWeWork: "How we build the map, step by step",
@@ -158,7 +160,7 @@ export const en: Dict = {
         "Residents, startups, organizations, universities, governments or political groups: they all go in, with a clear label. Each card shows whether it's active, paused or archived, and when we last checked it.",
       ],
       [
-        "We check it automatically",
+        "A robot checks the links",
         "Once a week a bot checks that every link still works. If an active project's link fails three weeks in a row, it's marked “activity unknown” until someone confirms it's still alive.",
       ],
     ] as [string, string][],
@@ -186,6 +188,7 @@ export const en: Dict = {
     full: "Full page",
     visit: "Visit the site",
     noUrl: "No link yet",
+    report: "Report a change",
   },
 
   explorer: {
@@ -193,8 +196,7 @@ export const en: Dict = {
       rank: (n: number) => `#${n} of 24 provinces`,
       projects: "Projects",
       active: "Active",
-      perMillion: "Per million",
-      top: "Most voted",
+      per100k: "Per 100k people",
       see: "See the province",
       copy: "Copy the link",
       copied: "Link copied!",
@@ -247,6 +249,11 @@ export const en: Dict = {
     noMatch: "No projects match these filters",
     noMatchIn: (name: string) => `Searched in ${name}.`,
     noMatchText: "Try other words or remove a filter.",
+    noMatchFilters: "Remove a filter to see more.",
+    seeNationwide: (n: number) =>
+      n === 1 ? "See 1 nationwide" : `See ${n} nationwide`,
+    knowOne: (name: string) => `Know one from ${name}?`,
+    skipToRanking: "Skip to the province ranking",
     clearSearch: "Clear the search",
     clearFilters: "Remove the filters",
     nationalTitle: "Nationwide",
@@ -267,25 +274,26 @@ export const en: Dict = {
 
   race: {
     kicker: "The province race",
-    title: "Which province builds the most for its people?",
-    text: "We count each province's projects. Per person, small provinces can win too.",
+    title: "Which province do we know the most projects from?",
+    text: "We count each province's projects on the map: it measures what we've found, not everything that exists. Per person, small provinces can win too.",
     mode: "How to count",
     total: "Total",
     perPerson: "Per person",
-    perMillion: "per million",
+    per100k: "per 100k people",
     seeAll: (n: number) => `See all ${n} provinces`,
     seeLess: "Show less",
     source: "Population: 2022 Census (INDEC).",
     share: "Share the ranking",
     copied: "Link copied!",
     shareText:
-      "Which Argentine province builds the most civic tech? See the ranking on civictech.ar",
+      "Which Argentine province has the most civic tech on the map? See the ranking on civictech.ar",
     gapKicker: "Challenge",
     gapTitle: "Every province with 3 running projects",
     gapProgress: (n: number) => `${n} of 24 already have 3 or more running`,
     gapRule: "Running: active or in prototype.",
     gapTable: "See all 24 provinces",
-    gapAlmost: "Almost there:",
+    gapAlmost: "Already have some running:",
+    gapNone: "No projects running yet:",
     gapCta: "Add one from your province",
     gapOr: "Know one that already exists? Add it anyway, it counts too.",
     complete: "All 24 provinces have 3 or more running!",
@@ -317,9 +325,6 @@ export const en: Dict = {
   },
 
   newsletter: {
-    nudgeTitle: "One project a month in your inbox?",
-    nudgeText:
-      "Every month we pick a project from the map and tell you about it by email. Unsubscribe anytime.",
     label: "One project a month, in your inbox",
     hint: "No spam. Unsubscribe anytime.",
     privacy: "Privacy",

@@ -1,0 +1,32 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * Pone el contorno de la provincia del hero en el mismo reloj que la ciudad que rota. Son dos
+ * animaciones CSS separadas y cada una arranca cuando el navegador la pinta (el contorno, recién
+ * cuando la ventana llega a 1400 px), así que se desfasaban: decía "Córdoba." al lado de Santa Fe.
+ * Con el mismo startTime, los retrasos de cada contorno (globals.css) quedan alineados con el texto.
+ */
+export function HeroSync() {
+  useEffect(() => {
+    const top = document.getElementById("top");
+    const roll = top?.querySelector(".hero-roll > span")?.getAnimations()[0];
+    if (!top || !roll) return;
+    const sync = () => {
+      if (roll.startTime === null) return;
+      top
+        .querySelectorAll(".hero-outline > div, .hero-outline path")
+        .forEach((el) =>
+          el.getAnimations().forEach((a) => (a.startTime = roll.startTime)),
+        );
+    };
+    roll.ready.then(sync);
+    // Al agrandar la ventana el contorno aparece (y arranca de cero): se vuelve a alinear.
+    const wide = matchMedia("(min-width: 1400px)");
+    const onChange = () => requestAnimationFrame(sync);
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+  return null;
+}

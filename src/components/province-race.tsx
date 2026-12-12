@@ -26,7 +26,9 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
   const [all, setAll] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const value = (x: RaceRow) => (perPerson ? x.count / x.pop : x.count);
+  // Por habitante: proyectos cada 100 mil (la población está en millones), la misma unidad que la
+  // página de cada provincia y /estadisticas.
+  const value = (x: RaceRow) => (perPerson ? x.count / (x.pop * 10) : x.count);
   const ranked = rows
     .filter((x) => x.count > 0)
     .sort(
@@ -47,6 +49,14 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
       (a, b) => a.running - b.running || a.name.localeCompare(b.name, "es"),
     );
   const reached = rows.length - low.length;
+  // Las que no llegan, en dos grupos honestos: las que ya tienen alguno en marcha y las que no tienen
+  // ninguno ("les falta poco" no vale para un 0/3).
+  const near = low.filter((x) => x.running > 0);
+  const none = low.filter((x) => x.running === 0);
+  const groups: [string, RaceRow[]][] = [
+    [r.gapAlmost, near],
+    [r.gapNone, none],
+  ];
 
   const share = async () => {
     const url = `${location.origin}${href("/")}#ranking`;
@@ -67,7 +77,7 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
   return (
     <section
       id="ranking"
-      className="mx-auto max-w-310 scroll-mt-6 px-8 pt-6 pb-32"
+      className="mx-auto max-w-310 scroll-mt-6 px-5 pt-6 pb-32 sm:px-8"
     >
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>
@@ -159,7 +169,7 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
                     {perPerson ? fmt.format(value(x)) : x.count}
                     <span className="block text-[11px] font-medium text-muted">
                       {perPerson
-                        ? r.perMillion
+                        ? r.per100k
                         : t.common.project[x.count === 1 ? 0 : 1]}
                     </span>
                   </span>
@@ -185,12 +195,12 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
           </div>
         </div>
 
-        <aside className="rounded-4xl bg-ink p-6 text-on-ink sm:p-10 lg:sticky lg:top-6">
-          <p className="mb-3.5 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.04em] text-on-ink-muted uppercase">
+        <aside className="rounded-4xl bg-inverse p-6 text-on-inverse sm:p-10 lg:sticky lg:top-6">
+          <p className="mb-3.5 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.04em] text-on-inverse-muted uppercase">
             <span className="gap-dot size-2 rounded-full bg-accent" />
             {r.gapKicker}
           </p>
-          <h3 className="font-display text-[34px] leading-[1.05] font-bold tracking-[-0.03em]">
+          <h3 className="font-display text-[30px] leading-[1.05] font-bold tracking-[-0.03em]">
             {low.length ? r.gapTitle : r.complete}
           </h3>
           <div
@@ -201,49 +211,56 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
             {Array.from({ length: 24 }, (_, i) => (
               <span
                 key={i}
-                className={`h-2.5 rounded-[3px] ${i < reached ? "bg-accent" : "bg-[rgba(127,140,160,0.35)]"}`}
+                className={`h-2.5 rounded-[3px] ${i < reached ? "bg-accent" : "bg-on-inverse-muted/35"}`}
               />
             ))}
           </div>
-          <p className="mt-2.5 text-sm text-on-ink-muted">
+          <p className="mt-2.5 text-sm text-on-inverse-muted">
             {r.gapProgress(reached)}
           </p>
-          <p className="mt-1 text-sm text-on-ink-muted">
+          <p className="mt-1 text-sm text-on-inverse-muted">
             {r.gapRule}{" "}
             <Link
               href={href("/estadisticas#desafio")}
-              className="font-semibold text-on-ink"
+              className="font-semibold text-on-inverse"
             >
               {r.gapTable}
             </Link>
           </p>
           {low.length > 0 && (
             <>
-              <p className="mt-6 mb-3 text-[15px] text-on-ink-muted">
-                {r.gapAlmost}
-              </p>
-              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                {low.map((x) => (
-                  <li key={x.id}>
-                    <Link
-                      href={href(`/provincia/${x.id}`)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[rgba(166,174,187,0.55)] px-3 py-1.75 text-sm font-semibold text-on-ink no-underline hover:border-solid hover:text-on-ink"
-                    >
-                      {x.name}
-                      <span className="font-medium text-on-ink-muted tabular-nums">
-                        {x.running}/{GOAL}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {groups.map(
+                ([label, group]) =>
+                  group.length > 0 && (
+                    <div key={label}>
+                      <p className="mt-6 mb-3 text-[15px] text-on-inverse-muted">
+                        {label}
+                      </p>
+                      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                        {group.map((x) => (
+                          <li key={x.id}>
+                            <Link
+                              href={href(`/provincia/${x.id}`)}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-on-inverse-muted/55 px-3 py-1.75 text-sm font-semibold text-on-inverse no-underline hover:border-solid hover:text-on-inverse"
+                            >
+                              {x.name}
+                              <span className="font-medium text-on-inverse-muted tabular-nums">
+                                {x.running}/{GOAL}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ),
+              )}
               <Link
                 href={href("/sumar")}
                 className="btn btn-accent arrow-link mt-7"
               >
                 {r.gapCta} <span className="arrow">→</span>
               </Link>
-              <p className="mt-5 text-sm text-on-ink-muted">{r.gapOr}</p>
+              <p className="mt-5 text-sm text-on-inverse-muted">{r.gapOr}</p>
             </>
           )}
         </aside>

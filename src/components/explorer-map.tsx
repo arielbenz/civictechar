@@ -64,17 +64,19 @@ export function ExplorerMap({
       d: PROVINCE_SHAPES.find((p) => p.id === id)!.d,
       fill: id === sel ? "map-sel" : `map-u${RAMP(count(id))}`,
     }));
-  const hc = hover ? count(hover) : 0;
+  // El encabezado dice qué se está mirando: la provincia bajo el mouse o, si no, la elegida.
+  const shown = hover ?? sel;
+  const hc = shown ? count(shown) : 0;
   const hoverDot = dots.find((d) => d.key === hoverPlace);
 
   return (
     <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:w-115">
       <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
         <span className="font-display text-[17px] font-bold">
-          {hover ? nameOf(hover) : e.pickProvince}
+          {shown ? nameOf(shown) : e.pickProvince}
         </span>
         <span className="text-[13px] text-muted">
-          {hover ? (
+          {shown ? (
             countOf(hc, words)
           ) : (
             <>
@@ -89,7 +91,7 @@ export function ExplorerMap({
       </div>
       <svg
         ref={mapRef}
-        className={`map-3d block h-auto max-h-205 w-full overflow-visible max-sm:max-h-[46vh] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
+        className={`map-3d block h-auto max-h-[min(820px,calc(100vh-150px))] w-full overflow-visible max-sm:max-h-[46vh] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
         viewBox="0 -10 440 1010"
         role="group"
         aria-label={e.mapLabel}
@@ -140,10 +142,11 @@ export function ExplorerMap({
         {lifted.map((l) => (
           <g key={l.id}>
             <path className={`map-wall ${l.fill}`} d={l.d} />
+            {/* La elegida lleva borde de tinta: con solo el color se confundía con "6 o más". */}
             <path
-              className={`map-lift ${l.fill}`}
+              className={`map-lift ${l.fill} ${l.id === sel ? "map-sel-edge" : ""}`}
               d={l.d}
-              strokeWidth={1.4}
+              strokeWidth={l.id === sel ? 2.5 : 1.4}
               strokeLinejoin="round"
             />
           </g>
@@ -156,7 +159,7 @@ export function ExplorerMap({
           onClick={(e) => onMapClick(e, "caba")}
         >
           <circle
-            className={`map-prov map-caba ${fillFor("caba")}`}
+            className={`map-prov map-caba ${fillFor("caba")} ${sel === "caba" ? "map-sel-edge" : ""}`}
             cx={330}
             cy={334}
             r={7}

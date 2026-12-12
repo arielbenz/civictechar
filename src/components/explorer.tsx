@@ -40,7 +40,6 @@ import { useI18n } from "./i18n-provider";
 import { NationalList } from "./national-list";
 import { Pagination } from "./pagination";
 import type { OrgLink } from "@/lib/organizations";
-import { ENGAGED } from "./newsletter-nudge";
 import { ProjectCard } from "./project-card";
 import { ProvincePopover } from "./province-popover";
 import { QuickView } from "./quick-view";
@@ -67,7 +66,7 @@ const TOGGLES: [Toggle, (p: Project) => boolean][] = [
 ];
 
 const selectCls =
-  "h-12.5 w-full rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-base text-ink box-border";
+  "h-12.5 w-full rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-base text-ink box-border placeholder:text-faint";
 const labelCls =
   "flex min-w-0 flex-col gap-2 text-[13px] font-medium text-muted";
 
@@ -138,6 +137,11 @@ function FilterSelect({
 }
 
 const PER_PAGE = 12;
+/**
+ * "Me sirvió" muestra números recién cuando hay votos de verdad en todo el directorio: con todo en
+ * 0, el conteo de cada tarjeta, el orden por votos y "Los más votados" no dicen nada.
+ */
+const VOTES_MIN = 10;
 
 /** Pone (o saca) ?pagina= en la URL sin recargar. `push` suma una entrada al historial. */
 function setUrlPage(n: number, push = false) {
@@ -300,8 +304,12 @@ export function Explorer({
     located.forEach((p) => (m[p.province_id!] = (m[p.province_id!] || 0) + 1));
     return (id: string) => m[id] || 0;
   }, [located]);
+  // En los títulos y el selector, la Ciudad de Buenos Aires va como "CABA" (GLOSSARY.md).
   const nameOf = (id: string) =>
-    PROVINCE_SHAPES.find((p) => p.id === id)?.name ?? t.common.allArgentina;
+    id === "caba"
+      ? "CABA"
+      : (PROVINCE_SHAPES.find((p) => p.id === id)?.name ??
+        t.common.allArgentina);
 
   const pickProvince = (
     id: string,
@@ -309,8 +317,9 @@ export function Explorer({
     /** Filtros con los que queda la URL; si no se pasan, se conservan los de ahora. */
     filters?: Filters,
   ) => {
+    // "Quién lo hace" se conserva: si en la nueva provincia no hay de ese tipo, el chip sigue a la
+    // vista y la lista vacía ofrece sacarlo, en lugar de perderlo sin avisar.
     setSel(id);
-    setTipo("Todos");
     if (!keepWho) setWho("");
     // Link compartible sin recargar la página. Los filtros (?q=, ?tema=…) siguen en la URL; la
     // página vuelve a la primera.
@@ -339,32 +348,35 @@ export function Explorer({
 
   const qn = normalize(q.trim());
   // En todo el país entran todos (también los nacionales sin provincia), así el total coincide con el del inicio.
+  const matches = (p: Project) =>
+    (tema === "todos" || p.tema === tema) &&
+    (!who || p.maker === who) &&
+    (!qn ||
+      matchesQuery(
+        [
+          p.name,
+          p.tema,
+          // El tema en los dos idiomas: "issue reporting" también encuentra los de reclamos.
+          p.tema && temaLabel("es", p.tema),
+          p.tema && temaLabel("en", p.tema),
+          p.tipo && tipoLabel(lang, p.tipo),
+          p.maker,
+          p.place,
+          p.province_id && nameOf(p.province_id),
+          p.province_id === "caba" && "Ciudad de Buenos Aires",
+          p.description,
+          p.description_en,
+        ].join(" "),
+        qn,
+      ));
   const inSel = projects.filter(
-    (p) =>
-      (sel === ALL || p.province_id === sel) &&
-      (tema === "todos" || p.tema === tema) &&
-      (!who || p.maker === who) &&
-      (!qn ||
-        matchesQuery(
-          [
-            p.name,
-            p.tema,
-            // El tema en los dos idiomas: "issue reporting" también encuentra los de reclamos.
-            p.tema && temaLabel("es", p.tema),
-            p.tema && temaLabel("en", p.tema),
-            p.tipo && tipoLabel(lang, p.tipo),
-            p.maker,
-            p.place,
-            p.province_id && nameOf(p.province_id),
-            p.description,
-            p.description_en,
-          ].join(" "),
-          qn,
-        )),
+    (p) => (sel === ALL || p.province_id === sel) && matches(p),
   );
   const tipos = [
     "Todos",
-    ...Object.keys(TIPOS).filter((t) => inSel.some((p) => p.tipo === t)),
+    ...Object.keys(TIPOS).filter(
+      (t) => t === tipo || inSel.some((p) => p.tipo === t),
+    ),
   ];
   const tsel = tipos.includes(tipo) ? tipo : "Todos";
   const byTipo = inSel.filter((p) => tsel === "Todos" || p.tipo === tsel);
@@ -388,9 +400,16 @@ export function Explorer({
       byStatus(a, b),
     az,
   };
-  const shown = byTipo
-    .filter((p) => TOGGLES.every(([k, f]) => !fl[k] || f(p)))
-    .sort(SORTS[sort]);
+  const togglesOk = (p: Project) => TOGGLES.every(([k, f]) => !fl[k] || f(p));
+  const shown = byTipo.filter(togglesOk).sort(SORTS[sort]);
+  // Con una provincia elegida y nada que mostrar: cuántos habría con los mismos filtros en todo el país.
+  const elsewhere =
+    sel === ALL
+      ? 0
+      : projects.filter(
+          (p) =>
+            matches(p) && (tsel === "Todos" || p.tipo === tsel) && togglesOk(p),
+        ).length;
   // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
   const dots = cityDots(shown);
 
@@ -429,7 +448,6 @@ export function Explorer({
   }, [page]);
 
   const goPage = (n: number) => {
-    if (n > 1) dispatchEvent(new Event(ENGAGED));
     setUrlPage(n, true);
     setPg({ key: filterKey, n });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -440,7 +458,13 @@ export function Explorer({
   };
   const temas = Array.from(
     new Set(projects.map((p) => p.tema).filter(Boolean) as string[]),
-  ).sort((a, b) => a.localeCompare(b, "es"));
+  ).sort((a, b) => temaLabel(lang, a).localeCompare(temaLabel(lang, b), lang));
+  // Cuántos hay de cada tema en la provincia elegida (y de la persona, si hay): un tema que acá no
+  // tiene proyectos queda deshabilitado, en lugar de llevar a una lista vacía.
+  const inPlace = projects.filter(
+    (p) => (sel === ALL || p.province_id === sel) && (!who || p.maker === who),
+  );
+  const temaCount = (tm: string) => inPlace.filter((p) => p.tema === tm).length;
 
   const chips = [
     ...(sel !== ALL
@@ -464,7 +488,8 @@ export function Explorer({
     })),
   ];
   // Los filtros plegados en el celular: cuántos hay activos (sin contar la búsqueda, que queda a la vista).
-  const activeFilters = chips.length - (q.trim() ? 1 : 0);
+  const activeFilters =
+    chips.length - (q.trim() ? 1 : 0) - (sel !== ALL ? 1 : 0);
   const folded = filtersOpen ? "" : "max-sm:hidden";
   // El chip se achica antes de desaparecer; con "reducir movimiento" se saca al instante.
   const [leaving, setLeaving] = useState<string[]>([]);
@@ -495,6 +520,13 @@ export function Explorer({
   // la persona (y después el que confirma el servidor) para que no vuelva atrás al recargar.
   const likesOf = (p: Project) =>
     shownCount(p.likes, !!liked[p.id], counts[`likes:${p.id}`]);
+  const showVotes = projects.reduce((n, p) => n + likesOf(p), 0) >= VOTES_MIN;
+  // Sin fechas de publicación (datos de demo) "Recientes" no ordena nada; sin votos, "Más votados" tampoco.
+  const sortKeys = SORT_KEYS.filter(
+    (k) =>
+      (k !== "recientes" || projects.some((p) => p.published_at)) &&
+      (k !== "votos" || showVotes),
+  );
   const qvProject = qv ? projects.find((p) => p.id === qv) : undefined;
   const closeQv = useCallback(() => setQv(null), []);
   const like = (p: Project) => {
@@ -529,7 +561,7 @@ export function Explorer({
   return (
     <section
       id="mapa"
-      className="mx-auto max-w-310 scroll-mt-6 px-8 pt-6 pb-32"
+      className="mx-auto max-w-310 scroll-mt-6 px-5 pt-6 pb-32 sm:px-8"
     >
       <div>
         <p className="mb-2 text-sm text-muted">
@@ -540,7 +572,7 @@ export function Explorer({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2
             key={sel}
-            className="swap-in font-display text-[44px] leading-none font-bold tracking-[-0.03em]"
+            className="swap-in font-display text-[40px] leading-none font-bold tracking-[-0.03em]"
           >
             {nameOf(sel)}
           </h2>
@@ -569,11 +601,11 @@ export function Explorer({
                 height="18"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#6b7280"
+                stroke="currentColor"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 aria-hidden="true"
-                className="absolute top-4 left-3.5"
+                className="absolute top-4 left-3.5 text-faint"
               >
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
@@ -589,7 +621,7 @@ export function Explorer({
               />
             </span>
           </label>
-          <label className={`${labelCls} ${folded}`}>
+          <label className={labelCls}>
             {e.province}
             <FilterSelect
               icon="pin"
@@ -600,10 +632,10 @@ export function Explorer({
             >
               <option value={ALL}>{t.common.allArgentina}</option>
               {[...PROVINCE_SHAPES]
-                .sort((a, b) => a.name.localeCompare(b.name, "es"))
+                .sort((a, b) => nameOf(a.id).localeCompare(nameOf(b.id), "es"))
                 .map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.name}
+                    {nameOf(p.id)}
                     {count(p.id) ? ` (${count(p.id)})` : ""}
                   </option>
                 ))}
@@ -620,9 +652,12 @@ export function Explorer({
             >
               <option value="todos">{e.allTemas}</option>
               {temas.map((tm) => (
-                <option key={tm} value={tm}>
-                  {temaLabel(lang, tm)} (
-                  {projects.filter((p) => p.tema === tm).length})
+                <option
+                  key={tm}
+                  value={tm}
+                  disabled={tm !== tema && temaCount(tm) === 0}
+                >
+                  {temaLabel(lang, tm)} ({temaCount(tm)})
                 </option>
               ))}
             </FilterSelect>
@@ -681,7 +716,9 @@ export function Explorer({
                 <span
                   className="box-border grid size-4.5 place-items-center rounded-md border-[1.5px]"
                   style={{
-                    borderColor: fl[k] ? "var(--color-ink)" : "#9ca3af",
+                    borderColor: fl[k]
+                      ? "var(--color-ink)"
+                      : "var(--color-faint)",
                     background: fl[k]
                       ? "var(--color-ink)"
                       : "var(--color-surface)",
@@ -707,16 +744,27 @@ export function Explorer({
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+            {/* En el celular, un select: los cuatro botones no entran en 375 px y la página se corría de costado. */}
+            <label className="inline-flex items-center gap-2 text-[13px] font-medium text-muted sm:hidden">
+              {e.sortLabel}
+              <select
+                value={sort}
+                onChange={(ev) => setSort(ev.target.value as Sort)}
+                className="h-10 rounded-full border-[1.5px] border-field bg-surface px-3.5 text-sm font-semibold text-ink"
+              >
+                {sortKeys.map((k) => (
+                  <option key={k} value={k}>
+                    {e.sorts[k]}
+                  </option>
+                ))}
+              </select>
+            </label>
             <div
               role="group"
               aria-label={e.sortLabel}
-              className="inline-flex items-center gap-1 rounded-full bg-soft p-0.75"
+              className="hidden items-center gap-1 rounded-full bg-soft p-0.75 sm:inline-flex"
             >
-              {SORT_KEYS.filter(
-                // Sin fechas de publicación (datos de demo) "Recientes" no ordena nada.
-                (k) =>
-                  k !== "recientes" || projects.some((p) => p.published_at),
-              ).map((k) => (
+              {sortKeys.map((k) => (
                 <button
                   key={k}
                   type="button"
@@ -724,7 +772,7 @@ export function Explorer({
                   onClick={() => setSort(k)}
                   className={`min-h-8.5 cursor-pointer rounded-full border-0 px-3 text-[13px] font-semibold whitespace-nowrap ${
                     sort === k
-                      ? "bg-surface text-ink shadow-[0_1px_3px_rgba(17,24,39,0.15)]"
+                      ? "bg-surface text-ink ring-1 ring-line"
                       : "bg-transparent text-muted hover:text-ink"
                   }`}
                 >
@@ -739,33 +787,43 @@ export function Explorer({
         </div>
       </div>
 
-      {chips.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {chips.map((c) => (
+      {/* La fila de chips reserva su alto: así el mapa y la lista no saltan al elegir un filtro. */}
+      <div className="mt-3 flex min-h-9 flex-wrap items-center gap-2">
+        {chips.length > 0 && (
+          <>
+            {chips.map((c) => (
+              <button
+                key={c.label}
+                type="button"
+                onClick={() => removeChip(c.label, c.remove)}
+                aria-label={e.removeFilter(c.label)}
+                className={`chip ${leaving.includes(c.label) ? "chip-out" : ""} btn btn-primary btn-sm min-h-9 px-3 font-medium`}
+              >
+                {c.label}
+                <span aria-hidden="true" className="opacity-70">
+                  ✕
+                </span>
+              </button>
+            ))}
             <button
-              key={c.label}
               type="button"
-              onClick={() => removeChip(c.label, c.remove)}
-              aria-label={e.removeFilter(c.label)}
-              className={`chip ${leaving.includes(c.label) ? "chip-out" : ""} btn btn-primary btn-sm min-h-9 px-3 font-medium`}
+              onClick={clearAll}
+              className="link-quiet min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold decoration-current"
             >
-              {c.label}
-              <span aria-hidden="true" className="opacity-70">
-                ✕
-              </span>
+              {e.clearAll}
             </button>
-          ))}
-          <button
-            type="button"
-            onClick={clearAll}
-            className="link-quiet min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold decoration-current"
-          >
-            {e.clearAll}
-          </button>
-        </div>
-      )}
+          </>
+        )}
+        {/* Con teclado, una página de tarjetas son unas 48 paradas: este atajo salta al ranking. */}
+        <a
+          href="#ranking"
+          className="sr-only rounded-full bg-ink px-4 py-2 text-sm font-semibold text-on-ink no-underline focus-visible:not-sr-only"
+        >
+          {e.skipToRanking}
+        </a>
+      </div>
 
-      <div className="mt-14 flex flex-col items-stretch gap-18 min-[900px]:flex-row min-[900px]:items-start">
+      <div className="mt-5 flex flex-col items-stretch gap-18 min-[900px]:flex-row min-[900px]:items-start">
         <ExplorerMap
           sel={sel === ALL ? null : sel}
           hover={hover}
@@ -795,9 +853,8 @@ export function Explorer({
                   PROVINCE_SHAPES.filter((s) => count(s.id) > count(pop)).length
                 }
                 projects={located.filter((p) => p.province_id === pop)}
-                perMillion={count(pop) / (POPULATION[pop] ?? 1)}
-                likesOf={likesOf}
-                onOpen={(p) => setQv(p.id)}
+                per100k={count(pop) / ((POPULATION[pop] ?? 1) * 10)}
+                onPage={initialProvince === pop}
                 onClose={() => setPop(null)}
               />
             )
@@ -890,6 +947,7 @@ export function Explorer({
                     p={p}
                     liked={!!liked[p.id]}
                     likes={likesOf(p)}
+                    showCount={showVotes}
                     onLike={() => like(p)}
                     orgs={orgs[p.slug] ?? []}
                     onOpen={() => setQv(p.id)}
@@ -936,21 +994,41 @@ export function Explorer({
                 </p>
                 <p className="mx-auto mt-2 mb-4.5 max-w-[44ch] text-[15px] text-muted">
                   {sel !== ALL && `${e.noMatchIn(nameOf(sel))} `}
-                  {e.noMatchText}
+                  {qn ? e.noMatchText : e.noMatchFilters}
                 </p>
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="btn btn-primary"
-                >
-                  {q.trim() && !who && chips.length === (sel !== ALL ? 2 : 1)
-                    ? e.clearSearch
-                    : e.clearFilters}
-                </button>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="btn btn-primary"
+                  >
+                    {q.trim() && !who && chips.length === (sel !== ALL ? 2 : 1)
+                      ? e.clearSearch
+                      : e.clearFilters}
+                  </button>
+                  {elsewhere > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => pickProvince(ALL, true)}
+                      className="btn btn-outline"
+                    >
+                      {e.seeNationwide(elsewhere)}
+                    </button>
+                  )}
+                </div>
+                {sel !== ALL && (
+                  <p className="mt-4.5 mb-0 text-sm text-muted">
+                    {e.knowOne(nameOf(sel))}{" "}
+                    <Link href={href("/sumar")} className="link">
+                      {t.common.sumarCta}
+                    </Link>
+                  </p>
+                )}
               </div>
             ))}
 
-          <NationalList projects={national} />
+          {/* En "toda la Argentina" los nacionales ya están en la grilla: la lista aparte suma con una provincia elegida. */}
+          <NationalList projects={national} showList={sel !== ALL} />
         </div>
       </div>
 
@@ -960,6 +1038,7 @@ export function Explorer({
           orgs={orgs[qvProject.slug] ?? []}
           liked={!!liked[qvProject.id]}
           likes={likesOf(qvProject)}
+          showCount={showVotes}
           onLike={() => like(qvProject)}
           onClose={closeQv}
         />

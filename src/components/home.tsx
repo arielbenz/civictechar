@@ -17,7 +17,6 @@ import { Explorer } from "./explorer";
 import { HeroNational, HeroProvince } from "./hero";
 import { cityDots } from "@/lib/cities";
 import { NewsletterForm } from "./newsletter-form";
-import { NewsletterNudge } from "./newsletter-nudge";
 import { Buzz } from "./buzz";
 import { ProvinceRace } from "./province-race";
 import { DESAFIO_META, enMarcha } from "@/lib/desafio";
@@ -135,7 +134,6 @@ export async function Home({
             }
             name={prov.name}
             count={inProv}
-            national={nationalCount}
             share={
               <ShareProvince id={prov.id} name={prov.name} count={inProv} />
             }
@@ -145,21 +143,34 @@ export async function Home({
             lang={lang}
             total={projects.length}
             national={nationalCount}
+            running={projects.filter((p) => enMarcha(p.status)).length}
             fresh={fresh}
           />
         )}
 
+        <Explorer
+          projects={projects}
+          portals={portals}
+          orgs={orgsByProject(orgs)}
+          initialProvince={initialProvince}
+        />
+
+        <ProvinceRace rows={raceRows} />
+
         {featured && featuredDesc && (
           <section
             aria-label={t.home.featuredLabel}
-            className="mx-auto max-w-310 px-8 pb-22"
+            className="mx-auto max-w-310 px-5 pb-22 sm:px-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-10 rounded-4xl bg-soft px-[clamp(24px,4vw,56px)] py-12">
               <div className="min-w-0 flex-[1_1_420px]">
                 <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[13px] font-semibold text-ink">
                   <span className="size-2 rounded-full bg-accent" />
-                  {t.home.featuredLabel} ·{" "}
-                  {longMonthL(lang, featured.featured_month!)}
+                  {/* Si el de este mes todavía no está, se muestra el último y se dice así. */}
+                  {featured.featured_month!.slice(0, 7) < month.slice(0, 7)
+                    ? t.home.featuredLast
+                    : t.home.featuredLabel}{" "}
+                  · {longMonthL(lang, featured.featured_month!)}
                 </p>
                 <h2 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
                   {featured.name}
@@ -190,19 +201,10 @@ export async function Home({
           </section>
         )}
 
-        <Explorer
-          projects={projects}
-          portals={portals}
-          orgs={orgsByProject(orgs)}
-          initialProvince={initialProvince}
-        />
-
-        <ProvinceRace rows={raceRows} />
-
         <Buzz lang={lang} posts={posts} demo={DEMO} />
 
         <section id="que-es" className="border-y border-line-soft bg-soft">
-          <div className="mx-auto grid max-w-310 grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-14 gap-y-10 px-8 py-28">
+          <div className="mx-auto grid max-w-310 grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-14 gap-y-10 px-5 py-28 sm:px-8">
             <h2 className="col-span-full font-display text-[40px] font-bold tracking-[-0.03em]">
               {t.home.whatTitle}
             </h2>
@@ -221,7 +223,10 @@ export async function Home({
           </div>
         </section>
 
-        <section id="api" className="mx-auto max-w-310 scroll-mt-6 px-8 pt-30">
+        <section
+          id="api"
+          className="mx-auto max-w-310 scroll-mt-6 px-5 pt-30 sm:px-8"
+        >
           <div className="flex flex-wrap items-start gap-x-16 gap-y-10">
             <div className="min-w-0 flex-[1_1_360px]">
               <p className="mb-3 text-sm font-medium text-muted">
@@ -258,13 +263,13 @@ export async function Home({
           </div>
         </section>
 
-        <section id="suma" className="mx-auto max-w-310 px-8 py-30">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[36px] bg-ink px-[clamp(28px,5vw,64px)] py-18 text-on-ink">
+        <section id="suma" className="mx-auto max-w-310 px-5 py-30 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[36px] bg-inverse px-[clamp(28px,5vw,64px)] py-18 text-on-inverse">
             <div className="min-w-0 flex-[1_1_420px]">
               <h2 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
                 {t.home.ctaTitle}
               </h2>
-              <p className="mt-3 text-[17px] text-on-ink-muted">
+              <p className="mt-3 text-[17px] text-on-inverse-muted">
                 {t.home.ctaText}
               </p>
             </div>
@@ -276,7 +281,6 @@ export async function Home({
       </main>
 
       <SiteFooter lang={lang} />
-      <NewsletterNudge />
     </div>
   );
 }
