@@ -3,3 +3,6 @@ node_modules
 package-lock.json
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Skills de terceros (npx skills add): se usan tal cual vienen.
+.agents
