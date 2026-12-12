@@ -240,7 +240,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 ### Hierarchy
 
-- **Display** (700, clamp(48px, 7.5vw, 88px), interlineado 1, -0.045em): solo el titular del hero. Antes llegaba a 124px y se quedaba con toda la primera pantalla; el mapa tiene que aparecer antes.
+- **Display** (700, clamp(48px, 7.5vw, 88px), interlineado 1, -0.045em): solo el titular del hero.
 - **Headline** (700, clamp(40px, 6vw, 56–64px), interlineado 0.98, -0.04em, medida de 12 a 18ch): el h1 de cada página.
 - **Stat** (700, clamp(44px, 8vw, 56px), interlineado 1, -0.04em): las cifras del hero.
 - **Section** (700, 40px, 1.05, -0.03em): los h2 de las bandas de la home y el nombre de la provincia en el explorador.
@@ -265,9 +265,10 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 ## Layout
 
 - **Contenedor:** 1240px de ancho máximo, centrado, con 20px de margen lateral en celular y 32px desde `sm`. Hay variantes de 1360px (el explorador del mapa) y 1040px (páginas de lectura).
+- **Hero de la home:** ocupa la primera pantalla entera, menos el header (`min-h-[calc(100svh-69px)]`, `md:` 93px). El titular va centrado en el espacio, las cifras y "Recién sumado" apoyados abajo, y el explorador aparece recién al hacer scroll. Es una decisión explícita: la primera pantalla es la presentación, el mapa es lo que sigue. Si el contenido no entra (pantallas bajas), el hero crece; no se achica el texto.
 - **Medida de lectura:** los párrafos se limitan a 58–68ch.
-- **Ritmo:** la tarjeta usa 28px de padding y 20px entre bloques; las etiquetas, 6px entre sí. Las secciones respiran con márgenes grandes (56px antes de un h2 de artículo, 80px antes de las cifras del hero).
-- **Grillas:** tarjetas en grilla fluida; las cifras usan `flex: 1 1 220px` con un filete de tinta de 1.5px arriba de cada una.
+- **Ritmo:** la tarjeta usa 28px de padding y 20px entre bloques; las etiquetas, 6px entre sí. Las secciones respiran con márgenes grandes (56px antes de un h2 de artículo).
+- **Grillas:** tarjetas en grilla fluida; las cifras del hero van en dos columnas, también en el celular, con un filete de tinta de 1.5px arriba de cada una.
 - **Breakpoints:** los de Tailwind (`sm` 640px, `md` 768px, `lg` 1024px), más uno propio en 1400px para el contorno de provincia que acompaña al hero.
 
 ## Elevation & Depth
