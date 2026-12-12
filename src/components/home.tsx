@@ -119,6 +119,7 @@ export async function Home({
     .map((p) => ({
       name: p.name,
       place: p.is_national ? t.project.wholeCountry : (p.place ?? ""),
+      href: href(`/proyecto/${p.slug}`),
     }));
 
   return (
@@ -181,11 +182,11 @@ export async function Home({
               <div className="min-w-0 flex-[1_1_420px]">
                 <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[13px] font-semibold text-ink">
                   <span className="size-2 rounded-full bg-accent" />
-                  {/* Si el de este mes todavía no está, se muestra el último y se dice así. */}
+                  {/* Si el de este mes todavía no está, se muestra el último y se dice así, sin el mes (un
+                      "noviembre" en diciembre se leía como algo abandonado). */}
                   {featured.featured_month!.slice(0, 7) < month.slice(0, 7)
                     ? t.home.featuredLast
-                    : t.home.featuredLabel}{" "}
-                  · {longMonthL(lang, featured.featured_month!)}
+                    : `${t.home.featuredLabel} · ${longMonthL(lang, featured.featured_month!)}`}
                 </p>
                 <h2 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
                   {featured.name}
@@ -240,7 +241,7 @@ export async function Home({
 
         <section
           id="api"
-          className="mx-auto max-w-310 scroll-mt-6 px-5 pt-30 sm:px-8"
+          className="mx-auto max-w-310 scroll-mt-6 px-5 py-30 sm:px-8"
         >
           <div className="flex flex-wrap items-start gap-x-16 gap-y-10">
             <div className="min-w-0 flex-[1_1_360px]">
@@ -253,20 +254,21 @@ export async function Home({
               <p className="mt-4 max-w-[46ch] text-[17px] leading-[1.65] text-muted">
                 {t.home.apiText}
               </p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <CopyButton
                   text={`${SITE}/api/proyectos`}
                   label={t.home.apiCopy}
+                  className=""
                 />
                 <a
                   href="/api/proyectos.csv"
-                  className="link mt-6 inline-flex min-h-11 items-center text-[15px]"
+                  className="link inline-flex min-h-11 items-center text-[15px]"
                 >
                   {t.home.apiCsv}
                 </a>
                 <Link
                   href={href("/datos")}
-                  className="link arrow-link mt-6 inline-flex min-h-11 items-center text-[15px]"
+                  className="link arrow-link inline-flex min-h-11 items-center text-[15px]"
                 >
                   {t.home.apiDocs}
                   <span className="arrow ml-[0.3em]">→</span>
@@ -274,14 +276,11 @@ export async function Home({
               </div>
               {/* Lo que necesita quien cita: la copia con DOI, cómo citar y hasta cuándo está revisado. */}
               <p className="mt-5 mb-0 max-w-[52ch] text-sm leading-[1.6] text-muted">
-                <a href={DATA_DOI} className="link-quiet font-semibold">
+                <a href={DATA_DOI} className="link">
                   {t.home.apiDoi}
                 </a>
                 {" · "}
-                <Link
-                  href={href("/datos#licencia")}
-                  className="link-quiet font-semibold"
-                >
+                <Link href={href("/datos#licencia")} className="link">
                   {t.home.apiCite}
                 </Link>
                 {lastReview && <> · {t.home.apiReviewed(lastReview)}</>}
@@ -290,22 +289,6 @@ export async function Home({
             <pre className="m-0 min-w-0 flex-[1_1_520px] overflow-x-auto rounded-3xl bg-inverse p-7 font-mono text-[13px] leading-[1.7] text-on-inverse">
               {API_SAMPLE}
             </pre>
-          </div>
-        </section>
-
-        <section id="suma" className="mx-auto max-w-310 px-5 py-30 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[36px] bg-inverse px-[clamp(28px,5vw,64px)] py-18 text-on-inverse">
-            <div className="min-w-0 flex-[1_1_420px]">
-              <h2 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
-                {t.home.ctaTitle}
-              </h2>
-              <p className="mt-3 text-[17px] text-on-inverse-muted">
-                {t.home.ctaText}
-              </p>
-            </div>
-            <Link href={href("/sumar")} className="btn btn-accent btn-lg">
-              {t.common.sumarCtaArrow}
-            </Link>
           </div>
         </section>
       </main>

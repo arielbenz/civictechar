@@ -176,8 +176,6 @@ export const en: Dict = {
     apiReviewed: (date: string) => `Reviewed as of ${date}`,
     apiCsv: "Download as CSV",
     apiDocs: "How to use the data",
-    ctaTitle: "Built something for your city?",
-    ctaText: "Add it to the map. We review every project before publishing it.",
   },
 
   quickView: {
@@ -200,11 +198,9 @@ export const en: Dict = {
     popover: {
       rank: (n: number) => `#${n} of 24 provinces`,
       projects: "Projects",
-      active: "Active",
+      running: "Running",
       per100k: "Per 100k people",
       see: "See the province",
-      copy: "Copy the link",
-      copied: "Link copied!",
     },
     voteThanks: (prov: string | null) =>
       `Thanks for voting! Know another one from ${prov ?? "your province"}?`,
@@ -223,7 +219,6 @@ export const en: Dict = {
     searchPh: "Name, topic or maker",
     province: "Province",
     tema: "Topic",
-    allTemas: "All topics",
     who: "Who makes it",
     all: "All",
     extraFilters: "More filters",
@@ -241,6 +236,10 @@ export const en: Dict = {
       "Map of Argentina by province. You can also use the province selector.",
     malvinas: "Malvinas Islands",
     legendNone: "No projects",
+    legendNoneFiltered: "None with these filters",
+    trust:
+      "We review every project before publishing it, and a robot checks the links every week.",
+    trustLink: "How we do it",
     legendMany: "6 or more",
     profile: "Profile",
     seeAll: "Remove",
@@ -301,6 +300,7 @@ export const en: Dict = {
     gapCta: "Add one from your province",
     gapOr: "Know one that already exists? Add it anyway, it counts too.",
     complete: "All 24 provinces have 3 or more running!",
+    tie: "tie",
   },
 
   buzz: {

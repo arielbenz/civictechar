@@ -145,6 +145,12 @@
         "displayName": "Sobre Tinta Inversa",
         "canonical": "#ffffff",
         "dark": "#eef0f4"
+      },
+      "azul-mapa-sobre-inversa": {
+        "role": "primary",
+        "displayName": "Azul Mapa sobre Inversa",
+        "canonical": "#5b93ff",
+        "dark": "#5b93ff"
       }
     },
     "typographyMeta": {

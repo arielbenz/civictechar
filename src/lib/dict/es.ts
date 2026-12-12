@@ -176,8 +176,6 @@ export const es = {
     apiReviewed: (date: string) => `Revisado al ${date}`,
     apiCsv: "Descargar en CSV",
     apiDocs: "Cómo usar los datos",
-    ctaTitle: "¿Hiciste algo para tu ciudad?",
-    ctaText: "Sumalo al mapa. Revisamos cada proyecto antes de publicarlo.",
   },
 
   quickView: {
@@ -200,11 +198,9 @@ export const es = {
     popover: {
       rank: (n: number) => `Puesto ${n} de 24`,
       projects: "Proyectos",
-      active: "Activos",
+      running: "En marcha",
       per100k: "Cada 100 mil hab.",
       see: "Ver la provincia",
-      copy: "Copiar el link",
-      copied: "¡Link copiado!",
     },
     voteThanks: (prov: string | null) =>
       `¡Gracias por votar! ¿Conocés otro de ${prov ?? "tu provincia"}?`,
@@ -223,7 +219,6 @@ export const es = {
     searchPh: "Nombre, tema o autor",
     province: "Provincia",
     tema: "Tema",
-    allTemas: "Todos los temas",
     who: "Quién lo hace",
     all: "Todos",
     extraFilters: "Filtros extra",
@@ -241,6 +236,10 @@ export const es = {
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
     malvinas: "Islas Malvinas",
     legendNone: "Sin proyectos",
+    legendNoneFiltered: "Ninguno con estos filtros",
+    trust:
+      "Revisamos cada proyecto antes de publicarlo y un robot chequea los links todas las semanas.",
+    trustLink: "Cómo lo hacemos",
     legendMany: "6 o más",
     profile: "Perfil",
     seeAll: "Quitar",
@@ -301,6 +300,7 @@ export const es = {
     gapCta: "Sumá uno de tu provincia",
     gapOr: "¿Conocés uno que ya exista? Sumalo igual, también cuenta.",
     complete: "¡Las 24 provincias tienen 3 o más en marcha!",
+    tie: "empate",
   },
 
   buzz: {

@@ -21,6 +21,8 @@
   --color-inverse: #111827;
   --color-on-inverse: #ffffff;
   --color-on-inverse-muted: #cbd2dc;
+  /* El azul sobre la superficie inversa: el acento de siempre ahí no llega a 3:1 (2,65:1). Igual en los dos modos. */
+  --color-accent-inverse: #5b93ff;
   /* Estados: errores y acciones destructivas, y confirmaciones. */
   --color-danger: #b91c1c;
   --color-danger-soft: #fef2f2;
@@ -1079,17 +1081,18 @@
     --color-on-success: #0c1017;
 
     --map-r0: #262e3d;
-    --map-r1: #1f3a74;
-    --map-r2: #2d57b6;
-    --map-r3: #4479ea;
+    --map-r1: #1a3266;
+    --map-r2: #2f5fcc;
+    --map-r3: #6b9bff;
     --map-u0: #303a4d;
-    --map-u1: #27478c;
-    --map-u2: #3866cc;
-    --map-u3: #568af6;
-    --map-sel: #8db4ff;
+    --map-u1: #22417f;
+    --map-u2: #3b6ee0;
+    --map-u3: #86afff;
+    --map-sel: #b3cdff;
     --map-ext1: #05070b;
     --map-ext2: #0a0d14;
-    --map-stroke: #0c1017;
+    /* Bordes entre provincias más claros que el fondo: con el color del fondo casi no se veían. */
+    --map-stroke: #46506a;
   }
 
   :root:not(.light) .card-hover:hover {
@@ -1131,17 +1134,18 @@
   --color-on-success: #0c1017;
 
   --map-r0: #262e3d;
-  --map-r1: #1f3a74;
-  --map-r2: #2d57b6;
-  --map-r3: #4479ea;
+  --map-r1: #1a3266;
+  --map-r2: #2f5fcc;
+  --map-r3: #6b9bff;
   --map-u0: #303a4d;
-  --map-u1: #27478c;
-  --map-u2: #3866cc;
-  --map-u3: #568af6;
-  --map-sel: #8db4ff;
+  --map-u1: #22417f;
+  --map-u2: #3b6ee0;
+  --map-u3: #86afff;
+  --map-sel: #b3cdff;
   --map-ext1: #05070b;
   --map-ext2: #0a0d14;
-  --map-stroke: #0c1017;
+  /* Bordes entre provincias más claros que el fondo: con el color del fondo casi no se veían. */
+  --map-stroke: #46506a;
 }
 
 :root.dark .card-hover:hover {
@@ -1193,7 +1197,7 @@
 
   .footer-in .footer-dot {
     animation:
-      footer-dot-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards,
+      footer-dot-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
       footer-dot-beat 0.9s ease 1.05s;
     animation-delay: calc(var(--i) * 45ms), 1.05s;
   }

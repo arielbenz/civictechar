@@ -267,6 +267,14 @@ export function Explorer({
     };
     // Estado que vive en la URL: se lee una vez al montar.
     read();
+    // Un link compartido con una provincia o un filtro (?provincia=, ?tema=…) lleva directo al mapa:
+    // si no, abría arriba de todo, en el hero, y parecía que el link no hacía nada.
+    const sp = new URLSearchParams(location.search);
+    if (!location.hash && [...sp.keys()].some((k) => k !== "pagina")) {
+      requestAnimationFrame(() =>
+        document.getElementById("mapa")?.scrollIntoView({ block: "start" }),
+      );
+    }
     addEventListener("popstate", read);
     return () => removeEventListener("popstate", read);
   }, [knownTemas, onProvincePage]);
@@ -288,6 +296,17 @@ export function Explorer({
     });
     if (u.href !== location.href) history.replaceState(history.state, "", u);
   }, [q, tema, tipo, who, fl]);
+
+  useEffect(() => {
+    const clear = () => setHover(null);
+    addEventListener("scroll", clear, { passive: true });
+    return () => removeEventListener("scroll", clear);
+  }, []);
+  useEffect(() => {
+    // Al cambiar un filtro, el encabezado del mapa vuelve a la provincia elegida.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHover(null);
+  }, [sel, tema, tipo, who, q, fl]);
 
   const located = useMemo(
     () => projects.filter((p) => p.province_id),
@@ -390,12 +409,8 @@ export function Explorer({
   const inSel = projects.filter(
     (p) => (sel === ALL || p.province_id === sel) && matches(p),
   );
-  const tipos = [
-    "Todos",
-    ...Object.keys(TIPOS).filter(
-      (t) => t === tipo || inSel.some((p) => p.tipo === t),
-    ),
-  ];
+  // Todas las opciones a la vista; las que dan 0 quedan deshabilitadas, igual que los temas.
+  const tipos = ["Todos", ...Object.keys(TIPOS)];
   const tsel = tipos.includes(tipo) ? tipo : "Todos";
   const tipoOk = (p: Project) => tsel === "Todos" || p.tipo === tsel;
   const byTipo = inSel.filter(tipoOk);
@@ -498,6 +513,9 @@ export function Explorer({
   const temas = Array.from(
     new Set(projects.map((p) => p.tema).filter(Boolean) as string[]),
   ).sort((a, b) => temaLabel(lang, a).localeCompare(temaLabel(lang, b), lang));
+  const temaAll = projects.filter(
+    (p) => inProv(p) && restOk(p) && tipoOk(p) && togglesOk(p),
+  ).length;
   const temaCount = (tm: string) =>
     projects.filter(
       (p) =>
@@ -636,6 +654,14 @@ export function Explorer({
             </>
           )}
         </div>
+        {/* Lo que nos diferencia, a la vista donde se busca (antes estaba recién en "Qué entra", al final). */}
+        <p className="mt-3 mb-0 max-w-[70ch] text-sm text-muted">
+          {e.trust}{" "}
+          <Link href={href("/metodologia")} className="link arrow-link">
+            {e.trustLink}
+            <span className="arrow ml-[0.3em]">→</span>
+          </Link>
+        </p>
       </div>
 
       <div
@@ -700,7 +726,9 @@ export function Explorer({
               value={tema}
               onChange={(e) => setTema(e.target.value)}
             >
-              <option value="todos">{e.allTemas}</option>
+              <option value="todos">
+                {e.all} ({temaAll})
+              </option>
               {temas.map((tm) => (
                 <option
                   key={tm}
@@ -795,8 +823,9 @@ export function Explorer({
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
-            {/* En el celular, un select: los cuatro botones no entran en 375 px y la página se corría de costado. */}
-            <label className="inline-flex items-center gap-2 text-[13px] font-medium text-muted sm:hidden">
+            {/* El orden es un select en todas las pantallas: como botones parecía un filtro más (y en el
+                celular no entraban). */}
+            <label className="inline-flex items-center gap-2 text-[13px] font-medium text-muted">
               {e.sortLabel}
               <select
                 value={sort}
@@ -810,27 +839,6 @@ export function Explorer({
                 ))}
               </select>
             </label>
-            <div
-              role="group"
-              aria-label={e.sortLabel}
-              className="hidden items-center gap-1 rounded-full bg-soft p-0.75 sm:inline-flex"
-            >
-              {sortKeys.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  aria-pressed={sort === k}
-                  onClick={() => setSort(k)}
-                  className={`min-h-8.5 cursor-pointer rounded-full border-0 px-3 text-[13px] font-semibold whitespace-nowrap ${
-                    sort === k
-                      ? "bg-surface text-ink ring-1 ring-line"
-                      : "bg-transparent text-muted hover:text-ink"
-                  }`}
-                >
-                  {e.sorts[k]}
-                </button>
-              ))}
-            </div>
             <span role="status" className="font-display text-[17px] font-bold">
               {filtering
                 ? e.ofTotal(shown.length, base)

@@ -38,6 +38,13 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
         a.name.localeCompare(b.name),
     );
   const max = ranked.length ? value(ranked[0]) : 1;
+  // Puesto con empates, como en la burbuja del mapa y la página de cada provincia: 1 + las que tienen
+  // más. Antes la lista numeraba seguido (6, 7, 8 con 5 proyectos cada una) y la misma provincia tenía
+  // dos puestos distintos según dónde se mirara.
+  const rankOf = (x: RaceRow) =>
+    1 + ranked.filter((y) => value(y) > value(x)).length;
+  const tied = (x: RaceRow) =>
+    ranked.some((y) => y.id !== x.id && value(y) === value(x));
   const shown = all ? ranked : ranked.slice(0, 10);
   const fmt = new Intl.NumberFormat(lang === "en" ? "en" : "es-AR", {
     maximumFractionDigits: 1,
@@ -138,44 +145,54 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
           </div>
 
           <ol className="mt-5 flex flex-col gap-1">
-            {shown.map((x, i) => (
-              <li key={x.id}>
-                <Link
-                  href={href(`/provincia/${x.id}`)}
-                  className="rk-row grid grid-cols-[32px_minmax(0,150px)_minmax(0,1fr)_84px] items-center gap-4 rounded-[14px] px-3 py-2.5 text-ink no-underline hover:text-ink sm:grid-cols-[40px_190px_minmax(0,1fr)_92px]"
-                >
-                  <span
-                    className={`font-display text-lg font-bold ${i < 3 ? "text-accent" : "text-faint"}`}
+            {shown.map((x) => {
+              const n = rankOf(x);
+              return (
+                <li key={x.id}>
+                  {/* En el celular la barra va debajo del nombre: en una sola fila no le quedaba lugar (medía 0 px). */}
+                  <Link
+                    href={href(`/provincia/${x.id}`)}
+                    className="rk-row grid grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 rounded-[14px] px-3 py-2.5 text-ink no-underline hover:text-ink sm:grid-cols-[40px_190px_minmax(0,1fr)_92px] sm:gap-4"
                   >
-                    {i + 1}
-                  </span>
-                  <span
-                    className={`truncate text-base ${i < 3 ? "font-bold" : "font-medium"}`}
-                  >
-                    {x.name}
-                  </span>
-                  <span className="h-2.5 overflow-hidden rounded-full bg-soft">
                     <span
-                      key={perPerson ? "p" : "t"}
-                      className={`rk-bar block h-full rounded-full ${
-                        i === 0 ? "bg-accent" : i < 3 ? "rk-r2" : "rk-r1"
-                      }`}
-                      style={{
-                        width: `${Math.max(2, Math.round((value(x) / max) * 100))}%`,
-                      }}
-                    />
-                  </span>
-                  <span className="text-right text-[15px] font-semibold tabular-nums">
-                    {perPerson ? fmt.format(value(x)) : x.count}
-                    <span className="block text-[11px] font-medium text-muted">
-                      {perPerson
-                        ? r.per100k
-                        : t.common.project[x.count === 1 ? 0 : 1]}
+                      className={`font-display text-lg font-bold ${n <= 3 ? "text-accent" : "text-faint"}`}
+                    >
+                      {n}
+                      {tied(x) && (
+                        <>
+                          <span aria-hidden="true">=</span>
+                          <span className="sr-only"> ({r.tie})</span>
+                        </>
+                      )}
                     </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+                    <span
+                      className={`truncate text-base ${n <= 3 ? "font-bold" : "font-medium"}`}
+                    >
+                      {x.name}
+                    </span>
+                    <span className="col-span-2 col-start-2 row-start-2 h-2.5 overflow-hidden rounded-full bg-soft sm:col-span-1 sm:col-start-auto sm:row-start-auto">
+                      <span
+                        key={perPerson ? "p" : "t"}
+                        className={`rk-bar block h-full rounded-full ${
+                          n === 1 ? "bg-accent" : n <= 3 ? "rk-r2" : "rk-r1"
+                        }`}
+                        style={{
+                          width: `${Math.max(2, Math.round((value(x) / max) * 100))}%`,
+                        }}
+                      />
+                    </span>
+                    <span className="col-start-3 row-start-1 text-right text-[15px] font-semibold tabular-nums sm:col-start-auto sm:row-start-auto">
+                      {perPerson ? fmt.format(value(x)) : x.count}
+                      <span className="block text-[11px] font-medium text-muted">
+                        {perPerson
+                          ? r.per100k
+                          : t.common.project[x.count === 1 ? 0 : 1]}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ol>
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
             {ranked.length > 10 ? (
@@ -197,7 +214,7 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
 
         <aside className="rounded-4xl bg-inverse p-6 text-on-inverse sm:p-10 lg:sticky lg:top-6">
           <p className="mb-3.5 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.04em] text-on-inverse-muted uppercase">
-            <span className="gap-dot size-2 rounded-full bg-accent" />
+            <span className="gap-dot size-2 rounded-full bg-accent-inverse" />
             {r.gapKicker}
           </p>
           <h3 className="font-display text-[30px] leading-[1.05] font-bold tracking-[-0.03em]">
@@ -211,7 +228,7 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
             {Array.from({ length: 24 }, (_, i) => (
               <span
                 key={i}
-                className={`h-2.5 rounded-[3px] ${i < reached ? "bg-accent" : "bg-on-inverse-muted/35"}`}
+                className={`h-2.5 rounded-[3px] ${i < reached ? "bg-accent-inverse" : "bg-on-inverse-muted/35"}`}
               />
             ))}
           </div>
