@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { getProjects, getProvinces } from "@/lib/data";
-import { OG_SIZE, countByProvince, ogImage } from "@/lib/og";
+import { DESAFIO_META, enMarcha } from "@/lib/desafio";
+import { OG_SIZE, ogImage } from "@/lib/og";
 import { getDict, isLang } from "@/lib/i18n";
+import { ESTADOS } from "@/lib/types";
 
 export const alt = "Mapa de la Argentina con la provincia resaltada";
 export const size = OG_SIZE;
@@ -12,6 +14,15 @@ export async function generateStaticParams() {
   return provinces.map((p) => ({ id: p.id }));
 }
 
+/** Los colores de estado del sitio: verde si llegó a la meta, ámbar si le faltan. */
+const DONE = ESTADOS.Activo;
+const MISSING = ESTADOS.Pausado;
+
+/**
+ * La imagen de una provincia, para compartir su página o descargarla (municipios, medios locales):
+ * cuántos proyectos tiene, cuántos están en marcha y cómo va en el desafío de las provincias. La página
+ * la pide con `?v=` según esos números (provinceOgImage), así las redes no muestran una vieja.
+ */
 export default async function Image({
   params,
 }: {
@@ -25,14 +36,28 @@ export default async function Image({
   ]);
   const prov = provinces.find((p) => p.id === id);
   if (!prov) notFound();
-  const name = prov.name;
-  const n = countByProvince(projects)[id] || 0;
+  const here = projects.filter((p) => p.province_id === id);
+  const running = here.filter((p) => enMarcha(p.status)).length;
+  const missing = Math.max(0, DESAFIO_META - running);
   return ogImage({
-    // Como en el hero de la provincia: el nombre en otra línea y en color.
-    title: `${t.hero.provTitleA} ${t.hero.provTitleB}`,
-    accent: name,
-    subtitle: t.og.provSubtitle(n),
+    title: t.og.provTitle,
+    accent: t.og.provAccent(prov.name),
+    // Con proyectos, las cifras y el desafío ya cuentan la historia: sin subtítulo, entran los nombres
+    // largos (Santiago del Estero, Tierra del Fuego). Sin proyectos, el subtítulo invita a sumar el primero.
+    subtitle: here.length ? undefined : t.og.provSubtitle(0),
     counts: {},
     highlight: id,
+    // Sin proyectos alcanza con el subtítulo, que invita a sumar el primero.
+    ...(here.length > 0 && {
+      stats: [
+        { value: here.length, label: t.og.provProjects(here.length) },
+        { value: running, label: t.og.provRunning },
+      ],
+      chips: [
+        missing === 0
+          ? { label: t.og.provGoalDone, color: DONE }
+          : { label: t.og.provGoalMissing(missing), color: MISSING },
+      ],
+    }),
   });
 }

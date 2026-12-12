@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Home } from "@/components/home";
 import { getProjects, getProvinces } from "@/lib/data";
 import { HTML_LANG, getDict, isLang, lp } from "@/lib/i18n";
-import { JsonLd, SITE, pageMeta } from "@/lib/seo";
+import { enMarcha } from "@/lib/desafio";
+import { JsonLd, SITE, pageMeta, provinceOgImage } from "@/lib/seo";
 import { provinceDescription, provinceTitle } from "@/lib/seo-text";
 
 // Igual que en proyecto/[slug]: `params` fuera de <Suspense> para que una provincia inexistente devuelva 404.
@@ -37,14 +38,24 @@ export async function generateMetadata({
     .map((p) => p.name);
   const title = provinceTitle(lang, prov.name, n);
   const description = provinceDescription(lang, prov.name, names);
+  const meta = pageMeta({
+    lang,
+    title,
+    description,
+    path: `/provincia/${id}`,
+    ownImage: true,
+  });
+  // La imagen de opengraph-image.tsx, con `?v=` según los números que dibuja (ver provinceOgImage).
+  const image = provinceOgImage(
+    lang,
+    id,
+    { total: n, running: inProv.filter((p) => enMarcha(p.status)).length },
+    getDict(lang).og.provAlt(prov.name),
+  );
   return {
-    ...pageMeta({
-      lang,
-      title,
-      description,
-      path: `/provincia/${id}`,
-      ownImage: true,
-    }),
+    ...meta,
+    openGraph: { ...meta.openGraph, images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
     // Sin proyectos la página es casi vacía: no se indexa hasta que se publique el primero (sale sola del noindex).
     ...(n === 0 && { robots: { index: false, follow: true } }),
   };

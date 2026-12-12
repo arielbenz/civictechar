@@ -9,6 +9,7 @@ import {
   pageMeta,
   projectOgImage,
   projectOgVersion,
+  provinceOgImage,
 } from "./seo";
 import type { Project } from "./types";
 
@@ -121,5 +122,23 @@ describe("versión de la imagen de una ficha", () => {
     expect(projectOgImage("en", "cuanto-deben", ficha, "x").url).toBe(
       `/en/proyecto/cuanto-deben/opengraph-image?v=${projectOgVersion(ficha)}`,
     );
+  });
+});
+
+describe("imagen de una provincia", () => {
+  const url = (total: number, running: number, lang: "es" | "en" = "es") =>
+    provinceOgImage(lang, "jujuy", { total, running }, "alt").url;
+
+  it("va versionada en la ruta del idioma", () => {
+    expect(url(3, 2)).toMatch(
+      /^\/es\/provincia\/jujuy\/opengraph-image\?v=[0-9a-z]+$/,
+    );
+    expect(url(3, 2, "en")).toMatch(/^\/en\/provincia\/jujuy\//);
+  });
+
+  it("la versión cambia si cambia el total o los que están en marcha, y no si no", () => {
+    expect(url(3, 2)).toBe(url(3, 2));
+    expect(url(3, 2)).not.toBe(url(4, 2));
+    expect(url(3, 2)).not.toBe(url(3, 3));
   });
 });

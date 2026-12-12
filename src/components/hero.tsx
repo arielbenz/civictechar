@@ -208,6 +208,7 @@ export function HeroProvince({
   rankCap,
   running,
   missing,
+  image,
   cities = [],
   share,
 }: {
@@ -222,6 +223,8 @@ export function HeroProvince({
   /** Proyectos en marcha y cuántos le faltan para la meta del desafío (lib/desafio.ts). */
   running: number;
   missing: number;
+  /** La imagen para compartir de la provincia, para descargarla (municipios, medios locales). */
+  image?: string;
   cities?: CityDot[];
   share?: React.ReactNode;
 }) {
@@ -250,6 +253,19 @@ export function HeroProvince({
             <Actions lang={lang} />
             {share}
           </div>
+          {image && count > 0 && (
+            <p className="mt-5 text-sm text-muted">
+              <a
+                href={image}
+                download={`civictech-ar-${id}.png`}
+                className="link font-semibold"
+              >
+                {t.share.download}
+              </a>
+              {" · "}
+              {t.share.downloadHint(name)}
+            </p>
+          )}
         </div>
         <ProvinceArt
           id={id}

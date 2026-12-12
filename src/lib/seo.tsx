@@ -108,6 +108,26 @@ export function projectOgImage(
 }
 
 /**
+ * La imagen de una provincia ([lang]/provincia/[id]/opengraph-image.tsx), versionada con lo que dibuja:
+ * cuántos proyectos tiene y cuántos están en marcha. Como en las fichas, Next le pone a la imagen un hash
+ * del código y no de los datos, y X o WhatsApp seguirían mostrando los números viejos.
+ */
+export function provinceOgImage(
+  lang: Lang,
+  id: string,
+  counts: { total: number; running: number },
+  alt: string,
+) {
+  return {
+    url: `/${lang}/provincia/${id}/opengraph-image?v=${djb2(`${counts.total}|${counts.running}`)}`,
+    width: 1200,
+    height: 630,
+    alt,
+    type: "image/png",
+  };
+}
+
+/**
  * Dirección de la imagen principal; sin versión, la de siempre. En castellano es /opengraph-image (la de
  * siempre, que ya guardaron X y WhatsApp) y en inglés /en/opengraph-image, con los textos traducidos.
  */

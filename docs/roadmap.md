@@ -94,12 +94,13 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 - [ ] **Oportunidades.**
   - Fondos, becas y voluntariados.
   - "Buscan ayuda" de cada proyecto, con más visibilidad en `/colaborar` (hoy hay 4).
-- [ ] **El desafío de las provincias, a la vista.**
+- [x] **El desafío de las provincias, a la vista.**
   - Una tabla en la home o en `/estadisticas`: qué provincias tienen al menos tres proyectos activos y cuáles no.
     - Hecho: la tabla de las 24 en `/estadisticas#desafio`. El desafío cuenta los proyectos en marcha (activos o en prototipo, `src/lib/desafio.ts`), también en la home, que antes contaba todos: con los datos locales del 11/12/2026, llegan 14 provincias en vez de 15 (baja Jujuy).
   - En cada provincia que no llega: "faltan N para el mínimo, ¿conocés alguno?", con link a `/sumar`.
     - Hecho: el aviso va en el hero de la provincia, arriba del botón "Sumá un proyecto".
   - Una imagen para compartir por provincia ("Córdoba: 12 proyectos activos"), pensada para municipios y medios locales.
+    - Hecho: la imagen de cada provincia muestra sus proyectos, cuántos están en marcha y cómo va en el desafío, va versionada con esos números (como las fichas, para que X y WhatsApp no muestren una vieja) y se puede descargar desde la página de la provincia.
 - [x] **Un servidor MCP de civictech.ar.**
   - Hecho: `https://civictech.ar/mcp` (`src/app/mcp/route.ts` y `src/lib/mcp.ts`), con cinco herramientas: `buscar_proyectos`, `ver_proyecto`, `provincias`, `temas` y `organizaciones`. Documentado en `/datos#mcp` y en `llms.txt`.
   - Para buscar proyectos por provincia, tema, estado u organización desde un asistente de IA, sobre la API que ya existe.

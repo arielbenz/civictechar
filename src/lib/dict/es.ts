@@ -306,6 +306,9 @@ export const es = {
         : `¿Conocés tecnología cívica hecha en ${name}? Sumala a civictech.ar`,
     copy: "Copiar link",
     copied: "¡Link copiado!",
+    download: "Descargar la imagen",
+    downloadHint: (name: string) =>
+      `La imagen de ${name} para compartir en redes o usar en una nota.`,
     whatsapp: "WhatsApp",
     x: "X",
     menuLabel: (name: string) => `Compartir ${name}`,
@@ -1227,6 +1230,15 @@ export const es = {
         ? `${n === 1 ? "1 proyecto hecho" : `${n} proyectos hechos`} por vecinos, organizaciones y gobiernos`
         : "Todavía no hay proyectos. Sumá el primero.",
     projectFallback: (where: string) => `Tecnología cívica de ${where}`,
+    provTitle: "Tecnología cívica",
+    provAccent: (name: string) => `en ${name}`,
+    provProjects: (n: number): string => (n === 1 ? "proyecto" : "proyectos"),
+    provRunning: "en marcha",
+    provGoalDone: "Llegó a la meta del desafío: 3 en marcha",
+    provGoalMissing: (n: number) =>
+      `${n === 1 ? "Le falta 1" : `Le faltan ${n}`} para la meta del desafío: 3 en marcha`,
+    provAlt: (name: string) =>
+      `Tecnología cívica en ${name}: proyectos, cuántos siguen en marcha y el mapa de la Argentina con la provincia resaltada`,
   },
 
   data: {

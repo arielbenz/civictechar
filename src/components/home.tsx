@@ -9,7 +9,7 @@ import {
 import { orgsByProject } from "@/lib/organizations";
 import { DEMO } from "@/lib/db";
 import { PROVINCE_SHAPES } from "@/lib/geo";
-import { SITE } from "@/lib/seo";
+import { SITE, provinceOgImage } from "@/lib/seo";
 import { type Lang, descOf, i18n, longMonthL } from "@/lib/i18n";
 import { DescText } from "./desc-text";
 import { CopyButton } from "./copy-button";
@@ -119,6 +119,14 @@ export async function Home({
             rank={rank}
             rankCap={rankCap}
             running={me?.running ?? 0}
+            image={
+              provinceOgImage(
+                lang,
+                prov.id,
+                { total: inProv, running: me?.running ?? 0 },
+                "",
+              ).url
+            }
             missing={Math.max(0, DESAFIO_META - (me?.running ?? 0))}
             cities={
               prov.id === "caba"
