@@ -10,6 +10,9 @@ import { useI18n } from "./i18n-provider";
  * Escala de color según la cantidad de proyectos: 0, 1–2, 3–5, 6 o más. Los colores están en
  * globals.css (cambian en modo oscuro).
  */
+/** Provincias que en el mapa chico (el celular) quedan por debajo de 24 px para tocar. */
+const SMALL = ["tucuman"];
+
 const RAMP = (c: number) => (c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : 3);
 
 /**
@@ -94,12 +97,12 @@ export function ExplorerMap({
   const hoverDot = dots.find((d) => d.key === hoverPlace);
 
   return (
-    <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:w-115">
+    <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:w-100">
       <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
-        <span className="font-display text-[17px] font-bold">
+        <span className="font-display text-[17px] font-bold whitespace-nowrap">
           {shown ? nameOf(shown) : e.pickProvince}
         </span>
-        <span className="text-[13px] text-muted">
+        <span className="text-right text-[13px] text-muted">
           {shown ? (
             filtering ? (
               e.ofTotal(hc, total(shown))
@@ -169,6 +172,34 @@ export function ExplorerMap({
             />
           </a>
         ))}
+        {/* Las provincias chicas suman un área de toque invisible de 24 px (un borde transparente
+            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px. */}
+        {SMALL.map((id) => {
+          const d = PROVINCE_SHAPES.find((p) => p.id === id)?.d;
+          return (
+            d && (
+              <a
+                key={`hit-${id}`}
+                href={href(`/provincia/${id}`)}
+                aria-hidden="true"
+                tabIndex={-1}
+                onClick={(e) => onMapClick(e, id)}
+              >
+                <path
+                  d={d}
+                  fill="transparent"
+                  stroke="transparent"
+                  // 6 px de cada lado en pantalla: Tucumán pasa de 14 px a unos 26 px para tocar.
+                  strokeWidth={12 / unit}
+                  strokeLinejoin="round"
+                  onPointerEnter={(ev) =>
+                    ev.pointerType === "mouse" && onHover(id)
+                  }
+                />
+              </a>
+            )
+          );
+        })}
         {lifted.map((l) => (
           <g key={l.id}>
             <path className={`map-wall ${l.fill}`} d={l.d} />

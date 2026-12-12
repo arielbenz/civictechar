@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { enMarcha } from "@/lib/desafio";
+import { DESAFIO_META as GOAL, enMarcha } from "@/lib/desafio";
 import { type Project } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
 
@@ -77,10 +77,11 @@ export function ProvincePopover({
   const fmt = new Intl.NumberFormat(lang === "en" ? "en" : "es-AR", {
     maximumFractionDigits: 1,
   });
+  const running = projects.filter((p) => enMarcha(p.status)).length;
   const stats: [string, string][] = [
     [b.projects, String(projects.length)],
     // "En marcha" (activos o en prototipo), la misma cuenta que el desafío: con "Activos" eran dos números distintos.
-    [b.running, String(projects.filter((p) => enMarcha(p.status)).length)],
+    [b.running, String(running)],
     [b.per100k, fmt.format(per100k)],
   ];
 
@@ -150,6 +151,16 @@ export function ProvincePopover({
           </div>
         ))}
       </dl>
+      {/* Una provincia que no llega al desafío pide ayuda acá mismo (antes el pedido estaba en el
+          panel del desafío, 3000 px más abajo): la provincia floja es una invitación. */}
+      {running < GOAL && (
+        <p className="m-0 border-b border-line-soft px-4.5 py-3 text-sm text-body">
+          {b.gap(GOAL - running)}{" "}
+          <Link href={href("/sumar")} className="link">
+            {b.gapCta}
+          </Link>
+        </p>
+      )}
       {/* En el celular, la lista queda debajo del mapa y de la burbuja, fuera de la pantalla: un atajo. */}
       {shown > 0 && (
         <div className="px-4.5 pt-2.5 last:pb-4.5 min-[900px]:hidden">
@@ -164,15 +175,15 @@ export function ProvincePopover({
         </div>
       )}
       {/* Para compartir está el botón al lado del nombre de la provincia: acá ya no se repite. */}
+      {/* Un link que dice adónde lleva (la página de la provincia, con su ranking y su imagen), no un
+          botón al lado de "Ver los N proyectos" que parecía hacer lo mismo. */}
       {!onPage && (
-        <div className="px-4.5 pt-2.5 pb-4.5">
-          <Link
-            href={href(`/provincia/${id}`)}
-            className="btn btn-primary arrow-link btn-block min-h-11.5"
-          >
-            {b.see} <span className="arrow">→</span>
+        <p className="m-0 px-4.5 pt-3 pb-4.5 text-sm">
+          <Link href={href(`/provincia/${id}`)} className="link arrow-link">
+            {b.seePage(name)}
+            <span className="arrow ml-[0.3em]">→</span>
           </Link>
-        </div>
+        </p>
       )}
     </div>
   );

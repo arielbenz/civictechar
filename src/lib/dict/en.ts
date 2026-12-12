@@ -66,7 +66,7 @@ export const en: Dict = {
     verifiedOn: (month: string) => `Checked ${month}`,
     helpWanted: "Looking for help:",
     likeLabel: "Useful",
-    reviewedShort: (month: string) => `checked ${month}`,
+    reviewedShort: (month: string) => `checked in ${month}`,
     copied: "Copied ✓",
   },
 
@@ -185,7 +185,7 @@ export const en: Dict = {
     seeCode: "Yes, see the code",
     data: "Open data",
     yes: "Yes",
-    notKnown: "Not that we know",
+    notKnown: "Not that we know of",
     full: "Full page",
     visit: "Visit the site",
     noUrl: "No link yet",
@@ -201,7 +201,10 @@ export const en: Dict = {
       projects: "Projects",
       running: "Running",
       per100k: "Per 100k people",
-      see: "See the province",
+      seePage: (name: string) => `Go to the ${name} page`,
+      gap: (n: number) =>
+        `${n === 1 ? "1 more project" : `${n} more projects`} running needed for the challenge. Know one?`,
+      gapCta: "Add it",
     },
     voteThanks: (prov: string | null) =>
       `Thanks for voting! Know another one from ${prov ?? "your province"}?`,
@@ -224,7 +227,8 @@ export const en: Dict = {
     extraFilters: "More filters",
     showFilters: "Filters",
     hideFilters: "Hide filters",
-    onlyActive: "Active only",
+    onlyActive: "Running only",
+    change: "Change",
     openSource: "Open source",
     helpWanted: "Looking for help",
     removeFilter: (l: string) => `Remove filter ${l}`,
@@ -238,7 +242,7 @@ export const en: Dict = {
     legendNone: "No projects",
     legendNoneFiltered: "None with these filters",
     trust:
-      "We review every project before publishing it, and a robot checks the links every week.",
+      "We include open tools that solve something concrete for a place, and we review each one before publishing it.",
     trustLink: "How we do it",
     legendMany: "6 or more",
     profile: "Profile",

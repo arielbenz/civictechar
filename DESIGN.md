@@ -345,7 +345,11 @@ El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de pro
 
 ### Ranking de provincias
 
-Los puestos usan empates: 1 + las provincias con más. El mismo criterio en la lista, la burbuja del mapa y la página de cada provincia; un empate se marca con "=". En el celular, la barra va debajo del nombre.
+Los puestos usan empates: 1 + las provincias con más. El mismo criterio en la lista, la burbuja del mapa y la página de cada provincia. En la lista, el puesto se escribe una vez por grupo de empate ("4.º" y las filas de abajo en blanco, con "(empate)" para el lector de pantalla); en la burbuja, "Puesto 4 (empate)". En el celular, la barra va debajo del nombre.
+
+### Explorador
+
+El mapa va primero: a la izquierda en escritorio (fijo al hacer scroll) y arriba en el celular. Los filtros van arriba de la lista, en su columna. "Explorar el mapa" del hero llega al mapa, no a un formulario. En el celular, con una provincia o un filtro elegido, una barra fija sobre la lista dice qué se está mirando ("Tucumán · 5 proyectos", Cambiar, ✕).
 
 ## Do's and Don'ts
 

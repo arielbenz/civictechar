@@ -1586,7 +1586,7 @@
   }
 
   /* Los que no se ven tampoco reciben clics: estaban apilados con opacidad 0 y el último (arriba de
-     todo) se quedaba con todos. El primero solo cambia la opacidad, así se puede llegar con Tab. */
+     todo) se quedaba con todos. El primero queda debajo de los demás, así que alcanza con su opacidad. */
   .fresh-roll > span:not(:first-child) {
     /* Ocultos también mientras esperan su turno (el retraso de la animación): ahí no corre ningún
        fotograma y quedaban visibles para el mouse. */
@@ -1594,20 +1594,9 @@
     animation-name: fresh-hide;
   }
 
-  /* Con el mouse encima se frena; con el foco adentro, se muestra solo el que tiene el foco. */
+  /* Con el mouse encima se frena, para poder hacer clic en el que se está leyendo. */
   .fresh-pill:hover .fresh-roll > span {
     animation-play-state: paused;
-  }
-
-  .fresh-pill:focus-within .fresh-roll > span {
-    animation: none;
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .fresh-pill:focus-within .fresh-roll > span:focus-within {
-    opacity: 1;
-    visibility: visible;
   }
 
   /* Barras de /estadisticas: crecen desde la izquierda, escalonadas. */
