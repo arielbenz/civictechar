@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useI18n } from "./i18n-provider";
 
 /**
- * Pone el contorno de la provincia del hero en el mismo reloj que la ciudad que rota. Son dos
- * animaciones CSS separadas y cada una arranca cuando el navegador la pinta (el contorno, recién
- * cuando la ventana llega a 1400 px), así que se desfasaban: decía "Córdoba." al lado de Santa Fe.
- * Con el mismo startTime, los retrasos de cada contorno (globals.css) quedan alineados con el texto.
+ * El movimiento del hero: la ciudad que rota, el contorno de su provincia y "Recién sumado".
+ *
+ * - Pone el contorno en el mismo reloj que la ciudad. Son animaciones CSS separadas y cada una arranca
+ *   cuando el navegador la pinta (el contorno, recién cuando la ventana llega a 1400 px), así que se
+ *   desfasaban: decía "Córdoba." al lado de Santa Fe. Con el mismo startTime, los retrasos de cada
+ *   contorno (globals.css) quedan alineados con el texto.
+ * - Muestra el botón para pausarlo: se mueve solo y en loop, y WCAG 2.2.2 pide poder frenarlo. Con
+ *   "reducir movimiento" no hay animación y el botón no se muestra.
  */
 export function HeroSync() {
+  const { t } = useI18n();
+  const [paused, setPaused] = useState(false);
+
   useEffect(() => {
     const top = document.getElementById("top");
     const roll = top?.querySelector(".hero-roll > span")?.getAnimations()[0];
@@ -28,5 +36,32 @@ export function HeroSync() {
     wide.addEventListener("change", onChange);
     return () => wide.removeEventListener("change", onChange);
   }, []);
-  return null;
+
+  // Pausar es frenar todas juntas (globals.css, .hero-paused): al seguir, siguen alineadas.
+  useEffect(() => {
+    document.getElementById("top")?.classList.toggle("hero-paused", paused);
+  }, [paused]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => setPaused(!paused)}
+      className="btn btn-ghost btn-sm motion-reduce:hidden"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        {paused ? (
+          <path d="M7 4.5v15l12-7.5z" />
+        ) : (
+          <path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" />
+        )}
+      </svg>
+      {paused ? t.hero.play : t.hero.pause}
+    </button>
+  );
 }

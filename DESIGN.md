@@ -22,10 +22,10 @@ colors:
 typography:
   display:
     fontFamily: "Space Grotesk, Inter, sans-serif"
-    fontSize: "clamp(52px, 10.5vw, 124px)"
+    fontSize: "clamp(48px, 7.5vw, 88px)"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.055em"
+    letterSpacing: "-0.045em"
   headline:
     fontFamily: "Space Grotesk, Inter, sans-serif"
     fontSize: "clamp(40px, 6vw, 64px)"
@@ -189,10 +189,10 @@ Rechaza cuatro mundos, confirmados: el **SaaS genérico** (gradientes violetas, 
 **Key Characteristics:**
 
 - Tinta sobre papel, con un único acento: el Azul Mapa.
-- Titulares de display muy apretados (tracking negativo de -0.02em a -0.055em) y con medida corta (12 a 18ch).
+- Titulares de display muy apretados (tracking negativo de -0.02em a -0.045em) y con medida corta (12 a 18ch).
 - Plano por defecto: líneas de 1px y fondos tonales, sombra solo al interactuar.
 - Formas redondeadas y amables: pastillas para acciones y etiquetas, tarjetas de 24px.
-- Movimiento con significado y siempre detrás de `prefers-reduced-motion`.
+- Movimiento con significado, siempre detrás de `prefers-reduced-motion` y con pausa si se repite solo.
 - Modo claro y oscuro con los mismos tokens: el oscuro cambia los valores, no los nombres.
 
 ## Colors
@@ -240,7 +240,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 ### Hierarchy
 
-- **Display** (700, clamp(52px, 10.5vw, 124px), interlineado 1, -0.055em): solo el titular del hero de la home.
+- **Display** (700, clamp(48px, 7.5vw, 88px), interlineado 1, -0.045em): solo el titular del hero. Antes llegaba a 124px y se quedaba con toda la primera pantalla; el mapa tiene que aparecer antes.
 - **Headline** (700, clamp(40px, 6vw, 56–64px), interlineado 0.98, -0.04em, medida de 12 a 18ch): el h1 de cada página.
 - **Stat** (700, clamp(44px, 8vw, 56px), interlineado 1, -0.04em): las cifras del hero.
 - **Section** (700, 40px, 1.05, -0.03em): los h2 de las bandas de la home y el nombre de la provincia en el explorador.
@@ -305,7 +305,7 @@ Los bordes son de 1px en tarjetas y separadores, y de 1.5px en campos y botones.
 Pastillas firmes: oscuras para la acción principal, azules solo para la que tiene que destacar sobre todo.
 
 - **Forma:** pastilla, 48px de alto (40px chico, 56px grande), 22px de padding lateral, 15px en peso 600, borde de 1.5px.
-- **Variantes:** principal (tinta), acento (Azul Mapa), secundario (borde tinta), suave (borde gris, para filtros y "Cancelar"), fantasma (sin borde hasta el hover), peligro y confirmación, y dos para fondos de tinta (`btn-on-ink`, `btn-on-ink-solid`).
+- **Variantes:** principal (tinta), acento (Azul Mapa), secundario (borde tinta), suave (borde gris, para filtros y "Cancelar"), fantasma (sin borde hasta el hover), peligro y confirmación, dos para fondos de tinta (`btn-on-ink`, `btn-on-ink-solid`) y uno para la superficie inversa (`btn-on-inverse`), que sigue oscura en modo oscuro.
 - **Estados:** el hover mezcla el fondo hacia la tinta o el papel con `color-mix` en oklab; al apretar se hunde 1px y se achica al 98%; el foco es un anillo de 3px de Azul Mapa separado 2px; deshabilitado baja al 55% de opacidad y no reacciona.
 - **Toggle:** apagado es como el suave; encendido (`aria-pressed`, `data-on` o un input marcado) se pone en tinta, o en Azul Mapa Suave con la variante `btn-toggle-soft`.
 
@@ -348,6 +348,7 @@ El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de pro
 - **Do** poner todo titular en Space Grotesk 700 con tracking negativo y medida corta.
 - **Do** acompañar cada color con significado (tipo, estado, escala del mapa) con su palabra.
 - **Do** envolver cada animación en `prefers-reduced-motion: no-preference`, o apagarla con `reduce`.
+- **Do** darle un botón de pausa a todo lo que se mueve solo y en loop (WCAG 2.2.2), como "Pausar la animación" del hero.
 - **Do** usar las curvas del sistema: `cubic-bezier(0.2, 0.8, 0.2, 1)` para entrar y `cubic-bezier(0.3, 1.6, 0.5, 1)` para el rebote de lo que se toca.
 - **Do** mantener el foco visible con el anillo de 3px de Azul Mapa.
 

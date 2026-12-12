@@ -100,12 +100,3 @@ export function SiteHeader({
     </header>
   );
 }
-
-/** Etiqueta "Pronto" para las secciones que todavía no abrieron. */
-export function SoonTag({ label }: { label: string }) {
-  return (
-    <span className="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold tracking-[0.02em] text-muted uppercase">
-      {label}
-    </span>
-  );
-}

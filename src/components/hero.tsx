@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { CityDot } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { type Lang, i18n } from "@/lib/i18n";
-import { CountUp } from "./count-up";
 import { HeroSync } from "./hero-sync";
 
 /** Ciudades con proyectos en el mapa y su provincia. La última repite la primera para que el loop no salte. */
@@ -50,7 +49,7 @@ function HeroOutline() {
   return (
     <div
       aria-hidden="true"
-      className="hero-outline pointer-events-none absolute top-1/2 -right-8 hidden h-118 w-80 translate-y-[calc(-50%+22px)] min-[1400px]:block"
+      className="hero-outline pointer-events-none absolute top-1/2 -right-8 hidden h-96 w-64 translate-y-[calc(-50%+22px)] min-[1400px]:block"
     >
       {OUTLINES.map((o, i) => (
         <div key={i} style={{ "--k": i } as React.CSSProperties}>
@@ -74,7 +73,7 @@ type Stat = { value: React.ReactNode; label: string };
 
 function Stats({ items }: { items: Stat[] }) {
   return (
-    <div className="mt-12 flex flex-wrap gap-x-8 gap-y-6 sm:mt-20">
+    <div className="mt-10 flex flex-wrap gap-x-8 gap-y-6 sm:mt-12">
       {items.map((s) => (
         <div
           key={s.label}
@@ -90,22 +89,35 @@ function Stats({ items }: { items: Stat[] }) {
   );
 }
 
-function Actions({ lang }: { lang: Lang }) {
+/** "Explorar" es la acción del hero; "Sumá" va como link: el botón para sumar ya está en el header. */
+function Actions({
+  lang,
+  className = "mt-8",
+}: {
+  lang: Lang;
+  className?: string;
+}) {
   const { t, href } = i18n(lang);
   return (
-    <div className="mt-10 flex flex-wrap gap-3">
+    <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
       <Link href="#mapa" className="btn btn-accent btn-lg">
         {t.hero.explore}
       </Link>
-      <Link href={href("/sumar")} className="btn btn-outline btn-lg">
+      <Link
+        href={href("/sumar")}
+        className="link arrow-link inline-flex min-h-12 items-center text-[17px]"
+      >
         {t.common.sumarCta}
+        <span className="arrow ml-[0.3em]">→</span>
       </Link>
     </div>
   );
 }
 
+// Más bajo que antes (llegaba a 124 px y se quedaba con toda la primera pantalla): el mapa, que es
+// el protagonista, empieza antes.
 const h1 =
-  "m-0 font-display text-[clamp(52px,10.5vw,124px)] leading-none font-bold tracking-[-0.055em]";
+  "m-0 font-display text-[clamp(48px,7.5vw,88px)] leading-none font-bold tracking-[-0.045em]";
 
 /** Hero de la home: tipografía grande y la ciudad que va rotando. */
 export function HeroNational({
@@ -127,12 +139,11 @@ export function HeroNational({
   return (
     <section
       id="top"
-      className="relative mx-auto max-w-310 px-5 pt-14 pb-16 sm:px-8 sm:pt-26 sm:pb-24"
+      className="relative mx-auto max-w-310 px-5 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-16"
     >
-      <HeroSync />
       <div className="relative">
         <HeroOutline />
-        <p className="mb-7 text-[15px] font-medium text-muted">
+        <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}
         </p>
         <h1 className={h1} aria-label={t.hero.titleLabel}>
@@ -150,16 +161,19 @@ export function HeroNational({
             </span>
           </span>
         </h1>
-        <Actions lang={lang} />
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Actions lang={lang} className="" />
+          <HeroSync />
+        </div>
       </div>
       <Stats
         items={[
           {
-            value: <CountUp to={total} />,
+            value: total,
             label: t.hero.statProjects(total - national, national),
           },
           {
-            value: <CountUp to={running} />,
+            value: running,
             label: t.hero.statRunning,
           },
         ]}
@@ -186,7 +200,8 @@ function Fresh({
   return (
     <p className="mt-10 mb-0 inline-flex max-w-full items-center gap-3 rounded-full bg-soft py-2.5 pr-4.5 pl-3.5 text-sm">
       <span className="inline-flex items-center gap-2 font-semibold whitespace-nowrap">
-        <span className="live-dot size-2 rounded-full bg-success" />
+        {/* Punto fijo: el que late queda para "activo y verificado este mes" (DESIGN.md). */}
+        <span className="size-2 rounded-full bg-success" />
         {label}
       </span>
       <span className={`min-w-0 ${slots.length > 1 ? "fresh-roll" : ""}`}>
@@ -238,9 +253,9 @@ export function HeroProvince({
   return (
     <section
       id="top"
-      className="mx-auto max-w-310 px-5 pt-14 pb-16 sm:px-8 sm:pt-26 sm:pb-24"
+      className="mx-auto max-w-310 px-5 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-16"
     >
-      <p className="mb-7 text-[15px] font-medium text-muted">{t.hero.kicker}</p>
+      <p className="mb-5 text-[15px] font-medium text-muted">{t.hero.kicker}</p>
       <h1 className={h1}>
         {t.hero.provTitleA}
         <br />
@@ -288,11 +303,11 @@ export function HeroProvince({
       <Stats
         items={[
           {
-            value: <CountUp to={count} />,
+            value: count,
             label: t.hero.provStat(count, name),
           },
           {
-            value: <CountUp to={running} />,
+            value: running,
             label: t.hero.provRunning(name),
           },
         ]}

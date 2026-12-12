@@ -21,6 +21,8 @@ export function ExplorerMap({
   hoverPlace,
   dots,
   count,
+  total,
+  filtering,
   nameOf,
   northToSouth,
   mapRef,
@@ -36,7 +38,12 @@ export function ExplorerMap({
   /** La ciudad resaltada (desde una tarjeta). */
   hoverPlace: string;
   dots: CityDot[];
+  /** Lo que se ve por provincia (con los filtros aplicados): colorea el mapa. */
   count: (id: string) => number;
+  /** Todos los proyectos de cada provincia, sin filtros. */
+  total: (id: string) => number;
+  /** Hay algún filtro aparte de la provincia: el encabezado dice "4 de 15". */
+  filtering: boolean;
   nameOf: (id: string) => string;
   /** Orden de norte a sur, para la animación de entrada. */
   northToSouth: (id: string) => number;
@@ -45,7 +52,7 @@ export function ExplorerMap({
   onMapClick: (e: React.MouseEvent, id: string) => void;
   onHover: (id: string) => void;
   onLeave: () => void;
-  /** Algo que va encima del mapa, abajo (la burbuja de la provincia elegida). */
+  /** Algo que va debajo del mapa (la burbuja de la provincia elegida): ya no lo tapa. */
   overlay?: React.ReactNode;
 }) {
   const { t, href } = useI18n();
@@ -77,7 +84,11 @@ export function ExplorerMap({
         </span>
         <span className="text-[13px] text-muted">
           {shown ? (
-            countOf(hc, words)
+            filtering ? (
+              e.ofTotal(hc, total(shown))
+            ) : (
+              countOf(hc, words)
+            )
           ) : (
             <>
               {/* Con mouse, "Pasá el mouse…"; en pantallas táctiles no hay mouse. */}
@@ -91,7 +102,7 @@ export function ExplorerMap({
       </div>
       <svg
         ref={mapRef}
-        className={`map-3d block h-auto max-h-[min(820px,calc(100vh-150px))] w-full overflow-visible max-sm:max-h-[46vh] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
+        className={`map-3d block h-auto ${overlay ? "max-h-[min(820px,calc(100vh-420px))]" : "max-h-[min(820px,calc(100vh-150px))]"} w-full overflow-visible max-sm:max-h-[46vh] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
         viewBox="0 -10 440 1010"
         role="group"
         aria-label={e.mapLabel}
@@ -135,7 +146,9 @@ export function ExplorerMap({
                   "--d": `${northToSouth(p.id) * 55}ms`,
                 } as React.CSSProperties
               }
-              onMouseEnter={() => onHover(p.id)}
+              onPointerEnter={(ev) =>
+                ev.pointerType === "mouse" && onHover(p.id)
+              }
             />
           </a>
         ))}
@@ -164,7 +177,9 @@ export function ExplorerMap({
             cy={334}
             r={7}
             strokeWidth={2}
-            onMouseEnter={() => onHover("caba")}
+            onPointerEnter={(ev) =>
+              ev.pointerType === "mouse" && onHover("caba")
+            }
           />
         </a>
         <g aria-hidden="true" style={{ pointerEvents: "none" }}>

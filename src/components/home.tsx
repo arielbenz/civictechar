@@ -10,6 +10,7 @@ import { orgsByProject } from "@/lib/organizations";
 import { DEMO } from "@/lib/db";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { SITE, provinceOgImage } from "@/lib/seo";
+import { DATA_DOI } from "@/lib/directory-export";
 import { type Lang, descOf, i18n, longMonthL } from "@/lib/i18n";
 import { DescText } from "./desc-text";
 import { CopyButton } from "./copy-button";
@@ -70,6 +71,20 @@ export async function Home({
     .filter((p) => p.featured_month && p.featured_month.slice(0, 10) <= month)
     .sort((a, b) => b.featured_month!.localeCompare(a.featured_month!))[0];
   const featuredDesc = featured && descOf(lang, featured);
+  // La revisión más reciente del directorio, para "Revisado al…" junto a los datos. Es una fecha
+  // (AAAA-MM-DD): se formatea en UTC para que no corra un día por la zona horaria.
+  const newest = projects.reduce(
+    (max, p) => (p.reviewed_on && p.reviewed_on > max ? p.reviewed_on : max),
+    "",
+  );
+  const lastReview = newest
+    ? new Intl.DateTimeFormat(lang === "en" ? "en" : "es-AR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(`${newest.slice(0, 10)}T12:00:00Z`))
+    : "";
   const prov = initialProvince
     ? PROVINCE_SHAPES.find((p) => p.id === initialProvince)
     : undefined;
@@ -245,19 +260,34 @@ export async function Home({
                 />
                 <a
                   href="/api/proyectos.csv"
-                  className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold"
+                  className="link mt-6 inline-flex min-h-11 items-center text-[15px]"
                 >
                   {t.home.apiCsv}
                 </a>
                 <Link
                   href={href("/datos")}
-                  className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold"
+                  className="link arrow-link mt-6 inline-flex min-h-11 items-center text-[15px]"
                 >
-                  {t.home.apiDocs} →
+                  {t.home.apiDocs}
+                  <span className="arrow ml-[0.3em]">→</span>
                 </Link>
               </div>
+              {/* Lo que necesita quien cita: la copia con DOI, cómo citar y hasta cuándo está revisado. */}
+              <p className="mt-5 mb-0 max-w-[52ch] text-sm leading-[1.6] text-muted">
+                <a href={DATA_DOI} className="link-quiet font-semibold">
+                  {t.home.apiDoi}
+                </a>
+                {" · "}
+                <Link
+                  href={href("/datos#licencia")}
+                  className="link-quiet font-semibold"
+                >
+                  {t.home.apiCite}
+                </Link>
+                {lastReview && <> · {t.home.apiReviewed(lastReview)}</>}
+              </p>
             </div>
-            <pre className="m-0 min-w-0 flex-[1_1_520px] overflow-x-auto rounded-3xl bg-[#0b0f1a] p-7 font-mono text-[13px] leading-[1.7] text-[#e5e7eb] dark:ring-1 dark:ring-line">
+            <pre className="m-0 min-w-0 flex-[1_1_520px] overflow-x-auto rounded-3xl bg-inverse p-7 font-mono text-[13px] leading-[1.7] text-on-inverse">
               {API_SAMPLE}
             </pre>
           </div>

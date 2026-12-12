@@ -419,10 +419,10 @@
     "overview": "civictech.ar es un atlas cívico que late. El mapa de las 24 provincias es el protagonista, y todo lo demás (tarjetas, fichas, estadísticas) se lee como la leyenda de ese mapa: qué hay en cada lugar, quién lo hace y si sigue andando. Lo \"vivo\" no es decoración: el punto de estado que late en una tarjeta significa que el proyecto está Activo y se verificó este mes. El movimiento existe para decir algo que es verdad.\n\nLa base es tinta casi negra sobre papel blanco, con un solo azul que viene del mapa. Los titulares en Space Grotesk, grandes y muy apretados, dan la voz. Inter, chico y cómodo, lleva la información. La superficie es plana: líneas finas, grises muy suaves y casi nada de sombra, hasta que algo se toca. Ahí aparecen el levante, el rebote y el dibujo de un contorno.\n\nRechaza cuatro mundos, confirmados: el **SaaS genérico** (gradientes violetas, glassmorphism, íconos 3D), el **portal de gobierno** (denso, burocrático, con banners institucionales), el **dashboard corporativo** (KPIs fríos por todos lados) y el **activismo estridente** (colores saturados, mayúsculas que gritan, tono de panfleto).",
     "keyCharacteristics": [
       "Tinta sobre papel, con un único acento: el Azul Mapa.",
-      "Titulares de display muy apretados (tracking negativo de -0.02em a -0.055em) y con medida corta (12 a 18ch).",
+      "Titulares de display muy apretados (tracking negativo de -0.02em a -0.045em) y con medida corta (12 a 18ch).",
       "Plano por defecto: líneas de 1px y fondos tonales, sombra solo al interactuar.",
       "Formas redondeadas y amables: pastillas para acciones y etiquetas, tarjetas de 24px.",
-      "Movimiento con significado y siempre detrás de `prefers-reduced-motion`.",
+      "Movimiento con significado, siempre detrás de `prefers-reduced-motion` y con pausa si se repite solo.",
       "Modo claro y oscuro con los mismos tokens: el oscuro cambia los valores, no los nombres."
     ],
     "rules": [
@@ -463,6 +463,7 @@
       "**Do** poner todo titular en Space Grotesk 700 con tracking negativo y medida corta.",
       "**Do** acompañar cada color con significado (tipo, estado, escala del mapa) con su palabra.",
       "**Do** envolver cada animación en `prefers-reduced-motion: no-preference`, o apagarla con `reduce`.",
+      "**Do** darle un botón de pausa a todo lo que se mueve solo y en loop (WCAG 2.2.2), como \"Pausar la animación\" del hero.",
       "**Do** usar las curvas del sistema: `cubic-bezier(0.2, 0.8, 0.2, 1)` para entrar y `cubic-bezier(0.3, 1.6, 0.5, 1)` para el rebote de lo que se toca.",
       "**Do** mantener el foco visible con el anillo de 3px de Azul Mapa."
     ],

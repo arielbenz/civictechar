@@ -210,7 +210,8 @@ export function ProjectCard({
             style={{ background: ESTADOS[p.status] }}
           />
           {estadoLabel(lang, p.status)}
-          {month0 && ` · ${month0}`}
+          {/* "rev." para que no se lea como la fecha del estado ("Archivado · nov"). */}
+          {month0 && ` · ${tr.common.reviewedShort(month0)}`}
         </StatusTip>
         {/* El voto con su palabra a la vista: solo "0 ↑" no se entendía. El número entra en el
             nombre accesible (antes un aria-label lo tapaba) y se ve recién cuando hay votos. */}
