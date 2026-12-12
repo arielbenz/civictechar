@@ -36,8 +36,11 @@ export function ProvincePopover({
   name,
   d,
   rank,
+  tied,
   projects,
   per100k,
+  shown,
+  onSeeList,
   onPage,
   onClose,
 }: {
@@ -46,6 +49,11 @@ export function ProvincePopover({
   /** El contorno de la provincia (path del mapa). */
   d: string;
   rank: number;
+  /** Comparte el puesto con otra provincia: se dice, como en el ranking ("6="). */
+  tied: boolean;
+  /** Cuántos proyectos hay en la lista (con los filtros), para "Ver los N proyectos". */
+  shown: number;
+  onSeeList: () => void;
   projects: Project[];
   per100k: number;
   /** Ya estamos en la página de la provincia: "Ver la provincia" no llevaría a ningún lado. */
@@ -106,7 +114,7 @@ export function ProvincePopover({
             {name}
           </p>
           <p className="m-0 mt-1.5 inline-flex rounded-full bg-accent-soft px-2.25 py-0.75 text-xs font-semibold text-accent">
-            {b.rank(rank)}
+            {b.rank(rank, tied)}
           </p>
         </div>
         <button
@@ -142,6 +150,19 @@ export function ProvincePopover({
           </div>
         ))}
       </dl>
+      {/* En el celular, la lista queda debajo del mapa y de la burbuja, fuera de la pantalla: un atajo. */}
+      {shown > 0 && (
+        <div className="px-4.5 pt-2.5 last:pb-4.5 min-[900px]:hidden">
+          <button
+            type="button"
+            onClick={onSeeList}
+            className="btn btn-quiet btn-block min-h-11.5"
+          >
+            {b.seeList(shown)}
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      )}
       {/* Para compartir está el botón al lado del nombre de la provincia: acá ya no se repite. */}
       {!onPage && (
         <div className="px-4.5 pt-2.5 pb-4.5">

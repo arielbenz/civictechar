@@ -77,6 +77,11 @@ export async function Home({
     (max, p) => (p.reviewed_on && p.reviewed_on > max ? p.reviewed_on : max),
     "",
   );
+  // La cita, como en /datos: el año es el de la revisión más nueva (new Date() no se puede al prerenderizar).
+  const citation = t.datos.licencia.cite(
+    Number((newest || "2026").slice(0, 4)),
+    DATA_DOI,
+  );
   const lastReview = newest
     ? new Intl.DateTimeFormat(lang === "en" ? "en" : "es-AR", {
         day: "numeric",
@@ -260,10 +265,8 @@ export async function Home({
                   label={t.home.apiCopy}
                   className=""
                 />
-                <a
-                  href="/api/proyectos.csv"
-                  className="link inline-flex min-h-11 items-center text-[15px]"
-                >
+                {/* El CSV a la par: es lo que más usa quien investiga o escribe una nota. */}
+                <a href="/api/proyectos.csv" className="btn btn-outline">
                   {t.home.apiCsv}
                 </a>
                 <Link
@@ -274,17 +277,31 @@ export async function Home({
                   <span className="arrow ml-[0.3em]">→</span>
                 </Link>
               </div>
-              {/* Lo que necesita quien cita: la copia con DOI, cómo citar y hasta cuándo está revisado. */}
-              <p className="mt-5 mb-0 max-w-[52ch] text-sm leading-[1.6] text-muted">
-                <a href={DATA_DOI} className="link">
-                  {t.home.apiDoi}
-                </a>
-                {" · "}
-                <Link href={href("/datos#licencia")} className="link">
+              {/* Lo que necesita quien cita, a la vista: la cita lista para copiar, el DOI y hasta cuándo
+                  está revisado. Antes era una línea gris y chica. */}
+              <div className="mt-7 max-w-[60ch] rounded-2xl border border-line p-5">
+                <p className="m-0 text-sm font-semibold text-ink">
                   {t.home.apiCite}
-                </Link>
-                {lastReview && <> · {t.home.apiReviewed(lastReview)}</>}
-              </p>
+                </p>
+                <p className="mt-2 mb-0 text-sm leading-[1.6] text-body">
+                  {citation}
+                </p>
+                <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <CopyButton
+                    text={citation}
+                    label={t.datos.licencia.copy}
+                    className="btn-sm"
+                  />
+                  <a href={DATA_DOI} className="link text-sm">
+                    {t.home.apiDoi}
+                  </a>
+                  {lastReview && (
+                    <span className="text-sm text-muted">
+                      {t.home.apiReviewed(lastReview)}
+                    </span>
+                  )}
+                </div>
+              </div>
             </div>
             <pre className="m-0 min-w-0 flex-[1_1_520px] overflow-x-auto rounded-3xl bg-inverse p-7 font-mono text-[13px] leading-[1.7] text-on-inverse">
               {API_SAMPLE}

@@ -112,12 +112,10 @@ export const en: Dict = {
     titleA: "What people",
     titleB: "build for",
     titleLabel: "What people build for their city",
-    explore: "Explore the map →",
+    explore: "Explore the map",
     statProjects: (local: number, national: number) =>
       `projects on the map: ${local} local and ${national} national`,
     statRunning: "still running: active or in prototype",
-    pause: "Pause the animation",
-    play: "Play the animation",
     provRunning: (name: string) => `running in ${name}`,
     provTitleA: "Civic tech",
     provTitleB: "in",
@@ -196,7 +194,10 @@ export const en: Dict = {
 
   explorer: {
     popover: {
-      rank: (n: number) => `#${n} of 24 provinces`,
+      rank: (n: number, tied = false) =>
+        `#${n}${tied ? " (tie)" : ""} of 24 provinces`,
+      seeList: (n: number) =>
+        n === 1 ? "See the project" : `See the ${n} projects`,
       projects: "Projects",
       running: "Running",
       per100k: "Per 100k people",
@@ -212,7 +213,6 @@ export const en: Dict = {
       recientes: "Newest",
       az: "A–Z",
     },
-    inProvince: (n: string) => `${n} in the province`,
     ofTotal: (n: number, total: number) =>
       `${n} of ${total} ${total === 1 ? "project" : "projects"}`,
     search: "Search",
@@ -231,7 +231,7 @@ export const en: Dict = {
     clearAll: "Clear all",
     pickProvince: "Pick a province",
     hoverHint: "Hover over or tap the map",
-    tapHint: "Tap a province",
+    tapHint: "Tap a province or pick it above",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
     malvinas: "Malvinas Islands",
@@ -256,6 +256,7 @@ export const en: Dict = {
     seeNationwide: (n: number) =>
       n === 1 ? "See 1 nationwide" : `See ${n} nationwide`,
     knowOne: (name: string) => `Know one from ${name}?`,
+    knowOneAny: "Know one?",
     skipToRanking: "Skip to the province ranking",
     clearSearch: "Clear the search",
     clearFilters: "Remove the filters",
@@ -266,7 +267,7 @@ export const en: Dict = {
     nationalText:
       "Nationwide projects you can join from any province. The ones based in Buenos Aires also show up under CABA.",
     sourcesNote:
-      "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add. Each project page shows when we last checked it.",
+      "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add.",
     seeMakerProjects: "See all their projects",
     pagination: "Project pages",
     showing: (a: number, b: number, n: number) => `Showing ${a}–${b} of ${n}`,

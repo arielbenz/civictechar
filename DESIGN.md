@@ -193,7 +193,7 @@ Rechaza cuatro mundos, confirmados: el **SaaS genérico** (gradientes violetas, 
 - Titulares de display muy apretados (tracking negativo de -0.02em a -0.045em) y con medida corta (12 a 18ch).
 - Plano por defecto: líneas de 1px y fondos tonales, sombra solo al interactuar.
 - Formas redondeadas y amables: pastillas para acciones y etiquetas, tarjetas de 24px.
-- Movimiento con significado, siempre detrás de `prefers-reduced-motion` y con pausa si se repite solo.
+- Movimiento con significado y siempre detrás de `prefers-reduced-motion`.
 - Modo claro y oscuro con los mismos tokens: el oscuro cambia los valores, no los nombres.
 
 ## Colors
@@ -239,6 +239,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 **Display Font:** Space Grotesk (fallback Inter, sans-serif), servida local con `next/font`. Grotesca geométrica con carácter: en peso 700 y muy apretada, es la voz del sitio.
 **Body Font:** Inter (fallback system-ui, sans-serif). Neutra y legible en tamaños chicos, lleva todo el dato.
+**Code Font:** la monoespaciada del sistema (`ui-monospace, Menlo, monospace`), solo para código y datos crudos (el ejemplo de la API, los campos de /datos, la tabla legal). No es una voz del sitio.
 
 ### Hierarchy
 
@@ -308,7 +309,7 @@ Los bordes son de 1px en tarjetas y separadores, y de 1.5px en campos y botones.
 Pastillas firmes: oscuras para la acción principal, azules solo para la que tiene que destacar sobre todo.
 
 - **Forma:** pastilla, 48px de alto (40px chico, 56px grande), 22px de padding lateral, 15px en peso 600, borde de 1.5px.
-- **Variantes:** principal (tinta), acento (Azul Mapa), secundario (borde tinta), suave (borde gris, para filtros y "Cancelar"), fantasma (sin borde hasta el hover), peligro y confirmación, dos para fondos de tinta (`btn-on-ink`, `btn-on-ink-solid`) y uno para la superficie inversa (`btn-on-inverse`), que sigue oscura en modo oscuro.
+- **Variantes:** principal (tinta), acento (Azul Mapa), secundario (borde tinta), suave (borde gris, para filtros y "Cancelar"), fantasma (sin borde hasta el hover), peligro y confirmación, dos para fondos de tinta (`btn-on-ink`, `btn-on-ink-solid`) uno para la superficie inversa (`btn-on-inverse`), que sigue oscura en modo oscuro, y `btn-inverse`: igual al principal en claro y oscuro en modo oscuro (el "Sumá un proyecto" del header; el principal ahí se volvía una pastilla blanca).
 - **Estados:** el hover mezcla el fondo hacia la tinta o el papel con `color-mix` en oklab; al apretar se hunde 1px y se achica al 98%; el foco es un anillo de 3px de Azul Mapa separado 2px; deshabilitado baja al 55% de opacidad y no reacciona.
 - **Toggle:** apagado es como el suave; encendido (`aria-pressed`, `data-on` o un input marcado) se pone en tinta, o en Azul Mapa Suave con la variante `btn-toggle-soft`.
 
@@ -340,7 +341,7 @@ Pastillas de 12px en peso 600, con 5px × 10px de padding. El tipo lleva su tint
 
 ### Signature: el mapa
 
-El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de proyectos (con filtros, la cantidad filtrada, y la leyenda lo dice), la provincia seleccionada en Azul Mapa con borde de tinta, y trazos en el color del papel. Al entrar, las provincias caen en cascada; al pasar el mouse, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias. Los textos del mapa (CABA, Islas Malvinas) se agrandan cuando el mapa se achica, para no bajar de 11px, y CABA tiene un área de toque de 24px.
+El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de proyectos (con filtros, la cantidad filtrada, y la leyenda lo dice), la provincia seleccionada en Azul Mapa con borde de tinta, y trazos en el color del papel. Las provincias sin proyectos llevan borde punteado (`--map-empty`): la provincia vacía es una invitación y tiene que verse, no confundirse con "1–2". Al entrar, las provincias caen en cascada; al pasar el mouse, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias. Los textos del mapa (CABA, Islas Malvinas) se agrandan cuando el mapa se achica, para no bajar de 11px, y CABA tiene un área de toque de 24px.
 
 ### Ranking de provincias
 
@@ -355,7 +356,7 @@ Los puestos usan empates: 1 + las provincias con más. El mismo criterio en la l
 - **Do** poner todo titular en Space Grotesk 700 con tracking negativo y medida corta.
 - **Do** acompañar cada color con significado (tipo, estado, escala del mapa) con su palabra.
 - **Do** envolver cada animación en `prefers-reduced-motion: no-preference`, o apagarla con `reduce`.
-- **Do** darle un botón de pausa a todo lo que se mueve solo y en loop (WCAG 2.2.2), como "Pausar la animación" del hero.
+- **Do** frenar lo que se mueve solo en loop con el mouse encima y con el foco adentro, como el hero y "Recién sumado". El hero no tiene botón de pausa: es una decisión del 12/12/2026, a sabiendas de que WCAG 2.2.2 pide uno.
 - **Do** usar las curvas del sistema: `cubic-bezier(0.2, 0.8, 0.2, 1)` para entrar y `cubic-bezier(0.3, 1.6, 0.5, 1)` para el rebote de lo que se toca.
 - **Do** mantener el foco visible con el anillo de 3px de Azul Mapa.
 

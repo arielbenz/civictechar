@@ -115,12 +115,10 @@ export const es = {
     titleA: "Lo que la gente",
     titleB: "construye para",
     titleLabel: "Lo que la gente construye para tu ciudad",
-    explore: "Explorar el mapa →",
+    explore: "Explorar el mapa",
     statProjects: (local: number, national: number) =>
       `proyectos en el mapa: ${local} locales y ${national} nacionales`,
     statRunning: "siguen en marcha: activos o en prototipo",
-    pause: "Pausar la animación",
-    play: "Seguir la animación",
     provRunning: (name: string) => `en marcha en ${name}`,
     provTitleA: "Tecnología cívica",
     provTitleB: "en",
@@ -196,7 +194,10 @@ export const es = {
 
   explorer: {
     popover: {
-      rank: (n: number) => `Puesto ${n} de 24`,
+      rank: (n: number, tied = false) =>
+        `Puesto ${n}${tied ? " (empate)" : ""} de 24`,
+      seeList: (n: number) =>
+        n === 1 ? "Ver el proyecto" : `Ver los ${n} proyectos`,
       projects: "Proyectos",
       running: "En marcha",
       per100k: "Cada 100 mil hab.",
@@ -212,7 +213,6 @@ export const es = {
       recientes: "Recientes",
       az: "A–Z",
     },
-    inProvince: (n: string) => `${n} en la provincia`,
     ofTotal: (n: number, total: number) =>
       `${n} de ${total} ${total === 1 ? "proyecto" : "proyectos"}`,
     search: "Buscar",
@@ -231,7 +231,7 @@ export const es = {
     clearAll: "Limpiar todo",
     pickProvince: "Elegí una provincia",
     hoverHint: "Pasá el mouse o tocá el mapa",
-    tapHint: "Tocá una provincia",
+    tapHint: "Tocá una provincia o elegila arriba",
     mapLabel:
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
     malvinas: "Islas Malvinas",
@@ -256,6 +256,7 @@ export const es = {
     seeNationwide: (n: number) =>
       n === 1 ? "Ver 1 en todo el país" : `Ver ${n} en todo el país`,
     knowOne: (name: string) => `¿Conocés uno de ${name}?`,
+    knowOneAny: "¿Conocés uno?",
     skipToRanking: "Saltar al ranking de provincias",
     clearSearch: "Borrar la búsqueda",
     clearFilters: "Sacar los filtros",
@@ -266,7 +267,7 @@ export const es = {
     nationalText:
       "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. Los que tienen base en Buenos Aires también aparecen en CABA.",
     sourcesNote:
-      "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente. Cada ficha dice cuándo la revisamos por última vez.",
+      "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente.",
     seeMakerProjects: "Ver todos sus proyectos",
     pagination: "Páginas de proyectos",
     showing: (a: number, b: number, n: number) => `Mostrando ${a}–${b} de ${n}`,

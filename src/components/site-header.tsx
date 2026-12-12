@@ -35,7 +35,7 @@ export function SiteHeader({
   const sumar = active !== "sumar" && (
     <Link
       href={href("/sumar")}
-      className="btn btn-primary btn-sm md:min-h-12 md:px-4.5 md:text-[15px]"
+      className="btn btn-inverse btn-sm md:min-h-12 md:px-4.5 md:text-[15px]"
     >
       <span className="sm:hidden">{t.common.sumarShort}</span>
       <span className="hidden sm:inline">{t.common.sumarCta}</span>
