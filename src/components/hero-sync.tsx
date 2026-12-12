@@ -46,7 +46,7 @@ export function HeroSync() {
     <button
       type="button"
       onClick={() => setPaused(!paused)}
-      className="btn btn-ghost btn-sm motion-reduce:hidden"
+      className="btn btn-ghost btn-sm motion-reduce:hidden max-sm:px-0"
     >
       <svg
         width="14"

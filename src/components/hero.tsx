@@ -73,16 +73,16 @@ type Stat = { value: React.ReactNode; label: string };
 
 function Stats({ items }: { items: Stat[] }) {
   return (
-    <div className="mt-10 flex flex-wrap gap-x-8 gap-y-6 sm:mt-12">
+    <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-6 sm:mt-12 sm:gap-x-8">
       {items.map((s) => (
         <div
           key={s.label}
-          className="flex-[1_1_220px] border-t-[1.5px] border-ink pt-5 sm:pt-7"
+          className="min-w-0 border-t-[1.5px] border-ink pt-5 sm:pt-7"
         >
           <p className="m-0 font-display text-[clamp(44px,8vw,56px)] leading-none font-bold tracking-[-0.04em]">
             {s.value}
           </p>
-          <p className="mt-2.5 text-[15px] text-muted">{s.label}</p>
+          <p className="mt-2.5 text-sm text-muted sm:text-[15px]">{s.label}</p>
         </div>
       ))}
     </div>
@@ -137,11 +137,14 @@ export function HeroNational({
 }) {
   const { t } = i18n(lang);
   return (
+    // Ocupa la primera pantalla entera (menos el header: 69 px en el celular, 93 px desde md): el
+    // titular queda centrado, las cifras apoyadas abajo y lo siguiente aparece recién al hacer scroll.
+    // svh y no vh: en el celular no salta cuando aparece o se va la barra del navegador.
     <section
       id="top"
-      className="relative mx-auto max-w-310 px-5 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-16"
+      className="relative mx-auto flex min-h-[calc(100svh-69px)] max-w-310 flex-col px-5 pt-12 pb-10 sm:px-8 sm:pt-16 md:min-h-[calc(100svh-93px)]"
     >
-      <div className="relative">
+      <div className="relative flex flex-1 flex-col justify-center">
         <HeroOutline />
         <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}
@@ -198,7 +201,7 @@ function Fresh({
       ? Array.from({ length: 5 }, (_, k) => items[k % items.length])
       : items;
   return (
-    <p className="mt-10 mb-0 inline-flex max-w-full items-center gap-3 rounded-full bg-soft py-2.5 pr-4.5 pl-3.5 text-sm">
+    <p className="mt-8 mb-0 inline-flex max-w-full items-center gap-3 self-start rounded-full bg-soft py-2.5 pr-4.5 pl-3.5 text-sm">
       <span className="inline-flex items-center gap-2 font-semibold whitespace-nowrap">
         {/* Punto fijo: el que late queda para "activo y verificado este mes" (DESIGN.md). */}
         <span className="size-2 rounded-full bg-success" />

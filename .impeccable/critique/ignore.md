@@ -1,0 +1,10 @@
+# Hallazgos que la crítica no tiene que contar
+
+Decisiones tomadas a propósito. Si una crítica las vuelve a marcar, se descartan sin sumar ni restar puntaje.
+
+## Home (`src/app/[lang]/page.tsx`)
+
+- **El hero ocupa la primera pantalla entera y el mapa aparece recién al hacer scroll.** Decisión del 12/12/2026 (#136), registrada en DESIGN.md (Layout, "Hero de la home"). No marcar "el mapa no es lo primero", "el mapa queda debajo del pliegue" ni "el h1 ocupa demasiado alto" (detector `oversized-h1`) mientras el titular respete el Display de DESIGN.md.
+- **Inter es la fuente principal del texto** (detector `overused-font`): DESIGN.md, "The Two Voices Rule".
+- **La curva con rebote `cubic-bezier(0.3, 1.6, 0.5, 1)`** en lo que se toca (detector `bounce-easing`): DESIGN.md, Do's. Sí marcar si aparece en una entrada que no responde a un toque.
+- **Texto `faint` en campos deshabilitados:** WCAG 1.4.3 exceptúa los controles deshabilitados.
