@@ -43,14 +43,14 @@ const OUTLINES = CITIES.slice(0, -1).map(([, id]) => {
  * con el mismo ritmo que el texto (18 s, 2,25 s por ciudad). Decorativo.
  * Va centrado verticalmente respecto del kicker, el título y los botones: se centra
  * la forma (la caja menos los 44 px del nombre), así el nombre queda colgando abajo.
- * Queda cerca del titular (a 780 px del borde izquierdo), no pegado al borde derecho: lejos, flotaba
- * suelto con un hueco de 400 px en el medio.
+ * Va anclado al borde derecho del titular (48 px después de la línea más larga), no a una posición
+ * fija: lejos, flotaba suelto y a medio dibujar parecía un trazo perdido.
  */
 function HeroOutline() {
   return (
     <div
       aria-hidden="true"
-      className="hero-outline pointer-events-none absolute top-1/2 left-[780px] hidden h-96 w-64 translate-y-[calc(-50%+22px)] min-[1400px]:block"
+      className="hero-outline pointer-events-none absolute top-1/2 left-[calc(100%+48px)] hidden h-96 w-64 translate-y-[calc(-50%+22px)] min-[1400px]:block"
     >
       {OUTLINES.map((o, i) => (
         <div key={i} style={{ "--k": i } as React.CSSProperties}>
@@ -158,11 +158,11 @@ export function HeroNational({
     >
       {/* hero-head: con el mouse encima o el foco adentro, la ciudad y el contorno se frenan (globals.css). */}
       <div className="hero-head relative flex flex-1 flex-col justify-center">
-        <HeroOutline />
         <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}
         </p>
         <div className="relative w-fit max-w-full">
+          <HeroOutline />
           <h1 className={h1} aria-label={t.hero.titleLabel}>
             <span aria-hidden="true">
               {t.hero.titleA}
@@ -214,24 +214,34 @@ function Fresh({
       ? Array.from({ length: 5 }, (_, k) => items[k % items.length])
       : items;
   return (
-    <p className="fresh-pill mt-8 mb-0 inline-flex max-w-full items-center gap-3 self-start rounded-full bg-soft py-2.5 pr-4.5 pl-3.5 text-sm">
+    <p className="fresh-pill mt-8 mb-0 inline-flex max-w-full items-center gap-3 self-start rounded-3xl bg-soft py-2.5 pr-4.5 pl-3.5 text-sm sm:rounded-full">
       <span className="inline-flex items-center gap-2 font-semibold whitespace-nowrap">
         {/* Punto fijo: el que late queda para "activo y verificado este mes" (DESIGN.md). */}
         <span className="size-2 rounded-full bg-success" />
         {label}
       </span>
-      <span className={`min-w-0 ${slots.length > 1 ? "fresh-roll" : ""}`}>
+      {/* Para el lector de pantalla, la lista fija; lo que rota queda oculto para él (antes leía todos
+          los proyectos que rotaban, cada vez distintos). Los links son para el mouse: con el teclado,
+          los proyectos están en el explorador. */}
+      <span className="sr-only">
+        {items
+          .map((f) => (f.place ? `${f.name} (${f.place})` : f.name))
+          .join(", ")}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`min-w-0 ${slots.length > 1 ? "fresh-roll" : ""}`}
+      >
         {slots.map((f, k) => (
           <span
             key={k}
-            className="truncate text-body"
+            // En el celular, en dos líneas: cortado en una sola, el nombre nunca se llegaba a leer.
+            className="line-clamp-2 text-body sm:truncate"
             style={{ "--k": k } as React.CSSProperties}
           >
-            {/* Cada uno lleva a su ficha. Con el teclado se llega al primero (el más nuevo): los otros
-                rotan y en un momento dado están escondidos. */}
             <Link
               href={f.href}
-              tabIndex={k === 0 ? undefined : -1}
+              tabIndex={-1}
               className="text-body no-underline hover:underline"
             >
               <b className="text-ink">{f.name}</b>

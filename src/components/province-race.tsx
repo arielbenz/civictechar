@@ -145,25 +145,27 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
           </div>
 
           <ol className="mt-5 flex flex-col gap-1">
-            {shown.map((x) => {
+            {shown.map((x, i) => {
               const n = rankOf(x);
+              // En un empate el puesto se escribe una vez, en la primera fila del grupo ("4.º" y las de
+              // abajo en blanco), como en una tabla de acá; "4=" es una convención que no se usa.
+              const first = i === 0 || rankOf(shown[i - 1]) !== n;
               return (
                 <li key={x.id}>
                   {/* En el celular la barra va debajo del nombre: en una sola fila no le quedaba lugar (medía 0 px). */}
                   <Link
                     href={href(`/provincia/${x.id}`)}
-                    className="rk-row grid grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 rounded-[14px] px-3 py-2.5 text-ink no-underline hover:text-ink sm:grid-cols-[40px_190px_minmax(0,1fr)_92px] sm:gap-4"
+                    className="rk-row grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 rounded-[14px] px-3 py-2.5 text-ink no-underline hover:text-ink sm:grid-cols-[48px_190px_minmax(0,1fr)_92px] sm:gap-4"
                   >
                     <span
                       className={`font-display text-lg font-bold ${n <= 3 ? "text-accent" : "text-faint"}`}
                     >
-                      {n}
-                      {tied(x) && (
-                        <>
-                          <span aria-hidden="true">=</span>
-                          <span className="sr-only"> ({r.tie})</span>
-                        </>
+                      {first ? (
+                        t.hero.rank(n)
+                      ) : (
+                        <span className="sr-only">{t.hero.rank(n)}</span>
                       )}
+                      {tied(x) && <span className="sr-only"> ({r.tie})</span>}
                     </span>
                     <span
                       className={`truncate text-base ${n <= 3 ? "font-bold" : "font-medium"}`}

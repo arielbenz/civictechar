@@ -9,3 +9,4 @@ Decisiones tomadas a propósito. Si una crítica las vuelve a marcar, se descart
 - **La curva con rebote `cubic-bezier(0.3, 1.6, 0.5, 1)`** en lo que se toca (detector `bounce-easing`): DESIGN.md, Do's. Sí marcar si aparece en una entrada que no responde a un toque.
 - **Texto `faint` en campos deshabilitados:** WCAG 1.4.3 exceptúa los controles deshabilitados.
 - **El hero no tiene botón para pausar la animación** (WCAG 2.2.2). Decisión del 12/12/2026: se frena con el mouse encima o el foco adentro y no se mueve con "reducir movimiento". No marcar la falta del botón ni sugerir sacar el "Sumá un proyecto" del hero de vuelta.
+- **El titular "Lo que la gente construye para…"** se queda aunque buena parte del directorio sea de Gobierno. Decisión de posicionamiento del 12/12/2026: no marcar el encuadre del titular.

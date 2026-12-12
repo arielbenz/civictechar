@@ -69,7 +69,7 @@ export const es = {
     verifiedOn: (month: string) => `Verificado en ${month}`,
     helpWanted: "Buscan ayuda:",
     likeLabel: "Me sirvió",
-    reviewedShort: (month: string) => `rev. ${month}`,
+    reviewedShort: (month: string) => `revisado en ${month}`,
     copied: "Copiado ✓",
   },
 
@@ -185,7 +185,7 @@ export const es = {
     seeCode: "Sí, ver el código",
     data: "Datos abiertos",
     yes: "Sí",
-    notKnown: "No que sepamos",
+    notKnown: "No, que sepamos",
     full: "Ficha completa",
     visit: "Visitar el sitio",
     noUrl: "Todavía sin link",
@@ -201,7 +201,10 @@ export const es = {
       projects: "Proyectos",
       running: "En marcha",
       per100k: "Cada 100 mil hab.",
-      see: "Ver la provincia",
+      seePage: (name: string) => `Ir a la página de ${name}`,
+      gap: (n: number) =>
+        `Le ${n === 1 ? "falta 1 proyecto" : `faltan ${n} proyectos`} en marcha para el desafío. ¿Conocés uno?`,
+      gapCta: "Sumalo",
     },
     voteThanks: (prov: string | null) =>
       `¡Gracias por votar! ¿Conocés otro de ${prov ?? "tu provincia"}?`,
@@ -224,7 +227,8 @@ export const es = {
     extraFilters: "Filtros extra",
     showFilters: "Filtros",
     hideFilters: "Ocultar filtros",
-    onlyActive: "Solo activos",
+    onlyActive: "Solo en marcha",
+    change: "Cambiar",
     openSource: "Código abierto",
     helpWanted: "Buscan ayuda",
     removeFilter: (l: string) => `Quitar filtro ${l}`,
@@ -238,7 +242,7 @@ export const es = {
     legendNone: "Sin proyectos",
     legendNoneFiltered: "Ninguno con estos filtros",
     trust:
-      "Revisamos cada proyecto antes de publicarlo y un robot chequea los links todas las semanas.",
+      "Entran herramientas abiertas que resuelven algo concreto de un lugar, y revisamos cada una antes de publicarla.",
     trustLink: "Cómo lo hacemos",
     legendMany: "6 o más",
     profile: "Perfil",

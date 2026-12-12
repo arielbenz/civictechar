@@ -29,6 +29,7 @@ import {
   rememberCount,
   shownCount,
 } from "@/lib/voter";
+import { enMarcha } from "@/lib/desafio";
 import { ExplorerMap } from "./explorer-map";
 import {
   EMPTY_FILTERS,
@@ -61,7 +62,9 @@ const STATUS_ORDER: Estado[] = [
   "Archivado",
 ];
 const TOGGLES: [Toggle, (p: Project) => boolean][] = [
-  ["activos", (p) => p.status === "Activo"],
+  // "En marcha" (activos o en prototipo), la misma cuenta que el hero y el desafío: con "Solo activos"
+  // la casilla daba 105 al lado de "107 siguen en marcha". El parámetro de la URL sigue siendo ?activos=.
+  ["activos", (p) => enMarcha(p.status)],
   ["codigo", (p) => !!p.repo_url],
   ["ayuda", (p) => p.help_wanted.length > 0],
 ];
@@ -216,7 +219,9 @@ export function Explorer({
         setMapPhase("in");
         timer = window.setTimeout(() => setMapPhase("done"), 2200);
       },
-      { threshold: 0.25 },
+      // Arranca antes de que el mapa entre en pantalla: con "Explorar el mapa" se llega en un scroll
+      // y el mapa tiene que estar dibujado (o casi) al llegar, no recién empezando.
+      { threshold: 0, rootMargin: "0px 0px 60% 0px" },
     );
     // Solo si todavía no está a la vista: si ya se ve, no lo escondemos.
     const r = el.getBoundingClientRect();
@@ -301,8 +306,31 @@ export function Explorer({
       codigo: !!fl.codigo,
       ayuda: !!fl.ayuda,
     });
-    if (u.href !== location.href) history.replaceState(history.state, "", u);
+    if (u.href === location.href) return;
+    // Cada filtro suma una entrada al historial, así Atrás deshace el último (antes un solo Atrás borraba
+    // todo). Escribir en el buscador no: reemplaza, para no dejar una entrada por letra.
+    const rest = (x: string) => {
+      const c = new URL(x);
+      c.searchParams.delete("q");
+      c.searchParams.delete("pagina");
+      return c.search;
+    };
+    if (rest(u.href) === rest(location.href))
+      history.replaceState(history.state, "", u);
+    else history.pushState(history.state, "", u);
   }, [q, tema, tipo, who, fl]);
+
+  // En la home, la pestaña dice qué provincia se está mirando (con un link compartido seguía la genérica).
+  const baseTitle = useRef("");
+  useEffect(() => {
+    if (onProvincePage) return;
+    if (!baseTitle.current) baseTitle.current = document.title;
+    const name =
+      sel === "caba" ? "CABA" : PROVINCE_SHAPES.find((p) => p.id === sel)?.name;
+    document.title = name
+      ? `${name} · ${baseTitle.current}`
+      : baseTitle.current;
+  }, [sel, onProvincePage]);
 
   useEffect(() => {
     const clear = () => setHover(null);
@@ -708,227 +736,9 @@ export function Explorer({
         </p>
       </div>
 
-      <div
-        role="search"
-        className="mt-7 flex flex-col gap-5 rounded-3xl bg-soft p-6"
-      >
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
-          <label className={`${labelCls} sm:col-span-2 lg:col-span-1`}>
-            {e.search}
-            <span className="relative block">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                aria-hidden="true"
-                className="absolute top-4 left-3.5 text-faint"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <input
-                type="search"
-                name="q"
-                autoComplete="off"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={e.searchPh}
-                className={`${selectCls} pl-10.5`}
-              />
-            </span>
-          </label>
-          <label className={labelCls}>
-            {e.province}
-            <FilterSelect
-              icon="pin"
-              name="provincia"
-              active={sel !== ALL}
-              value={sel}
-              onChange={(e) => pickProvince(e.target.value)}
-            >
-              <option value={ALL}>{t.common.allArgentina}</option>
-              {[...PROVINCE_SHAPES]
-                .sort((a, b) => nameOf(a.id).localeCompare(nameOf(b.id), "es"))
-                .map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {nameOf(p.id)}
-                    {count(p.id) ? ` (${count(p.id)})` : ""}
-                  </option>
-                ))}
-            </FilterSelect>
-          </label>
-          <label className={`${labelCls} ${folded}`}>
-            {e.tema}
-            <FilterSelect
-              icon="tag"
-              name="tema"
-              active={tema !== "todos"}
-              value={tema}
-              onChange={(e) => setTema(e.target.value)}
-            >
-              <option value="todos">
-                {e.all} ({temaAll})
-              </option>
-              {temas.map((tm) => (
-                <option
-                  key={tm}
-                  value={tm}
-                  disabled={tm !== tema && temaCount(tm) === 0}
-                >
-                  {temaLabel(lang, tm)} ({temaCount(tm)})
-                </option>
-              ))}
-            </FilterSelect>
-          </label>
-          <label className={`${labelCls} ${folded}`}>
-            {e.who}
-            <FilterSelect
-              icon="people"
-              name="quien"
-              active={tsel !== "Todos"}
-              value={tsel}
-              onChange={(e) => setTipo(e.target.value)}
-            >
-              {tipos.map((tp) => (
-                <option
-                  key={tp}
-                  value={tp}
-                  disabled={tp !== tsel && tipoCount(tp) === 0}
-                >
-                  {tp === "Todos"
-                    ? e.all
-                    : tipoLabel(lang, tp as Project["tipo"])}{" "}
-                  ({tipoCount(tp)})
-                </option>
-              ))}
-            </FilterSelect>
-          </label>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
-          <button
-            type="button"
-            aria-expanded={filtersOpen}
-            onClick={() => setFiltersOpen(!filtersOpen)}
-            className="btn btn-outline btn-sm sm:hidden"
-          >
-            {filtersOpen ? e.hideFilters : e.showFilters}
-            {!filtersOpen && activeFilters > 0 && (
-              <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
-                {activeFilters}
-              </span>
-            )}
-          </button>
-          <div
-            role="group"
-            aria-label={e.extraFilters}
-            className={`flex flex-wrap items-center gap-x-5 gap-y-1 ${folded}`}
-          >
-            {TOGGLES.map(([k, f]) => (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={!!fl[k]}
-                disabled={!fl[k] && toggleCount(k, f) === 0}
-                onClick={() => setFl({ ...fl, [k]: !fl[k] })}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-sm font-medium text-body disabled:cursor-not-allowed disabled:opacity-45"
-              >
-                <span
-                  className="box-border grid size-4.5 place-items-center rounded-md border-[1.5px]"
-                  style={{
-                    borderColor: fl[k]
-                      ? "var(--color-ink)"
-                      : "var(--color-faint)",
-                    background: fl[k]
-                      ? "var(--color-ink)"
-                      : "var(--color-surface)",
-                  }}
-                >
-                  <svg
-                    width="11"
-                    height="11"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="var(--color-surface)"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                  </svg>
-                </span>
-                {toggleLabel[k]}{" "}
-                <span className="text-muted">{toggleCount(k, f)}</span>
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
-            {/* El orden es un select en todas las pantallas: como botones parecía un filtro más (y en el
-                celular no entraban). */}
-            <label className="inline-flex items-center gap-2 text-[13px] font-medium text-muted">
-              {e.sortLabel}
-              <select
-                value={sort}
-                onChange={(ev) => setSort(ev.target.value as Sort)}
-                className="h-10 rounded-full border-[1.5px] border-field bg-surface px-3.5 text-sm font-semibold text-ink"
-              >
-                {sortKeys.map((k) => (
-                  <option key={k} value={k}>
-                    {e.sorts[k]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <span role="status" className="font-display text-[17px] font-bold">
-              {filtering
-                ? e.ofTotal(shown.length, base)
-                : countOf(shown.length, words)}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* La fila de chips reserva su alto: así el mapa y la lista no saltan al elegir un filtro. */}
-      <div className="mt-3 flex min-h-9 flex-wrap items-center gap-2">
-        {chips.length > 0 && (
-          <>
-            {chips.map((c) => (
-              <button
-                key={c.label}
-                type="button"
-                onClick={() => removeChip(c.label, c.remove)}
-                aria-label={e.removeFilter(c.label)}
-                className={`chip ${leaving.includes(c.label) ? "chip-out" : ""} btn btn-primary btn-sm min-h-9 px-3 font-medium`}
-              >
-                {c.label}
-                <span aria-hidden="true" className="opacity-70">
-                  ✕
-                </span>
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={clearAll}
-              className="link-quiet min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold decoration-current"
-            >
-              {e.clearAll}
-            </button>
-          </>
-        )}
-        {/* Con teclado, una página de tarjetas son unas 48 paradas: este atajo salta al ranking. */}
-        <a
-          href="#ranking"
-          className="sr-only rounded-full bg-ink px-4 py-2 text-sm font-semibold text-on-ink no-underline focus-visible:not-sr-only"
-        >
-          {e.skipToRanking}
-        </a>
-      </div>
-
-      <div className="mt-5 flex flex-col items-stretch gap-18 min-[900px]:flex-row min-[900px]:items-start">
+      {/* El mapa primero (y los filtros, arriba de la lista): "Explorar el mapa" del hero llega acá, y
+          antes caía en un formulario con el mapa recién más abajo (en el celular, debajo de todo). */}
+      <div className="mt-7 flex flex-col items-stretch gap-10 min-[900px]:flex-row min-[900px]:items-start min-[900px]:gap-14">
         <ExplorerMap
           sel={sel === ALL ? null : sel}
           hover={hover}
@@ -982,6 +792,231 @@ export function Explorer({
         />
 
         <div className="min-w-0 flex-[1_1_560px]">
+          <div
+            role="search"
+            className="flex flex-col gap-5 rounded-3xl bg-soft p-6"
+          >
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+              <label className={`${labelCls} sm:col-span-3`}>
+                {e.search}
+                <span className="relative block">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                    className="absolute top-4 left-3.5 text-faint"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                  <input
+                    type="search"
+                    name="q"
+                    autoComplete="off"
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    placeholder={e.searchPh}
+                    className={`${selectCls} pl-10.5`}
+                  />
+                </span>
+              </label>
+              <label className={labelCls}>
+                {e.province}
+                <FilterSelect
+                  icon="pin"
+                  name="provincia"
+                  active={sel !== ALL}
+                  value={sel}
+                  onChange={(e) => pickProvince(e.target.value)}
+                >
+                  <option value={ALL}>{t.common.allArgentina}</option>
+                  {[...PROVINCE_SHAPES]
+                    .sort((a, b) =>
+                      nameOf(a.id).localeCompare(nameOf(b.id), "es"),
+                    )
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {nameOf(p.id)}
+                        {count(p.id) ? ` (${count(p.id)})` : ""}
+                      </option>
+                    ))}
+                </FilterSelect>
+              </label>
+              <label className={`${labelCls} ${folded}`}>
+                {e.tema}
+                <FilterSelect
+                  icon="tag"
+                  name="tema"
+                  active={tema !== "todos"}
+                  value={tema}
+                  onChange={(e) => setTema(e.target.value)}
+                >
+                  <option value="todos">
+                    {e.all} ({temaAll})
+                  </option>
+                  {temas.map((tm) => (
+                    <option
+                      key={tm}
+                      value={tm}
+                      disabled={tm !== tema && temaCount(tm) === 0}
+                    >
+                      {temaLabel(lang, tm)} ({temaCount(tm)})
+                    </option>
+                  ))}
+                </FilterSelect>
+              </label>
+              <label className={`${labelCls} ${folded}`}>
+                {e.who}
+                <FilterSelect
+                  icon="people"
+                  name="quien"
+                  active={tsel !== "Todos"}
+                  value={tsel}
+                  onChange={(e) => setTipo(e.target.value)}
+                >
+                  {tipos.map((tp) => (
+                    <option
+                      key={tp}
+                      value={tp}
+                      disabled={tp !== tsel && tipoCount(tp) === 0}
+                    >
+                      {tp === "Todos"
+                        ? e.all
+                        : tipoLabel(lang, tp as Project["tipo"])}{" "}
+                      ({tipoCount(tp)})
+                    </option>
+                  ))}
+                </FilterSelect>
+              </label>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen(!filtersOpen)}
+                className="btn btn-outline btn-sm sm:hidden"
+              >
+                {filtersOpen ? e.hideFilters : e.showFilters}
+                {!filtersOpen && activeFilters > 0 && (
+                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
+                    {activeFilters}
+                  </span>
+                )}
+              </button>
+              <div
+                role="group"
+                aria-label={e.extraFilters}
+                className={`flex flex-wrap items-center gap-x-5 gap-y-1 ${folded}`}
+              >
+                {TOGGLES.map(([k, f]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={!!fl[k]}
+                    disabled={!fl[k] && toggleCount(k, f) === 0}
+                    onClick={() => setFl({ ...fl, [k]: !fl[k] })}
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-sm font-medium text-body disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    <span
+                      className="box-border grid size-4.5 place-items-center rounded-md border-[1.5px]"
+                      style={{
+                        borderColor: fl[k]
+                          ? "var(--color-ink)"
+                          : "var(--color-faint)",
+                        background: fl[k]
+                          ? "var(--color-ink)"
+                          : "var(--color-surface)",
+                      }}
+                    >
+                      <svg
+                        width="11"
+                        height="11"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="var(--color-surface)"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {toggleLabel[k]}{" "}
+                    <span className="text-muted">{toggleCount(k, f)}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+                {/* El orden es un select en todas las pantallas: como botones parecía un filtro más (y en el
+                    celular no entraban). */}
+                <label className="inline-flex items-center gap-2 text-[13px] font-medium text-muted">
+                  {e.sortLabel}
+                  <select
+                    value={sort}
+                    onChange={(ev) => setSort(ev.target.value as Sort)}
+                    className="h-10 rounded-full border-[1.5px] border-field bg-surface px-3.5 text-sm font-semibold text-ink"
+                  >
+                    {sortKeys.map((k) => (
+                      <option key={k} value={k}>
+                        {e.sorts[k]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <span
+                  role="status"
+                  className="font-display text-[17px] font-bold"
+                >
+                  {filtering
+                    ? e.ofTotal(shown.length, base)
+                    : countOf(shown.length, words)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* La fila de chips reserva su alto: así el mapa y la lista no saltan al elegir un filtro. */}
+          <div className="mt-3 flex min-h-9 flex-wrap items-center gap-2">
+            {chips.length > 0 && (
+              <>
+                {chips.map((c) => (
+                  <button
+                    key={c.label}
+                    type="button"
+                    onClick={() => removeChip(c.label, c.remove)}
+                    aria-label={e.removeFilter(c.label)}
+                    className={`chip ${leaving.includes(c.label) ? "chip-out" : ""} btn btn-primary btn-sm min-h-9 px-3 font-medium`}
+                  >
+                    {c.label}
+                    <span aria-hidden="true" className="opacity-70">
+                      ✕
+                    </span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={clearAll}
+                  className="link-quiet min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold decoration-current"
+                >
+                  {e.clearAll}
+                </button>
+              </>
+            )}
+            {/* Con teclado, una página de tarjetas son unas 48 paradas: este atajo salta al ranking. */}
+            <a
+              href="#ranking"
+              className="sr-only rounded-full bg-ink px-4 py-2 text-sm font-semibold text-on-ink no-underline focus-visible:not-sr-only"
+            >
+              {e.skipToRanking}
+            </a>
+          </div>
+
           {who && (
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-inverse px-5.5 py-4.5 text-on-inverse">
               <span className="text-[15px]">
@@ -1027,6 +1062,55 @@ export function Explorer({
                     {o.n} ↗
                   </a>
                 ))}
+            </div>
+          )}
+
+          {/* En el celular, una vez en la lista, una barra fija dice qué se está mirando y deja cambiarlo
+              o limpiarlo sin volver a subir hasta los filtros. */}
+          {(sel !== ALL || filtering) && (
+            <div className="sticky top-0 z-10 -mx-5 mb-4 flex items-center justify-between gap-3 border-b border-line bg-surface px-5 py-2.5 min-[900px]:hidden">
+              <p className="m-0 min-w-0 truncate text-sm font-semibold text-ink">
+                {nameOf(sel)}
+                <span className="font-normal text-muted">
+                  {" · "}
+                  {filtering
+                    ? e.ofTotal(shown.length, base)
+                    : countOf(shown.length, words)}
+                </span>
+              </p>
+              <div className="flex flex-none items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById("mapa")
+                      ?.scrollIntoView({ block: "start" })
+                  }
+                  className="btn btn-quiet btn-sm"
+                >
+                  {e.change}
+                </button>
+                <button
+                  type="button"
+                  onClick={clearAll}
+                  aria-label={e.clearAll}
+                  title={e.clearAll}
+                  className="btn btn-ghost btn-sm size-10 px-0"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </button>
+              </div>
             </div>
           )}
 
@@ -1124,7 +1208,9 @@ export function Explorer({
                   >
                     {q.trim() && !who && chips.length === (sel !== ALL ? 2 : 1)
                       ? e.clearSearch
-                      : e.clearFilters}
+                      : sel === ALL
+                        ? e.clearAll
+                        : e.clearFilters}
                   </button>
                   {elsewhere > 0 && (
                     <button

@@ -89,7 +89,7 @@ export function ProjectCard({
           </h3>
           {org1 ? (
             <p
-              className="m-0 mt-1 truncate text-[13px] text-muted"
+              className="m-0 mt-1 line-clamp-2 text-[13px] text-muted"
               title={orgs.map((o) => o.name).join(", ")}
             >
               <Link
@@ -104,7 +104,7 @@ export function ProjectCard({
             </p>
           ) : p.maker && p.maker_url ? (
             // Una persona con link (su sitio o LinkedIn): el nombre lleva ahí.
-            <p className="m-0 mt-1 truncate text-[13px] text-muted">
+            <p className="m-0 mt-1 line-clamp-2 text-[13px] text-muted">
               <a
                 href={p.maker_url}
                 className="text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
@@ -117,12 +117,12 @@ export function ProjectCard({
               type="button"
               onClick={onPickMaker}
               title={tr.explorer.seeMakerProjects}
-              className="mt-1 block max-w-full cursor-pointer truncate border-0 bg-transparent p-0 text-left text-[13px] text-muted hover:text-ink"
+              className="mt-1 line-clamp-2 max-w-full cursor-pointer border-0 bg-transparent p-0 text-left text-[13px] text-muted hover:text-ink"
             >
               {p.maker}
             </button>
           ) : p.maker ? (
-            <p className="m-0 mt-1 truncate text-[13px] text-muted">
+            <p className="m-0 mt-1 line-clamp-2 text-[13px] text-muted">
               {p.maker}
             </p>
           ) : null}
