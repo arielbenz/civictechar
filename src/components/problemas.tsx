@@ -235,7 +235,7 @@ export function Problemas({
       <aside className="box-border w-full flex-none rounded-[28px] bg-soft p-8 min-[900px]:sticky min-[900px]:top-6 min-[900px]:w-100">
         {sent ? (
           <div className="flex flex-col gap-3.5">
-            <h2 className="m-0 font-display text-[26px] font-bold">
+            <h2 className="m-0 font-display text-[30px] font-bold">
               {pr.thanks}
             </h2>
             <p className="m-0 text-[15px] leading-[1.6] text-muted">
@@ -271,7 +271,7 @@ export function Problemas({
             }}
             className="flex flex-col gap-4.5"
           >
-            <h2 className="m-0 font-display text-[26px] font-bold tracking-[-0.02em]">
+            <h2 className="m-0 font-display text-[30px] font-bold tracking-[-0.02em]">
               {pr.formTitle}
             </h2>
             <label className="label">

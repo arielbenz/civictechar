@@ -3,6 +3,7 @@ import type { CityDot } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { type Lang, i18n } from "@/lib/i18n";
 import { CountUp } from "./count-up";
+import { HeroSync } from "./hero-sync";
 
 /** Ciudades con proyectos en el mapa y su provincia. La última repite la primera para que el loop no salte. */
 const CITIES: [string, string][] = [
@@ -73,13 +74,13 @@ type Stat = { value: React.ReactNode; label: string };
 
 function Stats({ items }: { items: Stat[] }) {
   return (
-    <div className="mt-20 flex flex-wrap gap-8">
+    <div className="mt-12 flex flex-wrap gap-x-8 gap-y-6 sm:mt-20">
       {items.map((s) => (
         <div
           key={s.label}
-          className="flex-[1_1_220px] border-t-[1.5px] border-ink pt-7"
+          className="flex-[1_1_220px] border-t-[1.5px] border-ink pt-5 sm:pt-7"
         >
-          <p className="m-0 font-display text-[56px] leading-none font-bold tracking-[-0.04em]">
+          <p className="m-0 font-display text-[clamp(44px,8vw,56px)] leading-none font-bold tracking-[-0.04em]">
             {s.value}
           </p>
           <p className="mt-2.5 text-[15px] text-muted">{s.label}</p>
@@ -111,17 +112,24 @@ export function HeroNational({
   lang,
   total,
   national,
+  running,
   fresh = [],
 }: {
   lang: Lang;
   total: number;
   national: number;
+  /** Proyectos en marcha (activos o en prototipo), en todo el país. */
+  running: number;
   /** Los últimos proyectos publicados, del más nuevo al más viejo. */
   fresh?: { name: string; place: string }[];
 }) {
   const { t } = i18n(lang);
   return (
-    <section id="top" className="relative mx-auto max-w-310 px-8 pt-26 pb-24">
+    <section
+      id="top"
+      className="relative mx-auto max-w-310 px-5 pt-14 pb-16 sm:px-8 sm:pt-26 sm:pb-24"
+    >
+      <HeroSync />
       <div className="relative">
         <HeroOutline />
         <p className="mb-7 text-[15px] font-medium text-muted">
@@ -151,8 +159,8 @@ export function HeroNational({
             label: t.hero.statProjects(total - national, national),
           },
           {
-            value: <CountUp to={national} />,
-            label: t.hero.statNational,
+            value: <CountUp to={running} />,
+            label: t.hero.statRunning,
           },
         ]}
       />
@@ -203,7 +211,6 @@ export function HeroProvince({
   id,
   name,
   count,
-  national,
   rank,
   rankCap,
   running,
@@ -216,7 +223,6 @@ export function HeroProvince({
   id: string;
   name: string;
   count: number;
-  national: number;
   /** Puesto entre las 24 por cantidad y cada 100 mil habitantes (null si no tiene proyectos). */
   rank: number;
   rankCap: number | null;
@@ -230,7 +236,10 @@ export function HeroProvince({
 }) {
   const { t } = i18n(lang);
   return (
-    <section id="top" className="mx-auto max-w-310 px-8 pt-26 pb-24">
+    <section
+      id="top"
+      className="mx-auto max-w-310 px-5 pt-14 pb-16 sm:px-8 sm:pt-26 sm:pb-24"
+    >
       <p className="mb-7 text-[15px] font-medium text-muted">{t.hero.kicker}</p>
       <h1 className={h1}>
         {t.hero.provTitleA}
@@ -245,7 +254,7 @@ export function HeroProvince({
           {/* Sin proyectos ya lo dice provEmpty; con alguno, el desafío dice cuántos faltan. El botón
               "Sumá un proyecto" está justo abajo, así que el texto no lleva link propio. */}
           {count > 0 && missing > 0 && (
-            <p className="mt-4 max-w-[56ch] border-l-2 border-accent pl-4 text-[16px] leading-[1.6] text-body">
+            <p className="mt-4 max-w-[56ch] border-l-2 border-accent pl-4 text-[17px] leading-[1.6] text-body">
               {t.hero.provGoal(name, running, missing)}
             </p>
           )}
@@ -283,8 +292,8 @@ export function HeroProvince({
             label: t.hero.provStat(count, name),
           },
           {
-            value: <CountUp to={national} />,
-            label: t.hero.statNational,
+            value: <CountUp to={running} />,
+            label: t.hero.provRunning(name),
           },
         ]}
       />

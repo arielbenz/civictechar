@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T00:00:00Z",
+  "generatedAt": "2026-12-12T00:00:00Z",
   "title": "Design System: civictech.ar",
   "extensions": {
     "colorMeta": {
@@ -133,6 +133,18 @@
         "displayName": "Verde Confirmación Suave",
         "canonical": "#f0fdf4",
         "dark": "#0f2418"
+      },
+      "tinta-inversa": {
+        "role": "neutral",
+        "displayName": "Tinta Inversa",
+        "canonical": "#111827",
+        "dark": "#1b2230"
+      },
+      "sobre-tinta-inversa": {
+        "role": "neutral",
+        "displayName": "Sobre Tinta Inversa",
+        "canonical": "#ffffff",
+        "dark": "#eef0f4"
       }
     },
     "typographyMeta": {
@@ -146,7 +158,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Los h2 de artículos y secciones."
+        "purpose": "Los h2 de artículos y los títulos de paneles."
       },
       "card-title": {
         "displayName": "Card title",
@@ -175,17 +187,45 @@
       "eyebrow": {
         "displayName": "Eyebrow",
         "purpose": "Rótulos en mayúsculas sobre bloques, con moderación."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Las cifras del hero."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Los h2 de las bandas de la home y el nombre de la provincia en el explorador."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Títulos de recuadros: lista nacional, estado vacío, burbuja del mapa, recursos."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Contadores y la etiqueta Pronto; piso de 11px."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "La bajada debajo del h1 y la entrada de un artículo."
       }
     },
     "dataColors": {
       "tipos": {
-        "Vecinos": { "ink": "#9a3412", "tint": "#ffedd5", "dot": "#ea580c" },
+        "Vecinos": {
+          "ink": "#9a3412",
+          "tint": "#ffedd5",
+          "dot": "#ea580c"
+        },
         "Emprendimiento": {
           "ink": "#075985",
           "tint": "#e0f2fe",
           "dot": "#0284c7"
         },
-        "ONG": { "ink": "#6d28d9", "tint": "#ede9fe", "dot": "#7c3aed" },
+        "ONG": {
+          "ink": "#6d28d9",
+          "tint": "#ede9fe",
+          "dot": "#7c3aed"
+        },
         "Universidad": {
           "ink": "#0f766e",
           "tint": "#ccfbf1",
@@ -196,7 +236,11 @@
           "tint": "#dcfce7",
           "dot": "#16a34a"
         },
-        "Gobierno": { "ink": "#334155", "tint": "#e2e8f0", "dot": "#64748b" },
+        "Gobierno": {
+          "ink": "#334155",
+          "tint": "#e2e8f0",
+          "dot": "#64748b"
+        },
         "Espacio político": {
           "ink": "#9d174d",
           "tint": "#fce7f3",
@@ -278,10 +322,22 @@
       }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "hero-outline", "value": "1400px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "hero-outline",
+        "value": "1400px"
+      }
     ]
   },
   "components": [
@@ -377,7 +433,7 @@
       },
       {
         "name": "The Token Rule",
-        "body": "Todo color de interfaz sale de un token del tema (`text-ink`, `bg-soft`, `border-line`…). Un hex fijo queda mal en modo oscuro. Las excepciones existentes (los colores de dato y el borde del hover de tarjeta, que tiene su propio override oscuro) no son precedente.",
+        "body": "Todo color de interfaz sale de un token del tema (`text-ink`, `bg-soft`, `border-line`…). Un hex fijo queda mal en modo oscuro. Los únicos hex en componentes son los colores de dato de `src/lib/types.ts`, y llegan a la interfaz a través de variables CSS.",
         "section": "colors"
       },
       {
@@ -416,7 +472,8 @@
       "**Don't** llenar las páginas de KPIs y gráficos fríos como un dashboard corporativo: los números van grandes, pocos y con su frase.",
       "**Don't** usar colores saturados ni mayúsculas que griten: el tono es honesto, no de panfleto.",
       "**Don't** poner sombra en reposo en tarjetas, botones ni campos.",
-      "**Don't** escribir colores con hex en los componentes, salvo los de dato que ya existen en `src/lib/types.ts`.",
+      "**Don't** escribir colores con hex en los componentes: los de dato viven en `src/lib/types.ts` y entran por `tipoVars()`.",
+      "**Don't** usar `bg-ink` para un bloque oscuro: en modo oscuro se vuelve claro. Para eso está `bg-inverse`.",
       "**Don't** animar algo vivo que no lo esté: el latido del estado solo va si el proyecto está Activo y verificado este mes."
     ]
   }

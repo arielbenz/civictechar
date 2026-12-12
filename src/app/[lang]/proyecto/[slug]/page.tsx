@@ -37,7 +37,7 @@ import {
   temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
-import { ESTADOS, TIPOS } from "@/lib/types";
+import { ESTADOS, statusDotRing, tipoVars } from "@/lib/types";
 
 // Se espera `params` fuera de <Suspense> a propósito: así un slug que no existe devuelve un 404 de verdad (y no un
 // 200 con el contenido de "no encontrado"), y los proyectos aprobados después se generan completos en la primera
@@ -106,9 +106,6 @@ export default async function Page({
   const { p, prov, projects } = data;
   const orgs = orgsOf(p.slug, allOrgs);
   const desc = descOf(lang, p);
-  const t = p.tipo
-    ? TIPOS[p.tipo]
-    : { ink: "#374151", tint: "#f3f4f6", dot: "#9ca3af" };
   const where = whereOf(p, prov?.name, tr.common.theArgentina);
   const url = `${SITE}${href(`/proyecto/${p.slug}`)}`;
 
@@ -314,14 +311,14 @@ export default async function Page({
           <div className="min-w-0 lg:col-start-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="rounded-full px-2.5 py-1.25 text-xs font-semibold"
-                style={{ color: t.ink, background: t.tint }}
+                className="tipo-chip rounded-full px-2.5 py-1.25 text-xs font-semibold"
+                style={tipoVars(p.tipo)}
               >
                 {tipoLabel(lang, p.tipo)}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.25 py-1 text-xs font-semibold text-body">
                 <span
-                  className="size-1.75 rounded-full"
+                  className={`size-1.75 rounded-full ${statusDotRing(p.status)}`}
                   style={{ background: ESTADOS[p.status] }}
                 />
                 {estadoLabel(lang, p.status)}

@@ -16,7 +16,7 @@ import {
   temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
-import { ESTADOS, type Project, TIPOS } from "@/lib/types";
+import { ESTADOS, type Project, statusDotRing, tipoVars } from "@/lib/types";
 import { DescText } from "./desc-text";
 import { useI18n } from "./i18n-provider";
 import { ProjectMark } from "./project-mark";
@@ -30,6 +30,7 @@ export function ProjectCard({
   p,
   liked,
   likes,
+  showCount = true,
   onLike,
   orgs = [],
   onPickMaker,
@@ -38,6 +39,8 @@ export function ProjectCard({
   p: Project;
   liked: boolean;
   likes: number;
+  /** Con pocos votos en todo el directorio, el número no dice nada y no se muestra (ver Explorer). */
+  showCount?: boolean;
   onLike: () => void;
   /** Sus organizaciones: el "Por …" lleva a la página de cada una. */
   orgs?: OrgLink[];
@@ -51,9 +54,6 @@ export function ProjectCard({
   const live =
     p.status === "Activo" && !!month && p.reviewed_on?.slice(0, 7) === month;
   const { lang, t: tr, href } = useI18n();
-  const t = p.tipo
-    ? TIPOS[p.tipo]
-    : { ink: "#374151", tint: "#f3f4f6", dot: "#9ca3af" };
   // Quién lo hace, en una línea bajo el nombre: la primera organización (con link a su página)
   // y "+N" si hay más; si no hay organizaciones, quien lo hizo (filtra el mapa por esa persona).
   const [org1, ...orgRest] = orgs;
@@ -130,13 +130,12 @@ export function ProjectCard({
       </div>
       <div className="flex flex-wrap gap-1.5">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.25 text-xs font-semibold whitespace-nowrap"
-          style={{ color: t.ink, background: t.tint }}
+          className="tipo-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.25 text-xs font-semibold whitespace-nowrap"
+          style={tipoVars(p.tipo)}
         >
           <span
             aria-hidden="true"
-            className="card-dot size-1.5 rounded-full"
-            style={{ background: t.dot }}
+            className="tipo-dot card-dot size-1.5 rounded-full"
           />
           {tipoLabel(lang, p.tipo)}
         </span>
@@ -198,7 +197,7 @@ export function ProjectCard({
         </div>
       )}
       {/* Pie en una línea: estado (con el mes de la última revisión) a la izquierda y el voto a la derecha. */}
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-4">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-4">
         <StatusTip
           tip={
             p.reviewed_on
@@ -207,26 +206,25 @@ export function ProjectCard({
           }
         >
           <span
-            className={`size-1.75 rounded-full ${live ? "live-dot" : ""}`}
+            className={`size-1.75 rounded-full ${live ? "live-dot" : ""} ${statusDotRing(p.status)}`}
             style={{ background: ESTADOS[p.status] }}
           />
           {estadoLabel(lang, p.status)}
           {month0 && ` · ${month0}`}
         </StatusTip>
+        {/* El voto con su palabra a la vista: solo "0 ↑" no se entendía. El número entra en el
+            nombre accesible (antes un aria-label lo tapaba) y se ve recién cuando hay votos. */}
         <button
           type="button"
           onClick={onLike}
           aria-pressed={liked}
-          aria-label={tr.common.likeLabel}
           className={`pop inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold ${
-            liked ? "text-accent" : "text-body"
+            liked ? "text-accent" : "text-body hover:text-ink"
           }`}
         >
-          {/* El número va antes de la flecha, siempre (también en 0): se lee como un contador. */}
-          <span className="pop-num tabular-nums">{likes}</span>
           <svg
-            width="16"
-            height="16"
+            width="15"
+            height="15"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -237,6 +235,14 @@ export function ProjectCard({
           >
             <path d="M12 19V5M5 12l7-7 7 7" />
           </svg>
+          {tr.common.likeLabel}
+          {showCount && (
+            <span
+              className={`pop-num tabular-nums ${liked ? "" : "text-muted"}`}
+            >
+              · {likes}
+            </span>
+          )}
         </button>
       </div>
     </article>

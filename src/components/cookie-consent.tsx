@@ -64,7 +64,7 @@ export function CookieConsent() {
           // En el celular va más compacto y pegado abajo, para no tapar media pantalla.
           className="fixed inset-x-3 bottom-3 z-50 box-border max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[18px] border border-line bg-surface p-4 shadow-[0_24px_48px_-20px_rgba(17,24,39,.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[min(440px,calc(100vw-48px))] sm:rounded-[22px] sm:p-6"
         >
-          <p className="m-0 font-display text-[17px] font-bold tracking-[-0.02em] sm:text-[19px]">
+          <p className="m-0 font-display text-[17px] font-bold tracking-[-0.02em] sm:text-xl">
             {c.title}
           </p>
           <p className="mt-1.5 text-sm leading-[1.5] text-muted sm:mt-2 sm:text-[15px] sm:leading-[1.55]">

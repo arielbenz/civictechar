@@ -17,6 +17,8 @@ colors:
   rojo-error-suave: "#fef2f2"
   verde-confirmacion: "#166534"
   verde-confirmacion-suave: "#f0fdf4"
+  tinta-inversa: "#111827"
+  sobre-tinta-inversa: "#ffffff"
 typography:
   display:
     fontFamily: "Space Grotesk, Inter, sans-serif"
@@ -30,11 +32,29 @@ typography:
     fontWeight: 700
     lineHeight: 0.98
     letterSpacing: "-0.04em"
+  stat:
+    fontFamily: "Space Grotesk, Inter, sans-serif"
+    fontSize: "clamp(44px, 8vw, 56px)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  section:
+    fontFamily: "Space Grotesk, Inter, sans-serif"
+    fontSize: "40px"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "Space Grotesk, Inter, sans-serif"
     fontSize: "30px"
     fontWeight: 700
     lineHeight: 1.15
+    letterSpacing: "-0.02em"
+  subtitle:
+    fontFamily: "Space Grotesk, Inter, sans-serif"
+    fontSize: "22px"
+    fontWeight: 700
+    lineHeight: 1.1
     letterSpacing: "-0.02em"
   card-title:
     fontFamily: "Space Grotesk, Inter, sans-serif"
@@ -42,6 +62,11 @@ typography:
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.02em"
+  lead:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 400
+    lineHeight: 1.65
   body-long:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "17px"
@@ -69,6 +94,10 @@ typography:
     fontSize: "13px"
     fontWeight: 600
     letterSpacing: "0.04em"
+  micro:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 600
 rounded:
   etiqueta: "6px"
   globo: "8px"
@@ -177,7 +206,8 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 ### Neutral
 
-- **Tinta de Imprenta** (#111827; en oscuro #eef0f4): titulares, texto principal, botón principal y bloques invertidos.
+- **Tinta de Imprenta** (#111827; en oscuro #eef0f4): titulares, texto principal y botón principal.
+- **Tinta Inversa** (`bg-inverse`, #111827; en oscuro #1b2230) con **Sobre Tinta Inversa** (`text-on-inverse`, `text-on-inverse-muted`): los bloques invertidos (el panel del desafío, la banda "¿Hiciste algo para tu ciudad?"). Siguen oscuros en modo oscuro; con `bg-ink` se volvían la superficie más clara de la página.
 - **Tinta de Cuerpo** (#374151): texto de etiquetas y de los párrafos largos.
 - **Tinta Apagada** (#4b5563): descripciones y datos secundarios.
 - **Tinta Tenue** (#6b7280): placeholders y subrayados discretos.
@@ -190,16 +220,16 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 - **Rojo Error** (#b91c1c) y **Verde Confirmación** (#166534), cada uno con su fondo suave: solo para errores, acciones destructivas y confirmaciones (publicar, aprobar). No son decoración.
 
-### Colores de dato (fijos, fuera del tema)
+### Colores de dato
 
-- **Quién lo hace** (`TIPOS` en `src/lib/types.ts`): cada tipo tiene tinta, tinte y punto propios (Vecinos naranja, Emprendimiento celeste, ONG violeta, Universidad verde azulado, Ciencia ciudadana verde, Gobierno pizarra, Espacio político rosa). Son las únicas etiquetas con color, y el color codifica una categoría.
-- **Estado** (`ESTADOS`): Activo #16a34a, Prototipo #2563eb, Pausado #d97706, Sin novedades #a78bfa, Archivado #9ca3af, Sin revisar #d1d5db. Siempre como un punto de 7px junto a la palabra, nunca solo.
+- **Quién lo hace** (`TIPOS` en `src/lib/types.ts`): cada tipo tiene tinta, tinte y punto propios (Vecinos naranja, Emprendimiento celeste, ONG violeta, Universidad verde azulado, Ciencia ciudadana verde, Gobierno pizarra, Espacio político rosa). Son las únicas etiquetas con color, y el color codifica una categoría. Se aplican con la clase `.tipo-chip` y `tipoVars()`: en modo oscuro el color se mezcla con el fondo en lugar de quedar en pastel claro.
+- **Estado** (`ESTADOS`): Activo #16a34a, Prototipo #2563eb, Pausado #d97706, Sin novedades #a78bfa, Archivado #9ca3af, Sin revisar #d1d5db. Siempre como un punto de 7px junto a la palabra, nunca solo. Sin revisar y Archivado llevan un borde fino (`statusDotRing()`), porque sobre blanco casi no se ven.
 
 ### Named Rules
 
 **The One Blue Rule.** El Azul Mapa es el único acento de la interfaz. Si una pantalla necesita otro color, tiene que ser un color de dato (tipo o estado) o un estado del sistema (error, confirmación).
 
-**The Token Rule.** Todo color de interfaz sale de un token del tema (`text-ink`, `bg-soft`, `border-line`…). Un hex fijo queda mal en modo oscuro. Las excepciones existentes (los colores de dato y el borde del hover de tarjeta, que tiene su propio override oscuro) no son precedente.
+**The Token Rule.** Todo color de interfaz sale de un token del tema (`text-ink`, `bg-soft`, `border-line`…). Un hex fijo queda mal en modo oscuro. Los únicos hex en componentes son los colores de dato de `src/lib/types.ts`, y llegan a la interfaz a través de variables CSS.
 
 **The Color Means Data Rule.** El color con significado (tipo, estado, escala del mapa) siempre va acompañado de una palabra. Nadie tiene que distinguir colores para entender una ficha.
 
@@ -212,14 +242,19 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 - **Display** (700, clamp(52px, 10.5vw, 124px), interlineado 1, -0.055em): solo el titular del hero de la home.
 - **Headline** (700, clamp(40px, 6vw, 56–64px), interlineado 0.98, -0.04em, medida de 12 a 18ch): el h1 de cada página.
-- **Title** (700, 30px, 1.15, -0.02em, hasta 30ch): los h2 de artículos y secciones.
+- **Stat** (700, clamp(44px, 8vw, 56px), interlineado 1, -0.04em): las cifras del hero.
+- **Section** (700, 40px, 1.05, -0.03em): los h2 de las bandas de la home y el nombre de la provincia en el explorador.
+- **Title** (700, 30px, 1.15, -0.02em, hasta 30ch): los h2 de artículos y los títulos de paneles.
+- **Subtitle** (700, 22px, 1.1, -0.02em): títulos de recuadros (lista nacional, estado vacío, burbuja del mapa, recursos).
 - **Card title** (700, 20px, 1.15, -0.02em): el nombre del proyecto en la tarjeta.
-- **Body long** (400, 17px, 1.7, hasta 68ch): artículos, metodología y textos legales. La entrada de un artículo va en 20px.
+- **Lead** (400, 19px, 1.65, hasta 56–60ch): la bajada debajo del h1 de cada página y la entrada de un artículo.
+- **Body long** (400, 17px, 1.7, hasta 68ch): artículos, metodología y textos legales.
 - **Body** (400, 15px, 1.6): descripciones en tarjetas y listas.
 - **Label** (500, 14px): etiquetas de formulario y textos de error.
 - **Meta** (600, 13px): autor, "Buscan ayuda", links de acción chicos.
 - **Tag** (600, 12px): etiquetas en pastilla y el estado al pie de la tarjeta.
 - **Eyebrow** (600, 13px, 0.04em, mayúsculas): rótulos sobre bloques, con moderación.
+- **Micro** (600, 11px): contadores dentro de un círculo y la etiqueta "Pronto". Es el piso: nada de texto por debajo de 11px.
 
 ### Named Rules
 
@@ -291,7 +326,7 @@ Pastillas firmes: oscuras para la acción principal, azules solo para la que tie
 
 La entrada del atlas: qué es, quién lo hace, dónde, y si sigue vivo.
 
-- **Anatomía:** logo o iniciales, nombre (card title) y autor (meta, con link a su organización), etiquetas en pastilla (tipo con su color, lugar y tema en Papel Grisáceo), descripción (body en Tinta Apagada), el panel "Buscan ayuda" si corresponde, y un pie separado por Línea Suave con el estado y el voto "Me sirvió".
+- **Anatomía:** logo o iniciales, nombre (card title) y autor (meta, con link a su organización), etiquetas en pastilla (tipo con su color, lugar y tema en Papel Grisáceo), descripción (body en Tinta Apagada), el panel "Buscan ayuda" si corresponde, y un pie separado por Línea Suave con el estado y el voto "Me sirvió" (la palabra siempre a la vista; el número, recién cuando el directorio suma 10 votos).
 - **Forma:** radio de 24px, borde de 1px, 28px de padding, sin sombra en reposo.
 - **Hover:** sube 4px, aparece el levante y el punto del tipo crece 1.6× con rebote.
 - **Estado vivo:** si el proyecto está Activo y se verificó este mes, el punto de estado late. Al tocar el estado se abre un globo con la fecha de verificación.
@@ -323,5 +358,6 @@ El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de pro
 - **Don't** llenar las páginas de KPIs y gráficos fríos como un dashboard corporativo: los números van grandes, pocos y con su frase.
 - **Don't** usar colores saturados ni mayúsculas que griten: el tono es honesto, no de panfleto.
 - **Don't** poner sombra en reposo en tarjetas, botones ni campos.
-- **Don't** escribir colores con hex en los componentes, salvo los de dato que ya existen en `src/lib/types.ts`.
+- **Don't** escribir colores con hex en los componentes: los de dato viven en `src/lib/types.ts` y entran por `tipoVars()`.
+- **Don't** usar `bg-ink` para un bloque oscuro: en modo oscuro se vuelve claro. Para eso está `bg-inverse`.
 - **Don't** animar algo vivo que no lo esté: el latido del estado solo va si el proyecto está Activo y verificado este mes.

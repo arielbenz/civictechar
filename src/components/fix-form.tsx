@@ -42,13 +42,15 @@ export function FixForm({ slug }: { slug: string }) {
   const [pending, start] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Desde "Sumá el link" en una ficha sin link (?avisar=link): el formulario ya abierto y con "Cambió el link" elegido.
+  // Con ?avisar en la URL, el formulario ya abierto: "Avisar un cambio" de la vista rápida (?avisar=1)
+  // o "Sumá el link" en una ficha sin link (?avisar=link, con "Cambió el link" elegido).
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("avisar") !== "link") return;
+    const avisar = new URLSearchParams(location.search).get("avisar");
+    if (!avisar) return;
     // Viene de la URL, que solo existe en el navegador: se lee una vez al montar.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(true);
-    setF((x) => ({ ...x, kind: "link" }));
+    if (avisar === "link") setF((x) => ({ ...x, kind: "link" }));
   }, []);
 
   useEffect(() => {

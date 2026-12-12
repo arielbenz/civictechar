@@ -91,7 +91,7 @@ export function Buzz({
       <div className="mx-auto mb-7 flex max-w-310 flex-wrap items-end justify-between gap-3 px-8">
         <h2
           id="buzz-title"
-          className="font-display text-[32px] font-bold tracking-[-0.03em]"
+          className="font-display text-[30px] font-bold tracking-[-0.03em]"
         >
           {t.buzz.title} <span className="text-accent">#civictech</span>
         </h2>

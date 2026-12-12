@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 export type Tipo =
   | "Vecinos"
   | "Emprendimiento"
@@ -81,6 +83,30 @@ export const TIPOS: Record<Tipo, { ink: string; tint: string; dot: string }> = {
   "Ciencia ciudadana": { ink: "#166534", tint: "#dcfce7", dot: "#16a34a" },
   Gobierno: { ink: "#334155", tint: "#e2e8f0", dot: "#64748b" },
   "Espacio político": { ink: "#9d174d", tint: "#fce7f3", dot: "#db2777" },
+};
+
+/**
+ * Estados con un punto tan claro que sobre blanco casi no se ve (Sin revisar 1,4:1, Archivado 2,5:1):
+ * llevan un borde fino para que el punto no desaparezca justo donde más importa la honestidad.
+ */
+export const FAINT_ESTADOS: readonly Estado[] = ["Sin revisar", "Archivado"];
+export const statusDotRing = (s: Estado) =>
+  FAINT_ESTADOS.includes(s) ? "ring-1 ring-inset ring-faint" : "";
+
+/**
+ * Las etiquetas de "quién lo hace" llevan sus colores en variables CSS (--tp-ink, --tp-tint, --tp-dot)
+ * y la clase .tipo-chip (globals.css), que en modo oscuro los mezcla con el fondo en vez de dejarlos
+ * en pastel claro.
+ */
+export const tipoVars = (tipo: Tipo | null) => {
+  const c = tipo
+    ? TIPOS[tipo]
+    : { ink: "#374151", tint: "#f3f4f6", dot: "#9ca3af" };
+  return {
+    "--tp-ink": c.ink,
+    "--tp-tint": c.tint,
+    "--tp-dot": c.dot,
+  } as CSSProperties;
 };
 
 export const ESTADOS: Record<Estado, string> = {

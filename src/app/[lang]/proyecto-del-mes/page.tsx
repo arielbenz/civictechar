@@ -22,7 +22,7 @@ import {
 } from "@/lib/i18n";
 import { whereOf } from "@/lib/project";
 import { JsonLd, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
-import { TIPOS } from "@/lib/types";
+import { tipoVars } from "@/lib/types";
 
 export async function generateMetadata({
   params,
@@ -95,9 +95,6 @@ export default async function Page({
         ) : (
           <ol className="m-0 mt-20 list-none p-0">
             {featured.map((p, i) => {
-              const tp = p.tipo
-                ? TIPOS[p.tipo]
-                : { ink: "#374151", tint: "#f3f4f6" };
               const current =
                 p.featured_month!.slice(0, 7) === month.slice(0, 7);
               return (
@@ -119,8 +116,8 @@ export default async function Page({
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
-                        className="rounded-full px-2.5 py-1.25 text-xs font-semibold"
-                        style={{ color: tp.ink, background: tp.tint }}
+                        className="tipo-chip rounded-full px-2.5 py-1.25 text-xs font-semibold"
+                        style={tipoVars(p.tipo)}
                       >
                         {tipoLabel(lang, p.tipo)}
                       </span>
