@@ -306,6 +306,9 @@ export const en: Dict = {
         : `Know any civic tech built in ${name}? Add it to civictech.ar`,
     copy: "Copy link",
     copied: "Link copied!",
+    download: "Download the image",
+    downloadHint: (name: string) =>
+      `The ${name} image, to share on social media or use in a story.`,
     whatsapp: "WhatsApp",
     x: "X",
     menuLabel: (name: string) => `Share ${name}`,
@@ -1222,6 +1225,15 @@ export const en: Dict = {
         ? `${n === 1 ? "1 project" : `${n} projects`} built by residents, organizations and governments`
         : "No projects yet. Add the first one.",
     projectFallback: (where: string) => `Civic tech from ${where}`,
+    provTitle: "Civic tech",
+    provAccent: (name: string) => `in ${name}`,
+    provProjects: (n: number) => (n === 1 ? "project" : "projects"),
+    provRunning: "running",
+    provGoalDone: "Reached the challenge goal: 3 running",
+    provGoalMissing: (n: number) =>
+      `${n} to go for the challenge goal: 3 running`,
+    provAlt: (name: string) =>
+      `Civic tech in ${name}: projects, how many are still running and a map of Argentina with the province highlighted`,
   },
 
   data: {

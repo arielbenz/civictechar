@@ -50,7 +50,7 @@ const FONTS = [
  * `highlight: "all"` pinta todo el país (proyectos de alcance nacional).
  * `accent` es el final del título, en otra línea y en celeste.
  * `kicker` es una línea chica arriba del título (por ejemplo, tipo y lugar de un proyecto).
- * `stats` son cifras grandes abajo del subtítulo.
+ * `subtitle` es opcional; `stats` son cifras grandes abajo del subtítulo.
  * `zoom` encuadra una provincia (en vez del país) y marca un punto, por ejemplo la ciudad de un proyecto.
  * `chips` son etiquetas abajo (estado, datos abiertos, código abierto), con un punto de color.
  */
@@ -67,7 +67,8 @@ export async function ogImage({
 }: {
   title: string;
   accent?: string;
-  subtitle: string;
+  /** Vacío: sin subtítulo (por ejemplo, cuando las cifras ya dicen lo mismo). */
+  subtitle?: string;
   counts: Record<string, number>;
   highlight?: string;
   kicker?: string;
@@ -220,18 +221,20 @@ export async function ogImage({
               </div>
             )}
           </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 25,
-              lineHeight: 1.45,
-              color: MUTED,
-              marginTop: 26,
-              maxWidth: 600,
-            }}
-          >
-            {subtitle}
-          </div>
+          {subtitle && (
+            <div
+              style={{
+                display: "flex",
+                fontSize: 25,
+                lineHeight: 1.45,
+                color: MUTED,
+                marginTop: 26,
+                maxWidth: 600,
+              }}
+            >
+              {subtitle}
+            </div>
+          )}
         </div>
         {stats && stats.length > 0 && (
           <div style={{ display: "flex" }}>
@@ -263,7 +266,8 @@ export async function ogImage({
           </div>
         )}
         {chips && chips.length > 0 && (
-          <div style={{ display: "flex" }}>
+          // Debajo de las cifras, con aire: si no, la etiqueta queda pegada a sus textos.
+          <div style={{ display: "flex", marginTop: stats?.length ? 28 : 0 }}>
             {chips.map((c) => (
               <div
                 key={c.label}

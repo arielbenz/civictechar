@@ -22,6 +22,8 @@ const CHECKS = [
   ["/proyecto/cota-cero", 200, "/es/proyecto/cota-cero/opengraph-image?v="],
   ["/provincia/santa-fe", 200, "Santa Fe"],
   ["/en/provincia/santa-fe", 200, "Santa Fe"],
+  // La imagen de la provincia va versionada con sus números, como la de las fichas.
+  ["/provincia/santa-fe", 200, "/es/provincia/santa-fe/opengraph-image?v="],
   ["/sumar", 200, "<form"],
   ["/legales", 200, 'id="cookies"'],
   ["/estadisticas", 200, "CABA"],
