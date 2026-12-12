@@ -47,7 +47,7 @@ export function ProjectMark({
           : sm
             ? "size-8.5 rounded-[10px] text-[13px]"
             : "size-14 rounded-2xl text-xl"
-      } ${loaded ? "border border-line bg-white" : "bg-ink text-on-ink"}`}
+      } ${loaded ? "border border-line bg-white" : "bg-inverse text-on-inverse"}`}
     >
       {!loaded && <span aria-hidden="true">{initials(p.name)}</span>}
       {logoSite(p) && (

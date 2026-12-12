@@ -428,7 +428,7 @@
       "Titulares de display muy apretados (tracking negativo de -0.02em a -0.045em) y con medida corta (12 a 18ch).",
       "Plano por defecto: líneas de 1px y fondos tonales, sombra solo al interactuar.",
       "Formas redondeadas y amables: pastillas para acciones y etiquetas, tarjetas de 24px.",
-      "Movimiento con significado, siempre detrás de `prefers-reduced-motion` y con pausa si se repite solo.",
+      "Movimiento con significado y siempre detrás de `prefers-reduced-motion`.",
       "Modo claro y oscuro con los mismos tokens: el oscuro cambia los valores, no los nombres."
     ],
     "rules": [
@@ -469,7 +469,7 @@
       "**Do** poner todo titular en Space Grotesk 700 con tracking negativo y medida corta.",
       "**Do** acompañar cada color con significado (tipo, estado, escala del mapa) con su palabra.",
       "**Do** envolver cada animación en `prefers-reduced-motion: no-preference`, o apagarla con `reduce`.",
-      "**Do** darle un botón de pausa a todo lo que se mueve solo y en loop (WCAG 2.2.2), como \"Pausar la animación\" del hero.",
+      "**Do** frenar lo que se mueve solo en loop con el mouse encima y con el foco adentro, como el hero y \"Recién sumado\". El hero no tiene botón de pausa: es una decisión del 12/12/2026, a sabiendas de que WCAG 2.2.2 pide uno.",
       "**Do** usar las curvas del sistema: `cubic-bezier(0.2, 0.8, 0.2, 1)` para entrar y `cubic-bezier(0.3, 1.6, 0.5, 1)` para el rebote de lo que se toca.",
       "**Do** mantener el foco visible con el anillo de 3px de Azul Mapa."
     ],

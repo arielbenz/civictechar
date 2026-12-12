@@ -43,13 +43,14 @@ const OUTLINES = CITIES.slice(0, -1).map(([, id]) => {
  * con el mismo ritmo que el texto (18 s, 2,25 s por ciudad). Decorativo.
  * Va centrado verticalmente respecto del kicker, el título y los botones: se centra
  * la forma (la caja menos los 44 px del nombre), así el nombre queda colgando abajo.
- * `-right-8` compensa el padding de la sección, para que quede pegado al borde.
+ * Queda cerca del titular (a 780 px del borde izquierdo), no pegado al borde derecho: lejos, flotaba
+ * suelto con un hueco de 400 px en el medio.
  */
 function HeroOutline() {
   return (
     <div
       aria-hidden="true"
-      className="hero-outline pointer-events-none absolute top-1/2 -right-8 hidden h-96 w-64 translate-y-[calc(-50%+22px)] min-[1400px]:block"
+      className="hero-outline pointer-events-none absolute top-1/2 left-[780px] hidden h-96 w-64 translate-y-[calc(-50%+22px)] min-[1400px]:block"
     >
       {OUTLINES.map((o, i) => (
         <div key={i} style={{ "--k": i } as React.CSSProperties}>
@@ -89,27 +90,38 @@ function Stats({ items }: { items: Stat[] }) {
   );
 }
 
-/** "Explorar" es la acción del hero; "Sumá" va como link: el botón para sumar ya está en el header. */
+/**
+ * "Explorar" es la acción del hero. En la home va sola (el botón para sumar está en el header); en la
+ * página de cada provincia sigue "Sumá un proyecto", que ahí es la invitación del desafío.
+ */
 function Actions({
   lang,
   className = "mt-8",
+  sumar = true,
 }: {
   lang: Lang;
   className?: string;
+  sumar?: boolean;
 }) {
   const { t, href } = i18n(lang);
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
-      <Link href="#mapa" className="btn btn-accent btn-lg">
+      {/* La flecha aparte y oculta: dentro del texto, el lector de pantalla decía "flecha derecha". */}
+      <Link href="#mapa" className="btn btn-accent btn-lg arrow-link">
         {t.hero.explore}
+        <span aria-hidden="true" className="arrow">
+          →
+        </span>
       </Link>
-      <Link
-        href={href("/sumar")}
-        className="link arrow-link inline-flex min-h-12 items-center text-[17px]"
-      >
-        {t.common.sumarCta}
-        <span className="arrow ml-[0.3em]">→</span>
-      </Link>
+      {sumar && (
+        <Link
+          href={href("/sumar")}
+          className="link arrow-link inline-flex min-h-12 items-center text-[17px]"
+        >
+          {t.common.sumarCta}
+          <span className="arrow ml-[0.3em]">→</span>
+        </Link>
+      )}
     </div>
   );
 }
@@ -144,13 +156,12 @@ export function HeroNational({
       id="top"
       className="relative mx-auto flex min-h-[calc(100svh-69px)] max-w-310 flex-col px-5 pt-12 pb-10 sm:px-8 sm:pt-16 md:min-h-[calc(100svh-93px)]"
     >
-      <div className="relative flex flex-1 flex-col justify-center">
+      {/* hero-head: con el mouse encima o el foco adentro, la ciudad y el contorno se frenan (globals.css). */}
+      <div className="hero-head relative flex flex-1 flex-col justify-center">
         <HeroOutline />
         <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}
         </p>
-        {/* La pausa va al lado de la ciudad que rota, abajo a la derecha del titular: la última línea
-            (la ciudad) es corta y ahí hay lugar. */}
         <div className="relative w-fit max-w-full">
           <h1 className={h1} aria-label={t.hero.titleLabel}>
             <span aria-hidden="true">
@@ -169,7 +180,7 @@ export function HeroNational({
           </h1>
           <HeroSync />
         </div>
-        <Actions lang={lang} />
+        <Actions lang={lang} sumar={false} />
       </div>
       <Stats
         items={[
@@ -203,7 +214,7 @@ function Fresh({
       ? Array.from({ length: 5 }, (_, k) => items[k % items.length])
       : items;
   return (
-    <p className="mt-8 mb-0 inline-flex max-w-full items-center gap-3 self-start rounded-full bg-soft py-2.5 pr-4.5 pl-3.5 text-sm">
+    <p className="fresh-pill mt-8 mb-0 inline-flex max-w-full items-center gap-3 self-start rounded-full bg-soft py-2.5 pr-4.5 pl-3.5 text-sm">
       <span className="inline-flex items-center gap-2 font-semibold whitespace-nowrap">
         {/* Punto fijo: el que late queda para "activo y verificado este mes" (DESIGN.md). */}
         <span className="size-2 rounded-full bg-success" />

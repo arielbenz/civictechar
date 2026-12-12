@@ -308,6 +308,23 @@
   }
 
   /* Sobre la superficie inversa (bg-inverse): sigue oscura en modo oscuro, así que el texto va claro siempre. */
+  /* Sobre el papel, en la superficie inversa: igual al principal en claro y oscuro en modo oscuro
+     (el principal ahí se volvía una pastilla blanca que le ganaba al botón del hero). */
+  .btn-inverse {
+    --btn-bg: var(--color-inverse);
+    --btn-fg: var(--color-on-inverse);
+    --btn-bd: color-mix(
+      in oklab,
+      var(--color-inverse),
+      var(--color-on-inverse) 18%
+    );
+    --btn-bg-hover: color-mix(
+      in oklab,
+      var(--color-inverse) 86%,
+      var(--color-on-inverse)
+    );
+  }
+
   .btn-on-inverse {
     --btn-fg: var(--color-on-inverse);
     --btn-bd: var(--color-on-inverse);
@@ -769,8 +786,8 @@
   }
 }
 
-/* "Pausar la animación" del hero (HeroSync): frena todo junto, así al seguir quedan alineadas. */
-.hero-paused
+/* El hero se frena con el mouse encima o el foco adentro (todo junto, así al seguir quedan alineadas). */
+.hero-head:is(:hover, :focus-within)
   :is(
     .hero-roll > span,
     .hero-outline > div,
@@ -964,8 +981,10 @@
 
 /* ───── Colores del mapa (cambian con el modo oscuro) ───── */
 :root {
-  --map-r0: #e4e7ec;
-  --map-r1: #bcd0fb;
+  --map-r0: #eef0f3;
+  --map-r1: #a9c2f9;
+  /* El borde punteado de las provincias sin proyectos: la provincia vacía es una invitación. */
+  --map-empty: #8d96a5;
   --map-r2: #7ea2f5;
   --map-r3: #3e6ee8;
   --map-u0: #d3d9e2;
@@ -1006,6 +1025,10 @@
 .map-r0 {
   fill: var(--map-r0);
 }
+.map-3d .map-r0 {
+  stroke: var(--map-empty);
+  stroke-dasharray: 4 3;
+}
 .map-r1 {
   fill: var(--map-r1);
 }
@@ -1040,6 +1063,7 @@
 }
 .swatch-r0 {
   background: var(--map-r0);
+  border: 1px dashed var(--map-empty);
 }
 .swatch-r1 {
   background: var(--map-r1);
@@ -1080,8 +1104,9 @@
     --color-success-soft: #0f2418;
     --color-on-success: #0c1017;
 
-    --map-r0: #262e3d;
-    --map-r1: #1a3266;
+    --map-r0: #1e2430;
+    --map-r1: #20418a;
+    --map-empty: #6b7590;
     --map-r2: #2f5fcc;
     --map-r3: #6b9bff;
     --map-u0: #303a4d;
@@ -1133,8 +1158,9 @@
   --color-success-soft: #0f2418;
   --color-on-success: #0c1017;
 
-  --map-r0: #262e3d;
-  --map-r1: #1a3266;
+  --map-r0: #1e2430;
+  --map-r1: #20418a;
+  --map-empty: #6b7590;
   --map-r2: #2f5fcc;
   --map-r3: #6b9bff;
   --map-u0: #303a4d;
@@ -1533,7 +1559,7 @@
   .map-in .map-dot {
     transform-box: fill-box;
     transform-origin: center;
-    animation: dot-in 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    animation: dot-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: var(--dd, 0ms);
   }
 
@@ -1559,6 +1585,31 @@
     animation-delay: calc(var(--k) * 4s);
   }
 
+  /* Los que no se ven tampoco reciben clics: estaban apilados con opacidad 0 y el último (arriba de
+     todo) se quedaba con todos. El primero solo cambia la opacidad, así se puede llegar con Tab. */
+  .fresh-roll > span:not(:first-child) {
+    /* Ocultos también mientras esperan su turno (el retraso de la animación): ahí no corre ningún
+       fotograma y quedaban visibles para el mouse. */
+    visibility: hidden;
+    animation-name: fresh-hide;
+  }
+
+  /* Con el mouse encima se frena; con el foco adentro, se muestra solo el que tiene el foco. */
+  .fresh-pill:hover .fresh-roll > span {
+    animation-play-state: paused;
+  }
+
+  .fresh-pill:focus-within .fresh-roll > span {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .fresh-pill:focus-within .fresh-roll > span:focus-within {
+    opacity: 1;
+    visibility: visible;
+  }
+
   /* Barras de /estadisticas: crecen desde la izquierda, escalonadas. */
   .bar-grow {
     transform-origin: left center;
@@ -1578,7 +1629,7 @@
   .pin-drop {
     transform-box: fill-box;
     transform-origin: center bottom;
-    animation: pin-drop 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+    animation: pin-drop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: var(--pd, 0s);
   }
 
@@ -1600,7 +1651,7 @@
   .shape-dot {
     transform-box: fill-box;
     transform-origin: center;
-    animation: dot-in 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    animation: dot-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: calc(1.5s + var(--i, 0) * 90ms);
   }
 
@@ -1683,6 +1734,26 @@
   22%,
   100% {
     opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fresh-hide {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+  4%,
+  18% {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  22%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
     transform: translateY(-8px);
   }
 }

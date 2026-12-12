@@ -260,10 +260,17 @@ export function Explorer({
         ...(f.ayuda && { ayuda: true }),
       });
       // En la home la provincia elegida viaja como ?provincia= (ver pickProvince).
+      const sp = new URLSearchParams(location.search);
       if (!onProvincePage) {
-        const pv = new URLSearchParams(location.search).get("provincia");
-        setSel(pv && PROVINCE_SHAPES.some((s) => s.id === pv) ? pv : ALL);
+        const pv = sp.get("provincia");
+        const ok = !!pv && PROVINCE_SHAPES.some((s) => s.id === pv);
+        setSel(ok ? pv : ALL);
+        // Como al tocarla en el mapa: con su burbuja (antes, por link no aparecía).
+        setPop(ok ? pv : null);
       }
+      // ?proyecto= abre la vista rápida (se puede compartir, y Atrás la cierra).
+      const slug = sp.get("proyecto");
+      setQv(slug ? (projects.find((p) => p.slug === slug)?.id ?? null) : null);
     };
     // Estado que vive en la URL: se lee una vez al montar.
     read();
@@ -277,7 +284,7 @@ export function Explorer({
     }
     addEventListener("popstate", read);
     return () => removeEventListener("popstate", read);
-  }, [knownTemas, onProvincePage]);
+  }, [knownTemas, onProvincePage, projects]);
   // La primera vez no se escribe: todavía están los valores por defecto y se borrarían los de la URL.
   const urlWritten = useRef(false);
   useEffect(() => {
@@ -368,7 +375,8 @@ export function Explorer({
     // Next se queda con esta URL. Por eso "Limpiar todo" pasa los filtros vacíos.
     if (id === ALL) u.searchParams.delete("provincia");
     else u.searchParams.set("provincia", id);
-    window.history.replaceState(null, "", u);
+    // pushState y no replaceState: Atrás vuelve a la provincia anterior en lugar de salir de la home.
+    window.history.pushState(null, "", u);
   };
 
   // Las provincias del mapa son links reales (los buscadores los siguen), pero el clic común filtra sin recargar.
@@ -426,8 +434,27 @@ export function Explorer({
     az(a, b);
   const votes = (p: Project) =>
     shownCount(p.likes, !!liked[p.id], counts[`likes:${p.id}`]);
+  // "Activos primero" mezcla: dentro de cada estado, una ronda por cada "quién lo hace" (el primero de
+  // Gobierno, el primero de ONG, el primero de Vecinos…). En orden alfabético, la primera pantalla
+  // eran todas apps municipales; así se ve la variedad del campo. Cada ronda, en el orden de siempre.
+  const roundOf = new Map<string, number>();
+  {
+    const groups = new Map<string, Project[]>();
+    for (const p of byTipo) {
+      const key = `${p.status}|${p.tipo ?? ""}`;
+      groups.set(key, [...(groups.get(key) ?? []), p]);
+    }
+    for (const g of groups.values())
+      g.sort(byStatus).forEach((p, i) => roundOf.set(p.id, i));
+  }
+  const TIPO_ORDER = Object.keys(TIPOS);
+  const mixed = (a: Project, b: Project) =>
+    STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) ||
+    (roundOf.get(a.id) ?? 0) - (roundOf.get(b.id) ?? 0) ||
+    TIPO_ORDER.indexOf(a.tipo ?? "") - TIPO_ORDER.indexOf(b.tipo ?? "") ||
+    byStatus(a, b);
   const SORTS: Record<Sort, (a: Project, b: Project) => number> = {
-    activos: byStatus,
+    activos: mixed,
     votos: (a, b) => votes(b) - votes(a) || byStatus(a, b),
     recientes: (a, b) =>
       (b.published_at ?? "").localeCompare(a.published_at ?? "") ||
@@ -585,7 +612,28 @@ export function Explorer({
       (k !== "votos" || showVotes),
   );
   const qvProject = qv ? projects.find((p) => p.id === qv) : undefined;
-  const closeQv = useCallback(() => setQv(null), []);
+  // La vista rápida va en la URL (?proyecto=): al abrirla se suma una entrada al historial, y cerrarla
+  // es volver atrás. Si vino así por un link (no la abrimos acá), se saca el parámetro sin salir.
+  const openedHere = useRef(false);
+  const openQv = (p: Project) => {
+    const u = new URL(location.href);
+    u.searchParams.set("proyecto", p.slug);
+    history.pushState(null, "", u);
+    openedHere.current = true;
+    setQv(p.id);
+  };
+  const closeQv = useCallback(() => {
+    setQv(null);
+    if (!new URLSearchParams(location.search).has("proyecto")) return;
+    if (openedHere.current) {
+      openedHere.current = false;
+      history.back();
+    } else {
+      const u = new URL(location.href);
+      u.searchParams.delete("proyecto");
+      history.replaceState(null, "", u);
+    }
+  }, []);
   const like = (p: Project) => {
     const on = !liked[p.id];
     const next = { ...liked };
@@ -621,10 +669,6 @@ export function Explorer({
       className="mx-auto max-w-310 scroll-mt-6 px-5 pt-6 pb-32 sm:px-8"
     >
       <div>
-        {/* El alto queda reservado: al elegir una provincia, el mapa no se corre. */}
-        <p className="mb-2 min-h-5 text-sm text-muted">
-          {sel !== ALL && e.inProvince(countOf(count(sel), words))}
-        </p>
         {/* Nombre y "Compartir" en una sola fila (en el celular, solo el ícono): al elegir una
             provincia el botón no baja a otra línea y el mapa no se corre. */}
         <div className="flex min-h-12 items-center justify-between gap-4">
@@ -790,7 +834,7 @@ export function Explorer({
                 aria-pressed={!!fl[k]}
                 disabled={!fl[k] && toggleCount(k, f) === 0}
                 onClick={() => setFl({ ...fl, [k]: !fl[k] })}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-[15px] font-medium text-ink disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-sm font-medium text-body disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <span
                   className="box-border grid size-4.5 place-items-center rounded-md border-[1.5px]"
@@ -915,6 +959,19 @@ export function Explorer({
                   1 +
                   PROVINCE_SHAPES.filter((s) => count(s.id) > count(pop)).length
                 }
+                tied={PROVINCE_SHAPES.some(
+                  (s) => s.id !== pop && count(s.id) === count(pop),
+                )}
+                shown={shown.length}
+                onSeeList={() =>
+                  listTop.current?.scrollIntoView({
+                    behavior: matchMedia("(prefers-reduced-motion: reduce)")
+                      .matches
+                      ? "auto"
+                      : "smooth",
+                    block: "start",
+                  })
+                }
                 projects={located.filter((p) => p.province_id === pop)}
                 per100k={count(pop) / ((POPULATION[pop] ?? 1) * 10)}
                 onPage={initialProvince === pop}
@@ -1013,7 +1070,7 @@ export function Explorer({
                     showCount={showVotes}
                     onLike={() => like(p)}
                     orgs={orgs[p.slug] ?? []}
-                    onOpen={() => setQv(p.id)}
+                    onOpen={() => openQv(p)}
                     onPickMaker={() => {
                       setWho(p.maker!);
                       pickProvince(ALL, true);
@@ -1079,14 +1136,12 @@ export function Explorer({
                     </button>
                   )}
                 </div>
-                {sel !== ALL && (
-                  <p className="mt-4.5 mb-0 text-sm text-muted">
-                    {e.knowOne(nameOf(sel))}{" "}
-                    <Link href={href("/sumar")} className="link">
-                      {t.common.sumarCta}
-                    </Link>
-                  </p>
-                )}
+                <p className="mt-4.5 mb-0 text-sm text-muted">
+                  {sel !== ALL ? e.knowOne(nameOf(sel)) : e.knowOneAny}{" "}
+                  <Link href={href("/sumar")} className="link">
+                    {t.common.sumarCta}
+                  </Link>
+                </p>
               </div>
             ))}
 
