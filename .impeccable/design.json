@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: civictech.ar",
+  "extensions": {
+    "colorMeta": {
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta de Imprenta",
+        "canonical": "#111827",
+        "dark": "#eef0f4",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d6dae0",
+          "#f5f6f8"
+        ]
+      },
+      "tinta-cuerpo": {
+        "role": "neutral",
+        "displayName": "Tinta de Cuerpo",
+        "canonical": "#374151",
+        "dark": "#cdd2db"
+      },
+      "tinta-apagada": {
+        "role": "neutral",
+        "displayName": "Tinta Apagada",
+        "canonical": "#4b5563",
+        "dark": "#a6aebb"
+      },
+      "tinta-tenue": {
+        "role": "neutral",
+        "displayName": "Tinta Tenue",
+        "canonical": "#6b7280",
+        "dark": "#8d96a5"
+      },
+      "azul-mapa": {
+        "role": "primary",
+        "displayName": "Azul Mapa",
+        "canonical": "#1d4ed8",
+        "dark": "#5b93ff",
+        "tonalRamp": [
+          "#14286b",
+          "#1d3a9e",
+          "#1d4ed8",
+          "#3e6ee8",
+          "#7ea2f5",
+          "#bcd0fb",
+          "#dce6fd",
+          "#eef3ff"
+        ]
+      },
+      "azul-mapa-suave": {
+        "role": "primary",
+        "displayName": "Azul Mapa Suave",
+        "canonical": "#eef3ff",
+        "dark": "#15223d"
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "dark": "#0c1017"
+      },
+      "papel-grisaceo": {
+        "role": "neutral",
+        "displayName": "Papel Grisáceo",
+        "canonical": "#f5f6f8",
+        "dark": "#151a24"
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#e3e6ea",
+        "dark": "#2b3242"
+      },
+      "linea-suave": {
+        "role": "neutral",
+        "displayName": "Línea Suave",
+        "canonical": "#eceef1",
+        "dark": "#222937"
+      },
+      "borde-campo": {
+        "role": "neutral",
+        "displayName": "Borde de Campo",
+        "canonical": "#d6dae0",
+        "dark": "#3b4354"
+      },
+      "rojo-error": {
+        "role": "status",
+        "displayName": "Rojo Error",
+        "canonical": "#b91c1c",
+        "dark": "#f87171",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fca5a5",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "rojo-error-suave": {
+        "role": "status",
+        "displayName": "Rojo Error Suave",
+        "canonical": "#fef2f2",
+        "dark": "#2a1517"
+      },
+      "verde-confirmacion": {
+        "role": "status",
+        "displayName": "Verde Confirmación",
+        "canonical": "#166534",
+        "dark": "#4ade80",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#16a34a",
+          "#4ade80",
+          "#86efac",
+          "#bbf7d0",
+          "#f0fdf4"
+        ]
+      },
+      "verde-confirmacion-suave": {
+        "role": "status",
+        "displayName": "Verde Confirmación Suave",
+        "canonical": "#f0fdf4",
+        "dark": "#0f2418"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el titular del hero de la home."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "El h1 de cada página, con medida de 12 a 18ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Los h2 de artículos y secciones."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "El nombre del proyecto en la tarjeta."
+      },
+      "body-long": {
+        "displayName": "Body long",
+        "purpose": "Artículos, metodología y legales, hasta 68ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descripciones en tarjetas y listas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de formulario y errores."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Autor, 'Buscan ayuda' y links de acción chicos."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Etiquetas en pastilla y estado al pie de la tarjeta."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Rótulos en mayúsculas sobre bloques, con moderación."
+      }
+    },
+    "dataColors": {
+      "tipos": {
+        "Vecinos": { "ink": "#9a3412", "tint": "#ffedd5", "dot": "#ea580c" },
+        "Emprendimiento": {
+          "ink": "#075985",
+          "tint": "#e0f2fe",
+          "dot": "#0284c7"
+        },
+        "ONG": { "ink": "#6d28d9", "tint": "#ede9fe", "dot": "#7c3aed" },
+        "Universidad": {
+          "ink": "#0f766e",
+          "tint": "#ccfbf1",
+          "dot": "#0d9488"
+        },
+        "Ciencia ciudadana": {
+          "ink": "#166534",
+          "tint": "#dcfce7",
+          "dot": "#16a34a"
+        },
+        "Gobierno": { "ink": "#334155", "tint": "#e2e8f0", "dot": "#64748b" },
+        "Espacio político": {
+          "ink": "#9d174d",
+          "tint": "#fce7f3",
+          "dot": "#db2777"
+        }
+      },
+      "estados": {
+        "Activo": "#16a34a",
+        "Prototipo": "#2563eb",
+        "Pausado": "#d97706",
+        "Sin novedades": "#a78bfa",
+        "Archivado": "#9ca3af",
+        "Sin revisar": "#d1d5db"
+      },
+      "mapa": {
+        "light": {
+          "r0": "#e4e7ec",
+          "r1": "#bcd0fb",
+          "r2": "#7ea2f5",
+          "r3": "#3e6ee8",
+          "sel": "#1d4ed8"
+        },
+        "dark": {
+          "r0": "#262e3d",
+          "r1": "#1f3a74",
+          "r2": "#2d57b6",
+          "r3": "#4479ea",
+          "sel": "#8db4ff"
+        }
+      }
+    },
+    "shadows": [
+      {
+        "name": "levante-tarjeta",
+        "value": "0 22px 40px -26px rgba(17, 24, 39, 0.5)",
+        "purpose": "Tarjeta en hover, junto con subir 4px. En oscuro: 0 14px 30px -22px rgba(0, 0, 0, 0.8)."
+      },
+      {
+        "name": "globo",
+        "value": "0 8px 20px rgba(17, 24, 39, 0.2)",
+        "purpose": "Tooltips y menús que flotan."
+      },
+      {
+        "name": "provincia-levantada",
+        "value": "drop-shadow(0 10px 8px rgba(17, 24, 39, 0.28))",
+        "purpose": "La provincia bajo el cursor en el mapa 3D."
+      },
+      {
+        "name": "halo-foco",
+        "value": "0 0 0 4px var(--color-accent-soft)",
+        "purpose": "Campos con foco."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-entrada",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Entradas, crecimiento de barras, tarjetas y paneles."
+      },
+      {
+        "name": "ease-rebote",
+        "value": "cubic-bezier(0.3, 1.6, 0.5, 1)",
+        "purpose": "Rebote de lo que se toca: voto, punto de la tarjeta."
+      },
+      {
+        "name": "ease-dibujo",
+        "value": "cubic-bezier(0.6, 0, 0.2, 1)",
+        "purpose": "Contornos de provincia que se dibujan."
+      },
+      {
+        "name": "duracion-estado",
+        "value": "0.15s ease",
+        "purpose": "Cambios de color, borde y fondo en botones, campos y links."
+      },
+      {
+        "name": "duracion-entrada",
+        "value": "0.45s",
+        "purpose": "swap-in y card-in."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "hero-outline", "value": "1400px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción más importante de cada bloque.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Sumá un proyecto</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 1.5px solid transparent; border-radius: 9999px; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease; } .ds-btn:active { transform: translateY(1px) scale(0.98); } .ds-btn:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; } .ds-btn-primary { background: var(--color-ink, #111827); color: var(--color-on-ink, #fff); border-color: var(--color-ink, #111827); } .ds-btn-primary:hover { background: color-mix(in oklab, var(--color-ink, #111827) 82%, var(--color-surface, #fff)); border-color: color-mix(in oklab, var(--color-ink, #111827) 82%, var(--color-surface, #fff)); }"
+    },
+    {
+      "name": "Botón acento",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "La acción que tiene que destacar sobre todo lo demás (hero, newsletter).",
+      "html": "<button class=\"ds-btn-accent\">Explorar el mapa →</button>",
+      "css": ".ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--color-accent, #1d4ed8); border-radius: 9999px; background: var(--color-accent, #1d4ed8); color: var(--color-on-accent, #fff); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, transform 0.1s ease; } .ds-btn-accent:hover { background: color-mix(in oklab, var(--color-accent, #1d4ed8) 84%, var(--color-ink, #111827)); } .ds-btn-accent:active { transform: translateY(1px) scale(0.98); } .ds-btn-accent:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Al lado de un principal: borde de tinta y fondo transparente.",
+      "html": "<button class=\"ds-btn-outline\">Ver la metodología</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--color-ink, #111827); border-radius: 9999px; background: transparent; color: var(--color-ink, #111827); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, transform 0.1s ease; } .ds-btn-outline:hover { background: color-mix(in oklab, var(--color-ink, #111827) 7%, transparent); } .ds-btn-outline:active { transform: translateY(1px) scale(0.98); } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón suave",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Acciones de menos peso: filtros, opciones, Cancelar.",
+      "html": "<button class=\"ds-btn-quiet\">Cancelar</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--color-field, #d6dae0); border-radius: 9999px; background: var(--color-surface, #fff); color: var(--color-ink, #111827); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease; } .ds-btn-quiet:hover { border-color: color-mix(in oklab, var(--color-field, #d6dae0), var(--color-ink, #111827) 45%); } .ds-btn-quiet:active { transform: translateY(1px) scale(0.98); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filtro (toggle)",
+      "kind": "chip",
+      "refersTo": "button-toggle-on",
+      "description": "Opción que se prende y se apaga; encendida pasa a tinta.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-toggle\" aria-pressed=\"true\">Inundaciones</button><button class=\"ds-toggle\" aria-pressed=\"false\">Transporte</button></div>",
+      "css": ".ds-toggle { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--color-field, #d6dae0); border-radius: 9999px; background: var(--color-surface, #fff); color: var(--color-body, #374151); font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; } .ds-toggle:hover { color: var(--color-ink, #111827); border-color: color-mix(in oklab, var(--color-field, #d6dae0), var(--color-ink, #111827) 45%); } .ds-toggle[aria-pressed=\"true\"] { background: var(--color-ink, #111827); color: var(--color-on-ink, #fff); border-color: var(--color-ink, #111827); } .ds-toggle:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Input, textarea y select, con etiqueta encima.",
+      "html": "<label class=\"ds-label\">Nombre del proyecto<input class=\"ds-field\" placeholder=\"Ej.: Cota Cero\"></label>",
+      "css": ".ds-label { display: flex; flex-direction: column; gap: 7px; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: var(--color-body, #374151); } .ds-field { font: inherit; font-size: 16px; color: var(--color-ink, #111827); padding: 12px 14px; min-height: 50px; border: 1.5px solid var(--color-field, #d6dae0); border-radius: 14px; background: var(--color-surface, #fff); width: 100%; box-sizing: border-box; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-field::placeholder { color: var(--color-faint, #6b7280); } .ds-field:hover { border-color: color-mix(in oklab, var(--color-field, #d6dae0), var(--color-ink, #111827) 30%); } .ds-field:focus-visible { outline: none; border-color: var(--color-accent, #1d4ed8); box-shadow: 0 0 0 4px var(--color-accent-soft, #eef3ff); } .ds-field[aria-invalid=\"true\"] { border-color: var(--color-danger, #b91c1c); }"
+    },
+    {
+      "name": "Link en el texto",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Azul Mapa, subrayado de 1.5px que engorda al pasar.",
+      "html": "<p class=\"ds-p\">Los datos están en <a class=\"ds-link\" href=\"#\">civictech.ar/datos</a>, sin registro.</p>",
+      "css": ".ds-p { font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.7; color: var(--color-body, #374151); } .ds-link { color: var(--color-accent, #1d4ed8); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: color 0.15s ease; } .ds-link:hover { color: color-mix(in oklab, var(--color-accent, #1d4ed8) 75%, var(--color-ink, #111827)); text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tarjeta de proyecto",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "La entrada del atlas: qué es, quién lo hace, dónde y si sigue vivo.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><span class=\"ds-mark\">CC</span><div><h3 class=\"ds-card-title\">Cota Cero</h3><p class=\"ds-card-by\">Universidad Nacional del Litoral</p></div></div><div class=\"ds-tags\"><span class=\"ds-tag ds-tag-tipo\"><span class=\"ds-tag-dot\"></span>Universidad</span><span class=\"ds-tag\">Santa Fe</span><span class=\"ds-tag\">Inundaciones</span></div><p class=\"ds-card-desc\">Alertas de crecidas del río Salado con datos abiertos de las estaciones de medición.</p><div class=\"ds-card-foot\"><span class=\"ds-status\"><span class=\"ds-status-dot\"></span>Activo · dic.</span><button class=\"ds-like\" aria-pressed=\"false\" aria-label=\"Me sirvió\">12 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg></button></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 20px; max-width: 380px; padding: 28px; border: 1px solid var(--color-line, #e3e6ea); border-radius: 24px; background: var(--color-surface, #fff); font-family: Inter, system-ui, sans-serif; transition: border-color 0.2s ease, box-shadow 0.25s ease, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-card:hover { border-color: #c7cbd3; box-shadow: 0 22px 40px -26px rgba(17, 24, 39, 0.5); translate: 0 -4px; } .ds-card-head { display: flex; align-items: center; gap: 14px; } .ds-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--color-ink, #111827); color: var(--color-on-ink, #fff); font-weight: 700; font-size: 15px; } .ds-card-title { margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-ink, #111827); } .ds-card-by { margin: 4px 0 0; font-size: 13px; color: var(--color-muted, #4b5563); } .ds-tags { display: flex; flex-wrap: wrap; gap: 6px; } .ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9999px; background: var(--color-soft, #f5f6f8); color: var(--color-body, #374151); font-size: 12px; font-weight: 600; } .ds-tag-tipo { background: #ccfbf1; color: #0f766e; } .ds-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #0d9488; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); } .ds-card:hover .ds-tag-dot { transform: scale(1.6); } .ds-card-desc { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-muted, #4b5563); } .ds-card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--color-line-soft, #eceef1); } .ds-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--color-body, #374151); } .ds-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; } .ds-like { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 4px; border: 0; border-radius: 9999px; background: transparent; color: var(--color-body, #374151); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-like:hover, .ds-like[aria-pressed=\"true\"] { color: var(--color-accent, #1d4ed8); } .ds-like:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Panel Buscan ayuda",
+      "kind": "custom",
+      "refersTo": "help-panel",
+      "description": "Invitación a participar dentro de la tarjeta, en Azul Mapa Suave.",
+      "html": "<div class=\"ds-help\"><p class=\"ds-help-title\">Buscan ayuda</p><ul class=\"ds-help-list\"><li>Diseño</li><li>Datos</li></ul><a class=\"ds-help-link\" href=\"#\">Quiero ayudar <span class=\"ds-help-arrow\">→</span></a></div>",
+      "css": ".ds-help { display: flex; flex-direction: column; gap: 12px; max-width: 320px; padding: 16px; border-radius: 16px; background: var(--color-accent-soft, #eef3ff); font-family: Inter, system-ui, sans-serif; } .ds-help-title { margin: 0; font-size: 13px; font-weight: 600; color: var(--color-accent, #1d4ed8); } .ds-help-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; } .ds-help-list li { padding: 3px 8px; border-radius: 6px; background: var(--color-surface, #fff); color: var(--color-ink, #111827); font-size: 12px; font-weight: 500; } .ds-help-link { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--color-accent, #1d4ed8); text-decoration: none; } .ds-help-link:hover { text-decoration: underline; } .ds-help-arrow { display: inline-block; margin-left: 0.3em; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-help-link:hover .ds-help-arrow { transform: translateX(3px); } .ds-help-link:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Atlas Vivo",
+    "overview": "civictech.ar es un atlas cívico que late. El mapa de las 24 provincias es el protagonista, y todo lo demás (tarjetas, fichas, estadísticas) se lee como la leyenda de ese mapa: qué hay en cada lugar, quién lo hace y si sigue andando. Lo \"vivo\" no es decoración: el punto de estado que late en una tarjeta significa que el proyecto está Activo y se verificó este mes. El movimiento existe para decir algo que es verdad.\n\nLa base es tinta casi negra sobre papel blanco, con un solo azul que viene del mapa. Los titulares en Space Grotesk, grandes y muy apretados, dan la voz. Inter, chico y cómodo, lleva la información. La superficie es plana: líneas finas, grises muy suaves y casi nada de sombra, hasta que algo se toca. Ahí aparecen el levante, el rebote y el dibujo de un contorno.\n\nRechaza cuatro mundos, confirmados: el **SaaS genérico** (gradientes violetas, glassmorphism, íconos 3D), el **portal de gobierno** (denso, burocrático, con banners institucionales), el **dashboard corporativo** (KPIs fríos por todos lados) y el **activismo estridente** (colores saturados, mayúsculas que gritan, tono de panfleto).",
+    "keyCharacteristics": [
+      "Tinta sobre papel, con un único acento: el Azul Mapa.",
+      "Titulares de display muy apretados (tracking negativo de -0.02em a -0.055em) y con medida corta (12 a 18ch).",
+      "Plano por defecto: líneas de 1px y fondos tonales, sombra solo al interactuar.",
+      "Formas redondeadas y amables: pastillas para acciones y etiquetas, tarjetas de 24px.",
+      "Movimiento con significado y siempre detrás de `prefers-reduced-motion`.",
+      "Modo claro y oscuro con los mismos tokens: el oscuro cambia los valores, no los nombres."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "El Azul Mapa es el único acento de la interfaz. Si una pantalla necesita otro color, tiene que ser un color de dato (tipo o estado) o un estado del sistema (error, confirmación).",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Rule",
+        "body": "Todo color de interfaz sale de un token del tema (`text-ink`, `bg-soft`, `border-line`…). Un hex fijo queda mal en modo oscuro. Las excepciones existentes (los colores de dato y el borde del hover de tarjeta, que tiene su propio override oscuro) no son precedente.",
+        "section": "colors"
+      },
+      {
+        "name": "The Color Means Data Rule",
+        "body": "El color con significado (tipo, estado, escala del mapa) siempre va acompañado de una palabra. Nadie tiene que distinguir colores para entender una ficha.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Todo titular en Space Grotesk lleva tracking negativo y medida corta. Un titular de display con tracking normal o en una sola línea larga no es de este sistema.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Space Grotesk titula, Inter informa. Ningún párrafo va en la fuente de display y ningún h1 va en Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Until Touched Rule",
+        "body": "En reposo, nada tiene sombra. Si un elemento tiene sombra sin que nadie lo esté tocando, tiene que estar flotando de verdad (un globo, un menú).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar los tokens del tema (`text-ink`, `text-muted`, `bg-soft`, `border-line`, `bg-accent`…) para todo color de interfaz, así el modo oscuro funciona solo.",
+      "**Do** usar las clases `.btn`, `.field`, `.link` y `.label` de `globals.css` (catálogo en `/design`) en vez de rearmar botones y campos con utilidades sueltas.",
+      "**Do** poner todo titular en Space Grotesk 700 con tracking negativo y medida corta.",
+      "**Do** acompañar cada color con significado (tipo, estado, escala del mapa) con su palabra.",
+      "**Do** envolver cada animación en `prefers-reduced-motion: no-preference`, o apagarla con `reduce`.",
+      "**Do** usar las curvas del sistema: `cubic-bezier(0.2, 0.8, 0.2, 1)` para entrar y `cubic-bezier(0.3, 1.6, 0.5, 1)` para el rebote de lo que se toca.",
+      "**Do** mantener el foco visible con el anillo de 3px de Azul Mapa."
+    ],
+    "donts": [
+      "**Don't** sumar un segundo color de acento ni gradientes violetas, glassmorphism o íconos 3D: es el look de SaaS genérico.",
+      "**Don't** armar pantallas densas, con banners y colores institucionales, como un portal de gobierno.",
+      "**Don't** llenar las páginas de KPIs y gráficos fríos como un dashboard corporativo: los números van grandes, pocos y con su frase.",
+      "**Don't** usar colores saturados ni mayúsculas que griten: el tono es honesto, no de panfleto.",
+      "**Don't** poner sombra en reposo en tarjetas, botones ni campos.",
+      "**Don't** escribir colores con hex en los componentes, salvo los de dato que ya existen en `src/lib/types.ts`.",
+      "**Don't** animar algo vivo que no lo esté: el latido del estado solo va si el proyecto está Activo y verificado este mes."
+    ]
+  }
+}
