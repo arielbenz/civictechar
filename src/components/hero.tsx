@@ -133,7 +133,7 @@ export function HeroNational({
   /** Proyectos en marcha (activos o en prototipo), en todo el país. */
   running: number;
   /** Los últimos proyectos publicados, del más nuevo al más viejo. */
-  fresh?: { name: string; place: string }[];
+  fresh?: { name: string; place: string; href: string }[];
 }) {
   const { t } = i18n(lang);
   return (
@@ -149,25 +149,27 @@ export function HeroNational({
         <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}
         </p>
-        <h1 className={h1} aria-label={t.hero.titleLabel}>
-          <span aria-hidden="true">
-            {t.hero.titleA}
-            <br />
-            {t.hero.titleB}
-            <br />
-          </span>
-          <span aria-hidden="true" className="hero-roll text-accent">
-            <span>
-              {CITIES.map(([c], i) => (
-                <b key={i}>{c}.</b>
-              ))}
+        {/* La pausa va al lado de la ciudad que rota, abajo a la derecha del titular: la última línea
+            (la ciudad) es corta y ahí hay lugar. */}
+        <div className="relative w-fit max-w-full">
+          <h1 className={h1} aria-label={t.hero.titleLabel}>
+            <span aria-hidden="true">
+              {t.hero.titleA}
+              <br />
+              {t.hero.titleB}
+              <br />
             </span>
-          </span>
-        </h1>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Actions lang={lang} className="" />
+            <span aria-hidden="true" className="hero-roll text-accent">
+              <span>
+                {CITIES.map(([c], i) => (
+                  <b key={i}>{c}.</b>
+                ))}
+              </span>
+            </span>
+          </h1>
           <HeroSync />
         </div>
+        <Actions lang={lang} />
       </div>
       <Stats
         items={[
@@ -192,7 +194,7 @@ function Fresh({
   items,
 }: {
   label: string;
-  items: { name: string; place: string }[];
+  items: { name: string; place: string; href: string }[];
 }) {
   // La animación (globals.css) reparte 20 s en 5 lugares: si hay menos proyectos, se repiten para
   // no dejar huecos en blanco. Con uno solo no rota.
@@ -214,8 +216,16 @@ function Fresh({
             className="truncate text-body"
             style={{ "--k": k } as React.CSSProperties}
           >
-            <b className="text-ink">{f.name}</b>
-            {f.place ? ` · ${f.place}` : ""}
+            {/* Cada uno lleva a su ficha. Con el teclado se llega al primero (el más nuevo): los otros
+                rotan y en un momento dado están escondidos. */}
+            <Link
+              href={f.href}
+              tabIndex={k === 0 ? undefined : -1}
+              className="text-body no-underline hover:underline"
+            >
+              <b className="text-ink">{f.name}</b>
+              {f.place ? ` · ${f.place}` : ""}
+            </Link>
           </span>
         ))}
       </span>

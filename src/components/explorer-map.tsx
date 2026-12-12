@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { type CityDot } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { countOf } from "@/lib/i18n";
@@ -56,6 +57,22 @@ export function ExplorerMap({
   overlay?: React.ReactNode;
 }) {
   const { t, href } = useI18n();
+  // Cuántos píxeles mide una unidad del viewBox. Con el mapa chico (el celular, o la burbuja abierta)
+  // los textos de 11–12 unidades quedaban en 5–8 px y el punto de CABA no se podía tocar: se agrandan
+  // para no bajar de 11 px (el piso de DESIGN.md) y CABA suma un área de toque de 24 px.
+  const [unit, setUnit] = useState(1);
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width && height) setUnit(Math.min(width / 440, height / 1010));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mapRef]);
+  const fs = (base: number) => Math.min(base * 2.6, Math.max(base, 11 / unit));
+  const [malv1, ...malv2] = t.explorer.malvinas.split(" ");
   const e = t.explorer;
   const words = t.common.project;
   const fillFor = (id: string) =>
@@ -171,6 +188,16 @@ export function ExplorerMap({
           tabIndex={-1}
           onClick={(e) => onMapClick(e, "caba")}
         >
+          {/* Área de toque invisible: 24 px en pantalla, aunque el punto se vea chico. */}
+          <circle
+            cx={330}
+            cy={334}
+            r={Math.max(7, 12 / unit)}
+            fill="transparent"
+            onPointerEnter={(ev) =>
+              ev.pointerType === "mouse" && onHover("caba")
+            }
+          />
           <circle
             className={`map-prov map-caba ${fillFor("caba")} ${sel === "caba" ? "map-sel-edge" : ""}`}
             cx={330}
@@ -222,25 +249,32 @@ export function ExplorerMap({
           x={342}
           y={322}
           fontFamily="Inter, sans-serif"
-          fontSize={12}
+          fontSize={fs(12)}
           fontWeight={600}
           className="fill-ink"
+          style={{ pointerEvents: "none" }}
         >
           CABA
         </text>
+        {/* En dos líneas: agrandado, en una sola se salía del mapa por la derecha. */}
         <text
           x={352}
           y={868}
           fontFamily="Inter, sans-serif"
-          fontSize={11}
+          fontSize={fs(11)}
           className="fill-muted"
         >
-          {e.malvinas}
+          <tspan x={352}>{malv1}</tspan>
+          {malv2.length > 0 && (
+            <tspan x={352} dy="1.15em">
+              {malv2.join(" ")}
+            </tspan>
+          )}
         </text>
       </svg>
       <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-1.5 pt-2.5 text-xs text-muted">
         {[
-          [0, e.legendNone],
+          [0, filtering ? e.legendNoneFiltered : e.legendNone],
           [1, "1–2"],
           [2, "3–5"],
           [3, e.legendMany],

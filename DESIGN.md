@@ -19,6 +19,7 @@ colors:
   verde-confirmacion-suave: "#f0fdf4"
   tinta-inversa: "#111827"
   sobre-tinta-inversa: "#ffffff"
+  azul-mapa-sobre-inversa: "#5b93ff"
 typography:
   display:
     fontFamily: "Space Grotesk, Inter, sans-serif"
@@ -201,13 +202,14 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 ### Primary
 
-- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (hero, newsletter). La escala del mapa (de #e4e7ec a #3e6ee8, cuatro pasos por cantidad de proyectos) es la misma familia.
+- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (el hero). La escala del mapa (de #e4e7ec a #3e6ee8, cuatro pasos por cantidad de proyectos; en oscuro, de #262e3d a #6b9bff con bordes #46506a) es la misma familia.
+- **Azul Mapa sobre Inversa** (`bg-accent-inverse`, #5b93ff en los dos modos): el azul de los puntos y las barras sobre la superficie inversa, donde el Azul Mapa no llega a 3:1.
 - **Azul Mapa Suave** (#eef3ff; en oscuro #15223d): fondo de lo que invita a participar ("Buscan ayuda") y halo del foco en los campos.
 
 ### Neutral
 
 - **Tinta de Imprenta** (#111827; en oscuro #eef0f4): titulares, texto principal y botón principal.
-- **Tinta Inversa** (`bg-inverse`, #111827; en oscuro #1b2230) con **Sobre Tinta Inversa** (`text-on-inverse`, `text-on-inverse-muted`): los bloques invertidos (el panel del desafío, la banda "¿Hiciste algo para tu ciudad?"). Siguen oscuros en modo oscuro; con `bg-ink` se volvían la superficie más clara de la página.
+- **Tinta Inversa** (`bg-inverse`, #111827; en oscuro #1b2230) con **Sobre Tinta Inversa** (`text-on-inverse`, `text-on-inverse-muted`): los bloques invertidos (el panel del desafío, el banner de una persona en el explorador, el ejemplo de la API). Siguen oscuros en modo oscuro; con `bg-ink` se volvían la superficie más clara de la página.
 - **Tinta de Cuerpo** (#374151): texto de etiquetas y de los párrafos largos.
 - **Tinta Apagada** (#4b5563): descripciones y datos secundarios.
 - **Tinta Tenue** (#6b7280): placeholders y subrayados discretos.
@@ -338,7 +340,11 @@ Pastillas de 12px en peso 600, con 5px × 10px de padding. El tipo lleva su tint
 
 ### Signature: el mapa
 
-El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de proyectos, la provincia seleccionada en Azul Mapa y trazos en el color del papel. Al entrar, las provincias caen en cascada; al pasar, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias.
+El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de proyectos (con filtros, la cantidad filtrada, y la leyenda lo dice), la provincia seleccionada en Azul Mapa con borde de tinta, y trazos en el color del papel. Al entrar, las provincias caen en cascada; al pasar el mouse, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias. Los textos del mapa (CABA, Islas Malvinas) se agrandan cuando el mapa se achica, para no bajar de 11px, y CABA tiene un área de toque de 24px.
+
+### Ranking de provincias
+
+Los puestos usan empates: 1 + las provincias con más. El mismo criterio en la lista, la burbuja del mapa y la página de cada provincia; un empate se marca con "=". En el celular, la barra va debajo del nombre.
 
 ## Do's and Don'ts
 

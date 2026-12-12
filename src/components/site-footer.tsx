@@ -128,7 +128,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           {PROVINCES.map((p) => (
             <li key={p.id}>
               <Link href={href(`/provincia/${p.id}`)} className="no-underline">
-                {p.name}
+                {/* CABA, como en el mapa, el selector y el glosario. */}
+                {p.id === "caba" ? "CABA" : p.name}
               </Link>
             </li>
           ))}

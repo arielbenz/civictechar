@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { enMarcha } from "@/lib/desafio";
 import { type Project } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
 
@@ -53,7 +54,6 @@ export function ProvincePopover({
 }) {
   const { lang, t, href } = useI18n();
   const b = t.explorer.popover;
-  const [copied, setCopied] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const shape = fit(d);
 
@@ -71,19 +71,10 @@ export function ProvincePopover({
   });
   const stats: [string, string][] = [
     [b.projects, String(projects.length)],
-    [b.active, String(projects.filter((p) => p.status === "Activo").length)],
+    // "En marcha" (activos o en prototipo), la misma cuenta que el desafío: con "Activos" eran dos números distintos.
+    [b.running, String(projects.filter((p) => enMarcha(p.status)).length)],
     [b.per100k, fmt.format(per100k)],
   ];
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(
-        `${location.origin}${href(`/provincia/${id}`)}`,
-      );
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {}
-  };
 
   return (
     // Debajo del mapa y no encima: así no tapa la Patagonia y se puede elegir otra provincia sin cerrarla.
@@ -151,58 +142,17 @@ export function ProvincePopover({
           </div>
         ))}
       </dl>
-      <div className="flex gap-2 px-4.5 pt-2.5 pb-4.5">
-        {!onPage && (
+      {/* Para compartir está el botón al lado del nombre de la provincia: acá ya no se repite. */}
+      {!onPage && (
+        <div className="px-4.5 pt-2.5 pb-4.5">
           <Link
             href={href(`/provincia/${id}`)}
-            className="btn btn-primary arrow-link min-h-11.5 flex-1 justify-center"
+            className="btn btn-primary arrow-link btn-block min-h-11.5"
           >
             {b.see} <span className="arrow">→</span>
           </Link>
-        )}
-        <button
-          type="button"
-          onClick={copy}
-          aria-label={copied ? b.copied : b.copy}
-          title={copied ? b.copied : b.copy}
-          className="grid size-11.5 flex-none cursor-pointer place-items-center rounded-full border-[1.5px] border-line bg-surface text-ink hover:bg-soft"
-        >
-          {copied ? (
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              className="text-success"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
-            </svg>
-          ) : (
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
-              <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
-            </svg>
-          )}
-        </button>
-        <span role="status" className="sr-only">
-          {copied ? b.copied : ""}
-        </span>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

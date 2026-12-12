@@ -46,7 +46,9 @@ export function HeroSync() {
     <button
       type="button"
       onClick={() => setPaused(!paused)}
-      className="btn btn-ghost btn-sm motion-reduce:hidden max-sm:px-0"
+      aria-label={paused ? t.hero.play : t.hero.pause}
+      title={paused ? t.hero.play : t.hero.pause}
+      className="btn btn-quiet absolute right-0 bottom-[0.2em] size-10 min-h-10 px-0 motion-reduce:hidden"
     >
       <svg
         width="14"
@@ -61,7 +63,6 @@ export function HeroSync() {
           <path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" />
         )}
       </svg>
-      {paused ? t.hero.play : t.hero.pause}
     </button>
   );
 }
