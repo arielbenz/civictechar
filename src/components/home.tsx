@@ -7,7 +7,7 @@ import {
   getProjects,
 } from "@/lib/data";
 import { orgsByProject } from "@/lib/organizations";
-import { isLocal } from "@/lib/types";
+import { isLocal, normalize } from "@/lib/types";
 import { DEMO } from "@/lib/db";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { SITE, provinceOgImage } from "@/lib/seo";
@@ -106,6 +106,10 @@ export async function Home({
     me && me.count > 0
       ? 1 + raceRows.filter((r) => per(r) > per(me)).length
       : null;
+  const provinceName = (id: string | null) =>
+    id === "caba"
+      ? "CABA"
+      : (PROVINCE_SHAPES.find((s) => s.id === id)?.name ?? "");
   // Los últimos publicados, para "Recién sumado" (los datos de demo no tienen fecha y no lo muestran).
   // Se saltean las cargas en bloque: varios proyectos con el mismo minuto de publicación (la carga
   // inicial dejó 75 con la misma fecha y, si no, saldrían por orden alfabético).
@@ -125,7 +129,15 @@ export async function Home({
     .slice(0, 5)
     .map((p) => ({
       name: p.name,
-      place: p.is_national ? t.project.wholeCountry : (p.place ?? ""),
+      // La ciudad con su provincia ("Olta, La Rioja"): sola, "Olta" no le dice nada a nadie de afuera.
+      place: p.is_national
+        ? t.project.wholeCountry
+        : [p.place, provinceName(p.province_id)]
+            .filter(
+              (x, i, a): x is string =>
+                !!x && (i === 0 || normalize(x) !== normalize(a[0] ?? "")),
+            )
+            .join(", "),
       href: href(`/proyecto/${p.slug}`),
     }));
 
@@ -183,7 +195,7 @@ export async function Home({
             "instant" porque el sitio tiene scroll suave: animado, se veía pasar el hero igual. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(location.hash)return;if(!/[?&](provincia|proyecto|tema|quien|por|q|activos|codigo|ayuda)=/.test(location.search))return;var m=document.getElementById("mapa");if(m)m.scrollIntoView({behavior:"instant"});})()`,
+            __html: `(function(){if(location.hash)return;if(!/[?&](provincia|proyecto|tema|quien|por|q|activos|codigo|ayuda|orden)=/.test(location.search))return;var m=document.getElementById("mapa");if(m)m.scrollIntoView({behavior:"instant"});})()`,
           }}
         />
 

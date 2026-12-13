@@ -115,7 +115,7 @@ export const en: Dict = {
     titleLabel: "What people build for their city",
     explore: "Explore the map",
     statProjects: (local: number, national: number) =>
-      `projects on the map: ${local} local and ${national} national`,
+      `projects in the directory: ${local} in provinces and ${national} nationwide`,
     statRunning: "still running: active or in prototype",
     provRunning: (name: string) => `running in ${name}`,
     provTitleA: "Civic tech",
@@ -129,6 +129,7 @@ export const en: Dict = {
     provGoal: (name: string, running: number, missing: number) =>
       `${name} has ${running === 1 ? "1 running project" : `${running} running projects`}: ${missing === 1 ? "1 more" : `${missing} more`} to reach 3, the goal of the province challenge. Know one?`,
     fresh: "Just added",
+    recent: "See the newest",
     rank: (n: number) => {
       const s = ["th", "st", "nd", "rd"];
       const v = n % 100;
@@ -143,7 +144,7 @@ export const en: Dict = {
 
   home: {
     featuredLabel: "Project of the month",
-    featuredLast: "The latest project of the month",
+    featuredLast: "The most recent project of the month",
     featuredArchive: "See previous ones",
     whatTitle: "What goes on the map",
     howWeWork: "How we build the map, step by step",
@@ -172,7 +173,7 @@ export const en: Dict = {
     apiCopy: "Copy the data link",
     apiDoi: "Monthly copy with a DOI",
     apiCite: "How to cite",
-    apiReviewed: (date: string) => `Reviewed as of ${date}`,
+    apiReviewed: (date: string) => `Latest review of a project: ${date}`,
     apiCsv: "Download as CSV",
     apiDocs: "How to use the data",
   },
@@ -195,16 +196,16 @@ export const en: Dict = {
 
   explorer: {
     popover: {
-      rank: (n: number, tied = false) =>
-        `#${n}${tied ? " (tie)" : ""} of 24 provinces`,
+      summary: (n: number, running: number) =>
+        `${n === 1 ? "1 project" : `${n} projects`} · ${running} running`,
+      rankLabel: "Rank among the 24",
+      rankValue: (n: number, tied = false) => `#${n}${tied ? " (tie)" : ""}`,
       seeList: (n: number) =>
         n === 1 ? "See the project" : `See the ${n} projects`,
-      projects: "Projects",
-      running: "Running",
-      per100k: "Per 100k people",
+      per100k: "Per 100,000 people",
       seePage: (name: string) => `Go to the ${name} page`,
       gap: (n: number) =>
-        `${n === 1 ? "1 more project" : `${n} more projects`} running needed for the challenge. Know one?`,
+        `Needs ${n === 1 ? "1 more running project" : `${n} more running projects`} to meet the challenge. Know one?`,
       gapCta: "Add it",
     },
     voteThanks: (prov: string | null) =>
@@ -212,7 +213,7 @@ export const en: Dict = {
     voteCta: "Add it",
     sortLabel: "Sort",
     sorts: {
-      activos: "Active first",
+      activos: "Running first",
       votos: "Most voted",
       recientes: "Newest",
       az: "A–Z",
@@ -226,8 +227,8 @@ export const en: Dict = {
     who: "Who makes it",
     all: "All",
     extraFilters: "More filters",
-    showFilters: "Filters",
-    hideFilters: "Hide filters",
+    showFilters: "More filters",
+    hideFilters: "Fewer filters",
     onlyActive: "Running only",
     change: "Change",
     openSource: "Open source",
@@ -235,7 +236,6 @@ export const en: Dict = {
     removeFilter: (l: string) => `Remove filter ${l}`,
     clearAll: "Clear all",
     pickProvince: "Pick a province",
-    tapHint: "Tap a province",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
     malvinas: "Malvinas Islands",
@@ -244,6 +244,7 @@ export const en: Dict = {
     trust:
       "We include open tools that solve something concrete for a place, and we review each one before publishing it.",
     trustLink: "How we do it",
+    citeLink: "How to cite the data",
     legendMany: "10 or more",
     profile: "Projects by",
     seeAll: "See all",
@@ -272,7 +273,7 @@ export const en: Dict = {
     nationalAll: (n: number) => `See all ${n}`,
     nationalLess: "See fewer",
     nationalText:
-      "Nationwide projects you can join from any province. They don't count toward any province, not even the one they're based in.",
+      "They work across the country: you can join from any province.",
     sourcesNote:
       "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add.",
     seeMakerProjects: "See all their projects",
@@ -751,7 +752,7 @@ export const en: Dict = {
         title: "What goes on the map",
         body: ["A project goes in if it meets all four conditions:"],
         list: [
-          "It solves something concrete in a place in Argentina, a city or a province, or it works nationwide.",
+          "It solves something concrete in a place in Argentina, a city or a province, or it works nationwide. Nationwide projects don't count in any province, even if they're based in one.",
           "It is online and open: anyone can use it or look it up for free.",
           "We know who builds it: residents, startups, organizations, universities, governments or political groups. All of them are welcome, with a label that says so.",
           "It is a tool: a map, an app, a portal, a bot, a platform or a data archive.",
@@ -1062,7 +1063,7 @@ export const en: Dict = {
     gapOpenCta: "See data to get started",
     gapNoUrl:
       "don't have a verified link yet. If you know the website of one, let us know.",
-    note: "Population: 2022 Census (INDEC). Each project counts in its province, as on the map: nationwide projects based in a province count there too (for example, in CABA). CC BY-NC-SA license: you can use these numbers crediting civictech.ar.",
+    note: "Population: 2022 Census (INDEC). Each local project counts in its province, as on the map: nationwide projects don't count in any, even if they're based in one (for example, in CABA). CC BY-NC-SA license: you can use these numbers crediting civictech.ar.",
   },
 
   recursos: {

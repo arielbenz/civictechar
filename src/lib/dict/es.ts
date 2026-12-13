@@ -118,7 +118,7 @@ export const es = {
     titleLabel: "Lo que la gente construye para tu ciudad",
     explore: "Explorar el mapa",
     statProjects: (local: number, national: number) =>
-      `proyectos en el mapa: ${local} locales y ${national} nacionales`,
+      `proyectos en el directorio: ${local} en provincias y ${national} de alcance nacional`,
     statRunning: "siguen en marcha: activos o en prototipo",
     provRunning: (name: string) => `en marcha en ${name}`,
     provTitleA: "Tecnología cívica",
@@ -132,6 +132,7 @@ export const es = {
     provGoal: (name: string, running: number, missing: number) =>
       `${name} tiene ${running === 1 ? "1 proyecto en marcha" : `${running} proyectos en marcha`}: ${missing === 1 ? "le falta 1" : `le faltan ${missing}`} para llegar a 3, la meta del desafío de las provincias. ¿Conocés alguno?`,
     fresh: "Recién sumado",
+    recent: "Ver los recientes",
     rank: (n: number) => `${n}.º`,
     rankCount: "de 24 en cantidad",
     rankCap: "cada 100 mil habitantes",
@@ -143,7 +144,7 @@ export const es = {
 
   home: {
     featuredLabel: "Proyecto del mes",
-    featuredLast: "El último proyecto del mes",
+    featuredLast: "El más reciente proyecto del mes",
     featuredArchive: "Ver los anteriores",
     whatTitle: "Qué entra en el mapa",
     howWeWork: "Cómo armamos el mapa, paso a paso",
@@ -172,7 +173,7 @@ export const es = {
     apiCopy: "Copiar el link de los datos",
     apiDoi: "Copia mensual con DOI",
     apiCite: "Cómo citar",
-    apiReviewed: (date: string) => `Revisado al ${date}`,
+    apiReviewed: (date: string) => `Última revisión de una ficha: ${date}`,
     apiCsv: "Descargar en CSV",
     apiDocs: "Cómo usar los datos",
   },
@@ -195,13 +196,14 @@ export const es = {
 
   explorer: {
     popover: {
-      rank: (n: number, tied = false) =>
-        `Puesto ${n}${tied ? " (empate)" : ""} de 24`,
+      summary: (n: number, running: number) =>
+        `${n === 1 ? "1 proyecto" : `${n} proyectos`} · ${running} en marcha`,
+      rankLabel: "Puesto entre las 24",
+      rankValue: (n: number, tied = false) =>
+        `${n}.º${tied ? " (empate)" : ""}`,
       seeList: (n: number) =>
         n === 1 ? "Ver el proyecto" : `Ver los ${n} proyectos`,
-      projects: "Proyectos",
-      running: "En marcha",
-      per100k: "Cada 100 mil hab.",
+      per100k: "Cada 100 mil habitantes",
       seePage: (name: string) => `Ir a la página de ${name}`,
       gap: (n: number) =>
         `Le ${n === 1 ? "falta 1 proyecto" : `faltan ${n} proyectos`} en marcha para el desafío. ¿Conocés uno?`,
@@ -212,7 +214,7 @@ export const es = {
     voteCta: "Sumalo",
     sortLabel: "Ordenar",
     sorts: {
-      activos: "Activos primero",
+      activos: "En marcha primero",
       votos: "Más votados",
       recientes: "Recientes",
       az: "A–Z",
@@ -226,8 +228,8 @@ export const es = {
     who: "Quién lo hace",
     all: "Todos",
     extraFilters: "Filtros extra",
-    showFilters: "Filtros",
-    hideFilters: "Ocultar filtros",
+    showFilters: "Más filtros",
+    hideFilters: "Menos filtros",
     onlyActive: "Solo en marcha",
     change: "Cambiar",
     openSource: "Código abierto",
@@ -235,7 +237,6 @@ export const es = {
     removeFilter: (l: string) => `Quitar filtro ${l}`,
     clearAll: "Limpiar todo",
     pickProvince: "Elegí una provincia",
-    tapHint: "Tocá una provincia",
     mapLabel:
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
     malvinas: "Islas Malvinas",
@@ -244,6 +245,7 @@ export const es = {
     trust:
       "Entran herramientas abiertas que resuelven algo concreto de un lugar, y revisamos cada una antes de publicarla.",
     trustLink: "Cómo lo hacemos",
+    citeLink: "Cómo citar los datos",
     legendMany: "10 o más",
     profile: "Proyectos de",
     seeAll: "Ver todos",
@@ -272,7 +274,7 @@ export const es = {
     nationalAll: (n: number) => `Ver los ${n}`,
     nationalLess: "Ver menos",
     nationalText:
-      "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. No suman en ninguna provincia, ni siquiera en la que tienen base.",
+      "Funcionan en todo el país: podés participar desde cualquier provincia.",
     sourcesNote:
       "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente.",
     seeMakerProjects: "Ver todos sus proyectos",
@@ -752,7 +754,7 @@ export const es = {
         title: "Qué entra en el mapa",
         body: ["Un proyecto entra si cumple las cuatro condiciones:"],
         list: [
-          "Resuelve algo concreto de un lugar de la Argentina, una ciudad o una provincia, o tiene alcance nacional.",
+          "Resuelve algo concreto de un lugar de la Argentina, una ciudad o una provincia, o tiene alcance nacional. Los de alcance nacional no suman en ninguna provincia, aunque tengan base en una.",
           "Está online y es abierto: cualquiera puede usarlo o consultarlo sin pagar.",
           "Se sabe quién lo hace: vecinos, emprendimientos, organizaciones, universidades, gobiernos o espacios políticos. Todos entran, con una etiqueta que lo dice.",
           "Es una herramienta: un mapa, una app, un portal, un bot, una plataforma o un archivo de datos.",
@@ -1067,7 +1069,7 @@ export const es = {
     gapOpenCta: "Ver datos para arrancar",
     gapNoUrl:
       "todavía no tienen un link verificado. Si conocés la web de alguno, avisanos.",
-    note: "Población: Censo 2022 (INDEC). Cada proyecto cuenta en su provincia, igual que en el mapa: los nacionales con base en una provincia también suman ahí (por ejemplo, en CABA). Licencia CC BY-NC-SA: podés usar estos números citando a civictech.ar.",
+    note: "Población: Censo 2022 (INDEC). Cada proyecto local cuenta en su provincia, igual que en el mapa: los de alcance nacional no suman en ninguna, aunque tengan base en una (por ejemplo, en CABA). Licencia CC BY-NC-SA: podés usar estos números citando a civictech.ar.",
   },
 
   recursos: {
