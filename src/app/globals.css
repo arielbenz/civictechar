@@ -984,17 +984,19 @@
 /* ───── Colores del mapa (cambian con el modo oscuro) ───── */
 :root {
   --map-r0: #eef0f3;
-  --map-r1: #a9c2f9;
+  /* Pasos parejos de luminancia (1,9 · 3 · 4,7 · 7,3 a 1 contra el fondo, unos 1,57 entre vecinos):
+     antes los dos primeros casi no se distinguían (1,41). */
+  --map-r1: #9db4f1;
   /* El borde punteado de las provincias sin proyectos: la provincia vacía es una invitación. */
   --map-empty: #8d96a5;
-  --map-r2: #7ea2f5;
-  --map-r3: #4f7cec;
-  --map-r4: #2a59d6;
+  --map-r2: #6a8ce5;
+  --map-r3: #3b67da;
+  --map-r4: #2148b6;
   --map-u0: #d3d9e2;
-  --map-u1: #a3bdf8;
-  --map-u2: #6189f0;
-  --map-u3: #3d6be3;
-  --map-u4: #2049bb;
+  --map-u1: #98afed;
+  --map-u2: #5677ce;
+  --map-u3: #3159c5;
+  --map-u4: #183999;
   --map-sel: #1d4ed8;
   --map-ext1: #aab4c6;
   --map-ext2: #c4ccda;

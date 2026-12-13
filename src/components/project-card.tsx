@@ -40,7 +40,6 @@ export function ProjectCard({
   currentProvince,
   onLike,
   orgs = [],
-  onPickMaker,
   onOpen,
 }: {
   p: Project;
@@ -53,7 +52,6 @@ export function ProjectCard({
   onLike: () => void;
   /** Sus organizaciones: el "Por …" lleva a la página de cada una. */
   orgs?: OrgLink[];
-  onPickMaker?: () => void;
   /** Abre la vista rápida. Sin ella (o con Ctrl/⌘, clic del medio), el nombre lleva a la ficha. */
   onOpen?: () => void;
 }) {
@@ -108,28 +106,34 @@ export function ProjectCard({
                 {org1.name}
               </Link>
               {orgRest.length > 0 && (
-                <span className="text-faint"> +{orgRest.length}</span>
+                <>
+                  <span aria-hidden="true" className="text-faint">
+                    {" "}
+                    +{orgRest.length}
+                  </span>
+                  {/* "+1" solo se leía "más 1": el lector de pantalla dice de qué. */}
+                  <span className="sr-only">
+                    {" "}
+                    {tr.common.moreOrgs(orgRest.length)}
+                  </span>
+                </>
               )}
             </p>
           ) : p.maker && p.maker_url ? (
-            // Una persona con link (su sitio o LinkedIn): el nombre lleva ahí.
+            // Una persona con link (su sitio, Instagram o LinkedIn): el nombre lleva a su página, con ↗
+            // porque sale del sitio. El nombre del autor hace siempre lo mismo: llevar a su página, si
+            // tiene; si no, es texto (antes a veces filtraba el mapa, y no se sabía qué iba a pasar).
             <p className="m-0 mt-1 line-clamp-2 text-[13px] text-muted">
               <a
                 href={p.maker_url}
                 className="text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
               >
                 {p.maker}
+                <span aria-hidden="true" className="ml-0.5">
+                  ↗
+                </span>
               </a>
             </p>
-          ) : p.maker && onPickMaker ? (
-            <button
-              type="button"
-              onClick={onPickMaker}
-              title={tr.explorer.seeMakerProjects}
-              className="mt-1 line-clamp-2 max-w-full cursor-pointer border-0 bg-transparent p-0 text-left text-[13px] text-muted hover:text-ink"
-            >
-              {p.maker}
-            </button>
           ) : p.maker ? (
             <p className="m-0 mt-1 line-clamp-2 text-[13px] text-muted">
               {p.maker}
@@ -210,8 +214,10 @@ export function ProjectCard({
           </Link>
         </div>
       )}
-      {/* Pie en una línea: estado (con el mes de la última revisión) a la izquierda y el voto a la derecha. */}
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line-soft pt-4">
+      {/* Pie en una línea: estado (con el mes de la última revisión) a la izquierda y el voto a la derecha.
+          Siempre en una línea: si no entra, el estado se corta con "…" (el globo da la fecha entera).
+          Antes "Me sirvió" bajaba a otra línea en algunas tarjetas y la fila quedaba despareja. */}
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-4">
         <StatusTip
           tip={
             p.reviewed_on
@@ -220,21 +226,24 @@ export function ProjectCard({
           }
         >
           <span
-            className={`size-1.75 rounded-full ${live ? "live-dot" : ""} ${statusDotRing(p.status)}`}
+            className={`size-1.75 flex-none rounded-full ${live ? "live-dot" : ""} ${statusDotRing(p.status)}`}
             style={{ background: ESTADOS[p.status] }}
           />
-          {estadoLabel(lang, p.status)}
-          {/* "revisado en" para que no se lea como la fecha del estado ("Archivado · nov"). El año,
-              desde sm: en el celular la línea no da, y sin él "nov" de hace dos años parecía reciente. */}
-          {month0 && (
-            <>
-              {` · ${tr.common.reviewedShort(month0)}`}
-              <span className="hidden sm:inline">
-                {" "}
-                {p.reviewed_on!.slice(0, 4)}
-              </span>
-            </>
-          )}
+          {/* Todo el texto en un solo span: así el subrayado no se corta antes del año. */}
+          <span className="min-w-0 truncate">
+            {estadoLabel(lang, p.status)}
+            {/* "revisado en" para que no se lea como la fecha del estado ("Archivado · nov"). El año,
+                desde sm: en el celular la línea no da, y sin él "nov" de hace dos años parecía reciente. */}
+            {month0 && (
+              <>
+                {` · ${tr.common.reviewedShort(month0)}`}
+                <span className="hidden sm:inline">
+                  {" "}
+                  {p.reviewed_on!.slice(0, 4)}
+                </span>
+              </>
+            )}
+          </span>
         </StatusTip>
         {/* El voto con su palabra a la vista: solo "0 ↑" no se entendía. El número entra en el
             nombre accesible (antes un aria-label lo tapaba) y se ve recién cuando hay votos. */}
@@ -242,7 +251,7 @@ export function ProjectCard({
           type="button"
           onClick={onLike}
           aria-pressed={liked}
-          className={`pop inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold ${
+          className={`pop inline-flex min-h-8 flex-none cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold whitespace-nowrap ${
             liked ? "text-accent" : "text-body hover:text-ink"
           }`}
         >
@@ -313,11 +322,11 @@ function StatusTip({
 
   const cls =
     "inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-body";
-  if (!tip) return <span className={cls}>{children}</span>;
+  if (!tip) return <span className={`${cls} min-w-0`}>{children}</span>;
   return (
     <span
       ref={box}
-      className="relative"
+      className="relative min-w-0"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
@@ -328,7 +337,7 @@ function StatusTip({
         onClick={() => setOpen(true)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        className={`${cls} min-h-8 cursor-pointer border-0 bg-transparent p-0 underline decoration-faint decoration-dotted underline-offset-4`}
+        className={`${cls} min-h-8 max-w-full cursor-pointer border-0 bg-transparent p-0 underline decoration-faint decoration-dotted underline-offset-4`}
       >
         {children}
       </button>

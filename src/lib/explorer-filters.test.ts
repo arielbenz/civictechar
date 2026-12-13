@@ -56,4 +56,15 @@ describe("filtros en la URL", () => {
     expect(f.tipo).toBe("Todos");
     expect(f.codigo).toBe(true);
   });
+  it("acepta el tema sin mayúsculas, tildes ni espacios (un link escrito a mano)", () => {
+    expect(readFilters("?tema=reclamos", known).tema).toBe("Reclamos");
+    expect(readFilters("?tema=datos-abiertos", known).tema).toBe(
+      "Datos abiertos",
+    );
+    expect(readFilters("?tema=DATOS+ABIERTOS", known).tema).toBe(
+      "Datos abiertos",
+    );
+    expect(readFilters("?quien=gobierno", known).tipo).toBe("Gobierno");
+    expect(readFilters("?tema=Récl%C3%A1mos", known).tema).toBe("Reclamos");
+  });
 });

@@ -53,9 +53,13 @@ export function QuickView({
       if (e.key === "Escape") return onClose();
       // Es un diálogo modal: con Tab el foco da la vuelta adentro del panel y no se va a la página de atrás.
       if (e.key !== "Tab" || !panel.current) return;
-      const els = panel.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
+      // Solo lo visible: el "Cerrar" de abajo es del celular (oculto en escritorio) y, como último de
+      // la lista, Shift+Tab desde la X intentaba ir ahí y el foco no se movía.
+      const els = [
+        ...panel.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((el) => el.getClientRects().length > 0);
       const first = els[0];
       const last = els[els.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -91,7 +95,7 @@ export function QuickView({
         role="dialog"
         aria-modal="true"
         aria-labelledby="qv-title"
-        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex h-[88vh] flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-4 sm:h-auto sm:w-[min(540px,calc(100vw-32px))] sm:rounded-[28px]"
+        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex max-h-[88vh] flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-auto sm:max-h-[calc(100vh-2rem)] sm:w-[min(540px,calc(100vw-32px))] sm:rounded-[28px]"
       >
         <div className="flex flex-col gap-5.5 p-7">
           <div className="flex items-start justify-between gap-3">
@@ -194,10 +198,11 @@ export function QuickView({
               {p.open_data ? q.yes : q.notKnown}
             </dd>
           </dl>
-          {/* "Avisar un cambio" a un paso, como promete el sitio: abre el formulario de la ficha. */}
+          {/* "Avisar un cambio" a un paso, como promete el sitio: abre el formulario de la ficha. En azul
+              y no en gris: aportar tiene que ser fácil (PRODUCT.md), y en gris pasaba de largo. */}
           <Link
             href={href(`/proyecto/${p.slug}?avisar=1#corregir`)}
-            className="link-quiet arrow-link -mt-2 self-start text-sm font-semibold"
+            className="link arrow-link -mt-2 self-start text-sm font-semibold"
           >
             {q.report}{" "}
             <span className="arrow" aria-hidden="true">

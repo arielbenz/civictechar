@@ -11,7 +11,7 @@ import { useI18n } from "./i18n-provider";
  * globals.css (cambian en modo oscuro).
  */
 /** Provincias que en el mapa chico (el celular) quedan por debajo de 24 px para tocar. */
-const SMALL = ["tucuman"];
+const SMALL = ["tucuman", "misiones"];
 
 const RAMP = (c: number) =>
   c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4;
@@ -99,24 +99,32 @@ export function ExplorerMap({
       d: PROVINCE_SHAPES.find((p) => p.id === id)!.d,
       fill: id === sel ? `map-r${RAMP(count(id))}` : `map-u${RAMP(count(id))}`,
     }));
-  // El encabezado dice qué se está mirando: la provincia bajo el mouse o, si no, la elegida.
+  // El encabezado dice qué se está mirando: la provincia bajo el mouse. Con una elegida y sin hover
+  // invita a comparar: su nombre y su cantidad ya están en el título, el selector y la burbuja.
   const shown = hover ?? sel;
+  const repeats = !!sel && shown === sel;
   const hc = shown ? count(shown) : 0;
   const hoverDot = dots.find((d) => d.key === hoverPlace);
 
   return (
     <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:max-h-[calc(100vh-2rem)] min-[900px]:w-100 min-[900px]:overflow-y-auto">
       <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
-        <span className="font-display text-[17px] font-bold whitespace-nowrap">
-          {shown ? nameOf(shown) : e.pickProvince}
-        </span>
-        <span className="text-right text-[13px] text-muted">
-          {shown
-            ? filtering
-              ? e.ofTotal(hc, total(shown))
-              : countOf(hc, words)
-            : summary}
-        </span>
+        {repeats ? (
+          <span className="text-[13px] text-muted">{e.compareHint}</span>
+        ) : (
+          <>
+            <span className="font-display text-[17px] font-bold whitespace-nowrap">
+              {shown ? nameOf(shown) : e.pickProvince}
+            </span>
+            <span className="text-right text-[13px] text-muted">
+              {shown
+                ? filtering
+                  ? e.ofTotal(hc, total(shown))
+                  : countOf(hc, words)
+                : summary}
+            </span>
+          </>
+        )}
       </div>
       {/* La leyenda arriba del mapa: abajo quedaba fuera de la pantalla la primera vez que se lo veía. */}
       {/* Con lugar para dos líneas: con filtros, "Ninguno con estos filtros" la parte en dos y corría el mapa. */}
@@ -133,6 +141,13 @@ export function ExplorerMap({
             {l}
           </span>
         ))}
+        {/* Los puntos negros son ciudades: sin decirlo, parecían proyectos sueltos. */}
+        {dots.length > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-ink" />
+            {e.legendCity}
+          </span>
+        )}
       </div>
       {/* En escritorio el alto ya deja lugar para la burbuja: al elegir una provincia el mapa no se
           achica (antes se encogía 270 px y el cursor quedaba sobre otra provincia). */}
@@ -190,7 +205,7 @@ export function ExplorerMap({
           </a>
         ))}
         {/* Las provincias chicas suman un área de toque invisible de 24 px (un borde transparente
-            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px. */}
+            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px y Misiones 19×21. */}
         {SMALL.map((id) => {
           const d = PROVINCE_SHAPES.find((p) => p.id === id)?.d;
           return (

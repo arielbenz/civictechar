@@ -16,24 +16,63 @@ const FIRST = 8;
  */
 export function NationalList({
   projects: national,
+  total,
   showList = true,
 }: {
+  /** Los nacionales que pasan los filtros de la grilla, ya en su orden (en marcha primero). */
   projects: Project[];
+  /** Todos los nacionales: con filtros, el título dice "3 de 41". */
+  total: number;
   /** Sin provincia elegida los nacionales ya están en la grilla: se muestra solo la nota de fuentes. */
   showList?: boolean;
 }) {
   const { lang, t, href } = useI18n();
   const e = t.explorer;
   const [all, setAll] = useState(false);
-  // Por orden alfabético, así se encuentra uno buscándolo con la vista.
-  const sorted = [...national].sort((a, b) =>
-    a.name.localeCompare(b.name, lang),
-  );
-  const shown = all ? sorted : sorted.slice(0, FIRST);
+  const shown = all ? national : national.slice(0, FIRST);
   const more = national.length > FIRST;
+  // En dos grupos: los que andan y los que no. En una sola pared de 41 pastillas no se encontraba nada.
+  const running = shown.filter((p) => enMarcha(p.status));
+  const stopped = shown.filter((p) => !enMarcha(p.status));
+  const pill = (p: Project) => (
+    <li key={p.id}>
+      <Link
+        href={href(`/proyecto/${p.slug}`)}
+        className="inline-flex min-h-11 items-baseline gap-2.5 rounded-[22px] border border-line bg-surface px-4.5 py-2.5 text-[15px] leading-snug font-semibold text-ink no-underline hover:border-faint"
+      >
+        {/* El punto es el estado, como en las tarjetas. */}
+        <span
+          aria-hidden="true"
+          className={`size-2 flex-none -translate-y-px rounded-full ${statusDotRing(p.status)}`}
+          style={{ background: ESTADOS[p.status] }}
+        />
+        {/* Nombre, tema y estado como un solo texto, así en el celular se parte como una frase. */}
+        <span>
+          {p.name}
+          {p.tema && (
+            <span className="font-normal text-muted">
+              {" "}
+              · {temaLabel(lang, p.tema)}
+            </span>
+          )}
+          {/* El estado con su palabra, salvo "Activo" (el de siempre): solo con el color del punto,
+              Activo y Prototipo, o Archivado y Sin revisar, no se distinguían. */}
+          {p.status === "Activo" ? (
+            <span className="sr-only">: {estadoLabel(lang, p.status)}</span>
+          ) : (
+            <span className="font-normal text-muted">
+              {" "}
+              · {estadoLabel(lang, p.status)}
+            </span>
+          )}
+        </span>
+      </Link>
+    </li>
+  );
   return (
     <>
-      {showList && (
+      {/* Con filtros que no deja ninguno, la caja no aparece: mostrar los 41 contradecía a la grilla. */}
+      {showList && national.length > 0 && (
         <section
           aria-labelledby="h-national"
           className="mt-18 rounded-4xl bg-soft px-[clamp(24px,4vw,44px)] py-[clamp(24px,3.5vw,40px)]"
@@ -45,7 +84,10 @@ export function NationalList({
             >
               {e.nationalTitle}{" "}
               <span className="font-sans text-lg font-medium whitespace-nowrap text-muted">
-                · {e.nationalCount(national.length)}
+                ·{" "}
+                {national.length < total
+                  ? e.nationalOf(national.length, total)
+                  : e.nationalCount(total)}
               </span>
             </h3>
             {more && (
@@ -64,49 +106,23 @@ export function NationalList({
           <p className="mt-2 mb-6 max-w-[80ch] text-[15px] text-muted">
             {e.nationalText}
           </p>
-          <ul
-            id="national-list"
-            className="m-0 flex list-none flex-wrap gap-3 p-0"
-          >
-            {shown.map((p) => (
-              <li key={p.id}>
-                <Link
-                  href={href(`/proyecto/${p.slug}`)}
-                  className="inline-flex min-h-11 items-baseline gap-2.5 rounded-[22px] border border-line bg-surface px-4.5 py-2.5 text-[15px] leading-snug font-semibold text-ink no-underline hover:border-faint"
-                >
-                  {/* El punto es el estado, como en las tarjetas. */}
-                  <span
-                    aria-hidden="true"
-                    className={`size-2 flex-none -translate-y-px rounded-full ${statusDotRing(p.status)}`}
-                    style={{ background: ESTADOS[p.status] }}
-                  />
-                  {/* Nombre y tema como un solo texto, así en el celular se parte como una frase. */}
-                  <span>
-                    {/* El estado con su palabra a la vista cuando no está en marcha: solo con el color del
-                        punto, "Archivado" o "Sin revisar" casi no se distinguían. */}
-                    {enMarcha(p.status) && (
-                      <span className="sr-only">
-                        {estadoLabel(lang, p.status)}:
-                      </span>
-                    )}
-                    {p.name}
-                    {p.tema && (
-                      <span className="font-normal text-muted">
-                        {" "}
-                        · {temaLabel(lang, p.tema)}
-                      </span>
-                    )}
-                    {!enMarcha(p.status) && (
-                      <span className="font-normal text-muted">
-                        {" "}
-                        · {estadoLabel(lang, p.status)}
-                      </span>
-                    )}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div id="national-list" className="flex flex-col gap-6">
+            {running.length > 0 && (
+              <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+                {running.map(pill)}
+              </ul>
+            )}
+            {stopped.length > 0 && (
+              <div>
+                <h4 className="m-0 mb-3 text-[13px] font-semibold text-muted">
+                  {e.nationalStopped}
+                </h4>
+                <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+                  {stopped.map(pill)}
+                </ul>
+              </div>
+            )}
+          </div>
         </section>
       )}
       <p className="mt-7 max-w-[70ch] text-[13px] text-muted">

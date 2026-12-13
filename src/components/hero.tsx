@@ -106,13 +106,15 @@ function Actions({
   const { t, href } = i18n(lang);
   return (
     <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
-      {/* La flecha aparte y oculta: dentro del texto, el lector de pantalla decía "flecha derecha". */}
-      <Link href="#mapa" className="btn btn-accent btn-lg arrow-link">
+      {/* La flecha aparte y oculta: dentro del texto, el lector de pantalla decía "flecha derecha".
+          Un <a> común y no <Link>: con el salto nativo, el próximo Tab sigue desde el mapa (con
+          <Link> volvía al hero). */}
+      <a href="#mapa" className="btn btn-accent btn-lg arrow-link">
         {t.hero.explore}
         <span aria-hidden="true" className="arrow">
           →
         </span>
-      </Link>
+      </a>
       {sumar && (
         <Link
           href={href("/sumar")}
@@ -158,8 +160,10 @@ export function HeroNational({
       id="top"
       className="relative mx-auto flex min-h-[calc(100svh-69px)] max-w-310 flex-col px-5 pt-12 pb-10 sm:px-8 sm:pt-16 md:min-h-[calc(100svh-93px)]"
     >
-      {/* hero-head: con el mouse encima o el foco adentro, la ciudad y el contorno se frenan (globals.css). */}
-      <div className="hero-head relative flex flex-1 flex-col justify-center">
+      {/* hero-head: con el mouse encima o el foco adentro, la ciudad y el contorno se frenan (globals.css).
+          En el celular, arriba y no centrado: centrado quedaban dos bandas vacías (100 px arriba y 170
+          abajo) y el hero parecía vacío; así el espacio libre se junta en un solo lugar, sobre las cifras. */}
+      <div className="hero-head relative flex flex-1 flex-col justify-start sm:justify-center">
         <HeroOutline />
         <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}

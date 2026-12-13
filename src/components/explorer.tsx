@@ -419,7 +419,7 @@ export function Explorer({
     }
     // En la home, la provincia va como ?provincia=: la URL sigue siendo la home (el mismo hero y el
     // mismo título), y el link compartido muestra lo mismo. Se escribe acá de una vez: el router de
-    // Next se queda con esta URL. Por eso "Limpiar todo" pasa los filtros vacíos.
+    // Next se queda con esta URL. Por eso "Sacar todo" pasa los filtros vacíos.
     if (id === ALL) u.searchParams.delete("provincia");
     else u.searchParams.set("provincia", id);
     // pushState y no replaceState: Atrás vuelve a la provincia anterior en lugar de salir de la home.
@@ -545,6 +545,11 @@ export function Explorer({
     sel === ALL
       ? 0
       : projects.filter((p) => matches(p) && tipoOk(p) && togglesOk(p)).length;
+  // "En todo el país" con los mismos filtros que la grilla (salvo la provincia) y en su orden de
+  // siempre: en marcha primero. Antes iban los 41 por orden alfabético y abría con archivados.
+  const nationalShown = national
+    .filter((p) => matches(p) && tipoOk(p) && togglesOk(p))
+    .sort(byStatus);
   // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
   const dots = cityDots(shown);
 
@@ -638,7 +643,6 @@ export function Explorer({
       setLeaving((l) => l.filter((x) => x !== label));
     }, 160);
   };
-  // Saca búsqueda y filtros pero deja la provincia elegida.
   // Saca los filtros y deja la búsqueda (y la provincia).
   const clearOnlyFilters = () => {
     setTema("todos");
@@ -831,6 +835,7 @@ export function Explorer({
                   (s) => s.id !== pop && count(s.id) === count(pop),
                 )}
                 shown={shown.length}
+                filtering={filtering}
                 onSeeList={() => {
                   listTop.current?.scrollIntoView({
                     behavior: matchMedia("(prefers-reduced-motion: reduce)")
@@ -839,7 +844,11 @@ export function Explorer({
                       : "smooth",
                     block: "start",
                   });
-                  listTop.current?.focus({ preventScroll: true });
+                  // El foco al nombre de la primera tarjeta, no al contenedor: el contorno de foco
+                  // rodeaba toda la lista con un rectángulo de esquinas rectas.
+                  listTop.current
+                    ?.querySelector<HTMLElement>("h3 a")
+                    ?.focus({ preventScroll: true });
                 }}
                 projects={located.filter((p) => p.province_id === pop)}
                 per100k={count(pop) / ((POPULATION[pop] ?? 1) * 10)}
@@ -1032,6 +1041,7 @@ export function Explorer({
                 <label className="inline-flex items-center gap-2 text-[13px] font-medium text-muted">
                   {e.sortLabel}
                   <select
+                    name="orden"
                     value={sort}
                     onChange={(ev) => setSort(ev.target.value as Sort)}
                     className="h-10 rounded-full border-[1.5px] border-field bg-surface px-3.5 text-sm font-semibold text-ink"
@@ -1233,11 +1243,6 @@ export function Explorer({
                     onLike={() => like(p)}
                     orgs={orgs[p.slug] ?? []}
                     onOpen={() => openQv(p)}
-                    onPickMaker={() => {
-                      setWho(p.maker!);
-                      pickProvince(ALL, true);
-                      setTema("todos");
-                    }}
                   />
                 </div>
               </div>
@@ -1328,7 +1333,11 @@ export function Explorer({
             ))}
 
           {/* En "toda la Argentina" los nacionales ya están en la grilla: la lista aparte suma con una provincia elegida. */}
-          <NationalList projects={national} showList={sel !== ALL} />
+          <NationalList
+            projects={nationalShown}
+            total={national.length}
+            showList={sel !== ALL}
+          />
         </div>
       </div>
 

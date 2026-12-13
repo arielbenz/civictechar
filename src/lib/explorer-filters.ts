@@ -26,6 +26,19 @@ export const EMPTY_FILTERS: Filters = {
 
 const FLAGS = ["activos", "codigo", "ayuda"] as const;
 
+/** "Vivienda-y-barrios", "vivienda y barrios" y "Vivienda y barrios" son el mismo valor. */
+const loose = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[-_+]+/g, " ")
+    .trim()
+    .toLowerCase();
+
+/** El valor conocido que coincide sin mirar mayúsculas, tildes ni guiones (un link escrito a mano). */
+const pick = (value: string, known: string[]) =>
+  known.find((k) => loose(k) === loose(value));
+
 /** Lee los filtros de `location.search`. Los valores que no existen (un tema viejo) se ignoran. */
 export function readFilters(
   search: string,
@@ -36,8 +49,8 @@ export function readFilters(
   const tipo = p.get("quien") ?? "";
   return {
     q: (p.get("q") ?? "").slice(0, 100),
-    tema: known.temas.includes(tema) ? tema : "todos",
-    tipo: known.tipos.includes(tipo) ? tipo : "Todos",
+    tema: (tema && pick(tema, known.temas)) || "todos",
+    tipo: (tipo && pick(tipo, known.tipos)) || "Todos",
     who: (p.get("por") ?? "").slice(0, 200),
     activos: p.get("activos") === "1",
     codigo: p.get("codigo") === "1",
