@@ -156,7 +156,10 @@ export default async function Page({
             </span>
             {o.url && (
               <a href={o.url} className="arrow-link">
-                {ot.site} <span className="arrow arrow-out">↗</span>
+                {ot.site}{" "}
+                <span className="arrow arrow-out" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             )}
           </p>

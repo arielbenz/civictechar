@@ -24,6 +24,12 @@ function initials(name: string) {
  * hay logo, las iniciales sobre fondo oscuro. "sm" para listas chicas, "md" para las tarjetas,
  * "lg" para la ficha.
  */
+/**
+ * Los logos que ya fallaron (404 o error): no se vuelven a pedir mientras la página esté abierta. Antes
+ * cada vez que la lista se rearmaba (un filtro, otra página) se pedían de nuevo y ensuciaban la consola.
+ */
+const missing = new Set<string>();
+
 export function ProjectMark({
   p,
   size = "md",
@@ -33,6 +39,7 @@ export function ProjectMark({
 }) {
   // Arranca con las iniciales; si el logo carga, lo muestra en un fondo blanco.
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(() => missing.has(p.slug));
   const lg = size === "lg";
   const sm = size === "sm";
   const check = (img: HTMLImageElement | null) => {
@@ -50,7 +57,7 @@ export function ProjectMark({
       } ${loaded ? "border border-line bg-white" : "bg-soft text-ink"}`}
     >
       {!loaded && <span aria-hidden="true">{initials(p.name)}</span>}
-      {logoSite(p) && (
+      {logoSite(p) && !failed && (
         // eslint-disable-next-line @next/next/no-img-element -- favicon chico servido por nuestra API
         <img
           ref={check}
@@ -60,6 +67,10 @@ export function ProjectMark({
           height={lg ? 48 : sm ? 20 : 32}
           loading={lg ? "eager" : "lazy"}
           onLoad={(e) => e.currentTarget.naturalWidth > 0 && setLoaded(true)}
+          onError={() => {
+            missing.add(p.slug);
+            setFailed(true);
+          }}
           className={`${lg ? "size-12 rounded-lg" : sm ? "size-5 rounded" : "size-8 rounded-md"} object-contain ${loaded ? "" : "absolute opacity-0"}`}
         />
       )}

@@ -65,7 +65,11 @@ function Code({ children }: { children: string }) {
   );
 }
 
-const Arrow = () => <span className="arrow">→</span>;
+const Arrow = () => (
+  <span className="arrow" aria-hidden="true">
+    →
+  </span>
+);
 
 export default async function Page({ params }: PageProps<"/[lang]/design">) {
   const { lang } = await params;

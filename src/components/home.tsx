@@ -7,7 +7,7 @@ import {
   getProjects,
 } from "@/lib/data";
 import { orgsByProject } from "@/lib/organizations";
-import { isLocal, normalize } from "@/lib/types";
+import { bulkLoaded, isLocal, normalize } from "@/lib/types";
 import { DEMO } from "@/lib/db";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { SITE, provinceOgImage } from "@/lib/seo";
@@ -111,20 +111,10 @@ export async function Home({
       ? "CABA"
       : (PROVINCE_SHAPES.find((s) => s.id === id)?.name ?? "");
   // Los últimos publicados, para "Recién sumado" (los datos de demo no tienen fecha y no lo muestran).
-  // Se saltean las cargas en bloque: varios proyectos con el mismo minuto de publicación (la carga
-  // inicial dejó 75 con la misma fecha y, si no, saldrían por orden alfabético).
-  const perMinute = new Map<string, number>();
-  for (const p of projects)
-    if (p.published_at) {
-      const m = p.published_at.slice(0, 16);
-      perMinute.set(m, (perMinute.get(m) ?? 0) + 1);
-    }
+  // Sin las cargas en bloque (ver bulkLoaded): la misma regla que el orden "Recientes" del explorador.
+  const isBulk = bulkLoaded(projects);
   const fresh = projects
-    .filter(
-      (p) =>
-        p.published_at &&
-        (perMinute.get(p.published_at.slice(0, 16)) ?? 0) <= 3,
-    )
+    .filter((p) => !isBulk(p))
     .sort((a, b) => b.published_at!.localeCompare(a.published_at!))
     .slice(0, 5)
     .map((p) => ({
@@ -229,14 +219,19 @@ export async function Home({
                       className="btn btn-primary arrow-link"
                     >
                       {t.common.visitNamed(featured.name)}{" "}
-                      <span className="arrow arrow-out">↗</span>
+                      <span className="arrow arrow-out" aria-hidden="true">
+                        ↗
+                      </span>
                     </a>
                   )}
                   <Link
                     href={href("/proyecto-del-mes")}
                     className="btn btn-outline arrow-link"
                   >
-                    {t.home.featuredArchive} <span className="arrow">→</span>
+                    {t.home.featuredArchive}{" "}
+                    <span className="arrow" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </div>
               </div>
@@ -248,21 +243,27 @@ export async function Home({
         <Buzz lang={lang} posts={posts} demo={DEMO} />
 
         <section id="que-es" className="border-y border-line-soft bg-soft">
-          <div className="mx-auto grid max-w-310 grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-14 gap-y-10 px-5 py-28 sm:px-8">
+          <div className="mx-auto grid max-w-310 grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-14 gap-y-6 px-5 py-16 sm:gap-y-10 sm:px-8 sm:py-28">
             <h2 className="col-span-full font-display text-[40px] font-bold tracking-[-0.03em]">
               {t.home.whatTitle}
             </h2>
             {t.home.what.map(([title, d]) => (
               <div key={title}>
                 <h3 className="mb-2 font-display text-xl font-bold">{title}</h3>
-                <p className="m-0 text-[15px] leading-[1.55] text-muted">{d}</p>
+                {/* En el celular, solo los títulos (con el link a la metodología): la página medía 14.000 px. */}
+                <p className="m-0 text-[15px] leading-[1.55] text-muted max-sm:hidden">
+                  {d}
+                </p>
               </div>
             ))}
             <Link
               href={href("/metodologia")}
               className="link arrow-link col-span-full inline-block justify-self-start text-[15px] font-semibold"
             >
-              {t.home.howWeWork} <span className="arrow">→</span>
+              {t.home.howWeWork}{" "}
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
           </div>
         </section>
@@ -297,7 +298,9 @@ export async function Home({
                   className="link arrow-link inline-flex min-h-11 items-center text-[15px]"
                 >
                   {t.home.apiDocs}
-                  <span className="arrow ml-[0.3em]">→</span>
+                  <span className="arrow ml-[0.3em]" aria-hidden="true">
+                    →
+                  </span>
                 </Link>
               </div>
               {/* Lo que necesita quien cita, a la vista: la cita lista para copiar, el DOI y hasta cuándo

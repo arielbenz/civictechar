@@ -249,7 +249,9 @@ export default async function Page({
           {reached < challenge.length && (
             <Link href={href("/sumar")} className={arrowLink}>
               {s.challengeCta}
-              <span className="arrow">→</span>
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
           )}
         </section>
@@ -325,7 +327,9 @@ export default async function Page({
               {st.empty.length > 0 && (
                 <Link href={href("/sumar")} className={arrowLink}>
                   {s.gapEmptyCta}
-                  <span className="arrow">→</span>
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
                 </Link>
               )}
             </Gap>
@@ -334,7 +338,9 @@ export default async function Page({
               {s.gapOpen}
               <Link href={href("/recursos")} className={arrowLink}>
                 {s.gapOpenCta}
-                <span className="arrow">→</span>
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
               </Link>
             </Gap>
             <Gap n={st.noUrl}>{s.gapNoUrl}</Gap>

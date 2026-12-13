@@ -70,7 +70,10 @@ export default async function Page({ params }: PageProps<"/[lang]/articulos">) {
                     {item.description}
                   </span>
                   <span className="link arrow-link mt-1 text-[15px] font-semibold">
-                    {ta.read} <span className="arrow">→</span>
+                    {ta.read}{" "}
+                    <span className="arrow" aria-hidden="true">
+                      →
+                    </span>
                   </span>
                 </Link>
               </li>

@@ -11,6 +11,7 @@ import {
   tipoLabel,
 } from "@/lib/i18n";
 import type { OrgLink } from "@/lib/organizations";
+import { enMarcha } from "@/lib/desafio";
 import { ESTADOS, type Project, statusDotRing, tipoVars } from "@/lib/types";
 import { DescText } from "./desc-text";
 import { useI18n } from "./i18n-provider";
@@ -41,6 +42,7 @@ export function QuickView({
   const { lang, t, href } = useI18n();
   const q = t.quickView;
   const close = useRef<HTMLButtonElement>(null);
+  const running = enMarcha(p.status);
   const panel = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -197,7 +199,10 @@ export function QuickView({
             href={href(`/proyecto/${p.slug}?avisar=1#corregir`)}
             className="link-quiet arrow-link -mt-2 self-start text-sm font-semibold"
           >
-            {q.report} <span className="arrow">→</span>
+            {q.report}{" "}
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
           </Link>
           {p.help_wanted.length > 0 && (
             <div className="flex flex-col gap-2.5 rounded-[18px] bg-accent-soft p-4">
@@ -253,8 +258,14 @@ export function QuickView({
           >
             {q.full}
           </Link>
+          {/* Si no está en marcha, "Visitar" baja a secundario y avisa: un proyecto pausado o archivado
+              puede no andar, y no tiene que verse igual de seguro que uno activo. */}
           {p.url ? (
-            <a href={p.url} className="btn btn-accent ml-auto min-h-12">
+            <a
+              href={p.url}
+              className={`btn ml-auto min-h-12 ${running ? "btn-accent" : "btn-outline"}`}
+              title={running ? undefined : q.mayNotWork}
+            >
               {q.visit}
               <svg
                 width="13"
@@ -272,6 +283,19 @@ export function QuickView({
           ) : (
             <span className="ml-auto text-[13px] text-muted">{q.noUrl}</span>
           )}
+          {p.url && !running && (
+            <p className="m-0 w-full text-right text-[13px] text-muted">
+              {q.mayNotWork}
+            </p>
+          )}
+          {/* En el celular, "Cerrar" también abajo, al alcance del pulgar (la X queda arriba). */}
+          <button
+            type="button"
+            onClick={onClose}
+            className="btn btn-ghost btn-block min-h-11 sm:hidden"
+          >
+            {q.close}
+          </button>
         </div>
       </aside>
     </>

@@ -192,14 +192,16 @@ export const en: Dict = {
     visit: "Visit the site",
     noUrl: "No link yet",
     report: "Report a change",
+    mayNotWork: "It may no longer be working.",
   },
 
   explorer: {
     popover: {
-      summary: (n: number, running: number) =>
-        `${n === 1 ? "1 project" : `${n} projects`} · ${running} running`,
+      summaryProjects: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
+      summaryRunning: (n: number) => `${n} running`,
       rankLabel: "Rank among the 24",
-      rankValue: (n: number, tied = false) => `#${n}${tied ? " (tie)" : ""}`,
+      rankValue: (n: number) => `#${n}`,
+      tie: "tie",
       seeList: (n: number) =>
         n === 1 ? "See the project" : `See the ${n} projects`,
       per100k: "Per 100,000 people",

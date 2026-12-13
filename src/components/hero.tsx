@@ -43,14 +43,14 @@ const OUTLINES = CITIES.slice(0, -1).map(([, id]) => {
  * con el mismo ritmo que el texto (18 s, 2,25 s por ciudad). Decorativo.
  * Va centrado verticalmente respecto del kicker, el título y los botones: se centra
  * la forma (la caja menos los 44 px del nombre), así el nombre queda colgando abajo.
- * Va anclado al borde derecho del titular (40 px después de la línea más larga), no a una posición
- * fija: lejos, flotaba suelto y a medio dibujar parecía un trazo perdido.
+ * Va bien a la derecha, contra el borde del contenido (pedido del 13/12/2026). Se dibuja rápido y se
+ * sostiene cerrado (globals.css), así no queda como un trazo suelto lejos del titular.
  */
 function HeroOutline() {
   return (
     <div
       aria-hidden="true"
-      className="hero-outline pointer-events-none absolute top-1/2 left-[calc(100%+40px)] hidden h-80 w-52 translate-y-[calc(-50%+22px)] lg:block xl:h-96 xl:w-64"
+      className="hero-outline pointer-events-none absolute top-1/2 right-0 hidden h-80 w-52 translate-y-[calc(-50%+22px)] lg:block xl:h-96 xl:w-64"
     >
       {OUTLINES.map((o, i) => (
         <div key={i} style={{ "--k": i } as React.CSSProperties}>
@@ -119,7 +119,9 @@ function Actions({
           className="link arrow-link inline-flex min-h-12 items-center text-[17px]"
         >
           {t.common.sumarCta}
-          <span className="arrow ml-[0.3em]">→</span>
+          <span className="arrow ml-[0.3em]" aria-hidden="true">
+            →
+          </span>
         </Link>
       )}
     </div>
@@ -158,11 +160,11 @@ export function HeroNational({
     >
       {/* hero-head: con el mouse encima o el foco adentro, la ciudad y el contorno se frenan (globals.css). */}
       <div className="hero-head relative flex flex-1 flex-col justify-center">
+        <HeroOutline />
         <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}
         </p>
         <div className="relative w-fit max-w-full">
-          <HeroOutline />
           <h1 className={h1} aria-label={t.hero.titleLabel}>
             <span aria-hidden="true">
               {t.hero.titleA}
@@ -267,7 +269,9 @@ function Fresh({
         de pantalla (el explorador, ordenado por fecha). */}
       <Link href={recentHref} className="link arrow-link text-sm">
         {recentLabel}
-        <span className="arrow ml-[0.3em]">→</span>
+        <span className="arrow ml-[0.3em]" aria-hidden="true">
+          →
+        </span>
       </Link>
     </div>
   );

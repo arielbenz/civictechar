@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { estadoLabel, temaLabel } from "@/lib/i18n";
-import { ESTADOS, type Project } from "@/lib/types";
+import { enMarcha } from "@/lib/desafio";
+import { ESTADOS, type Project, statusDotRing } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
 
 /** Cuántos se ven antes de "Ver los N". */
@@ -75,20 +76,30 @@ export function NationalList({
                 >
                   {/* El punto es el estado, como en las tarjetas. */}
                   <span
-                    className="size-2 flex-none -translate-y-px rounded-full"
+                    aria-hidden="true"
+                    className={`size-2 flex-none -translate-y-px rounded-full ${statusDotRing(p.status)}`}
                     style={{ background: ESTADOS[p.status] }}
-                    title={estadoLabel(lang, p.status)}
                   />
                   {/* Nombre y tema como un solo texto, así en el celular se parte como una frase. */}
                   <span>
-                    <span className="sr-only">
-                      {estadoLabel(lang, p.status)}:
-                    </span>
+                    {/* El estado con su palabra a la vista cuando no está en marcha: solo con el color del
+                        punto, "Archivado" o "Sin revisar" casi no se distinguían. */}
+                    {enMarcha(p.status) && (
+                      <span className="sr-only">
+                        {estadoLabel(lang, p.status)}:
+                      </span>
+                    )}
                     {p.name}
                     {p.tema && (
                       <span className="font-normal text-muted">
                         {" "}
                         · {temaLabel(lang, p.tema)}
+                      </span>
+                    )}
+                    {!enMarcha(p.status) && (
+                      <span className="font-normal text-muted">
+                        {" "}
+                        · {estadoLabel(lang, p.status)}
                       </span>
                     )}
                   </span>

@@ -151,11 +151,17 @@ export default async function Page({
                     {links[s.id].map((l) =>
                       l.ext ? (
                         <a key={l.label} href={l.href} className={linkCls}>
-                          {l.label} <span className="arrow arrow-out">↗</span>
+                          {l.label}{" "}
+                          <span className="arrow arrow-out" aria-hidden="true">
+                            ↗
+                          </span>
                         </a>
                       ) : (
                         <Link key={l.label} href={l.href} className={linkCls}>
-                          {l.label} <span className="arrow">→</span>
+                          {l.label}{" "}
+                          <span className="arrow" aria-hidden="true">
+                            →
+                          </span>
                         </Link>
                       ),
                     )}

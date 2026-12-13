@@ -277,7 +277,10 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
                 href={href("/sumar")}
                 className="btn btn-accent arrow-link mt-7"
               >
-                {r.gapCta} <span className="arrow">→</span>
+                {r.gapCta}{" "}
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
               </Link>
               <p className="mt-5 text-sm text-on-inverse-muted">{r.gapOr}</p>
             </>

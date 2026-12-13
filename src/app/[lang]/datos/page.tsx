@@ -92,7 +92,10 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
             {downloads.map((x) => (
               <li key={x.href} className="rounded-2xl border border-line p-5">
                 <a href={x.href} className={linkCls}>
-                  {x.title} <span className="arrow arrow-out">↗</span>
+                  {x.title}{" "}
+                  <span className="arrow arrow-out" aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
                 <p className="mt-2 mb-0 text-[15px] leading-[1.6] text-muted">
                   {x.text}
@@ -168,7 +171,10 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
           </div>
           <p className="mt-6 mb-0">
             <Link href={lp(lang, "/metodologia#estados")} className={linkCls}>
-              {d.campos.estadosLink} <span className="arrow">→</span>
+              {d.campos.estadosLink}{" "}
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
           </p>
         </>
@@ -238,7 +244,10 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
               className="mt-4"
             />
             <Link href={lp(lang, "/legales")} className={`${linkCls} mt-4`}>
-              {d.licencia.legales} <span className="arrow">→</span>
+              {d.licencia.legales}{" "}
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
           </p>
         </>
@@ -250,7 +259,10 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
         <>
           <p className="mt-0 mb-4">{d.contanos.body}</p>
           <a href="mailto:hola@civictech.ar" className={linkCls}>
-            {d.contanos.cta} <span className="arrow">→</span>
+            {d.contanos.cta}{" "}
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         </>
       ),
