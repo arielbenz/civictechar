@@ -18,6 +18,7 @@ export function NationalList({
   projects: national,
   total,
   showList = true,
+  onOpen,
 }: {
   /** Los nacionales que pasan los filtros de la grilla, ya en su orden (en marcha primero). */
   projects: Project[];
@@ -25,6 +26,8 @@ export function NationalList({
   total: number;
   /** Sin provincia elegida los nacionales ya están en la grilla: se muestra solo la nota de fuentes. */
   showList?: boolean;
+  /** Abre la vista rápida, como el nombre de una tarjeta (con Ctrl/⌘ o clic del medio, la ficha). */
+  onOpen?: (p: Project) => void;
 }) {
   const { lang, t, href } = useI18n();
   const e = t.explorer;
@@ -38,6 +41,28 @@ export function NationalList({
     <li key={p.id}>
       <Link
         href={href(`/proyecto/${p.slug}`)}
+        onClick={(ev) => {
+          if (
+            !onOpen ||
+            ev.button !== 0 ||
+            ev.metaKey ||
+            ev.ctrlKey ||
+            ev.shiftKey ||
+            ev.altKey
+          )
+            return;
+          ev.preventDefault();
+          onOpen(p);
+        }}
+        aria-haspopup={onOpen ? "dialog" : undefined}
+        // El nombre accesible sin los "·" ni ":" del texto visible, que el lector de pantalla leía.
+        aria-label={[
+          p.name,
+          p.tema && temaLabel(lang, p.tema),
+          estadoLabel(lang, p.status),
+        ]
+          .filter(Boolean)
+          .join(", ")}
         className="inline-flex min-h-11 items-baseline gap-2.5 rounded-[22px] border border-line bg-surface px-4.5 py-2.5 text-[15px] leading-snug font-semibold text-ink no-underline hover:border-faint"
       >
         {/* El punto es el estado, como en las tarjetas. */}
@@ -57,9 +82,7 @@ export function NationalList({
           )}
           {/* El estado con su palabra, salvo "Activo" (el de siempre): solo con el color del punto,
               Activo y Prototipo, o Archivado y Sin revisar, no se distinguían. */}
-          {p.status === "Activo" ? (
-            <span className="sr-only">: {estadoLabel(lang, p.status)}</span>
-          ) : (
+          {p.status === "Activo" ? null : (
             <span className="font-normal text-muted">
               {" "}
               · {estadoLabel(lang, p.status)}

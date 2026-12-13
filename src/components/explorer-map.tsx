@@ -128,7 +128,10 @@ export function ExplorerMap({
     <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:max-h-[calc(100vh-2rem-var(--consent-h,0px))] min-[900px]:w-100 min-[900px]:overflow-y-auto">
       <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
         {repeats ? (
-          <span className="text-[13px] text-muted">{e.compareHint}</span>
+          // También un h3, así el mapa no desaparece de los encabezados al elegir una provincia.
+          <h3 className="m-0 text-[13px] font-normal text-muted">
+            {e.compareHint}
+          </h3>
         ) : (
           <>
             {/* Un h3 (el h2 es el nombre de la provincia elegida): quien navega por encabezados
@@ -174,7 +177,7 @@ export function ExplorerMap({
       <svg
         ref={mapRef}
         onPointerMove={onMove}
-        className={`map-3d block h-auto max-h-[70vh] w-full overflow-visible max-sm:max-h-[46vh] min-[900px]:max-h-[min(780px,calc(100vh-390px))] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
+        className={`map-3d block h-auto max-h-[70vh] w-full overflow-visible max-sm:max-h-[46vh] min-[900px]:max-h-[min(780px,max(280px,calc(100vh-390px-var(--consent-h,0px))))] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
         viewBox="0 -10 440 1010"
         role="group"
         aria-label={e.mapLabel}

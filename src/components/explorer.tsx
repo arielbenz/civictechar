@@ -43,7 +43,6 @@ import {
 } from "@/lib/explorer-filters";
 import { useI18n } from "./i18n-provider";
 import { NationalList } from "./national-list";
-import { Pagination } from "./pagination";
 import type { OrgLink } from "@/lib/organizations";
 import { ProjectCard } from "./project-card";
 import { ProvincePopover } from "./province-popover";
@@ -150,14 +149,13 @@ const PER_PAGE = 12;
  */
 const VOTES_MIN = 10;
 
-/** Pone (o saca) ?pagina= en la URL sin recargar. `push` suma una entrada al historial. */
-function setUrlPage(n: number, push = false) {
+/** Pone (o saca) ?pagina= en la URL sin recargar: cuántas tandas de 12 se ven, para compartir el link. */
+function setUrlPage(n: number) {
   const u = new URL(location.href);
   if (n > 1) u.searchParams.set("pagina", String(n));
   else u.searchParams.delete("pagina");
   if (u.href === location.href) return;
-  if (push) history.pushState(history.state, "", u);
-  else history.replaceState(history.state, "", u);
+  history.replaceState(history.state, "", u);
 }
 
 export function Explorer({
@@ -419,7 +417,7 @@ export function Explorer({
     }
     // En la home, la provincia va como ?provincia=: la URL sigue siendo la home (el mismo hero y el
     // mismo título), y el link compartido muestra lo mismo. Se escribe acá de una vez: el router de
-    // Next se queda con esta URL. Por eso "Sacar todo" pasa los filtros vacíos.
+    // Next se queda con esta URL. Por eso "Sacar búsqueda y filtros" pasa los filtros vacíos.
     if (id === ALL) u.searchParams.delete("provincia");
     else u.searchParams.set("provincia", id);
     // pushState y no replaceState: Atrás vuelve a la provincia anterior en lugar de salir de la home.
@@ -553,7 +551,7 @@ export function Explorer({
   // Un punto por ciudad con proyectos de lo que se está viendo. Caen después de las provincias.
   const dots = cityDots(shown);
 
-  // Paginación: 12 fichas por página. Cualquier cambio de filtro vuelve a la primera.
+  // De a 12 fichas ("Ver 12 más"). Cualquier cambio de filtro vuelve a las primeras 12.
   const filterKey = [
     sel,
     tema,
@@ -566,7 +564,9 @@ export function Explorer({
   const [pg, setPg] = useState({ key: filterKey, n: 1 });
   const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
   const page = pg.key === filterKey ? Math.min(pg.n, pages) : 1;
-  const pageItems = shown.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  // "Ver 12 más" suma tarjetas debajo de las que ya están (antes eran 13 páginas de 12 y cada una
+  // volvía arriba): ?pagina=3 son las primeras 36.
+  const pageItems = shown.slice(0, page * PER_PAGE);
   const listTop = useRef<HTMLDivElement>(null);
   const keyRef = useRef(filterKey);
   useEffect(() => {
@@ -587,15 +587,21 @@ export function Explorer({
     setUrlPage(page);
   }, [page]);
 
-  const goPage = (n: number) => {
-    setUrlPage(n, true);
-    setPg({ key: filterKey, n });
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    listTop.current?.scrollIntoView({
-      behavior: reduce ? "auto" : "smooth",
-      block: "start",
-    });
+  // Después de "Ver 12 más", el foco va al nombre de la primera tarjeta nueva: el teclado sigue por
+  // donde se mira (antes quedaba en el botón, fuera de la pantalla, después del salto).
+  const focusFrom = useRef<number | null>(null);
+  const loadMore = () => {
+    focusFrom.current = page * PER_PAGE;
+    setPg({ key: filterKey, n: page + 1 });
   };
+  useEffect(() => {
+    const i = focusFrom.current;
+    if (i === null) return;
+    focusFrom.current = null;
+    listTop.current?.children[i]
+      ?.querySelector<HTMLElement>("h3 a")
+      ?.focus({ preventScroll: false });
+  }, [page]);
   const temas = Array.from(
     new Set(projects.map((p) => p.tema).filter(Boolean) as string[]),
   ).sort((a, b) => temaLabel(lang, a).localeCompare(temaLabel(lang, b), lang));
@@ -650,7 +656,7 @@ export function Explorer({
     setWho("");
     setFl({});
   };
-  // "Sacar todo" saca la búsqueda y los filtros (los chips) y deja la provincia: no era un chip y se
+  // "Sacar búsqueda y filtros" saca la búsqueda y los filtros (los chips) y deja la provincia: no era un chip y se
   // perdía sin aviso. La provincia se saca con su ✕ (la burbuja, la barra del celular) o el selector.
   const clearAll = () => {
     clearOnlyFilters();
@@ -1094,13 +1100,17 @@ export function Explorer({
                     </span>
                   </button>
                 ))}
-                <button
-                  type="button"
-                  onClick={clearAll}
-                  className="link-quiet min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold decoration-current"
-                >
-                  {e.clearAll}
-                </button>
+                {/* Dice lo que saca (la provincia queda) y no aparece con la lista vacía: ahí ya están
+                    "Borrar la búsqueda" y "Sacar los filtros", y repetía lo mismo con otro nombre. */}
+                {shown.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className="link-quiet min-h-9 cursor-pointer border-0 bg-transparent px-2.5 text-sm font-semibold decoration-current"
+                  >
+                    {q.trim() ? e.clearAll : e.clearFilters}
+                  </button>
+                )}
               </>
             )}
             {/* Con teclado, una página de tarjetas son unas 48 paradas: este atajo salta al ranking. */}
@@ -1219,7 +1229,6 @@ export function Explorer({
               qn,
               who,
               ...TOGGLES.map(([k]) => (fl[k] ? k : "")),
-              page,
             ].join("|")}
             ref={listTop}
             tabIndex={-1}
@@ -1243,7 +1252,8 @@ export function Explorer({
               >
                 <div
                   className="card-in h-full [&>article]:h-full"
-                  style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
+                  // Cada tanda entra escalonada desde su primera tarjeta.
+                  style={{ "--i": i % PER_PAGE } as React.CSSProperties}
                 >
                   <ProjectCard
                     p={p}
@@ -1260,15 +1270,21 @@ export function Explorer({
             ))}
           </div>
 
-          {pages > 1 && (
-            <Pagination
-              page={page}
-              pages={pages}
-              from={(page - 1) * PER_PAGE + 1}
-              to={Math.min(page * PER_PAGE, shown.length)}
-              total={shown.length}
-              onGo={goPage}
-            />
+          {page < pages && (
+            <div className="mt-10 flex flex-col items-center gap-3">
+              <button
+                type="button"
+                onClick={loadMore}
+                className="btn btn-outline min-h-12"
+              >
+                {e.loadMore(
+                  Math.min(PER_PAGE, shown.length - pageItems.length),
+                )}
+              </button>
+              <p className="m-0 text-[13px] text-muted" aria-live="polite">
+                {e.showing(pageItems.length, shown.length)}
+              </p>
+            </div>
           )}
 
           {shown.length === 0 &&
@@ -1352,6 +1368,7 @@ export function Explorer({
             projects={nationalShown}
             total={national.length}
             showList={sel !== ALL}
+            onOpen={openQv}
           />
         </div>
       </div>

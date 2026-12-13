@@ -236,7 +236,10 @@ export function ProjectCard({
               pantallas: sin él, "nov" de hace dos años parecía reciente. */}
           <span aria-hidden={!!month0} className="min-w-0 truncate">
             {estadoLabel(lang, p.status)}
-            {month0 && ` · ${month0} ${p.reviewed_on!.slice(0, 4)}`}
+            {/* "rev." para que se lea como la fecha de la revisión: "Pausado · dic 2026" parecía
+                "pausado desde diciembre". */}
+            {month0 &&
+              ` · ${tr.common.reviewedAbbr} ${month0} ${p.reviewed_on!.slice(0, 4)}`}
           </span>
           {month0 && (
             <span className="sr-only">

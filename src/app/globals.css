@@ -39,6 +39,14 @@
     scroll-behavior: smooth;
     /* Reserva el lugar de la barra: abrir la vista rápida (que bloquea el scroll) ya no corre la página. */
     scrollbar-gutter: stable;
+    /* Con el aviso de cookies a la vista, el navegador no deja el foco debajo de él (WCAG 2.4.11). */
+    scroll-padding-bottom: var(--consent-h, 0px);
+  }
+
+  /* El contenido recibe el foco por código (al cerrar el aviso de cookies): sin contorno alrededor de
+     toda la página. Lo que se enfoca después con Tab sí lo muestra. */
+  #contenido:focus {
+    outline: none;
   }
 
   body {
@@ -990,7 +998,7 @@
      antes los dos primeros casi no se distinguían (1,41). */
   --map-r1: #9db4f1;
   /* El borde punteado de las provincias sin proyectos: la provincia vacía es una invitación. */
-  --map-empty: #8d96a5;
+  --map-empty: #808894; /* 3,3:1 contra el panel (antes 2,8:1, por debajo de WCAG 1.4.11) */
   --map-r2: #6a8ce5;
   --map-r3: #3b67da;
   --map-r4: #2148b6;
