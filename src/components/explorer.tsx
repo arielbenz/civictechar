@@ -650,12 +650,19 @@ export function Explorer({
     setWho("");
     setFl({});
   };
+  // "Sacar todo" saca la búsqueda y los filtros (los chips) y deja la provincia: no era un chip y se
+  // perdía sin aviso. La provincia se saca con su ✕ (la burbuja, la barra del celular) o el selector.
   const clearAll = () => {
-    pickProvince(ALL, false, EMPTY_FILTERS);
-    setTema("todos");
+    clearOnlyFilters();
     setQ("");
-    setFl({});
+    const u = new URL(location.href);
+    u.searchParams.delete("pagina");
+    u.searchParams.delete("por");
+    writeFilters(u, EMPTY_FILTERS);
+    window.history.pushState(null, "", u);
   };
+  /** La ✕ de la barra del celular: vuelve a toda la Argentina con los mismos filtros. */
+  const clearProvince = () => pickProvince(ALL, true);
 
   // El número de la página puede venir de la caché de antes del voto: se guarda el que vio
   // la persona (y después el que confirma el servidor) para que no vuelva atrás al recargar.
@@ -799,10 +806,12 @@ export function Explorer({
           count={filtering ? fcount : count}
           total={count}
           filtering={filtering}
+          // Lo que muestra el mapa: los locales. Con los 41 nacionales, decía 147 y las provincias
+          // sumaban 106 (los nacionales siguen en el hero y en "En todo el país").
           summary={
             filtering
-              ? e.ofTotal(shown.length, base)
-              : countOf(shown.length, words)
+              ? e.mapOfTotal(shown.filter(isLocal).length, located.length)
+              : e.mapSummary(located.length)
           }
           nameOf={nameOf}
           northToSouth={northToSouth}
@@ -957,7 +966,8 @@ export function Explorer({
                 type="button"
                 aria-expanded={filtersOpen}
                 onClick={() => setFiltersOpen(!filtersOpen)}
-                className="btn btn-outline btn-sm self-end sm:mb-1"
+                // Ancho fijo: "Menos filtros" es más largo y, al abrir, achicaba Provincia y Tema.
+                className="btn btn-outline btn-sm min-w-36 self-end sm:mb-1"
               >
                 {filtersOpen ? e.hideFilters : e.showFilters}
                 {!filtersOpen && hiddenActive > 0 && (
@@ -1031,7 +1041,8 @@ export function Explorer({
                       </svg>
                     </span>
                     {toggleLabel[k]}{" "}
-                    <span className="text-muted">{toggleCount(k, f)}</span>
+                    {/* Entre paréntesis, como en los selectores ("Tucumán (5)"): suelto parecía parte del nombre. */}
+                    <span className="text-muted">({toggleCount(k, f)})</span>
                   </button>
                 ))}
               </div>
@@ -1177,9 +1188,9 @@ export function Explorer({
                 </button>
                 <button
                   type="button"
-                  onClick={clearAll}
-                  aria-label={e.clearAll}
-                  title={e.clearAll}
+                  onClick={clearProvince}
+                  aria-label={e.seeAllArgentina}
+                  title={e.seeAllArgentina}
                   className="btn btn-ghost btn-sm size-10 px-0"
                 >
                   <svg
@@ -1287,9 +1298,13 @@ export function Explorer({
                         tsel === "Todos" &&
                         !who &&
                         !TOGGLES.some(([k]) => fl[k])
-                      ? sel !== ALL
-                        ? e.noMatchWide
-                        : e.noMatchWords
+                      ? // "Buscá en todo el país" solo si ahí hay: va con su botón "Ver N en todo el país".
+                        // Si tampoco hay, se dice (antes invitaba a una búsqueda que daba cero).
+                        sel === ALL
+                        ? e.noMatchWords
+                        : elsewhere > 0
+                          ? e.noMatchWide
+                          : e.noMatchNowhere
                       : e.noMatchText}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">

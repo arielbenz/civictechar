@@ -16,7 +16,7 @@
           "#4b5563",
           "#6b7280",
           "#9ca3af",
-          "#d6dae0",
+          "#878f99",
           "#f5f6f8"
         ]
       },
@@ -87,8 +87,8 @@
       "borde-campo": {
         "role": "neutral",
         "displayName": "Borde de Campo",
-        "canonical": "#d6dae0",
-        "dark": "#3b4354"
+        "canonical": "#878f99",
+        "dark": "#5e6677"
       },
       "rojo-error": {
         "role": "status",
@@ -378,7 +378,7 @@
       "refersTo": "button-quiet",
       "description": "Acciones de menos peso: filtros, opciones, Cancelar.",
       "html": "<button class=\"ds-btn-quiet\">Cancelar</button>",
-      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--color-field, #d6dae0); border-radius: 9999px; background: var(--color-surface, #fff); color: var(--color-ink, #111827); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease; } .ds-btn-quiet:hover { border-color: color-mix(in oklab, var(--color-field, #d6dae0), var(--color-ink, #111827) 45%); } .ds-btn-quiet:active { transform: translateY(1px) scale(0.98); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--color-field, #878f99); border-radius: 9999px; background: var(--color-surface, #fff); color: var(--color-ink, #111827); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease; } .ds-btn-quiet:hover { border-color: color-mix(in oklab, var(--color-field, #878f99), var(--color-ink, #111827) 45%); } .ds-btn-quiet:active { transform: translateY(1px) scale(0.98); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
     },
     {
       "name": "Filtro (toggle)",
@@ -386,7 +386,7 @@
       "refersTo": "button-toggle-on",
       "description": "Opción que se prende y se apaga; encendida pasa a tinta.",
       "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-toggle\" aria-pressed=\"true\">Inundaciones</button><button class=\"ds-toggle\" aria-pressed=\"false\">Transporte</button></div>",
-      "css": ".ds-toggle { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--color-field, #d6dae0); border-radius: 9999px; background: var(--color-surface, #fff); color: var(--color-body, #374151); font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; } .ds-toggle:hover { color: var(--color-ink, #111827); border-color: color-mix(in oklab, var(--color-field, #d6dae0), var(--color-ink, #111827) 45%); } .ds-toggle[aria-pressed=\"true\"] { background: var(--color-ink, #111827); color: var(--color-on-ink, #fff); border-color: var(--color-ink, #111827); } .ds-toggle:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
+      "css": ".ds-toggle { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--color-field, #878f99); border-radius: 9999px; background: var(--color-surface, #fff); color: var(--color-body, #374151); font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; } .ds-toggle:hover { color: var(--color-ink, #111827); border-color: color-mix(in oklab, var(--color-field, #878f99), var(--color-ink, #111827) 45%); } .ds-toggle[aria-pressed=\"true\"] { background: var(--color-ink, #111827); color: var(--color-on-ink, #fff); border-color: var(--color-ink, #111827); } .ds-toggle:focus-visible { outline: 3px solid var(--color-accent, #1d4ed8); outline-offset: 2px; }"
     },
     {
       "name": "Campo",
@@ -394,7 +394,7 @@
       "refersTo": "field",
       "description": "Input, textarea y select, con etiqueta encima.",
       "html": "<label class=\"ds-label\">Nombre del proyecto<input class=\"ds-field\" placeholder=\"Ej.: Cota Cero\"></label>",
-      "css": ".ds-label { display: flex; flex-direction: column; gap: 7px; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: var(--color-body, #374151); } .ds-field { font: inherit; font-size: 16px; color: var(--color-ink, #111827); padding: 12px 14px; min-height: 50px; border: 1.5px solid var(--color-field, #d6dae0); border-radius: 14px; background: var(--color-surface, #fff); width: 100%; box-sizing: border-box; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-field::placeholder { color: var(--color-faint, #6b7280); } .ds-field:hover { border-color: color-mix(in oklab, var(--color-field, #d6dae0), var(--color-ink, #111827) 30%); } .ds-field:focus-visible { outline: none; border-color: var(--color-accent, #1d4ed8); box-shadow: 0 0 0 4px var(--color-accent-soft, #eef3ff); } .ds-field[aria-invalid=\"true\"] { border-color: var(--color-danger, #b91c1c); }"
+      "css": ".ds-label { display: flex; flex-direction: column; gap: 7px; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: var(--color-body, #374151); } .ds-field { font: inherit; font-size: 16px; color: var(--color-ink, #111827); padding: 12px 14px; min-height: 50px; border: 1.5px solid var(--color-field, #878f99); border-radius: 14px; background: var(--color-surface, #fff); width: 100%; box-sizing: border-box; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-field::placeholder { color: var(--color-faint, #6b7280); } .ds-field:hover { border-color: color-mix(in oklab, var(--color-field, #878f99), var(--color-ink, #111827) 30%); } .ds-field:focus-visible { outline: none; border-color: var(--color-accent, #1d4ed8); box-shadow: 0 0 0 4px var(--color-accent-soft, #eef3ff); } .ds-field[aria-invalid=\"true\"] { border-color: var(--color-danger, #b91c1c); }"
     },
     {
       "name": "Link en el texto",

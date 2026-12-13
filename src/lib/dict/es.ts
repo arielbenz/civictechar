@@ -71,7 +71,6 @@ export const es = {
     verifiedOn: (month: string) => `Verificado en ${month}`,
     helpWanted: "Buscan ayuda:",
     likeLabel: "Me sirvió",
-    reviewedShort: (month: string) => `revisado en ${month}`,
     copied: "Copiado ✓",
   },
 
@@ -146,7 +145,7 @@ export const es = {
 
   home: {
     featuredLabel: "Proyecto del mes",
-    featuredLast: "El más reciente proyecto del mes",
+    featuredLast: "El último proyecto del mes",
     featuredArchive: "Ver los anteriores",
     whatTitle: "Qué entra en el mapa",
     howWeWork: "Cómo armamos el mapa, paso a paso",
@@ -171,7 +170,7 @@ export const es = {
     apiKicker: "Datos abiertos",
     apiTitle: "El mapa también es un dato abierto",
     apiText:
-      "Todo el directorio está disponible como JSON, sin registro. Usalo para tu propio mapa, una investigación o un bot. Licencia CC BY-NC-SA: citá la fuente y compartí igual.",
+      "Todo el directorio está disponible como JSON, sin registro. Usalo para tu propio mapa, una investigación o un bot. Licencia CC BY-NC-SA: citá la fuente, sin uso comercial, y compartí igual.",
     apiCopy: "Copiar el link de los datos",
     apiDoi: "Copia mensual con DOI",
     apiCite: "Cómo citar",
@@ -242,8 +241,11 @@ export const es = {
     helpWanted: "Buscan ayuda",
     removeFilter: (l: string) => `Quitar filtro ${l}`,
     clearAll: "Sacar todo",
+    seeAllArgentina: "Ver toda la Argentina",
     pickProvince: "Elegí una provincia",
-    compareHint: "Elegí otra para comparar",
+    compareHint: "Tocá otra provincia para verla",
+    mapSummary: (n: number) => `${n} en provincias`,
+    mapOfTotal: (n: number, total: number) => `${n} de ${total} en provincias`,
     legendCity: "Ciudad con proyectos",
     mapLabel:
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
@@ -268,6 +270,8 @@ export const es = {
     noMatchText: "Probá con otras palabras o sacá algún filtro.",
     noMatchWide: "Probá con otras palabras o buscá en todo el país.",
     noMatchWords: "Probá con otras palabras.",
+    noMatchNowhere:
+      "Tampoco hay en el resto del país: probá con otras palabras.",
     noneHere: "Sin proyectos acá",
     noMatchFilters: "Sacá algún filtro para ver más.",
     seeNationwide: (n: number) =>
@@ -280,6 +284,7 @@ export const es = {
     nationalTitle: "En todo el país",
     nationalCount: (n: number) => (n === 1 ? "1 proyecto" : `${n} proyectos`),
     nationalOf: (n: number, total: number) => `${n} de ${total}`,
+    nationalRunning: "En marcha",
     nationalStopped: "Los que no están en marcha",
     nationalAll: (n: number) => `Ver los ${n}`,
     nationalLess: "Ver menos",
@@ -1078,7 +1083,7 @@ export const es = {
     gapOpenCta: "Ver datos para arrancar",
     gapNoUrl:
       "todavía no tienen un link verificado. Si conocés la web de alguno, avisanos.",
-    note: "Población: Censo 2022 (INDEC). Cada proyecto local cuenta en su provincia, igual que en el mapa: los de alcance nacional no suman en ninguna, aunque tengan base en una (por ejemplo, en CABA). Licencia CC BY-NC-SA: podés usar estos números citando a civictech.ar.",
+    note: "Población: Censo 2022 (INDEC). Cada proyecto local cuenta en su provincia, igual que en el mapa: los de alcance nacional no suman en ninguna, aunque tengan base en una (por ejemplo, en CABA). Licencia CC BY-NC-SA: podés usar estos números citando a civictech.ar y sin fines comerciales.",
   },
 
   recursos: {

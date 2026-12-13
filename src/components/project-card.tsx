@@ -95,13 +95,15 @@ export function ProjectCard({
             </Link>
           </h3>
           {org1 ? (
+            // py-1 en el párrafo y en el link: el área de toque llega a 24 px sin mover nada (el -mb-1
+            // descuenta el relleno de abajo); medía 16 px, solo y pegado al nombre del proyecto.
             <p
-              className="m-0 mt-1 line-clamp-2 text-[13px] text-muted"
+              className="m-0 -mb-1 line-clamp-2 py-1 text-[13px] text-muted"
               title={orgs.map((o) => o.name).join(", ")}
             >
               <Link
                 href={href(`/organizacion/${org1.slug}`)}
-                className="text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
+                className="py-1 text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
               >
                 {org1.name}
               </Link>
@@ -123,10 +125,10 @@ export function ProjectCard({
             // Una persona con link (su sitio, Instagram o LinkedIn): el nombre lleva a su página, con ↗
             // porque sale del sitio. El nombre del autor hace siempre lo mismo: llevar a su página, si
             // tiene; si no, es texto (antes a veces filtraba el mapa, y no se sabía qué iba a pasar).
-            <p className="m-0 mt-1 line-clamp-2 text-[13px] text-muted">
+            <p className="m-0 -mb-1 line-clamp-2 py-1 text-[13px] text-muted">
               <a
                 href={p.maker_url}
-                className="text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
+                className="py-1 text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
               >
                 {p.maker}
                 <span aria-hidden="true" className="ml-0.5">
@@ -215,8 +217,9 @@ export function ProjectCard({
         </div>
       )}
       {/* Pie en una línea: estado (con el mes de la última revisión) a la izquierda y el voto a la derecha.
-          Siempre en una línea: si no entra, el estado se corta con "…" (el globo da la fecha entera).
-          Antes "Me sirvió" bajaba a otra línea en algunas tarjetas y la fila quedaba despareja. */}
+          "Pausado · dic 2026", corto: con "revisado en" no entraba y se cortaba justo en el año, y solo
+          en los estados largos (Pausado, Archivado), los que más importan. "Revisado en…" queda en el
+          globo y en lo que lee el lector de pantalla. */}
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-4">
         <StatusTip
           tip={
@@ -229,21 +232,17 @@ export function ProjectCard({
             className={`size-1.75 flex-none rounded-full ${live ? "live-dot" : ""} ${statusDotRing(p.status)}`}
             style={{ background: ESTADOS[p.status] }}
           />
-          {/* Todo el texto en un solo span: así el subrayado no se corta antes del año. */}
-          <span className="min-w-0 truncate">
+          {/* Todo el texto en un solo span: así el subrayado no se corta. Con el año en todas las
+              pantallas: sin él, "nov" de hace dos años parecía reciente. */}
+          <span aria-hidden={!!month0} className="min-w-0 truncate">
             {estadoLabel(lang, p.status)}
-            {/* "revisado en" para que no se lea como la fecha del estado ("Archivado · nov"). El año,
-                desde sm: en el celular la línea no da, y sin él "nov" de hace dos años parecía reciente. */}
-            {month0 && (
-              <>
-                {` · ${tr.common.reviewedShort(month0)}`}
-                <span className="hidden sm:inline">
-                  {" "}
-                  {p.reviewed_on!.slice(0, 4)}
-                </span>
-              </>
-            )}
+            {month0 && ` · ${month0} ${p.reviewed_on!.slice(0, 4)}`}
           </span>
+          {month0 && (
+            <span className="sr-only">
+              {`${estadoLabel(lang, p.status)}. ${tr.common.verifiedOn(longMonthL(lang, p.reviewed_on!))}`}
+            </span>
+          )}
         </StatusTip>
         {/* El voto con su palabra a la vista: solo "0 ↑" no se entendía. El número entra en el
             nombre accesible (antes un aria-label lo tapaba) y se ve recién cuando hay votos. */}

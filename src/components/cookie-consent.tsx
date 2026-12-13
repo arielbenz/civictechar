@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useI18n } from "./i18n-provider";
 import Script from "next/script";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { saveChoice, useConsent } from "@/lib/consent";
 
 // Etiqueta de Google que da Analytics (contenedor GTM, es público): ya trae configurada la propiedad de GA4.
@@ -42,6 +42,27 @@ export function CookieConsent() {
   const show = ready && choice === null;
   const { t, href } = useI18n();
   const c = t.cookies;
+  const bar = useRef<HTMLDivElement>(null);
+
+  // Mientras el aviso está a la vista, la página le reserva su alto (--consent-h): el panel del mapa y
+  // el hero se achican esa medida y el final de la página se puede leer. Antes tapaba el link de la
+  // burbuja a 1280 × 720 y "Ver los recientes" en el celular.
+  useEffect(() => {
+    const el = bar.current;
+    const root = document.documentElement;
+    if (!show || !el) return;
+    const ro = new ResizeObserver(() =>
+      root.style.setProperty(
+        "--consent-h",
+        `${Math.ceil(window.innerHeight - el.getBoundingClientRect().top)}px`,
+      ),
+    );
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--consent-h");
+    };
+  }, [show]);
 
   return (
     <>
@@ -59,6 +80,7 @@ export function CookieConsent() {
       )}
       {show && (
         <div
+          ref={bar}
           role="region"
           aria-label={c.region}
           // En el celular va más compacto y pegado abajo, para no tapar media pantalla. Desde md, una barra

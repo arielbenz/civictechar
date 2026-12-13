@@ -7,7 +7,7 @@
   --color-faint: #6b7280;
   --color-line: #e3e6ea;
   --color-line-soft: #eceef1;
-  --color-field: #d6dae0;
+  --color-field: #878f99;
   --color-soft: #f5f6f8;
   --color-accent: #1d4ed8;
   --color-accent-soft: #eef3ff;
@@ -45,6 +45,8 @@
     background: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    /* El alto del aviso de cookies mientras está a la vista (cookie-consent.tsx): el final no queda tapado. */
+    padding-bottom: var(--consent-h, 0px);
   }
 
   a {
@@ -1100,7 +1102,7 @@
     --color-faint: #8d96a5;
     --color-line: #2b3242;
     --color-line-soft: #222937;
-    --color-field: #3b4354;
+    --color-field: #5e6677;
     --color-soft: #151a24;
     --color-surface: #0c1017;
     --color-accent: #5b93ff;
@@ -1156,7 +1158,7 @@
   --color-faint: #8d96a5;
   --color-line: #2b3242;
   --color-line-soft: #222937;
-  --color-field: #3b4354;
+  --color-field: #5e6677;
   --color-soft: #151a24;
   --color-surface: #0c1017;
   --color-accent: #5b93ff;

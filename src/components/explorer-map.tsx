@@ -11,7 +11,7 @@ import { useI18n } from "./i18n-provider";
  * globals.css (cambian en modo oscuro).
  */
 /** Provincias que en el mapa chico (el celular) quedan por debajo de 24 px para tocar. */
-const SMALL = ["tucuman", "misiones"];
+const SMALL = ["tucuman", "misiones", "jujuy", "san-luis"];
 
 const RAMP = (c: number) =>
   c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4;
@@ -105,17 +105,37 @@ export function ExplorerMap({
   const repeats = !!sel && shown === sel;
   const hc = shown ? count(shown) : 0;
   const hoverDot = dots.find((d) => d.key === hoverPlace);
+  // La elegida, si es chica (Tucumán, Misiones…), lleva su nombre en un globo: con solo el borde de
+  // tinta, después de bajar por la lista costaba encontrarla. Las grandes se ven solas.
+  const selPin = (() => {
+    if (!sel || sel === "caba") return null;
+    const d = PROVINCE_SHAPES.find((p) => p.id === sel)?.d;
+    if (!d) return null;
+    const pts = [...d.matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)];
+    const xs = pts.map((m) => Number(m[1]));
+    const ys = pts.map((m) => Number(m[2]));
+    const [x0, x1, y0, y1] = [
+      Math.min(...xs),
+      Math.max(...xs),
+      Math.min(...ys),
+      Math.max(...ys),
+    ];
+    if (x1 - x0 > 45 && y1 - y0 > 45) return null;
+    return { x: (x0 + x1) / 2, y: y0 + 6 };
+  })();
 
   return (
-    <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:max-h-[calc(100vh-2rem)] min-[900px]:w-100 min-[900px]:overflow-y-auto">
+    <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:max-h-[calc(100vh-2rem-var(--consent-h,0px))] min-[900px]:w-100 min-[900px]:overflow-y-auto">
       <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
         {repeats ? (
           <span className="text-[13px] text-muted">{e.compareHint}</span>
         ) : (
           <>
-            <span className="font-display text-[17px] font-bold whitespace-nowrap">
+            {/* Un h3 (el h2 es el nombre de la provincia elegida): quien navega por encabezados
+                encuentra el mapa. */}
+            <h3 className="m-0 font-display text-[17px] font-bold whitespace-nowrap">
               {shown ? nameOf(shown) : e.pickProvince}
-            </span>
+            </h3>
             <span className="text-right text-[13px] text-muted">
               {shown
                 ? filtering
@@ -205,7 +225,7 @@ export function ExplorerMap({
           </a>
         ))}
         {/* Las provincias chicas suman un área de toque invisible de 24 px (un borde transparente
-            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px y Misiones 19×21. */}
+            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px, Misiones 19×21, Jujuy 24×22 y San Luis 20×37. */}
         {SMALL.map((id) => {
           const d = PROVINCE_SHAPES.find((p) => p.id === id)?.d;
           return (
@@ -300,11 +320,20 @@ export function ExplorerMap({
               />
             );
           })}
+          {!hoverDot && selPin && (
+            <CityPin
+              x={selPin.x}
+              y={selPin.y}
+              label={nameOf(sel!)}
+              k={fs(12) / 12}
+            />
+          )}
           {hoverDot && (
             <CityPin
               x={hoverDot.x}
               y={hoverDot.y}
               label={`${hoverDot.name} · ${hoverDot.count}`}
+              k={fs(12) / 12}
             />
           )}
         </g>
@@ -340,12 +369,23 @@ export function ExplorerMap({
   );
 }
 
-function CityPin({ x, y, label }: { x: number; y: number; label: string }) {
+function CityPin({
+  x,
+  y,
+  label,
+  k = 1,
+}: {
+  x: number;
+  y: number;
+  label: string;
+  /** Escala: con el mapa chico, el globo se agranda como los otros textos (no baja de 11 px). */
+  k?: number;
+}) {
   const w = Math.round(label.length * 6.9 + 22);
   const left = x > 300;
   const bx = left ? -w - 8 : 8;
   return (
-    <g className="map-pin" transform={`translate(${x} ${y})`}>
+    <g className="map-pin" transform={`translate(${x} ${y}) scale(${k})`}>
       <rect x={bx} y={-30} width={w} height={24} rx={12} />
       <text
         x={bx + 11}

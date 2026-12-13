@@ -68,7 +68,6 @@ export const en: Dict = {
     verifiedOn: (month: string) => `Checked ${month}`,
     helpWanted: "Looking for help:",
     likeLabel: "Useful",
-    reviewedShort: (month: string) => `checked in ${month}`,
     copied: "Copied ✓",
   },
 
@@ -146,7 +145,7 @@ export const en: Dict = {
 
   home: {
     featuredLabel: "Project of the month",
-    featuredLast: "The most recent project of the month",
+    featuredLast: "The latest project of the month",
     featuredArchive: "See previous ones",
     whatTitle: "What goes on the map",
     howWeWork: "How we build the map, step by step",
@@ -171,7 +170,7 @@ export const en: Dict = {
     apiKicker: "Open data",
     apiTitle: "The map is open data too",
     apiText:
-      "The whole directory is available as JSON, no sign-up needed. Use it for your own map, a research project or a bot. CC BY-NC-SA license: credit the source and share alike.",
+      "The whole directory is available as JSON, no sign-up needed. Use it for your own map, a research project or a bot. CC BY-NC-SA license: credit the source, no commercial use, and share alike.",
     apiCopy: "Copy the data link",
     apiDoi: "Monthly copy with a DOI",
     apiCite: "How to cite",
@@ -241,8 +240,11 @@ export const en: Dict = {
     helpWanted: "Looking for help",
     removeFilter: (l: string) => `Remove filter ${l}`,
     clearAll: "Remove all",
+    seeAllArgentina: "See all of Argentina",
     pickProvince: "Pick a province",
-    compareHint: "Pick another to compare",
+    compareHint: "Pick another province to see it",
+    mapSummary: (n: number) => `${n} in provinces`,
+    mapOfTotal: (n: number, total: number) => `${n} of ${total} in provinces`,
     legendCity: "City with projects",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
@@ -267,6 +269,7 @@ export const en: Dict = {
     noMatchText: "Try other words or remove a filter.",
     noMatchWide: "Try other words or search the whole country.",
     noMatchWords: "Try other words.",
+    noMatchNowhere: "None in the rest of the country either: try other words.",
     noneHere: "None here",
     noMatchFilters: "Remove a filter to see more.",
     seeNationwide: (n: number) =>
@@ -279,6 +282,7 @@ export const en: Dict = {
     nationalTitle: "Nationwide",
     nationalCount: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
     nationalOf: (n: number, total: number) => `${n} of ${total}`,
+    nationalRunning: "Running",
     nationalStopped: "Not running",
     nationalAll: (n: number) => `See all ${n}`,
     nationalLess: "See fewer",
@@ -1072,7 +1076,7 @@ export const en: Dict = {
     gapOpenCta: "See data to get started",
     gapNoUrl:
       "don't have a verified link yet. If you know the website of one, let us know.",
-    note: "Population: 2022 Census (INDEC). Each local project counts in its province, as on the map: nationwide projects don't count in any, even if they're based in one (for example, in CABA). CC BY-NC-SA license: you can use these numbers crediting civictech.ar.",
+    note: "Population: 2022 Census (INDEC). Each local project counts in its province, as on the map: nationwide projects don't count in any, even if they're based in one (for example, in CABA). CC BY-NC-SA license: you can use these numbers crediting civictech.ar, for non-commercial purposes.",
   },
 
   recursos: {

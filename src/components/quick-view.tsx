@@ -233,10 +233,10 @@ export function QuickView({
             type="button"
             onClick={onLike}
             aria-pressed={liked}
-            className={`pop inline-flex min-h-12 cursor-pointer items-center gap-1.75 rounded-full border-[1.5px] px-4 text-[15px] font-semibold ${
-              liked
-                ? "border-accent bg-accent-soft text-accent"
-                : "border-line bg-surface text-ink"
+            // Discreto, como en las tarjetas: con borde pesaba igual que "Visitar el sitio" y no se sabía
+            // cuál era la acción principal.
+            className={`pop inline-flex min-h-12 cursor-pointer items-center gap-1.75 rounded-full border-0 bg-transparent px-2 text-[15px] font-semibold ${
+              liked ? "text-accent" : "text-body hover:text-ink"
             }`}
           >
             <svg
@@ -257,9 +257,15 @@ export function QuickView({
               <span className="pop-num tabular-nums">· {likes}</span>
             )}
           </button>
+          {/* Una sola acción principal: "Visitar el sitio" si está en marcha (la ficha queda como link);
+              si no, la ficha, que dice qué pasó, y "Visitar" baja a secundario. */}
           <Link
             href={href(`/proyecto/${p.slug}`)}
-            className="btn btn-outline min-h-12"
+            className={
+              running
+                ? "link inline-flex min-h-12 items-center text-[15px] font-semibold"
+                : "btn btn-primary min-h-12"
+            }
           >
             {q.full}
           </Link>
