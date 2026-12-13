@@ -234,18 +234,14 @@ export function ProjectCard({
           />
           {/* Todo el texto en un solo span: así el subrayado no se corta. Con el año en todas las
               pantallas: sin él, "nov" de hace dos años parecía reciente. */}
-          <span aria-hidden={!!month0} className="min-w-0 truncate">
+          {/* "revisado" para que se lea como la fecha de la revisión ("Pausado · dic 2026" parecía
+              "pausado desde diciembre"; "rev." no se entendía). Lo que se ve es también lo que lee el
+              lector de pantalla (WCAG 2.5.3): el mes entero está en el globo. */}
+          <span className="min-w-0 sm:truncate">
             {estadoLabel(lang, p.status)}
-            {/* "rev." para que se lea como la fecha de la revisión: "Pausado · dic 2026" parecía
-                "pausado desde diciembre". */}
             {month0 &&
               ` · ${tr.common.reviewedAbbr} ${month0} ${p.reviewed_on!.slice(0, 4)}`}
           </span>
-          {month0 && (
-            <span className="sr-only">
-              {`${estadoLabel(lang, p.status)}. ${tr.common.verifiedOn(longMonthL(lang, p.reviewed_on!))}`}
-            </span>
-          )}
         </StatusTip>
         {/* El voto con su palabra a la vista: solo "0 ↑" no se entendía. El número entra en el
             nombre accesible (antes un aria-label lo tapaba) y se ve recién cuando hay votos. */}
@@ -253,7 +249,7 @@ export function ProjectCard({
           type="button"
           onClick={onLike}
           aria-pressed={liked}
-          className={`pop inline-flex min-h-8 flex-none cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold whitespace-nowrap ${
+          className={`pop inline-flex min-h-8 flex-none cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-1 text-[13px] font-semibold whitespace-nowrap max-sm:min-h-11 ${
             liked ? "text-accent" : "text-body hover:text-ink"
           }`}
         >
@@ -323,7 +319,9 @@ function StatusTip({
   }, [open]);
 
   const cls =
-    "inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-body";
+    // En el celular el estado puede ocupar dos líneas ("Sin novedades · revisado dic 2026" no entraba
+    // al lado de "Me sirvió"); desde sm va en una y, si no entra, se corta.
+    "inline-flex items-center gap-1.5 text-left text-xs font-semibold sm:whitespace-nowrap text-body";
   if (!tip) return <span className={`${cls} min-w-0`}>{children}</span>;
   return (
     <span
@@ -339,7 +337,7 @@ function StatusTip({
         onClick={() => setOpen(true)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        className={`${cls} min-h-8 max-w-full cursor-pointer border-0 bg-transparent p-0 underline decoration-faint decoration-dotted underline-offset-4`}
+        className={`${cls} min-h-8 max-w-full cursor-pointer border-0 bg-transparent p-0 underline decoration-faint decoration-dotted underline-offset-4 max-sm:min-h-11`}
       >
         {children}
       </button>

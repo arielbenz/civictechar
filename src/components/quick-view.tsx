@@ -95,7 +95,7 @@ export function QuickView({
         role="dialog"
         aria-modal="true"
         aria-labelledby="qv-title"
-        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex max-h-[88vh] flex-col overflow-y-auto rounded-t-3xl border-t border-line bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-auto sm:max-h-[calc(100vh-2rem)] sm:w-[min(540px,calc(100vw-32px))] sm:rounded-[28px] sm:border"
+        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex max-h-[92dvh] flex-col overflow-y-auto rounded-t-3xl border-t border-line bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-auto sm:max-h-[calc(100vh-2rem)] sm:w-[min(540px,calc(100vw-32px))] sm:rounded-[28px] sm:border"
       >
         <div className="flex flex-col gap-5.5 p-7">
           <div className="flex items-start justify-between gap-3">
@@ -235,7 +235,7 @@ export function QuickView({
             aria-pressed={liked}
             // Discreto, como en las tarjetas: con borde pesaba igual que "Visitar el sitio" y no se sabía
             // cuál era la acción principal.
-            className={`pop inline-flex min-h-12 cursor-pointer items-center gap-1.75 rounded-full border-0 bg-transparent px-2 text-[15px] font-semibold ${
+            className={`pop inline-flex min-h-12 cursor-pointer items-center gap-1.75 rounded-full border-0 bg-transparent px-2 text-[15px] font-semibold max-sm:order-5 ${
               liked ? "text-accent" : "text-body hover:text-ink"
             }`}
           >
@@ -263,8 +263,8 @@ export function QuickView({
             href={href(`/proyecto/${p.slug}`)}
             className={
               running
-                ? "link inline-flex min-h-12 items-center text-[15px] font-semibold"
-                : "btn btn-primary min-h-12"
+                ? "link inline-flex min-h-12 items-center text-[15px] font-semibold max-sm:order-4 max-sm:w-full max-sm:justify-center"
+                : "btn btn-primary min-h-12 max-sm:order-1 max-sm:flex-1"
             }
           >
             {q.full}
@@ -274,7 +274,7 @@ export function QuickView({
           {p.url ? (
             <a
               href={p.url}
-              className={`btn ml-auto min-h-12 ${running ? "btn-accent" : "btn-outline"}`}
+              className={`btn ml-auto min-h-12 max-sm:ml-0 max-sm:flex-1 ${running ? "btn-accent max-sm:order-1" : "btn-outline max-sm:order-2"}`}
               title={running ? undefined : q.mayNotWork}
             >
               {q.visit}
@@ -292,18 +292,21 @@ export function QuickView({
               </svg>
             </a>
           ) : (
-            <span className="ml-auto text-[13px] text-muted">{q.noUrl}</span>
+            <span className="ml-auto text-[13px] text-muted max-sm:order-2">
+              {q.noUrl}
+            </span>
           )}
           {p.url && !running && (
-            <p className="m-0 w-full text-right text-[13px] text-muted">
+            <p className="m-0 w-full text-right text-[13px] text-muted max-sm:order-3 max-sm:text-center">
               {q.mayNotWork}
             </p>
           )}
-          {/* En el celular, "Cerrar" también abajo, al alcance del pulgar (la X queda arriba). */}
+          {/* En el celular, la acción principal primero (con "Visitar" o la ficha al lado, si es botón),
+              y abajo "Me sirvió" y "Cerrar" (al alcance del pulgar; la X queda arriba) en la misma fila. */}
           <button
             type="button"
             onClick={onClose}
-            className="btn btn-ghost btn-block min-h-11 sm:hidden"
+            className="btn btn-ghost ml-auto min-h-11 max-sm:order-6 sm:hidden"
           >
             {q.close}
           </button>

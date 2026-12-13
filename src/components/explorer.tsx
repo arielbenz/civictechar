@@ -590,9 +590,9 @@ export function Explorer({
   // Después de "Ver 12 más", el foco va al nombre de la primera tarjeta nueva: el teclado sigue por
   // donde se mira (antes quedaba en el botón, fuera de la pantalla, después del salto).
   const focusFrom = useRef<number | null>(null);
-  const loadMore = () => {
+  const loadMore = (n = page + 1) => {
     focusFrom.current = page * PER_PAGE;
-    setPg({ key: filterKey, n: page + 1 });
+    setPg({ key: filterKey, n });
   };
   useEffect(() => {
     const i = focusFrom.current;
@@ -816,7 +816,13 @@ export function Explorer({
           // sumaban 106 (los nacionales siguen en el hero y en "En todo el país").
           summary={
             filtering
-              ? e.mapOfTotal(shown.filter(isLocal).length, located.length)
+              ? // Con los nacionales que quedan afuera del mapa: "8 de 106 en provincias (+1 nacional)",
+                // así cierra con el "9 de 147" de la lista y el "(9)" del selector.
+                e.mapOfTotal(
+                  shown.filter(isLocal).length,
+                  located.length,
+                  shown.filter((p) => !isLocal(p)).length,
+                )
               : e.mapSummary(located.length)
           }
           nameOf={nameOf}
@@ -868,7 +874,14 @@ export function Explorer({
                 projects={located.filter((p) => p.province_id === pop)}
                 per100k={count(pop) / ((POPULATION[pop] ?? 1) * 10)}
                 onPage={initialProvince === pop}
-                onClose={() => setPop(null)}
+                onClose={() => {
+                  setPop(null);
+                  clearProvince();
+                  // El foco al selector de provincia: si no, se perdía en el body.
+                  document
+                    .querySelector<HTMLElement>('select[name="provincia"]')
+                    ?.focus({ preventScroll: true });
+                }}
               />
             )
           }
@@ -972,8 +985,9 @@ export function Explorer({
                 type="button"
                 aria-expanded={filtersOpen}
                 onClick={() => setFiltersOpen(!filtersOpen)}
-                // Ancho fijo: "Menos filtros" es más largo y, al abrir, achicaba Provincia y Tema.
-                className="btn btn-outline btn-sm min-w-36 self-end sm:mb-1"
+                // Ancho fijo ("Menos filtros" es más largo y, al abrir, achicaba Provincia y Tema) y el alto
+                // de los selectores de su fila (50 px), apoyado abajo con ellos.
+                className="btn btn-outline btn-sm h-12.5 min-w-36 self-end"
               >
                 {filtersOpen ? e.hideFilters : e.showFilters}
                 {!filtersOpen && hiddenActive > 0 && (
@@ -1272,15 +1286,27 @@ export function Explorer({
 
           {page < pages && (
             <div className="mt-10 flex flex-col items-center gap-3">
-              <button
-                type="button"
-                onClick={loadMore}
-                className="btn btn-outline min-h-12"
-              >
-                {e.loadMore(
-                  Math.min(PER_PAGE, shown.length - pageItems.length),
+              {/* "Ver todos" al lado: ver los 147 de a 12 eran 12 clics. */}
+              <div className="flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => loadMore()}
+                  className="btn btn-outline min-h-12"
+                >
+                  {e.loadMore(
+                    Math.min(PER_PAGE, shown.length - pageItems.length),
+                  )}
+                </button>
+                {shown.length - pageItems.length > PER_PAGE && (
+                  <button
+                    type="button"
+                    onClick={() => loadMore(pages)}
+                    className="btn btn-ghost min-h-12"
+                  >
+                    {e.loadAll(shown.length)}
+                  </button>
                 )}
-              </button>
+              </div>
               <p className="m-0 text-[13px] text-muted" aria-live="polite">
                 {e.showing(pageItems.length, shown.length)}
               </p>

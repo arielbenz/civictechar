@@ -69,14 +69,20 @@ export function ProvincePopover({
   const box = useRef<HTMLDivElement>(null);
   const shape = fit(d);
 
-  // La burbuja queda debajo del mapa: se la trae a la vista. En el celular desplaza la página; en
-  // escritorio, el panel del mapa (que se desplaza solo si no entra en la pantalla).
+  // La burbuja queda debajo del mapa: se la trae a la vista. En el celular desplaza la página. En
+  // escritorio, solo el panel del mapa (si no entra): con scrollIntoView también se movía la página
+  // y el nombre de la provincia (el h2) quedaba fuera de la pantalla, incluso al entrar por un link.
   useEffect(() => {
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    box.current?.scrollIntoView({
-      block: "nearest",
-      behavior: reduce ? "auto" : "smooth",
-    });
+    const el = box.current;
+    if (!el) return;
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    if (!matchMedia("(min-width: 900px)").matches)
+      return el.scrollIntoView({ block: "nearest", behavior });
+    const panel = el.parentElement;
+    if (panel && panel.scrollHeight > panel.clientHeight)
+      panel.scrollTo({ top: panel.scrollHeight, behavior });
   }, []);
   const running = projects.filter((p) => enMarcha(p.status)).length;
   // Primero lo que hay ("2 proyectos · 0 en marcha", arriba); después el puesto y la cuenta por habitante,
@@ -121,11 +127,9 @@ export function ProvincePopover({
           </svg>
         </span>
         <div className="min-w-0 flex-1">
-          {/* El nombre solo en el celular: ahí la burbuja se trae a la vista y el encabezado del mapa queda
-              fuera de la pantalla. En escritorio está justo arriba y no se repite. */}
-          <p className="m-0 mb-0.5 text-xs font-semibold text-muted min-[900px]:hidden">
-            {name}
-          </p>
+          {/* El nombre en todos los tamaños: en escritorio, con la página desplazada, el h2 tampoco
+              queda a la vista, y "Puesto 13.º de 24" sin la provincia no decía de qué era. */}
+          <p className="m-0 mb-0.5 text-xs font-semibold text-muted">{name}</p>
           {/* "En marcha" (activos o en prototipo): la misma cuenta que el desafío. Cada parte sin
               partirse, así el número no queda en una línea y "en marcha" en la otra. */}
           <p className="m-0 font-display text-base leading-tight font-bold tracking-[-0.01em]">
@@ -161,8 +165,10 @@ export function ProvincePopover({
         <button
           type="button"
           onClick={onClose}
-          aria-label={t.quickView.close}
-          className="grid size-8.5 flex-none cursor-pointer place-items-center self-start rounded-full border-0 bg-soft text-muted hover:text-ink"
+          // La ✕ vuelve a toda la Argentina (antes cerraba la burbuja y dejaba la provincia filtrada).
+          aria-label={t.explorer.seeAllArgentina}
+          title={t.explorer.seeAllArgentina}
+          className="grid size-8.5 flex-none cursor-pointer place-items-center self-start rounded-full border-0 bg-soft text-muted hover:text-ink max-[899px]:size-11"
         >
           <svg
             width="13"

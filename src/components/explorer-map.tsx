@@ -244,8 +244,9 @@ export function ExplorerMap({
                   d={d}
                   fill="transparent"
                   stroke="transparent"
-                  // 6 px de cada lado en pantalla: Tucumán pasa de 14 px a unos 26 px para tocar.
-                  strokeWidth={12 / unit}
+                  // En pantalla: 6 px de cada lado con el mapa grande y 9 con el chico (el celular), así
+                  // Tucumán pasa de 14 px a unos 32 para el dedo.
+                  strokeWidth={(unit < 0.6 ? 18 : 12) / unit}
                   strokeLinejoin="round"
                   onPointerEnter={(ev) =>
                     ev.pointerType === "mouse" && onHover(id)
@@ -274,11 +275,12 @@ export function ExplorerMap({
           tabIndex={-1}
           onClick={(e) => onMapClick(e, "caba")}
         >
-          {/* Área de toque invisible: 24 px en pantalla, aunque el punto se vea chico. */}
+          {/* Área de toque invisible: 24 px en pantalla (32 con el mapa chico), aunque el punto se vea
+              chico. Más grande le quitaría a Buenos Aires la costa de alrededor. */}
           <circle
             cx={330}
             cy={334}
-            r={Math.max(7, 12 / unit)}
+            r={Math.max(7, (unit < 0.6 ? 16 : 12) / unit)}
             fill="transparent"
             onPointerEnter={(ev) =>
               ev.pointerType === "mouse" && onHover("caba")

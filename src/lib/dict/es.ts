@@ -69,7 +69,7 @@ export const es = {
     openSource: "Código abierto",
     openData: "Datos públicos",
     verifiedOn: (month: string) => `Verificado en ${month}`,
-    reviewedAbbr: "rev.",
+    reviewedAbbr: "revisado",
     helpWanted: "Buscan ayuda:",
     likeLabel: "Me sirvió",
     copied: "Copiado ✓",
@@ -246,7 +246,8 @@ export const es = {
     pickProvince: "Elegí una provincia",
     compareHint: "Elegí otra provincia para verla",
     mapSummary: (n: number) => `${n} en provincias`,
-    mapOfTotal: (n: number, total: number) => `${n} de ${total} en provincias`,
+    mapOfTotal: (n: number, total: number, nat = 0) =>
+      `${n} de ${total} en provincias${nat ? ` (+${nat} ${nat === 1 ? "nacional" : "nacionales"})` : ""}`,
     legendCity: "Ciudad con proyectos",
     mapLabel:
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
@@ -254,7 +255,7 @@ export const es = {
     legendNone: "Sin proyectos",
     legendNoneFiltered: "Ninguno con estos filtros",
     trust:
-      "Entran herramientas abiertas que resuelven algo concreto de un lugar, y revisamos cada una antes de publicarla.",
+      "Entran herramientas abiertas que resuelven algo concreto de un lugar, y cada una pasa por moderación antes de publicarse.",
     trustLink: "Cómo lo hacemos",
     citeLink: "Cómo citar los datos",
     legendMany: "10 o más",
@@ -294,6 +295,7 @@ export const es = {
     sourcesNote:
       "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente.",
     loadMore: (n: number) => `Ver ${n} más`,
+    loadAll: (n: number) => `Ver los ${n}`,
     showing: (n: number, total: number) => `Ves ${n} de ${total}`,
   },
 
