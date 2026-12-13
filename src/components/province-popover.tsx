@@ -65,9 +65,9 @@ export function ProvincePopover({
   const box = useRef<HTMLDivElement>(null);
   const shape = fit(d);
 
-  // En el celular el mapa ocupa la pantalla y la burbuja queda debajo: se la trae a la vista.
+  // La burbuja queda debajo del mapa: se la trae a la vista. En el celular desplaza la página; en
+  // escritorio, el panel del mapa (que se desplaza solo si no entra en la pantalla).
   useEffect(() => {
-    if (!matchMedia("(max-width: 899px)").matches) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     box.current?.scrollIntoView({
       block: "nearest",
@@ -80,8 +80,19 @@ export function ProvincePopover({
   const running = projects.filter((p) => enMarcha(p.status)).length;
   // Primero lo que hay ("2 proyectos · 0 en marcha", arriba); después el puesto y la cuenta por habitante,
   // con su nombre completo. Antes lo primero que leía un vecino de Chaco era "Puesto 16 (empate)".
-  const stats: [string, string][] = [
-    [b.rankLabel, b.rankValue(rank, tied)],
+  // El empate va chico al lado del número: entero, a 22 px no entraba y partía la línea.
+  const stats: [string, React.ReactNode][] = [
+    [
+      b.rankLabel,
+      <>
+        {b.rankValue(rank)}
+        {tied && (
+          <span className="ml-1.5 font-sans text-sm font-semibold tracking-normal text-muted">
+            {b.tie}
+          </span>
+        )}
+      </>,
+    ],
     [b.per100k, fmt.format(per100k)],
   ];
 
@@ -111,11 +122,21 @@ export function ProvincePopover({
           </svg>
         </span>
         <div className="min-w-0 flex-1">
-          {/* Sin el nombre: está justo arriba, en el encabezado del mapa (con el título, el selector y el
-              mapa, la provincia aparecía cinco veces). */}
-          {/* "En marcha" (activos o en prototipo): la misma cuenta que el desafío. */}
+          {/* El nombre solo en el celular: ahí la burbuja se trae a la vista y el encabezado del mapa queda
+              fuera de la pantalla. En escritorio está justo arriba y no se repite. */}
+          <p className="m-0 mb-0.5 text-xs font-semibold text-muted min-[900px]:hidden">
+            {name}
+          </p>
+          {/* "En marcha" (activos o en prototipo): la misma cuenta que el desafío. Cada parte sin
+              partirse, así el número no queda en una línea y "en marcha" en la otra. */}
           <p className="m-0 font-display text-lg leading-tight font-bold tracking-[-0.01em]">
-            {b.summary(projects.length, running)}
+            <span className="whitespace-nowrap">
+              {b.summaryProjects(projects.length)}
+            </span>
+            {" · "}
+            <span className="whitespace-nowrap">
+              {b.summaryRunning(running)}
+            </span>
           </p>
         </div>
         <button
@@ -145,7 +166,7 @@ export function ProvincePopover({
             className={`px-4.5 py-3 ${i ? "border-l border-line-soft" : ""}`}
           >
             <dt className="text-xs text-muted">{label}</dt>
-            <dd className="m-0 mt-0.5 font-display text-[22px] font-bold tracking-[-0.02em] tabular-nums">
+            <dd className="m-0 mt-0.5 font-display text-[22px] font-bold tracking-[-0.02em] whitespace-nowrap tabular-nums">
               {val}
             </dd>
           </div>
@@ -181,7 +202,9 @@ export function ProvincePopover({
         <p className="m-0 px-4.5 pt-3 pb-4.5 text-sm">
           <Link href={href(`/provincia/${id}`)} className="link arrow-link">
             {b.seePage(name)}
-            <span className="arrow ml-[0.3em]">→</span>
+            <span className="arrow ml-[0.3em]" aria-hidden="true">
+              →
+            </span>
           </Link>
         </p>
       )}

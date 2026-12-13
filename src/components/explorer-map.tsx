@@ -7,7 +7,7 @@ import { countOf } from "@/lib/i18n";
 import { useI18n } from "./i18n-provider";
 
 /**
- * Escala de color según la cantidad de proyectos: 0, 1–2, 3–5, 6 o más. Los colores están en
+ * Escala de color según la cantidad de proyectos: 0, 1–2, 3–5, 6–9 y 10 o más. Los colores están en
  * globals.css (cambian en modo oscuro).
  */
 /** Provincias que en el mapa chico (el celular) quedan por debajo de 24 px para tocar. */
@@ -105,7 +105,7 @@ export function ExplorerMap({
   const hoverDot = dots.find((d) => d.key === hoverPlace);
 
   return (
-    <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:w-100">
+    <div className="relative box-border w-full flex-none rounded-[28px] bg-soft px-5 pt-5 pb-4 min-[900px]:sticky min-[900px]:top-4 min-[900px]:max-h-[calc(100vh-2rem)] min-[900px]:w-100 min-[900px]:overflow-y-auto">
       <div className="flex min-h-9 items-center justify-between gap-3 px-1.5">
         <span className="font-display text-[17px] font-bold whitespace-nowrap">
           {shown ? nameOf(shown) : e.pickProvince}
@@ -220,7 +220,7 @@ export function ExplorerMap({
         {lifted.map((l) => (
           <g key={l.id}>
             <path className={`map-wall ${l.fill}`} d={l.d} />
-            {/* La elegida lleva borde de tinta: con solo el color se confundía con "6 o más". */}
+            {/* La elegida lleva borde de tinta: con solo el color se confundía con "10 o más". */}
             <path
               className={`map-lift ${l.fill} ${l.id === sel ? "map-sel-edge" : ""}`}
               d={l.d}

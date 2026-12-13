@@ -204,7 +204,9 @@ export function ProjectCard({
             {/* inline-block, no flex: así el subrayado no le llega a la flecha. Sin espacio antes,
                 que también se subrayaría: la separa el margen. */}
             {tr.common.wantToHelp}
-            <span className="arrow ml-[0.3em]">→</span>
+            <span className="arrow ml-[0.3em]" aria-hidden="true">
+              →
+            </span>
           </Link>
         </div>
       )}
@@ -222,8 +224,17 @@ export function ProjectCard({
             style={{ background: ESTADOS[p.status] }}
           />
           {estadoLabel(lang, p.status)}
-          {/* "rev." para que no se lea como la fecha del estado ("Archivado · nov"). */}
-          {month0 && ` · ${tr.common.reviewedShort(month0)}`}
+          {/* "revisado en" para que no se lea como la fecha del estado ("Archivado · nov"). El año,
+              desde sm: en el celular la línea no da, y sin él "nov" de hace dos años parecía reciente. */}
+          {month0 && (
+            <>
+              {` · ${tr.common.reviewedShort(month0)}`}
+              <span className="hidden sm:inline">
+                {" "}
+                {p.reviewed_on!.slice(0, 4)}
+              </span>
+            </>
+          )}
         </StatusTip>
         {/* El voto con su palabra a la vista: solo "0 ↑" no se entendía. El número entra en el
             nombre accesible (antes un aria-label lo tapaba) y se ve recién cuando hay votos. */}

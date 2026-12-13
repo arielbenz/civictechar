@@ -192,15 +192,17 @@ export const es = {
     visit: "Visitar el sitio",
     noUrl: "Todavía sin link",
     report: "Avisar un cambio",
+    mayNotWork: "Puede que ya no esté funcionando.",
   },
 
   explorer: {
     popover: {
-      summary: (n: number, running: number) =>
-        `${n === 1 ? "1 proyecto" : `${n} proyectos`} · ${running} en marcha`,
+      summaryProjects: (n: number) =>
+        n === 1 ? "1 proyecto" : `${n} proyectos`,
+      summaryRunning: (n: number) => `${n} en marcha`,
       rankLabel: "Puesto entre las 24",
-      rankValue: (n: number, tied = false) =>
-        `${n}.º${tied ? " (empate)" : ""}`,
+      rankValue: (n: number) => `${n}.º`,
+      tie: "empate",
       seeList: (n: number) =>
         n === 1 ? "Ver el proyecto" : `Ver los ${n} proyectos`,
       per100k: "Cada 100 mil habitantes",

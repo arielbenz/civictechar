@@ -272,7 +272,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 - **Medida de lectura:** los párrafos se limitan a 58–68ch.
 - **Ritmo:** la tarjeta usa 28px de padding y 20px entre bloques; las etiquetas, 6px entre sí. Las secciones respiran con márgenes grandes (56px antes de un h2 de artículo).
 - **Grillas:** tarjetas en grilla fluida; las cifras del hero van en dos columnas, también en el celular, con un filete de tinta de 1.5px arriba de cada una.
-- **Breakpoints:** los de Tailwind (`sm` 640px, `md` 768px, `lg` 1024px), más uno propio en 1400px para el contorno de provincia que acompaña al hero.
+- **Breakpoints:** los de Tailwind (`sm` 640px, `md` 768px, `lg` 1024px), El contorno de provincia del hero aparece desde `lg`, bien a la derecha, contra el borde del contenido.
 
 ## Elevation & Depth
 
@@ -318,6 +318,7 @@ Pastillas firmes: oscuras para la acción principal, azules solo para la que tie
 - **Forma:** 50px de alto, 12px × 14px de padding, borde de 1.5px en Borde de Campo, radio de 14px, texto de 16px (para que iOS no haga zoom).
 - **Estados:** el hover oscurece el borde; el foco pone el borde en Azul Mapa con un halo suave de 4px; el error (`aria-invalid="true"`) va en Rojo Error, también el halo; deshabilitado pasa a Papel Grisáceo.
 - **Etiqueta:** encima, 14px en peso 500, a 7px del campo. El error va debajo, en 14px rojo.
+- **Filtros del explorador** (`.sel` y el buscador): mismo borde de Borde de Campo; el foco no lleva halo, sino el anillo de 3px de Azul Mapa separado 2px, como los botones (el halo suave apenas se veía sobre el papel).
 
 ### Links
 

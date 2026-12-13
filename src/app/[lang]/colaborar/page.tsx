@@ -111,13 +111,17 @@ export default async function Page({ params }: PageProps<"/[lang]/colaborar">) {
           <Card icon="datos" title={c.datosTitle} text={c.datosText}>
             <Link href={lp(lang, "/sumar")} className={arrowLink}>
               {c.datosCta}
-              <span className="arrow">→</span>
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
           </Card>
           <Card icon="codigo" title={c.codigoTitle} text={c.codigoText}>
             <a href={REPO_URL} className={arrowLink}>
               {c.codigoCta}
-              <span className="arrow">→</span>
+              <span className="arrow" aria-hidden="true">
+                →
+              </span>
             </a>
           </Card>
           <Card icon="difundir" title={c.difundirTitle} text={c.difundirText}>

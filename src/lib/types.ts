@@ -86,6 +86,23 @@ export const TIPOS: Record<Tipo, { ink: string; tint: string; dot: string }> = {
 };
 
 /**
+ * Lo "recién sumado": publicado de a uno. Las cargas en bloque (más de 3 proyectos con el mismo minuto
+ * de publicación; la carga inicial dejó 75 juntos) no cuentan como recién sumadas. Devuelve una función
+ * que dice si un proyecto es de una carga en bloque. La usan "Recién sumado" del hero y el orden
+ * "Recientes" del explorador, así los dos muestran lo mismo.
+ */
+export function bulkLoaded(projects: Pick<Project, "published_at">[]) {
+  const perMinute = new Map<string, number>();
+  for (const p of projects)
+    if (p.published_at) {
+      const m = p.published_at.slice(0, 16);
+      perMinute.set(m, (perMinute.get(m) ?? 0) + 1);
+    }
+  return (p: Pick<Project, "published_at">) =>
+    !p.published_at || (perMinute.get(p.published_at.slice(0, 16)) ?? 0) > 3;
+}
+
+/**
  * Si el proyecto cuenta en una provincia. Los nacionales no, aunque tengan base en una (en CABA, por
  * ejemplo): van en "En todo el país". Así las provincias suman lo mismo que los "locales" del inicio;
  * antes CABA sumaba 5 nacionales y las provincias daban 111 contra 106 locales.

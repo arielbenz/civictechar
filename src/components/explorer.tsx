@@ -20,6 +20,7 @@ import {
   type Portal,
   type Project,
   TIPOS,
+  bulkLoaded,
   inProvince,
   isLocal,
   normalize,
@@ -72,7 +73,7 @@ const TOGGLES: [Toggle, (p: Project) => boolean][] = [
 ];
 
 const selectCls =
-  "h-12.5 w-full rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-base text-ink box-border placeholder:text-faint";
+  "h-12.5 w-full rounded-[14px] border-[1.5px] border-field bg-surface px-3.5 text-base text-ink box-border placeholder:text-faint";
 const labelCls =
   "flex min-w-0 flex-col gap-2 text-[13px] font-medium text-muted";
 
@@ -481,6 +482,7 @@ export function Explorer({
     STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) ||
     Number(!a.url) - Number(!b.url) ||
     az(a, b);
+  const isBulk = useMemo(() => bulkLoaded(projects), [projects]);
   const votes = (p: Project) =>
     shownCount(p.likes, !!liked[p.id], counts[`likes:${p.id}`]);
   // "Activos primero" mezcla: dentro de cada estado, una ronda por cada "quién lo hace" (el primero de
@@ -505,7 +507,10 @@ export function Explorer({
   const SORTS: Record<Sort, (a: Project, b: Project) => number> = {
     activos: mixed,
     votos: (a, b) => votes(b) - votes(a) || byStatus(a, b),
+    // Las cargas en bloque al final (como en "Recién sumado" del hero): si no, la primera página eran
+    // proyectos de una carga masiva y no los que el hero muestra como recién sumados.
     recientes: (a, b) =>
+      Number(isBulk(a)) - Number(isBulk(b)) ||
       (b.published_at ?? "").localeCompare(a.published_at ?? "") ||
       byStatus(a, b),
     az,
@@ -634,8 +639,8 @@ export function Explorer({
     }, 160);
   };
   // Saca búsqueda y filtros pero deja la provincia elegida.
-  const clearFilters = () => {
-    setQ("");
+  // Saca los filtros y deja la búsqueda (y la provincia).
+  const clearOnlyFilters = () => {
     setTema("todos");
     setTipo("Todos");
     setWho("");
@@ -764,13 +769,17 @@ export function Explorer({
           {e.trust}{" "}
           <Link href={href("/metodologia")} className="link arrow-link">
             {e.trustLink}
-            <span className="arrow ml-[0.3em]">→</span>
+            <span className="arrow ml-[0.3em]" aria-hidden="true">
+              →
+            </span>
           </Link>
           {" · "}
           {/* Para quien cita: los datos y la cita a un clic, sin bajar hasta el final de la página. */}
           <Link href={href("/datos#licencia")} className="link arrow-link">
             {e.citeLink}
-            <span className="arrow ml-[0.3em]">→</span>
+            <span className="arrow ml-[0.3em]" aria-hidden="true">
+              →
+            </span>
           </Link>
         </p>
       </div>
@@ -1279,17 +1288,26 @@ export function Explorer({
                       : e.noMatchText}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={clearFilters}
-                    className="btn btn-primary"
-                  >
-                    {q.trim() && !who && chips.length === (sel !== ALL ? 2 : 1)
-                      ? e.clearSearch
-                      : sel === ALL
-                        ? e.clearAll
-                        : e.clearFilters}
-                  </button>
+                  {/* Cada botón hace lo que dice: "Borrar la búsqueda" saca solo la búsqueda y, si además
+                      hay filtros, "Sacar los filtros" va aparte (antes uno solo hacía las dos cosas). */}
+                  {q.trim() && (
+                    <button
+                      type="button"
+                      onClick={() => setQ("")}
+                      className="btn btn-primary"
+                    >
+                      {e.clearSearch}
+                    </button>
+                  )}
+                  {chips.length > (q.trim() ? 1 : 0) && (
+                    <button
+                      type="button"
+                      onClick={clearOnlyFilters}
+                      className={`btn ${q.trim() ? "btn-outline" : "btn-primary"}`}
+                    >
+                      {e.clearFilters}
+                    </button>
+                  )}
                   {elsewhere > 0 && (
                     <button
                       type="button"

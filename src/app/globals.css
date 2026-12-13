@@ -37,6 +37,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Reserva el lugar de la barra: abrir la vista rápida (que bloquea el scroll) ya no corre la página. */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -1465,7 +1467,7 @@
   width: 100%;
   height: 50px;
   padding: 0 42px;
-  border: 1.5px solid var(--color-line);
+  border: 1.5px solid var(--color-field);
   border-radius: 14px;
   background: var(--color-surface);
   color: var(--color-ink);
@@ -1481,12 +1483,11 @@
     box-shadow 0.15s ease;
 }
 .sel:hover {
-  border-color: var(--color-field);
+  border-color: var(--color-ink);
 }
 .sel:focus-visible {
-  outline: none;
-  border-color: var(--color-ink);
-  box-shadow: 0 0 0 4px var(--color-line-soft);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 .sel-wrap[data-on="true"] .sel {
   border-color: var(--color-ink);
@@ -1511,10 +1512,6 @@
 }
 .sel-wrap:hover .sel-chev,
 .sel-wrap[data-on="true"] .sel-ic {
-  color: var(--color-ink);
-}
-.sel:focus-visible ~ .sel-chev {
-  rotate: 180deg;
   color: var(--color-ink);
 }
 @media (prefers-reduced-motion: reduce) {
