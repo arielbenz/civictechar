@@ -78,6 +78,7 @@ export const es = {
     explore: "Explorar",
     problems: "Problemas sin resolver",
     collaborate: "Colaborar",
+    data: "Datos",
     theme: "Cambiar entre modo claro y oscuro",
     skip: "Saltar al contenido",
     menu: "Menú",
@@ -234,8 +235,7 @@ export const es = {
     removeFilter: (l: string) => `Quitar filtro ${l}`,
     clearAll: "Limpiar todo",
     pickProvince: "Elegí una provincia",
-    hoverHint: "Pasá el mouse o tocá el mapa",
-    tapHint: "Tocá una provincia o elegila arriba",
+    tapHint: "Tocá una provincia",
     mapLabel:
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
     malvinas: "Islas Malvinas",
@@ -244,9 +244,9 @@ export const es = {
     trust:
       "Entran herramientas abiertas que resuelven algo concreto de un lugar, y revisamos cada una antes de publicarla.",
     trustLink: "Cómo lo hacemos",
-    legendMany: "6 o más",
-    profile: "Perfil",
-    seeAll: "Quitar",
+    legendMany: "10 o más",
+    profile: "Proyectos de",
+    seeAll: "Ver todos",
     openDataFor: (name: string) => `Datos abiertos para construir en ${name}:`,
     emptyTitle: (name: string) => `Todavía no hay proyectos de ${name}`,
     emptyText:
@@ -256,6 +256,9 @@ export const es = {
     noMatch: "Ningún proyecto coincide con estos filtros",
     noMatchIn: (name: string) => `Buscamos en ${name}.`,
     noMatchText: "Probá con otras palabras o sacá algún filtro.",
+    noMatchWide: "Probá con otras palabras o buscá en todo el país.",
+    noMatchWords: "Probá con otras palabras.",
+    noneHere: "Sin proyectos acá",
     noMatchFilters: "Sacá algún filtro para ver más.",
     seeNationwide: (n: number) =>
       n === 1 ? "Ver 1 en todo el país" : `Ver ${n} en todo el país`,
@@ -269,7 +272,7 @@ export const es = {
     nationalAll: (n: number) => `Ver los ${n}`,
     nationalLess: "Ver menos",
     nationalText:
-      "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. Los que tienen base en Buenos Aires también aparecen en CABA.",
+      "Proyectos de alcance nacional en los que podés participar desde cualquier provincia. No suman en ninguna provincia, ni siquiera en la que tienen base.",
     sourcesNote:
       "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente.",
     seeMakerProjects: "Ver todos sus proyectos",

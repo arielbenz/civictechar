@@ -202,7 +202,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 ### Primary
 
-- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (el hero). La escala del mapa (de #e4e7ec a #3e6ee8, cuatro pasos por cantidad de proyectos; en oscuro, de #262e3d a #6b9bff con bordes #46506a) es la misma familia.
+- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (el hero). La escala del mapa (cinco pasos por cantidad de proyectos: 0, 1–2, 3–5, 6–9 y 10 o más; de #eef0f3 a #2a59d6 en claro y de #1e2430 a #86afff en oscuro, con bordes #46506a) es la misma familia.
 - **Azul Mapa sobre Inversa** (`bg-accent-inverse`, #5b93ff en los dos modos): el azul de los puntos y las barras sobre la superficie inversa, donde el Azul Mapa no llega a 3:1.
 - **Azul Mapa Suave** (#eef3ff; en oscuro #15223d): fondo de lo que invita a participar ("Buscan ayuda") y halo del foco en los campos.
 
@@ -341,7 +341,7 @@ Pastillas de 12px en peso 600, con 5px × 10px de padding. El tipo lleva su tint
 
 ### Signature: el mapa
 
-El mapa de provincias en 3D, con una escala de cuatro azules por cantidad de proyectos (con filtros, la cantidad filtrada, y la leyenda lo dice), la provincia seleccionada en Azul Mapa con borde de tinta, y trazos en el color del papel. Las provincias sin proyectos llevan borde punteado (`--map-empty`): la provincia vacía es una invitación y tiene que verse, no confundirse con "1–2". Al entrar, las provincias caen en cascada; al pasar el mouse, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias. Los textos del mapa (CABA, Islas Malvinas) se agrandan cuando el mapa se achica, para no bajar de 11px, y CABA tiene un área de toque de 24px.
+El mapa de provincias en 3D, con una escala de cinco pasos por cantidad de proyectos (con filtros, la cantidad filtrada, y la leyenda lo dice; la leyenda va arriba del mapa, a la vista), la provincia seleccionada en Azul Mapa con borde de tinta, y trazos en el color del papel. Cada provincia cuenta solo sus proyectos locales: los nacionales no suman en ninguna, aunque tengan base en una (`isLocal` en `src/lib/types.ts`), así las provincias suman lo mismo que los "locales" del hero. Las provincias sin proyectos llevan borde punteado (`--map-empty`): la provincia vacía es una invitación y tiene que verse, no confundirse con "1–2". Al entrar, las provincias caen en cascada; al pasar el mouse, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias. Los textos del mapa (CABA, Islas Malvinas) se agrandan cuando el mapa se achica, para no bajar de 11px, y CABA tiene un área de toque de 24px.
 
 ### Ranking de provincias
 

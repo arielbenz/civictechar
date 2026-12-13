@@ -49,11 +49,11 @@ describe("projectStats", () => {
     provinces,
   );
 
-  it("cuenta por provincia como la home: los nacionales con base también suman", () => {
+  it("cuenta por provincia como la home: los nacionales no suman, aunque tengan base en una", () => {
     expect(s.provinces.find((x) => x.id === "santa-fe")?.count).toBe(2);
-    expect(s.provinces.find((x) => x.id === "caba")?.count).toBe(1);
+    expect(s.provinces.find((x) => x.id === "caba")?.count).toBe(0);
     expect(s.national).toBe(1);
-    expect(s.empty.map((x) => x.id)).toEqual(["la-rioja"]);
+    expect(s.empty.map((x) => x.id).sort()).toEqual(["caba", "la-rioja"]);
   });
 
   it("un nacional sin provincia no suma en ninguna", () => {

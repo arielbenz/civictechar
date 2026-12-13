@@ -2,9 +2,14 @@ import { describe, expect, it } from "vitest";
 import { DESAFIO_META, byRunning, provinceChallenge } from "./desafio";
 import type { Estado } from "./types";
 
-const p = (province_id: string | null, status: Estado) => ({
+const p = (
+  province_id: string | null,
+  status: Estado,
+  is_national = false,
+) => ({
   province_id,
   status,
+  is_national,
 });
 
 const provinces = [
@@ -37,6 +42,15 @@ describe("provinceChallenge", () => {
 
   it("cuenta como en marcha los activos y los prototipos, no los archivados", () => {
     expect(by.jujuy).toMatchObject({ running: 2, total: 3, missing: 1 });
+  });
+
+  it("los nacionales no suman en la provincia donde tienen base", () => {
+    const [caba] = provinceChallenge(
+      [p("caba", "Activo", true), p("caba", "Activo")],
+      [{ id: "caba", name: "CABA" }],
+    );
+    expect(caba.running).toBe(1);
+    expect(caba.total).toBe(1);
   });
 
   it("si ya llegó, no le falta ninguno", () => {

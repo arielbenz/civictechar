@@ -43,14 +43,14 @@ const OUTLINES = CITIES.slice(0, -1).map(([, id]) => {
  * con el mismo ritmo que el texto (18 s, 2,25 s por ciudad). Decorativo.
  * Va centrado verticalmente respecto del kicker, el título y los botones: se centra
  * la forma (la caja menos los 44 px del nombre), así el nombre queda colgando abajo.
- * Va anclado al borde derecho del titular (48 px después de la línea más larga), no a una posición
+ * Va anclado al borde derecho del titular (40 px después de la línea más larga), no a una posición
  * fija: lejos, flotaba suelto y a medio dibujar parecía un trazo perdido.
  */
 function HeroOutline() {
   return (
     <div
       aria-hidden="true"
-      className="hero-outline pointer-events-none absolute top-1/2 left-[calc(100%+48px)] hidden h-96 w-64 translate-y-[calc(-50%+22px)] min-[1400px]:block"
+      className="hero-outline pointer-events-none absolute top-1/2 left-[calc(100%+40px)] hidden h-80 w-52 translate-y-[calc(-50%+22px)] lg:block xl:h-96 xl:w-64"
     >
       {OUTLINES.map((o, i) => (
         <div key={i} style={{ "--k": i } as React.CSSProperties}>

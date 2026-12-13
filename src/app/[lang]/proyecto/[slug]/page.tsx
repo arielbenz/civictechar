@@ -37,7 +37,7 @@ import {
   temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
-import { ESTADOS, statusDotRing, tipoVars } from "@/lib/types";
+import { ESTADOS, inProvince, statusDotRing, tipoVars } from "@/lib/types";
 
 // Se espera `params` fuera de <Suspense> a propósito: así un slug que no existe devuelve un 404 de verdad (y no un
 // 200 con el contenido de "no encontrado"), y los proyectos aprobados después se generan completos en la primera
@@ -144,7 +144,7 @@ export default async function Page({
         .slice(0, 3)
     : [];
   const inProv = prov
-    ? projects.filter((x) => x.province_id === prov.id).length
+    ? projects.filter((x) => inProvince(x, prov.id)).length
     : 0;
   // Pausado, Sin novedades o Archivado: el link puede no andar, se avisa antes del botón.
   const status = pj.statusNote[p.status];

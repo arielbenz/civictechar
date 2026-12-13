@@ -1,5 +1,11 @@
 import { POPULATION } from "./population";
-import type { Estado, Project, Province, Tipo } from "./types";
+import {
+  type Estado,
+  type Project,
+  type Province,
+  type Tipo,
+  isLocal,
+} from "./types";
 
 /** Una provincia en el ranking: población en millones (Censo 2022). */
 export type ProvinceStat = {
@@ -44,13 +50,13 @@ function tally<K>(keys: K[]): [K, number][] {
 
 /**
  * Los números de /estadisticas, con el mismo criterio que el mapa y el ranking de la home: cada proyecto
- * cuenta en su provincia, también los nacionales que tienen base en una (por ejemplo, en CABA).
+ * local cuenta en su provincia; los nacionales no, aunque tengan base en una (ver isLocal).
  */
 export function projectStats(
   projects: Project[],
   provinces: Province[],
 ): Stats {
-  const local = projects.filter((p) => p.province_id);
+  const local = projects.filter(isLocal);
   const byProv = tally(local.map((p) => p.province_id!));
   const count = new Map(byProv);
   const stats = provinces.map((p) => ({

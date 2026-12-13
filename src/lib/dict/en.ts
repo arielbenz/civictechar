@@ -75,6 +75,7 @@ export const en: Dict = {
     explore: "Explore",
     problems: "Unsolved problems",
     collaborate: "Get involved",
+    data: "Data",
     theme: "Switch between light and dark mode",
     skip: "Skip to content",
     menu: "Menu",
@@ -234,8 +235,7 @@ export const en: Dict = {
     removeFilter: (l: string) => `Remove filter ${l}`,
     clearAll: "Clear all",
     pickProvince: "Pick a province",
-    hoverHint: "Hover over or tap the map",
-    tapHint: "Tap a province or pick it above",
+    tapHint: "Tap a province",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
     malvinas: "Malvinas Islands",
@@ -244,9 +244,9 @@ export const en: Dict = {
     trust:
       "We include open tools that solve something concrete for a place, and we review each one before publishing it.",
     trustLink: "How we do it",
-    legendMany: "6 or more",
-    profile: "Profile",
-    seeAll: "Remove",
+    legendMany: "10 or more",
+    profile: "Projects by",
+    seeAll: "See all",
     openDataFor: (name: string) => `Open data to build on in ${name}:`,
     emptyTitle: (name: string) => `No projects from ${name} yet`,
     emptyText:
@@ -256,6 +256,9 @@ export const en: Dict = {
     noMatch: "No projects match these filters",
     noMatchIn: (name: string) => `Searched in ${name}.`,
     noMatchText: "Try other words or remove a filter.",
+    noMatchWide: "Try other words or search the whole country.",
+    noMatchWords: "Try other words.",
+    noneHere: "None here",
     noMatchFilters: "Remove a filter to see more.",
     seeNationwide: (n: number) =>
       n === 1 ? "See 1 nationwide" : `See ${n} nationwide`,
@@ -269,7 +272,7 @@ export const en: Dict = {
     nationalAll: (n: number) => `See all ${n}`,
     nationalLess: "See fewer",
     nationalText:
-      "Nationwide projects you can join from any province. The ones based in Buenos Aires also show up under CABA.",
+      "Nationwide projects you can join from any province. They don't count toward any province, not even the one they're based in.",
     sourcesNote:
       "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add.",
     seeMakerProjects: "See all their projects",

@@ -86,6 +86,18 @@ export const TIPOS: Record<Tipo, { ink: string; tint: string; dot: string }> = {
 };
 
 /**
+ * Si el proyecto cuenta en una provincia. Los nacionales no, aunque tengan base en una (en CABA, por
+ * ejemplo): van en "En todo el país". Así las provincias suman lo mismo que los "locales" del inicio;
+ * antes CABA sumaba 5 nacionales y las provincias daban 111 contra 106 locales.
+ */
+export const isLocal = (p: Pick<Project, "province_id" | "is_national">) =>
+  !!p.province_id && !p.is_national;
+export const inProvince = (
+  p: Pick<Project, "province_id" | "is_national">,
+  id: string,
+) => isLocal(p) && p.province_id === id;
+
+/**
  * Estados con un punto tan claro que sobre blanco casi no se ve (Sin revisar 1,4:1, Archivado 2,5:1):
  * llevan un borde fino para que el punto no desaparezca justo donde más importa la honestidad.
  */

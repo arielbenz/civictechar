@@ -12,6 +12,7 @@ type Active =
   | "temas"
   | "problemas"
   | "colaborar"
+  | "datos"
   | "sumar"
   | null;
 
@@ -72,6 +73,8 @@ export function SiteHeader({
           {PROBLEMAS_ABIERTO &&
             nav("/problemas", t.header.problems, "problemas")}
           {nav("/colaborar", t.header.collaborate, "colaborar")}
+          {/* Los datos (CSV, API, cómo citar) a un clic: antes estaban recién al final de la home. */}
+          {nav("/datos", t.header.data, "datos")}
         </nav>
         <div className="hidden items-center gap-6 md:flex">
           <LangSwitch className="rounded-full border border-line px-2.5 py-1 text-[13px] font-semibold text-muted" />
@@ -89,6 +92,7 @@ export function SiteHeader({
               {PROBLEMAS_ABIERTO &&
                 menuItem("/problemas", t.header.problems, "problemas")}
               {menuItem("/colaborar", t.header.collaborate, "colaborar")}
+              {menuItem("/datos", t.header.data, "datos")}
             </nav>
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-line-soft px-3 pt-3 pb-1">
               <LangSwitch className="flex min-h-11 items-center rounded-full border border-line px-3.5 text-[13px] font-semibold text-muted" />

@@ -20,6 +20,8 @@ import {
   type Portal,
   type Project,
   TIPOS,
+  inProvince,
+  isLocal,
   normalize,
 } from "@/lib/types";
 import {
@@ -195,6 +197,8 @@ export function Explorer({
   const [sort, setSort] = useState<Sort>("activos");
   // Vista rápida (id del proyecto), burbuja del mapa (id de la provincia) y aviso después de votar.
   const [qv, setQv] = useState<string | null>(null);
+  // El slug de la vista rápida abierta, para devolver el foco a su tarjeta al cerrarla con Atrás.
+  const lastQv = useRef<string | null>(null);
   const [pop, setPop] = useState<string | null>(null);
   const [toast, setToast] = useState<{ n: number; prov: string | null }>({
     n: 0,
@@ -275,6 +279,18 @@ export function Explorer({
       }
       // ?proyecto= abre la vista rápida (se puede compartir, y Atrás la cierra).
       const slug = sp.get("proyecto");
+      // Si Atrás cerró la vista rápida, el foco vuelve a la tarjeta que la abrió (quedaba en <body>).
+      if (!slug && lastQv.current) {
+        const back = lastQv.current;
+        setTimeout(() =>
+          document
+            .querySelector<HTMLElement>(
+              `#mapa article h3 a[href$="/proyecto/${back}"]`,
+            )
+            ?.focus(),
+        );
+      }
+      lastQv.current = slug;
       setQv(slug ? (projects.find((p) => p.slug === slug)?.id ?? null) : null);
     };
     // Estado que vive en la URL: se lee una vez al montar.
@@ -284,7 +300,9 @@ export function Explorer({
     const sp = new URLSearchParams(location.search);
     if (!location.hash && [...sp.keys()].some((k) => k !== "pagina")) {
       requestAnimationFrame(() =>
-        document.getElementById("mapa")?.scrollIntoView({ block: "start" }),
+        document
+          .getElementById("mapa")
+          ?.scrollIntoView({ block: "start", behavior: "instant" }),
       );
     }
     addEventListener("popstate", read);
@@ -343,10 +361,7 @@ export function Explorer({
     setHover(null);
   }, [sel, tema, tipo, who, q, fl]);
 
-  const located = useMemo(
-    () => projects.filter((p) => p.province_id),
-    [projects],
-  );
+  const located = useMemo(() => projects.filter(isLocal), [projects]);
   // Orden de norte a sur para que el mapa se arme de arriba hacia abajo.
   const northToSouth = useMemo(() => {
     const top = (d: string) =>
@@ -409,10 +424,14 @@ export function Explorer({
 
   // Las provincias del mapa son links reales (los buscadores los siguen), pero el clic común filtra sin recargar.
   // Con Ctrl/Cmd/Shift o botón del medio se deja que el navegador abra el link.
+  const hoverLock = useRef(false);
   const onMapClick = (e: React.MouseEvent, id: string) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
       return;
     e.preventDefault();
+    // Hasta que el cursor se mueva, el encabezado muestra la provincia elegida y no la que quedó debajo.
+    hoverLock.current = true;
+    setHover(null);
     pickProvince(sel === id ? ALL : id);
     setPop(sel === id ? null : id);
   };
@@ -441,10 +460,9 @@ export function Explorer({
         qn,
       ));
   const matches = (p: Project) => temaOk(p) && restOk(p);
-  const inProv = (p: Project) => sel === ALL || p.province_id === sel;
-  const inSel = projects.filter(
-    (p) => (sel === ALL || p.province_id === sel) && matches(p),
-  );
+  // En una provincia, solo sus locales: los nacionales con base ahí van en "En todo el país".
+  const inProv = (p: Project) => sel === ALL || inProvince(p, sel);
+  const inSel = projects.filter((p) => inProv(p) && matches(p));
   // Todas las opciones a la vista; las que dan 0 quedan deshabilitadas, igual que los temas.
   const tipos = ["Todos", ...Object.keys(TIPOS)];
   const tsel = tipos.includes(tipo) ? tipo : "Todos";
@@ -509,8 +527,8 @@ export function Explorer({
   // Lo filtrado, por provincia: el mapa se colorea con esto (es la leyenda de lo que se ve).
   const filteredBy: Record<string, number> = {};
   for (const p of projects)
-    if (p.province_id && matches(p) && tipoOk(p) && togglesOk(p))
-      filteredBy[p.province_id] = (filteredBy[p.province_id] || 0) + 1;
+    if (isLocal(p) && matches(p) && tipoOk(p) && togglesOk(p))
+      filteredBy[p.province_id!] = (filteredBy[p.province_id!] || 0) + 1;
   const fcount = (id: string) => filteredBy[id] || 0;
   // El total sobre el que se filtra: la provincia elegida o todo el país.
   const base = sel === ALL ? projects.length : count(sel);
@@ -577,10 +595,8 @@ export function Explorer({
         p.tema === tm && inProv(p) && restOk(p) && tipoOk(p) && togglesOk(p),
     ).length;
 
+  // La provincia no va como chip: ya la dicen el título, el selector y el mapa (eran cinco veces).
   const chips = [
-    ...(sel !== ALL
-      ? [{ label: nameOf(sel), remove: () => pickProvince(ALL) }]
-      : []),
     ...(tema !== "todos"
       ? [{ label: temaLabel(lang, tema), remove: () => setTema("todos") }]
       : []),
@@ -600,8 +616,7 @@ export function Explorer({
     })),
   ];
   // Los filtros plegados en el celular: cuántos hay activos (sin contar la búsqueda, que queda a la vista).
-  const activeFilters =
-    chips.length - (q.trim() ? 1 : 0) - (sel !== ALL ? 1 : 0);
+  const activeFilters = chips.length - (q.trim() ? 1 : 0);
   const folded = filtersOpen ? "" : "max-sm:hidden";
   // El chip se achica antes de desaparecer; con "reducir movimiento" se saca al instante.
   const [leaving, setLeaving] = useState<string[]>([]);
@@ -647,6 +662,7 @@ export function Explorer({
     const u = new URL(location.href);
     u.searchParams.set("proyecto", p.slug);
     history.pushState(null, "", u);
+    lastQv.current = p.slug;
     openedHere.current = true;
     setQv(p.id);
   };
@@ -752,7 +768,12 @@ export function Explorer({
           mapRef={mapRef}
           mapPhase={mapPhase}
           onMapClick={onMapClick}
-          onHover={setHover}
+          onHover={(id) => {
+            if (!hoverLock.current) setHover(id);
+          }}
+          onMove={() => {
+            hoverLock.current = false;
+          }}
           onLeave={() => {
             setHover(null);
             setHoverPlace("");
@@ -773,15 +794,16 @@ export function Explorer({
                   (s) => s.id !== pop && count(s.id) === count(pop),
                 )}
                 shown={shown.length}
-                onSeeList={() =>
+                onSeeList={() => {
                   listTop.current?.scrollIntoView({
                     behavior: matchMedia("(prefers-reduced-motion: reduce)")
                       .matches
                       ? "auto"
                       : "smooth",
                     block: "start",
-                  })
-                }
+                  });
+                  listTop.current?.focus({ preventScroll: true });
+                }}
                 projects={located.filter((p) => p.province_id === pop)}
                 per100k={count(pop) / ((POPULATION[pop] ?? 1) * 10)}
                 onPage={initialProvince === pop}
@@ -794,7 +816,9 @@ export function Explorer({
         <div className="min-w-0 flex-[1_1_560px]">
           <div
             role="search"
-            className="flex flex-col gap-5 rounded-3xl bg-soft p-6"
+            id="filtros"
+            tabIndex={-1}
+            className="flex scroll-mt-4 flex-col gap-5 rounded-3xl bg-soft p-6 focus:outline-none"
           >
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
               <label className={`${labelCls} sm:col-span-3`}>
@@ -847,6 +871,21 @@ export function Explorer({
                     ))}
                 </FilterSelect>
               </label>
+              {/* En el celular, "Filtros" va antes de lo que despliega (antes estaba abajo y los
+                  controles aparecían arriba del botón, fuera de la vista). */}
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen(!filtersOpen)}
+                className="btn btn-outline btn-sm self-start sm:hidden"
+              >
+                {filtersOpen ? e.hideFilters : e.showFilters}
+                {!filtersOpen && activeFilters > 0 && (
+                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
+                    {activeFilters}
+                  </span>
+                )}
+              </button>
               <label className={`${labelCls} ${folded}`}>
                 {e.tema}
                 <FilterSelect
@@ -859,15 +898,26 @@ export function Explorer({
                   <option value="todos">
                     {e.all} ({temaAll})
                   </option>
-                  {temas.map((tm) => (
-                    <option
-                      key={tm}
-                      value={tm}
-                      disabled={tm !== tema && temaCount(tm) === 0}
-                    >
-                      {temaLabel(lang, tm)} ({temaCount(tm)})
-                    </option>
-                  ))}
+                  {/* Los que tienen proyectos primero; los que acá dan 0, agrupados al final (antes eran
+                      filas muertas mezcladas con las otras). */}
+                  {temas
+                    .filter((tm) => tm === tema || temaCount(tm) > 0)
+                    .map((tm) => (
+                      <option key={tm} value={tm}>
+                        {temaLabel(lang, tm)} ({temaCount(tm)})
+                      </option>
+                    ))}
+                  {temas.some((tm) => tm !== tema && temaCount(tm) === 0) && (
+                    <optgroup label={e.noneHere}>
+                      {temas
+                        .filter((tm) => tm !== tema && temaCount(tm) === 0)
+                        .map((tm) => (
+                          <option key={tm} value={tm} disabled>
+                            {temaLabel(lang, tm)} (0)
+                          </option>
+                        ))}
+                    </optgroup>
+                  )}
                 </FilterSelect>
               </label>
               <label className={`${labelCls} ${folded}`}>
@@ -895,19 +945,6 @@ export function Explorer({
               </label>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
-              <button
-                type="button"
-                aria-expanded={filtersOpen}
-                onClick={() => setFiltersOpen(!filtersOpen)}
-                className="btn btn-outline btn-sm sm:hidden"
-              >
-                {filtersOpen ? e.hideFilters : e.showFilters}
-                {!filtersOpen && activeFilters > 0 && (
-                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
-                    {activeFilters}
-                  </span>
-                )}
-              </button>
               <div
                 role="group"
                 aria-label={e.extraFilters}
@@ -1020,7 +1057,7 @@ export function Explorer({
           {who && (
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-inverse px-5.5 py-4.5 text-on-inverse">
               <span className="text-[15px]">
-                {e.profile} · <b className="font-display text-lg">{who}</b> ·{" "}
+                {e.profile} <b className="font-display text-lg">{who}</b> ·{" "}
                 {countOf(inSel.length, words)}
               </span>
               <button
@@ -1081,11 +1118,12 @@ export function Explorer({
               <div className="flex flex-none items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() =>
-                    document
-                      .getElementById("mapa")
-                      ?.scrollIntoView({ block: "start" })
-                  }
+                  onClick={() => {
+                    // A los filtros (no al mapa) y con el foco ahí, para que el teclado siga donde se mira.
+                    const f = document.getElementById("filtros");
+                    f?.scrollIntoView({ block: "start" });
+                    f?.focus({ preventScroll: true });
+                  }}
                   className="btn btn-quiet btn-sm"
                 >
                   {e.change}
@@ -1126,6 +1164,7 @@ export function Explorer({
               page,
             ].join("|")}
             ref={listTop}
+            tabIndex={-1}
             className="grid scroll-mt-6 grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-7"
           >
             {pageItems.map((p, i) => (
@@ -1198,7 +1237,16 @@ export function Explorer({
                 </p>
                 <p className="mx-auto mt-2 mb-4.5 max-w-[44ch] text-[15px] text-muted">
                   {sel !== ALL && `${e.noMatchIn(nameOf(sel))} `}
-                  {qn ? e.noMatchText : e.noMatchFilters}
+                  {!qn
+                    ? e.noMatchFilters
+                    : tema === "todos" &&
+                        tsel === "Todos" &&
+                        !who &&
+                        !TOGGLES.some(([k]) => fl[k])
+                      ? sel !== ALL
+                        ? e.noMatchWide
+                        : e.noMatchWords
+                      : e.noMatchText}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
                   <button
@@ -1253,7 +1301,7 @@ export function Explorer({
           key={toast.n}
           role="status"
           onAnimationEnd={() => setToast((x) => ({ ...x, n: 0 }))}
-          className="vote-toast fixed bottom-6 left-1/2 z-55 box-border flex w-max max-w-[calc(100vw-32px)] items-center gap-3.5 rounded-full bg-ink py-3 pr-3 pl-5 text-[15px] text-on-ink shadow-[0_12px_32px_rgba(17,24,39,0.25)]"
+          className="vote-toast fixed bottom-6 left-1/2 z-55 box-border flex w-max max-w-[calc(100vw-32px)] items-center gap-3.5 rounded-full bg-inverse py-3 pr-3 pl-5 text-[15px] text-on-inverse shadow-[0_12px_32px_rgba(17,24,39,0.25)]"
         >
           <span>
             {e.voteThanks(

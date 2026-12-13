@@ -111,10 +111,9 @@ export function ProvincePopover({
           </svg>
         </span>
         <div className="min-w-0 flex-1">
-          <p className="m-0 truncate font-display text-[22px] leading-[1.1] font-bold tracking-[-0.025em]">
-            {name}
-          </p>
-          <p className="m-0 mt-1.5 inline-flex rounded-full bg-accent-soft px-2.25 py-0.75 text-xs font-semibold text-accent">
+          {/* Sin el nombre: está justo arriba, en el encabezado del mapa (con el título, el selector y el
+              mapa, la provincia aparecía cinco veces). */}
+          <p className="m-0 inline-flex rounded-full bg-accent-soft px-2.25 py-0.75 text-xs font-semibold text-accent">
             {b.rank(rank, tied)}
           </p>
         </div>
