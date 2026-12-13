@@ -78,8 +78,12 @@ export function ProvincePopover({
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth";
-    if (!matchMedia("(min-width: 900px)").matches)
-      return el.scrollIntoView({ block: "nearest", behavior });
+    // Sin "return el.scrollIntoView(...)": en Chrome reciente scrollIntoView devuelve una promesa, React
+    // la tomaba como función de limpieza y la home se rompía al tocar una provincia en el celular.
+    if (!matchMedia("(min-width: 900px)").matches) {
+      el.scrollIntoView({ block: "nearest", behavior });
+      return;
+    }
     const panel = el.parentElement;
     if (panel && panel.scrollHeight > panel.clientHeight)
       panel.scrollTo({ top: panel.scrollHeight, behavior });
