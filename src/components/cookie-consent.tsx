@@ -72,8 +72,21 @@ export function CookieConsent() {
       ),
     );
     ro.observe(el);
+    // Si el foco cae debajo del aviso, la página se corre lo justo (WCAG 2.4.11). scroll-padding no
+    // alcanza cuando el elemento ya está dentro de la ventana: a 1440 × 900, "Ver los recientes"
+    // quedaba tapado.
+    const onFocus = (ev: FocusEvent) => {
+      const t = ev.target as HTMLElement | null;
+      if (!t || el.contains(t) || !t.getBoundingClientRect) return;
+      const limit = el.getBoundingClientRect().top - 8;
+      const bottom = t.getBoundingClientRect().bottom;
+      if (bottom > limit)
+        window.scrollBy({ top: bottom - limit, behavior: "instant" });
+    };
+    document.addEventListener("focusin", onFocus);
     return () => {
       ro.disconnect();
+      document.removeEventListener("focusin", onFocus);
       root.style.removeProperty("--consent-h");
     };
   }, [show]);

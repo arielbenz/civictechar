@@ -428,20 +428,26 @@ export function Explorer({
   // Con Ctrl/Cmd/Shift o botón del medio se deja que el navegador abra el link.
   const hoverLock = useRef(false);
   /**
-   * Si el nombre de la provincia (el h2) quedó lejos, arriba, se trae el mapa a la vista antes de
-   * cambiar de provincia: con la página en la mitad de la lista, la lista cambiaba debajo y el h2
-   * quedaba a −576 px. En el celular solo si quedó a más de una pantalla (al tocar el mapa el h2 suele
-   * estar apenas arriba, y la burbuja ya dice el nombre). Instantáneo, antes del cambio: así la
-   * burbuja mide bien dónde quedó.
+   * Antes de cambiar de provincia, si la página quedó lejos, se trae el mapa a la vista: con la
+   * página en la mitad de la lista, la lista cambiaba debajo y se seguían viendo tarjetas sueltas.
+   * En escritorio, la fila del mapa y la lista vuelve a arrancar a 16 px del borde (el panel en su
+   * lugar fijo, la lista desde la primera tarjeta). En el celular, solo si el h2 quedó a más de una
+   * pantalla (al tocar el mapa suele estar apenas arriba, y la burbuja ya dice el nombre).
+   * Instantáneo, antes del cambio: así la burbuja mide bien dónde quedó.
    */
   const revealMap = () => {
+    if (matchMedia("(min-width: 900px)").matches) {
+      const row =
+        document.querySelector("svg.map-3d")?.parentElement?.parentElement;
+      const top = row?.getBoundingClientRect().top;
+      if (top !== undefined && (top < 0 || top > window.innerHeight))
+        window.scrollBy({ top: top - 16, behavior: "instant" });
+      return;
+    }
     const h2 = document.querySelector("#mapa h2");
     if (!h2) return;
     const top = h2.getBoundingClientRect().top;
-    const far = matchMedia("(min-width: 900px)").matches
-      ? top < 0
-      : top < -window.innerHeight;
-    if (far || top > window.innerHeight)
+    if (top < -window.innerHeight || top > window.innerHeight)
       document
         .getElementById("mapa")
         ?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -590,6 +596,8 @@ export function Explorer({
   const pageItems = shown.slice(0, page * PER_PAGE);
   const listTop = useRef<HTMLDivElement>(null);
   const keyRef = useRef(filterKey);
+  /** La página que se acaba de leer de la URL (?pagina=), hasta que se aplica. */
+  const fromUrl = useRef<number | null>(null);
   useEffect(() => {
     keyRef.current = filterKey;
   }, [filterKey]);
@@ -598,15 +606,25 @@ export function Explorer({
   useEffect(() => {
     const read = () => {
       const n = Number(new URLSearchParams(location.search).get("pagina"));
-      setPg({ key: keyRef.current, n: Number.isInteger(n) && n > 1 ? n : 1 });
+      const v = Number.isInteger(n) && n > 1 ? n : 1;
+      fromUrl.current = v;
+      setPg({ key: keyRef.current, n: v });
     };
     read();
     addEventListener("popstate", read);
     return () => removeEventListener("popstate", read);
   }, []);
+  // La URL no se toca hasta que la página coincide con la que se leyó de ella: con page todavía en 1,
+  // el efecto borraba el ?pagina=13 de un link antes de que se aplicara (en desarrollo, con los efectos
+  // dobles, el link volvía a las primeras 12).
   useEffect(() => {
+    if (fromUrl.current !== null) {
+      // Acotada a las que hay: un ?pagina=13 con un filtro que da 2 páginas termina en la 2.
+      if (page !== Math.min(fromUrl.current, pages)) return;
+      fromUrl.current = null;
+    }
     setUrlPage(page);
-  }, [page]);
+  }, [page, pages]);
 
   // Después de "Ver 12 más", el foco va al nombre de la primera tarjeta nueva: el teclado sigue por
   // donde se mira (antes quedaba en el botón, fuera de la pantalla, después del salto).
@@ -806,20 +824,26 @@ export function Explorer({
             </>
           )}
         </div>
-        {/* Lo que nos diferencia, a la vista donde se busca (antes estaba recién en "Qué entra", al final). */}
+        {/* Qué cuenta el mapa (sirve también con una provincia elegida). La moderación y el robot ya los
+            dice el hero de la home: repetirlos acá gastaba lo que nos diferencia. En la página de una
+            provincia, que no tiene esa línea en el hero, va "Cómo lo hacemos". */}
         <p className="mt-3 mb-0 max-w-[70ch] text-sm text-muted">
           {e.trust}{" "}
           {/* Cada link en una pieza: en el celular la "→" bajaba sola a la línea siguiente. */}
-          <Link
-            href={href("/metodologia")}
-            className="link arrow-link whitespace-nowrap"
-          >
-            {e.trustLink}
-            <span className="arrow ml-[0.3em]" aria-hidden="true">
-              →
-            </span>
-          </Link>
-          {" · "}
+          {onProvincePage && (
+            <>
+              <Link
+                href={href("/metodologia")}
+                className="link arrow-link whitespace-nowrap"
+              >
+                {e.trustLink}
+                <span className="arrow ml-[0.3em]" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+              {" · "}
+            </>
+          )}
           {/* Para quien cita: los datos y la cita a un clic, sin bajar hasta el final de la página. */}
           <Link
             href={href("/datos#licencia")}
@@ -929,7 +953,7 @@ export function Explorer({
             className="flex scroll-mt-4 flex-col gap-5 rounded-3xl bg-soft p-6 focus:outline-none"
           >
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto]">
-              <label className={`${labelCls} sm:col-span-3`}>
+              <label className={`${labelCls} max-sm:order-1 sm:col-span-3`}>
                 {e.search}
                 <span className="relative block">
                   <svg
@@ -957,7 +981,7 @@ export function Explorer({
                   />
                 </span>
               </label>
-              <label className={`${labelCls} ${foldedMobile}`}>
+              <label className={`${labelCls} ${foldedMobile} max-sm:order-3`}>
                 {e.province}
                 <FilterSelect
                   icon="pin"
@@ -979,7 +1003,7 @@ export function Explorer({
                     ))}
                 </FilterSelect>
               </label>
-              <label className={`${labelCls} ${foldedMobile}`}>
+              <label className={`${labelCls} ${foldedMobile} max-sm:order-3`}>
                 {e.tema}
                 <FilterSelect
                   icon="tag"
@@ -1021,16 +1045,30 @@ export function Explorer({
                 onClick={() => setFiltersOpen(!filtersOpen)}
                 // Ancho fijo ("Menos filtros" es más largo y, al abrir, achicaba Provincia y Tema) y el alto
                 // de los selectores de su fila (50 px), apoyado abajo con ellos.
-                className="btn btn-outline btn-sm h-12.5 min-w-36 self-end"
+                // En el celular, siempre "Filtros" y en el mismo lugar (debajo de la búsqueda, con la
+                // flecha que gira): antes pasaba a "Menos filtros" y bajaba 300 px, lejos del pulgar.
+                className="btn btn-outline btn-sm h-12.5 min-w-36 self-end max-sm:order-2"
               >
-                {filtersOpen ? (
-                  e.hideFilters
-                ) : (
-                  <>
-                    <span className="sm:hidden">{e.filtersMobile}</span>
-                    <span className="max-sm:hidden">{e.showFilters}</span>
-                  </>
-                )}
+                <span className="inline-flex items-center gap-1.5 sm:hidden">
+                  {e.filtersMobile}
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className={filtersOpen ? "rotate-180" : ""}
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+                <span className="max-sm:hidden">
+                  {filtersOpen ? e.hideFilters : e.showFilters}
+                </span>
                 {!filtersOpen && mobileActive > 0 && (
                   <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink sm:hidden">
                     {mobileActive}
@@ -1042,7 +1080,7 @@ export function Explorer({
                   </span>
                 )}
               </button>
-              <label className={`${labelCls} ${folded}`}>
+              <label className={`${labelCls} ${folded} max-sm:order-3`}>
                 {e.who}
                 <FilterSelect
                   icon="people"
@@ -1117,18 +1155,35 @@ export function Explorer({
                     celular no entraban). */}
                 <label className="inline-flex items-center gap-2 text-[13px] font-medium text-muted">
                   {e.sortLabel}
-                  <select
-                    name="orden"
-                    value={sort}
-                    onChange={(ev) => setSort(ev.target.value as Sort)}
-                    className="h-10 rounded-full border-[1.5px] border-field bg-surface px-3.5 text-sm font-semibold text-ink"
-                  >
-                    {sortKeys.map((k) => (
-                      <option key={k} value={k}>
-                        {e.sorts[k]}
-                      </option>
-                    ))}
-                  </select>
+                  {/* Flecha propia, con aire: la del navegador quedaba pegada al borde de la pastilla. */}
+                  <span className="relative inline-flex">
+                    <select
+                      name="orden"
+                      value={sort}
+                      onChange={(ev) => setSort(ev.target.value as Sort)}
+                      className="h-10 cursor-pointer appearance-none rounded-full border-[1.5px] border-field bg-surface pr-9 pl-4 text-sm font-semibold text-ink hover:border-ink"
+                    >
+                      {sortKeys.map((k) => (
+                        <option key={k} value={k}>
+                          {e.sorts[k]}
+                        </option>
+                      ))}
+                    </select>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-ink"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </span>
                 </label>
                 <span
                   role="status"
@@ -1260,7 +1315,12 @@ export function Explorer({
                 </button>
                 <button
                   type="button"
-                  onClick={clearProvince}
+                  // Con la página muy abajo, el mapa vuelve a la vista (si no, el h2 "Toda la
+                  // Argentina" quedaba a −1703 px).
+                  onClick={() => {
+                    revealMap();
+                    clearProvince();
+                  }}
                   aria-label={e.seeAllArgentina}
                   title={e.seeAllArgentina}
                   className="btn btn-ghost btn-sm size-10 px-0"

@@ -259,7 +259,7 @@ export const es = {
     legendNone: "Sin proyectos",
     legendNoneFiltered: "Ninguno con estos filtros",
     trust:
-      "Entran herramientas abiertas que resuelven algo concreto de un lugar, y cada una pasa por moderación antes de publicarse.",
+      "Entran herramientas abiertas que resuelven algo concreto de un lugar. Cada provincia cuenta sus proyectos locales; los nacionales van aparte.",
     trustLink: "Cómo lo hacemos",
     citeLink: "Cómo citar los datos",
     legendMany: "10 o más",
@@ -306,7 +306,7 @@ export const es = {
   race: {
     kicker: "La carrera por provincia",
     title: "¿De qué provincia conocemos más proyectos?",
-    text: "Contamos los proyectos de cada provincia que hay en el mapa, en marcha o no (el desafío, al lado, cuenta solo los en marcha): mide lo que encontramos, no todo lo que existe. Por habitante, las provincias chicas también pueden ganar.",
+    text: "Contamos todos los proyectos de cada provincia que hay en el mapa, en marcha o no; el desafío cuenta solo los en marcha. Mide lo que encontramos, no todo lo que existe. Por habitante, las provincias chicas también pueden ganar.",
     mode: "Cómo contar",
     total: "Total",
     perPerson: "Por habitante",
