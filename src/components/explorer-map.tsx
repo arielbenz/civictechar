@@ -28,6 +28,7 @@ export function ExplorerMap({
   count,
   total,
   filtering,
+  summary,
   nameOf,
   northToSouth,
   mapRef,
@@ -50,6 +51,8 @@ export function ExplorerMap({
   total: (id: string) => number;
   /** Hay algún filtro aparte de la provincia: el encabezado dice "4 de 15". */
   filtering: boolean;
+  /** Lo que se ve, para el encabezado sin provincia ("147 proyectos" o "12 de 147 proyectos"). */
+  summary: string;
   nameOf: (id: string) => string;
   /** Orden de norte a sur, para la animación de entrada. */
   northToSouth: (id: string) => number;
@@ -82,8 +85,9 @@ export function ExplorerMap({
   const [malv1, ...malv2] = t.explorer.malvinas.split(" ");
   const e = t.explorer;
   const words = t.common.project;
-  const fillFor = (id: string) =>
-    id === sel ? "map-sel" : `map-r${RAMP(count(id))}`;
+  // La elegida conserva el color de su escala (si con los filtros no tiene nada, se ve vacía) y se
+  // marca con el borde de tinta y el levante. Con un azul propio tapaba el 0 y se confundía con "10 o más".
+  const fillFor = (id: string) => `map-r${RAMP(count(id))}`;
   const shapes = PROVINCE_SHAPES.filter((p) => p.id !== "caba");
   const lifted = [sel, hover]
     .filter(
@@ -93,7 +97,7 @@ export function ExplorerMap({
     .map((id) => ({
       id,
       d: PROVINCE_SHAPES.find((p) => p.id === id)!.d,
-      fill: id === sel ? "map-sel" : `map-u${RAMP(count(id))}`,
+      fill: id === sel ? `map-r${RAMP(count(id))}` : `map-u${RAMP(count(id))}`,
     }));
   // El encabezado dice qué se está mirando: la provincia bajo el mouse o, si no, la elegida.
   const shown = hover ?? sel;
@@ -111,11 +115,12 @@ export function ExplorerMap({
             ? filtering
               ? e.ofTotal(hc, total(shown))
               : countOf(hc, words)
-            : e.tapHint}
+            : summary}
         </span>
       </div>
       {/* La leyenda arriba del mapa: abajo quedaba fuera de la pantalla la primera vez que se lo veía. */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1.5 pt-1 pb-2 text-xs text-muted">
+      {/* Con lugar para dos líneas: con filtros, "Ninguno con estos filtros" la parte en dos y corría el mapa. */}
+      <div className="flex min-h-11 flex-wrap content-start items-center gap-x-3 gap-y-1.5 px-1.5 pt-1 pb-2 text-xs text-muted">
         {[
           [0, filtering ? e.legendNoneFiltered : e.legendNone],
           [1, "1–2"],

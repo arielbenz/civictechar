@@ -16,7 +16,13 @@ import {
   temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
-import { ESTADOS, type Project, statusDotRing, tipoVars } from "@/lib/types";
+import {
+  ESTADOS,
+  type Project,
+  normalize,
+  statusDotRing,
+  tipoVars,
+} from "@/lib/types";
 import { DescText } from "./desc-text";
 import { useI18n } from "./i18n-provider";
 import { ProjectMark } from "./project-mark";
@@ -31,6 +37,7 @@ export function ProjectCard({
   liked,
   likes,
   showCount = true,
+  currentProvince,
   onLike,
   orgs = [],
   onPickMaker,
@@ -41,6 +48,8 @@ export function ProjectCard({
   likes: number;
   /** Con pocos votos en todo el directorio, el número no dice nada y no se muestra (ver Explorer). */
   showCount?: boolean;
+  /** La provincia que se está mirando: si el lugar del proyecto es esa misma provincia, no se repite. */
+  currentProvince?: string;
   onLike: () => void;
   /** Sus organizaciones: el "Por …" lleva a la página de cada una. */
   orgs?: OrgLink[];
@@ -139,7 +148,10 @@ export function ProjectCard({
           />
           {tipoLabel(lang, p.tipo)}
         </span>
-        {(p.is_national || p.place) && (
+        {/* Con una provincia elegida, "Provincia del Chaco" en cada tarjeta repetía el título: se ve solo
+            si dice algo más (una ciudad). */}
+        {(p.is_national ||
+          (p.place && !sameProvince(p.place, currentProvince))) && (
           <span className="max-w-full truncate rounded-full bg-soft px-2.5 py-1.25 text-xs font-semibold text-body">
             {p.is_national ? tr.common.nationwide : p.place}
           </span>
@@ -248,6 +260,16 @@ export function ProjectCard({
       </div>
     </article>
   );
+}
+
+/** Si el lugar es la provincia misma ("Chaco", "Provincia del Chaco"), no una ciudad. */
+function sameProvince(place: string, province?: string) {
+  if (!province) return false;
+  const n = (x: string) =>
+    normalize(x)
+      .replace(/^provincia (de |del )?/, "")
+      .trim();
+  return n(place) === n(province);
 }
 
 /**

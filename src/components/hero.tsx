@@ -147,7 +147,7 @@ export function HeroNational({
   /** Los últimos proyectos publicados, del más nuevo al más viejo. */
   fresh?: { name: string; place: string; href: string }[];
 }) {
-  const { t } = i18n(lang);
+  const { t, href } = i18n(lang);
   return (
     // Ocupa la primera pantalla entera (menos el header: 69 px en el celular, 93 px desde md): el
     // titular queda centrado, las cifras apoyadas abajo y lo siguiente aparece recién al hacer scroll.
@@ -194,7 +194,14 @@ export function HeroNational({
           },
         ]}
       />
-      {fresh.length > 0 && <Fresh label={t.hero.fresh} items={fresh} />}
+      {fresh.length > 0 && (
+        <Fresh
+          label={t.hero.fresh}
+          items={fresh}
+          recentLabel={t.hero.recent}
+          recentHref={`${href("/")}?orden=recientes#mapa`}
+        />
+      )}
     </section>
   );
 }
@@ -203,9 +210,13 @@ export function HeroNational({
 function Fresh({
   label,
   items,
+  recentLabel,
+  recentHref,
 }: {
   label: string;
   items: { name: string; place: string; href: string }[];
+  recentLabel: string;
+  recentHref: string;
 }) {
   // La animación (globals.css) reparte 20 s en 5 lugares: si hay menos proyectos, se repiten para
   // no dejar huecos en blanco. Con uno solo no rota.
@@ -214,43 +225,51 @@ function Fresh({
       ? Array.from({ length: 5 }, (_, k) => items[k % items.length])
       : items;
   return (
-    <p className="fresh-pill mt-8 mb-0 inline-flex max-w-full items-center gap-3 self-start rounded-3xl bg-soft py-2.5 pr-4.5 pl-3.5 text-sm sm:rounded-full">
-      <span className="inline-flex items-center gap-2 font-semibold whitespace-nowrap">
-        {/* Punto fijo: el que late queda para "activo y verificado este mes" (DESIGN.md). */}
-        <span className="size-2 rounded-full bg-success" />
-        {label}
-      </span>
-      {/* Para el lector de pantalla, la lista fija; lo que rota queda oculto para él (antes leía todos
+    <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 self-start">
+      <p className="fresh-pill m-0 inline-flex max-w-full items-center gap-3 rounded-3xl bg-soft py-2.5 pr-4.5 pl-3.5 text-sm sm:rounded-full">
+        <span className="inline-flex items-center gap-2 font-semibold whitespace-nowrap">
+          {/* Punto fijo: el que late queda para "activo y verificado este mes" (DESIGN.md). */}
+          <span className="size-2 rounded-full bg-success" />
+          {label}
+        </span>
+        {/* Para el lector de pantalla, la lista fija; lo que rota queda oculto para él (antes leía todos
           los proyectos que rotaban, cada vez distintos). Los links son para el mouse: con el teclado,
           los proyectos están en el explorador. */}
-      <span className="sr-only">
-        {items
-          .map((f) => (f.place ? `${f.name} (${f.place})` : f.name))
-          .join(", ")}
-      </span>
-      <span
-        aria-hidden="true"
-        className={`min-w-0 ${slots.length > 1 ? "fresh-roll" : ""}`}
-      >
-        {slots.map((f, k) => (
-          <span
-            key={k}
-            // En el celular, en dos líneas: cortado en una sola, el nombre nunca se llegaba a leer.
-            className="line-clamp-2 text-body sm:truncate"
-            style={{ "--k": k } as React.CSSProperties}
-          >
-            <Link
-              href={f.href}
-              tabIndex={-1}
-              className="text-body no-underline hover:underline"
+        <span className="sr-only">
+          {items
+            .map((f) => (f.place ? `${f.name} (${f.place})` : f.name))
+            .join(", ")}
+        </span>
+        <span
+          aria-hidden="true"
+          className={`min-w-0 ${slots.length > 1 ? "fresh-roll" : ""}`}
+        >
+          {slots.map((f, k) => (
+            <span
+              key={k}
+              // En el celular, en dos líneas: cortado en una sola, el nombre nunca se llegaba a leer.
+              className="line-clamp-2 text-body sm:truncate"
+              style={{ "--k": k } as React.CSSProperties}
             >
-              <b className="text-ink">{f.name}</b>
-              {f.place ? ` · ${f.place}` : ""}
-            </Link>
-          </span>
-        ))}
-      </span>
-    </p>
+              <Link
+                href={f.href}
+                tabIndex={-1}
+                className="text-body no-underline hover:underline"
+              >
+                <b className="text-ink">{f.name}</b>
+                {f.place ? ` · ${f.place}` : ""}
+              </Link>
+            </span>
+          ))}
+        </span>
+      </p>
+      {/* Lo que rota es solo para el mouse; este link lleva a los recientes con el teclado o un lector
+        de pantalla (el explorador, ordenado por fecha). */}
+      <Link href={recentHref} className="link arrow-link text-sm">
+        {recentLabel}
+        <span className="arrow ml-[0.3em]">→</span>
+      </Link>
+    </div>
   );
 }
 

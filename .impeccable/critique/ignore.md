@@ -10,3 +10,4 @@ Decisiones tomadas a propósito. Si una crítica las vuelve a marcar, se descart
 - **Texto `faint` en campos deshabilitados:** WCAG 1.4.3 exceptúa los controles deshabilitados.
 - **El hero no tiene botón para pausar la animación** (WCAG 2.2.2). Decisión del 12/12/2026: se frena con el mouse encima o el foco adentro y no se mueve con "reducir movimiento". No marcar la falta del botón ni sugerir sacar el "Sumá un proyecto" del hero de vuelta.
 - **El titular "Lo que la gente construye para…"** se queda aunque buena parte del directorio sea de Gobierno. Decisión de posicionamiento del 12/12/2026: no marcar el encuadre del titular.
+- **El mapa del explorador tiene alto fijo** (deja lugar para la burbuja abajo). Decisión del 13/12/2026: a 1280×720 queda más chico (unos 309 px), a sabiendas. No marcar el tamaño del mapa en pantallas bajas.

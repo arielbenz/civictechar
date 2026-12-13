@@ -278,6 +278,9 @@ export function Explorer({
         setPop(ok ? pv : null);
       }
       // ?proyecto= abre la vista rápida (se puede compartir, y Atrás la cierra).
+      const orden = sp.get("orden");
+      if (orden && (SORT_KEYS as readonly string[]).includes(orden))
+        setSort(orden as Sort);
       const slug = sp.get("proyecto");
       // Si Atrás cerró la vista rápida, el foco vuelve a la tarjeta que la abrió (quedaba en <body>).
       if (!slug && lastQv.current) {
@@ -616,8 +619,10 @@ export function Explorer({
     })),
   ];
   // Los filtros plegados en el celular: cuántos hay activos (sin contar la búsqueda, que queda a la vista).
-  const activeFilters = chips.length - (q.trim() ? 1 : 0);
-  const folded = filtersOpen ? "" : "max-sm:hidden";
+  // Los filtros que quedan detrás de "Más filtros": cuántos hay activos.
+  const hiddenActive =
+    (tsel !== "Todos" ? 1 : 0) + TOGGLES.filter(([k]) => fl[k]).length;
+  const folded = filtersOpen ? "" : "hidden";
   // El chip se achica antes de desaparecer; con "reducir movimiento" se saca al instante.
   const [leaving, setLeaving] = useState<string[]>([]);
   const removeChip = (label: string, remove: () => void) => {
@@ -676,6 +681,17 @@ export function Explorer({
       const u = new URL(location.href);
       u.searchParams.delete("proyecto");
       history.replaceState(null, "", u);
+      // Vino por un link: no hay tarjeta que la abrió. El foco va a la suya si está en pantalla, o al
+      // título del explorador (antes quedaba en <body>).
+      const slug = lastQv.current;
+      lastQv.current = null;
+      setTimeout(() =>
+        (
+          document.querySelector<HTMLElement>(
+            `#mapa article h3 a[href$="/proyecto/${slug}"]`,
+          ) ?? document.querySelector<HTMLElement>("#mapa h2")
+        )?.focus(),
+      );
     }
   }, []);
   const like = (p: Project) => {
@@ -718,7 +734,8 @@ export function Explorer({
         <div className="flex min-h-12 items-center justify-between gap-4">
           <h2
             key={sel}
-            className="swap-in min-w-0 font-display text-[30px] leading-none font-bold tracking-[-0.03em] sm:text-[40px]"
+            tabIndex={-1}
+            className="swap-in min-w-0 font-display text-[30px] leading-none font-bold tracking-[-0.03em] focus:outline-none sm:text-[40px]"
           >
             {nameOf(sel)}
           </h2>
@@ -749,6 +766,12 @@ export function Explorer({
             {e.trustLink}
             <span className="arrow ml-[0.3em]">→</span>
           </Link>
+          {" · "}
+          {/* Para quien cita: los datos y la cita a un clic, sin bajar hasta el final de la página. */}
+          <Link href={href("/datos#licencia")} className="link arrow-link">
+            {e.citeLink}
+            <span className="arrow ml-[0.3em]">→</span>
+          </Link>
         </p>
       </div>
 
@@ -763,6 +786,11 @@ export function Explorer({
           count={filtering ? fcount : count}
           total={count}
           filtering={filtering}
+          summary={
+            filtering
+              ? e.ofTotal(shown.length, base)
+              : countOf(shown.length, words)
+          }
           nameOf={nameOf}
           northToSouth={northToSouth}
           mapRef={mapRef}
@@ -820,7 +848,7 @@ export function Explorer({
             tabIndex={-1}
             className="flex scroll-mt-4 flex-col gap-5 rounded-3xl bg-soft p-6 focus:outline-none"
           >
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto]">
               <label className={`${labelCls} sm:col-span-3`}>
                 {e.search}
                 <span className="relative block">
@@ -871,22 +899,7 @@ export function Explorer({
                     ))}
                 </FilterSelect>
               </label>
-              {/* En el celular, "Filtros" va antes de lo que despliega (antes estaba abajo y los
-                  controles aparecían arriba del botón, fuera de la vista). */}
-              <button
-                type="button"
-                aria-expanded={filtersOpen}
-                onClick={() => setFiltersOpen(!filtersOpen)}
-                className="btn btn-outline btn-sm self-start sm:hidden"
-              >
-                {filtersOpen ? e.hideFilters : e.showFilters}
-                {!filtersOpen && activeFilters > 0 && (
-                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
-                    {activeFilters}
-                  </span>
-                )}
-              </button>
-              <label className={`${labelCls} ${folded}`}>
+              <label className={labelCls}>
                 {e.tema}
                 <FilterSelect
                   icon="tag"
@@ -920,6 +933,21 @@ export function Explorer({
                   )}
                 </FilterSelect>
               </label>
+              {/* Buscar, Provincia y Tema a la vista; "Quién lo hace" y las casillas, detrás de "Más
+                  filtros" (también en escritorio: eran 8 controles a la vez, y un vecino necesita tres). */}
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen(!filtersOpen)}
+                className="btn btn-outline btn-sm self-end sm:mb-1"
+              >
+                {filtersOpen ? e.hideFilters : e.showFilters}
+                {!filtersOpen && hiddenActive > 0 && (
+                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
+                    {hiddenActive}
+                  </span>
+                )}
+              </button>
               <label className={`${labelCls} ${folded}`}>
                 {e.who}
                 <FilterSelect
@@ -1165,7 +1193,8 @@ export function Explorer({
             ].join("|")}
             ref={listTop}
             tabIndex={-1}
-            className="grid scroll-mt-6 grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-7"
+            // En el celular, el margen descuenta la barra fija (61 px): si no, tapaba la primera tarjeta.
+            className="grid scroll-mt-6 grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-7 max-[899px]:scroll-mt-20"
           >
             {pageItems.map((p, i) => (
               <div
@@ -1191,6 +1220,7 @@ export function Explorer({
                     liked={!!liked[p.id]}
                     likes={likesOf(p)}
                     showCount={showVotes}
+                    currentProvince={sel !== ALL ? nameOf(sel) : undefined}
                     onLike={() => like(p)}
                     orgs={orgs[p.slug] ?? []}
                     onOpen={() => openQv(p)}

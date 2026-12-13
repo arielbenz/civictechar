@@ -78,10 +78,10 @@ export function ProvincePopover({
     maximumFractionDigits: 1,
   });
   const running = projects.filter((p) => enMarcha(p.status)).length;
+  // Primero lo que hay ("2 proyectos · 0 en marcha", arriba); después el puesto y la cuenta por habitante,
+  // con su nombre completo. Antes lo primero que leía un vecino de Chaco era "Puesto 16 (empate)".
   const stats: [string, string][] = [
-    [b.projects, String(projects.length)],
-    // "En marcha" (activos o en prototipo), la misma cuenta que el desafío: con "Activos" eran dos números distintos.
-    [b.running, String(running)],
+    [b.rankLabel, b.rankValue(rank, tied)],
     [b.per100k, fmt.format(per100k)],
   ];
 
@@ -113,8 +113,9 @@ export function ProvincePopover({
         <div className="min-w-0 flex-1">
           {/* Sin el nombre: está justo arriba, en el encabezado del mapa (con el título, el selector y el
               mapa, la provincia aparecía cinco veces). */}
-          <p className="m-0 inline-flex rounded-full bg-accent-soft px-2.25 py-0.75 text-xs font-semibold text-accent">
-            {b.rank(rank, tied)}
+          {/* "En marcha" (activos o en prototipo): la misma cuenta que el desafío. */}
+          <p className="m-0 font-display text-lg leading-tight font-bold tracking-[-0.01em]">
+            {b.summary(projects.length, running)}
           </p>
         </div>
         <button
@@ -137,7 +138,7 @@ export function ProvincePopover({
           </svg>
         </button>
       </div>
-      <dl className="m-0 grid grid-cols-3 border-y border-line-soft">
+      <dl className="m-0 grid grid-cols-2 border-y border-line-soft">
         {stats.map(([label, val], i) => (
           <div
             key={label}

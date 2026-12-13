@@ -341,7 +341,7 @@ Pastillas de 12px en peso 600, con 5px × 10px de padding. El tipo lleva su tint
 
 ### Signature: el mapa
 
-El mapa de provincias en 3D, con una escala de cinco pasos por cantidad de proyectos (con filtros, la cantidad filtrada, y la leyenda lo dice; la leyenda va arriba del mapa, a la vista), la provincia seleccionada en Azul Mapa con borde de tinta, y trazos en el color del papel. Cada provincia cuenta solo sus proyectos locales: los nacionales no suman en ninguna, aunque tengan base en una (`isLocal` en `src/lib/types.ts`), así las provincias suman lo mismo que los "locales" del hero. Las provincias sin proyectos llevan borde punteado (`--map-empty`): la provincia vacía es una invitación y tiene que verse, no confundirse con "1–2". Al entrar, las provincias caen en cascada; al pasar el mouse, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias. Los textos del mapa (CABA, Islas Malvinas) se agrandan cuando el mapa se achica, para no bajar de 11px, y CABA tiene un área de toque de 24px.
+El mapa de provincias en 3D, con una escala de cinco pasos por cantidad de proyectos (con filtros, la cantidad filtrada, y la leyenda lo dice; la leyenda va arriba del mapa, a la vista), la provincia seleccionada con el color de su escala, el borde de tinta y el levante (con un azul propio tapaba el 0 de un filtro y se confundía con "10 o más"), y trazos en el color del papel. Cada provincia cuenta solo sus proyectos locales: los nacionales no suman en ninguna, aunque tengan base en una (`isLocal` en `src/lib/types.ts`), así las provincias suman lo mismo que los "locales" del hero. Las provincias sin proyectos llevan borde punteado (`--map-empty`): la provincia vacía es una invitación y tiene que verse, no confundirse con "1–2". Al entrar, las provincias caen en cascada; al pasar el mouse, se levantan con sombra. Con el teclado se navega con un selector, no con las provincias. Los textos del mapa (CABA, Islas Malvinas) se agrandan cuando el mapa se achica, para no bajar de 11px, y CABA tiene un área de toque de 24px.
 
 ### Ranking de provincias
 
@@ -349,7 +349,7 @@ Los puestos usan empates: 1 + las provincias con más. El mismo criterio en la l
 
 ### Explorador
 
-El mapa va primero: a la izquierda en escritorio (fijo al hacer scroll) y arriba en el celular. Los filtros van arriba de la lista, en su columna. "Explorar el mapa" del hero llega al mapa, no a un formulario. En el celular, con una provincia o un filtro elegido, una barra fija sobre la lista dice qué se está mirando ("Tucumán · 5 proyectos", Cambiar, ✕).
+El mapa va primero: a la izquierda en escritorio (fijo al hacer scroll) y arriba en el celular. Los filtros van arriba de la lista, en su columna: Buscar, Provincia y Tema a la vista; "Quién lo hace" y las casillas detrás de "Más filtros (n)", en todas las pantallas. "Explorar el mapa" del hero llega al mapa, no a un formulario. En el celular, con una provincia o un filtro elegido, una barra fija sobre la lista dice qué se está mirando ("Tucumán · 5 proyectos", Cambiar, ✕).
 
 ## Do's and Don'ts
 
