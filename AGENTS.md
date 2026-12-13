@@ -38,7 +38,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Analytics y cookies
 
-- Google Tag Manager (`GTM-MRW9PFPP`, configura GA4 `G-TDY3C4L6N2`) se carga solo si la persona acepta las cookies (`src/components/cookie-consent.tsx`). El arranque tiene que ser el snippet de Google tal cual, con `gtag('js', new Date())`: con el `gtm.start` clásico el contenedor carga pero no manda datos.
+- Google Tag Manager (`GTM-MRW9PFPP`, configura GA4 `G-TDY3C4L6N2`) se carga solo si la persona acepta las cookies (`src/components/cookie-consent.tsx`) y solo en el dominio de producción (`civictech.ar` y `www.civictech.ar`, lista `PROD_HOSTS`): en local y en las previews de Vercel no carga, así no ensucian los datos de GA4. Para probarlo hay que mirarlo en civictech.ar. El arranque tiene que ser el snippet de Google tal cual, con `gtag('js', new Date())`: con el `gtm.start` clásico el contenedor carga pero no manda datos.
 
 ### Servicios externos
 
