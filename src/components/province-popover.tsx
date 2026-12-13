@@ -78,14 +78,30 @@ export function ProvincePopover({
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth";
-    // Sin "return el.scrollIntoView(...)": en Chrome reciente scrollIntoView devuelve una promesa, React
-    // la tomaba como función de limpieza y la home se rompía al tocar una provincia en el celular.
-    if (!matchMedia("(min-width: 900px)").matches) {
-      el.scrollIntoView({ block: "nearest", behavior });
-      return;
-    }
+    // La página baja lo justo para que la burbuja se vea entera (por encima del aviso de cookies, si
+    // está), pero nunca tanto como para que el nombre de la provincia (el h2) salga por arriba: con
+    // scrollIntoView, al entrar por un link en el celular el h2 quedaba a −239 px. Ojo: nada de
+    // "return el.scrollIntoView(...)": en Chrome reciente devuelve una promesa y React la tomaba
+    // como función de limpieza (la home se rompía al tocar una provincia en el celular).
+    const consent =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--consent-h",
+        ),
+      ) || 0;
+    const over =
+      el.getBoundingClientRect().bottom - (window.innerHeight - consent - 16);
+    const h2 = document.querySelector("#mapa h2");
+    const room = h2 ? h2.getBoundingClientRect().top - 24 : over;
+    if (over > 0 && room > 0)
+      window.scrollBy({ top: Math.min(over, room), behavior });
+    // En escritorio, si el panel del mapa no entra, se desplaza adentro hasta la burbuja.
     const panel = el.parentElement;
-    if (panel && panel.scrollHeight > panel.clientHeight)
+    if (
+      matchMedia("(min-width: 900px)").matches &&
+      panel &&
+      panel.scrollHeight > panel.clientHeight
+    )
       panel.scrollTo({ top: panel.scrollHeight, behavior });
   }, []);
   const running = projects.filter((p) => enMarcha(p.status)).length;

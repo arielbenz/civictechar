@@ -202,7 +202,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 ### Primary
 
-- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (el hero). La escala del mapa (cinco pasos por cantidad de proyectos: 0, 1–2, 3–5, 6–9 y 10 o más; de #eef0f3 a #2148b6 en claro, en pasos parejos de luminancia, y de #1e2430 a #86afff en oscuro, con bordes #46506a) es la misma familia.
+- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (el hero). La provincia seleccionada en el mapa no va en Azul Mapa: conserva el color de su escala y se marca con borde de tinta y levante (ver Mapa). La escala del mapa (cinco pasos por cantidad de proyectos: 0, 1–2, 3–5, 6–9 y 10 o más; de #eef0f3 a #2148b6 en claro, en pasos parejos de luminancia, y de #1e2430 a #86afff en oscuro, con bordes #46506a) es la misma familia.
 - **Azul Mapa sobre Inversa** (`bg-accent-inverse`, #5b93ff en los dos modos): el azul de los puntos y las barras sobre la superficie inversa, donde el Azul Mapa no llega a 3:1.
 - **Azul Mapa Suave** (#eef3ff; en oscuro #15223d): fondo de lo que invita a participar ("Buscan ayuda") y halo del foco en los campos.
 

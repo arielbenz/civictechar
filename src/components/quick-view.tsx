@@ -73,9 +73,13 @@ export function QuickView({
     window.addEventListener("keydown", onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Mientras el diálogo está abierto, el aviso de cookies se oculta (globals.css): quedaba encima del
+    // velo, sin oscurecer y clickeable, aunque el diálogo es modal.
+    document.documentElement.dataset.dialog = "";
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
+      delete document.documentElement.dataset.dialog;
       back?.focus();
     };
   }, [onClose]);

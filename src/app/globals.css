@@ -49,6 +49,11 @@
     outline: none;
   }
 
+  /* Con un diálogo modal abierto (la vista rápida), el aviso de cookies no se ve ni se toca. */
+  html[data-dialog] [data-consent] {
+    visibility: hidden;
+  }
+
   body {
     background: var(--color-surface);
     color: var(--color-ink);

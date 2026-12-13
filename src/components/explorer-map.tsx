@@ -11,7 +11,7 @@ import { useI18n } from "./i18n-provider";
  * globals.css (cambian en modo oscuro).
  */
 /** Provincias que en el mapa chico (el celular) quedan por debajo de 24 px para tocar. */
-const SMALL = ["tucuman", "misiones", "jujuy", "san-luis"];
+const SMALL = ["tucuman", "misiones", "jujuy", "san-luis", "entre-rios"];
 
 const RAMP = (c: number) =>
   c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4;
@@ -228,7 +228,7 @@ export function ExplorerMap({
           </a>
         ))}
         {/* Las provincias chicas suman un área de toque invisible de 24 px (un borde transparente
-            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px, Misiones 19×21, Jujuy 24×22 y San Luis 20×37. */}
+            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px, Misiones 19×21, Jujuy 24×22, San Luis 20×37 y Entre Ríos 24×34. */}
         {SMALL.map((id) => {
           const d = PROVINCE_SHAPES.find((p) => p.id === id)?.d;
           return (
