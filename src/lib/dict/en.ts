@@ -44,6 +44,8 @@ export const en: Dict = {
   },
 
   common: {
+    moreOrgs: (n: number) =>
+      n === 1 ? "and 1 more organization" : `and ${n} more organizations`,
     helpWantedTitle: "Looking for help",
     wantToHelp: "I want to help",
     nationwide: "Nationwide",
@@ -199,12 +201,14 @@ export const en: Dict = {
     popover: {
       summaryProjects: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
       summaryRunning: (n: number) => `${n} running`,
-      rankLabel: "Rank among the 24",
-      rankValue: (n: number) => `#${n}`,
+      rankLabel: "Rank",
+      rankValue: (n: number) => `#${n} of 24`,
       tie: "tie",
       seeList: (n: number) =>
         n === 1 ? "See the project" : `See the ${n} projects`,
       per100k: "Per 100,000 people",
+      per100kValue: (x: string) => `${x} projects`,
+      withFilters: (n: number) => `${n} with these filters`,
       seePage: (name: string) => `Go to the ${name} page`,
       gap: (n: number) =>
         `Needs ${n === 1 ? "1 more running project" : `${n} more running projects`} to meet the challenge. Know one?`,
@@ -236,8 +240,10 @@ export const en: Dict = {
     openSource: "Open source",
     helpWanted: "Looking for help",
     removeFilter: (l: string) => `Remove filter ${l}`,
-    clearAll: "Clear all",
+    clearAll: "Remove all",
     pickProvince: "Pick a province",
+    compareHint: "Pick another to compare",
+    legendCity: "City with projects",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
     malvinas: "Malvinas Islands",
@@ -272,13 +278,14 @@ export const en: Dict = {
     clearFilters: "Remove the filters",
     nationalTitle: "Nationwide",
     nationalCount: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
+    nationalOf: (n: number, total: number) => `${n} of ${total}`,
+    nationalStopped: "Not running",
     nationalAll: (n: number) => `See all ${n}`,
     nationalLess: "See fewer",
     nationalText:
       "They work across the country: you can join from any province.",
     sourcesNote:
       "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add.",
-    seeMakerProjects: "See all their projects",
     pagination: "Project pages",
     showing: (a: number, b: number, n: number) => `Showing ${a}–${b} of ${n}`,
     prevPage: "Previous page",

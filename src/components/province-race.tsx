@@ -185,7 +185,16 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
                     </span>
                     <span className="col-start-3 row-start-1 text-right text-[15px] font-semibold tabular-nums sm:col-start-auto sm:row-start-auto">
                       {perPerson ? fmt.format(value(x)) : x.count}
-                      <span className="block text-[11px] font-medium text-muted">
+                      {/* La unidad a la vista solo en la primera fila: repetida en las 24 era ruido.
+                          En las demás queda para el lector de pantalla. */}
+                      <span
+                        className={
+                          i === 0
+                            ? "block text-[11px] font-medium text-muted"
+                            : "sr-only"
+                        }
+                      >
+                        {" "}
                         {perPerson
                           ? r.per100k
                           : t.common.project[x.count === 1 ? 0 : 1]}

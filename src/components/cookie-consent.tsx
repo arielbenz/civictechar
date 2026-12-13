@@ -61,21 +61,31 @@ export function CookieConsent() {
         <div
           role="region"
           aria-label={c.region}
-          // En el celular va más compacto y pegado abajo, para no tapar media pantalla.
-          className="fixed inset-x-3 bottom-3 z-50 box-border max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[18px] border border-line bg-surface p-4 shadow-[0_24px_48px_-20px_rgba(17,24,39,.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[min(440px,calc(100vw-48px))] sm:rounded-[22px] sm:p-6"
+          // En el celular va más compacto y pegado abajo, para no tapar media pantalla. Desde md, una barra
+          // baja de una sola fila: la tarjeta de 440 × 240 tapaba las cifras del hero y la burbuja del mapa.
+          // Al elegir qué aceptar vuelve a ser tarjeta, porque las opciones no entran en una fila.
+          className={`fixed inset-x-3 bottom-3 z-50 box-border max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[18px] border border-line bg-surface p-4 shadow-[0_24px_48px_-20px_rgba(17,24,39,.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[min(440px,calc(100vw-48px))] sm:rounded-[22px] sm:p-6 ${
+            config
+              ? ""
+              : "md:right-6 md:flex md:w-auto md:items-center md:gap-6 md:py-4 md:pr-4"
+          }`}
         >
-          <p className="m-0 font-display text-[17px] font-bold tracking-[-0.02em] sm:text-xl">
-            {c.title}
-          </p>
-          <p className="mt-1.5 text-sm leading-[1.5] text-muted sm:mt-2 sm:text-[15px] sm:leading-[1.55]">
-            {c.text}{" "}
-            <Link
-              href={href("/legales#cookies")}
-              className="text-ink underline"
+          <div className={config ? "" : "md:min-w-0 md:flex-1"}>
+            <p className="m-0 font-display text-[17px] font-bold tracking-[-0.02em] sm:text-xl">
+              {c.title}
+            </p>
+            <p
+              className={`mt-1.5 text-sm leading-[1.5] text-muted sm:mt-2 sm:text-[15px] sm:leading-[1.55] ${config ? "" : "md:mt-0.5"}`}
             >
-              {c.see}
-            </Link>
-          </p>
+              {c.text}{" "}
+              <Link
+                href={href("/legales#cookies")}
+                className="text-ink underline"
+              >
+                {c.see}
+              </Link>
+            </p>
+          </div>
           {config && (
             <div className="mt-4 border-t border-line-soft">
               <div className="flex items-center justify-between gap-4 border-b border-line-soft py-3.5">
@@ -104,7 +114,9 @@ export function CookieConsent() {
               </div>
             </div>
           )}
-          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4.5">
+          <div
+            className={`mt-3 grid grid-cols-2 gap-2.5 sm:mt-4.5 ${config ? "" : "md:mt-0 md:w-80 md:flex-none"}`}
+          >
             <button
               type="button"
               onClick={() => saveChoice("necesarias")}
@@ -125,7 +137,7 @@ export function CookieConsent() {
             onClick={() =>
               config ? saveChoice(an ? "todas" : "necesarias") : setConfig(true)
             }
-            className="link-quiet mt-1.5 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current sm:mt-3"
+            className={`link-quiet mt-1.5 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current sm:mt-3 ${config ? "" : "md:mt-0 md:flex-none"}`}
           >
             {config ? c.save : c.choose}
           </button>

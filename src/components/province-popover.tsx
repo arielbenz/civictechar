@@ -40,6 +40,7 @@ export function ProvincePopover({
   projects,
   per100k,
   shown,
+  filtering,
   onSeeList,
   onPage,
   onClose,
@@ -53,6 +54,8 @@ export function ProvincePopover({
   tied: boolean;
   /** Cuántos proyectos hay en la lista (con los filtros), para "Ver los N proyectos". */
   shown: number;
+  /** Hay filtros: la burbuja cuenta el total de la provincia y dice cuántos quedan con los filtros. */
+  filtering: boolean;
   onSeeList: () => void;
   projects: Project[];
   per100k: number;
@@ -80,20 +83,18 @@ export function ProvincePopover({
   const running = projects.filter((p) => enMarcha(p.status)).length;
   // Primero lo que hay ("2 proyectos · 0 en marcha", arriba); después el puesto y la cuenta por habitante,
   // con su nombre completo. Antes lo primero que leía un vecino de Chaco era "Puesto 16 (empate)".
-  // El empate va chico al lado del número: entero, a 22 px no entraba y partía la línea.
+  // En una sola fila de texto y no en dos casilleros con números grandes: la burbuja quedaba tan alta
+  // que el panel del mapa no entraba en una pantalla de 900 px. La cuenta por habitante dice de qué
+  // es ("Cada 100 mil hab. 0,4 proyectos"): sola, al lado del puesto, parecía otro puntaje.
   const stats: [string, React.ReactNode][] = [
     [
       b.rankLabel,
       <>
         {b.rankValue(rank)}
-        {tied && (
-          <span className="ml-1.5 font-sans text-sm font-semibold tracking-normal text-muted">
-            {b.tie}
-          </span>
-        )}
+        {tied && <span className="font-normal text-muted"> ({b.tie})</span>}
       </>,
     ],
-    [b.per100k, fmt.format(per100k)],
+    [b.per100k, b.per100kValue(fmt.format(per100k))],
   ];
 
   return (
@@ -102,13 +103,13 @@ export function ProvincePopover({
       ref={box}
       role="region"
       aria-label={name}
-      className="pop-in mt-4 scroll-mb-4 overflow-hidden rounded-3xl border border-line bg-surface"
+      className="pop-in mt-3 scroll-mb-4 overflow-hidden rounded-3xl border border-line bg-surface"
     >
-      <div className="flex items-center gap-3.5 px-4.5 pt-4.5 pb-4">
-        <span className="grid size-13 flex-none place-items-center rounded-2xl bg-accent-soft">
+      <div className="flex items-start gap-3.5 border-b border-line-soft px-4.5 pt-3.5 pb-3">
+        <span className="grid size-11 flex-none place-items-center rounded-xl bg-accent-soft">
           <svg
-            width="36"
-            height="36"
+            width="30"
+            height="30"
             viewBox={shape.viewBox}
             aria-hidden="true"
             className="overflow-visible"
@@ -129,7 +130,7 @@ export function ProvincePopover({
           </p>
           {/* "En marcha" (activos o en prototipo): la misma cuenta que el desafío. Cada parte sin
               partirse, así el número no queda en una línea y "en marcha" en la otra. */}
-          <p className="m-0 font-display text-lg leading-tight font-bold tracking-[-0.01em]">
+          <p className="m-0 font-display text-base leading-tight font-bold tracking-[-0.01em]">
             <span className="whitespace-nowrap">
               {b.summaryProjects(projects.length)}
             </span>
@@ -138,6 +139,24 @@ export function ProvincePopover({
               {b.summaryRunning(running)}
             </span>
           </p>
+          {/* Con filtros, la lista dice "0 de 1 proyecto": la burbuja, que cuenta el total, lo aclara. */}
+          {filtering && (
+            <p className="m-0 mt-0.5 text-[13px] text-muted">
+              {b.withFilters(shown)}
+            </p>
+          )}
+          {/* El puesto y la cuenta por habitante como texto chico debajo del resumen, sin casilleros:
+              con su propia fila, la burbuja no entraba en el panel a 1440 × 900. */}
+          <dl className="m-0 mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
+            {stats.map(([label, val]) => (
+              <div key={label} className="flex gap-1">
+                <dt className="text-muted">{label}</dt>
+                <dd className="m-0 font-semibold whitespace-nowrap text-ink tabular-nums">
+                  {val}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <button
           type="button"
@@ -159,23 +178,10 @@ export function ProvincePopover({
           </svg>
         </button>
       </div>
-      <dl className="m-0 grid grid-cols-2 border-y border-line-soft">
-        {stats.map(([label, val], i) => (
-          <div
-            key={label}
-            className={`px-4.5 py-3 ${i ? "border-l border-line-soft" : ""}`}
-          >
-            <dt className="text-xs text-muted">{label}</dt>
-            <dd className="m-0 mt-0.5 font-display text-[22px] font-bold tracking-[-0.02em] whitespace-nowrap tabular-nums">
-              {val}
-            </dd>
-          </div>
-        ))}
-      </dl>
       {/* Una provincia que no llega al desafío pide ayuda acá mismo (antes el pedido estaba en el
           panel del desafío, 3000 px más abajo): la provincia floja es una invitación. */}
       {running < GOAL && (
-        <p className="m-0 border-b border-line-soft px-4.5 py-3 text-sm text-body">
+        <p className="m-0 border-b border-line-soft px-4.5 py-2.5 text-sm text-body">
           {b.gap(GOAL - running)}{" "}
           <Link href={href("/sumar")} className="link">
             {b.gapCta}
@@ -199,7 +205,7 @@ export function ProvincePopover({
       {/* Un link que dice adónde lleva (la página de la provincia, con su ranking y su imagen), no un
           botón al lado de "Ver los N proyectos" que parecía hacer lo mismo. */}
       {!onPage && (
-        <p className="m-0 px-4.5 pt-3 pb-4.5 text-sm">
+        <p className="m-0 px-4.5 pt-2.5 pb-3.5 text-sm">
           <Link href={href(`/provincia/${id}`)} className="link arrow-link">
             {b.seePage(name)}
             <span className="arrow ml-[0.3em]" aria-hidden="true">

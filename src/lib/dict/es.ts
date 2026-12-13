@@ -47,6 +47,8 @@ export const es = {
   },
 
   common: {
+    moreOrgs: (n: number) =>
+      n === 1 ? "y 1 organización más" : `y ${n} organizaciones más`,
     helpWantedTitle: "Buscan ayuda",
     wantToHelp: "Quiero ayudar",
     nationwide: "Nacional",
@@ -200,12 +202,14 @@ export const es = {
       summaryProjects: (n: number) =>
         n === 1 ? "1 proyecto" : `${n} proyectos`,
       summaryRunning: (n: number) => `${n} en marcha`,
-      rankLabel: "Puesto entre las 24",
-      rankValue: (n: number) => `${n}.º`,
+      rankLabel: "Puesto",
+      rankValue: (n: number) => `${n}.º de 24`,
       tie: "empate",
       seeList: (n: number) =>
         n === 1 ? "Ver el proyecto" : `Ver los ${n} proyectos`,
-      per100k: "Cada 100 mil habitantes",
+      per100k: "Cada 100 mil hab.",
+      per100kValue: (x: string) => `${x} proyectos`,
+      withFilters: (n: number) => `${n} con estos filtros`,
       seePage: (name: string) => `Ir a la página de ${name}`,
       gap: (n: number) =>
         `Le ${n === 1 ? "falta 1 proyecto" : `faltan ${n} proyectos`} en marcha para el desafío. ¿Conocés uno?`,
@@ -237,8 +241,10 @@ export const es = {
     openSource: "Código abierto",
     helpWanted: "Buscan ayuda",
     removeFilter: (l: string) => `Quitar filtro ${l}`,
-    clearAll: "Limpiar todo",
+    clearAll: "Sacar todo",
     pickProvince: "Elegí una provincia",
+    compareHint: "Elegí otra para comparar",
+    legendCity: "Ciudad con proyectos",
     mapLabel:
       "Mapa de Argentina por provincia. Usá también el selector de provincia.",
     malvinas: "Islas Malvinas",
@@ -273,13 +279,14 @@ export const es = {
     clearFilters: "Sacar los filtros",
     nationalTitle: "En todo el país",
     nationalCount: (n: number) => (n === 1 ? "1 proyecto" : `${n} proyectos`),
+    nationalOf: (n: number, total: number) => `${n} de ${total}`,
+    nationalStopped: "Los que no están en marcha",
     nationalAll: (n: number) => `Ver los ${n}`,
     nationalLess: "Ver menos",
     nationalText:
       "Funcionan en todo el país: podés participar desde cualquier provincia.",
     sourcesNote:
       "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente.",
-    seeMakerProjects: "Ver todos sus proyectos",
     pagination: "Páginas de proyectos",
     showing: (a: number, b: number, n: number) => `Mostrando ${a}–${b} de ${n}`,
     prevPage: "Página anterior",

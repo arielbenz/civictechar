@@ -202,7 +202,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 
 ### Primary
 
-- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (el hero). La escala del mapa (cinco pasos por cantidad de proyectos: 0, 1–2, 3–5, 6–9 y 10 o más; de #eef0f3 a #2a59d6 en claro y de #1e2430 a #86afff en oscuro, con bordes #46506a) es la misma familia.
+- **Azul Mapa** (#1d4ed8; en oscuro #5b93ff): el único acento. Es el azul de la provincia seleccionada en el mapa, del punto del logo, de los links en el texto, del anillo de foco y del botón para la acción que tiene que destacar sobre todo (el hero). La escala del mapa (cinco pasos por cantidad de proyectos: 0, 1–2, 3–5, 6–9 y 10 o más; de #eef0f3 a #2148b6 en claro, en pasos parejos de luminancia, y de #1e2430 a #86afff en oscuro, con bordes #46506a) es la misma familia.
 - **Azul Mapa sobre Inversa** (`bg-accent-inverse`, #5b93ff en los dos modos): el azul de los puntos y las barras sobre la superficie inversa, donde el Azul Mapa no llega a 3:1.
 - **Azul Mapa Suave** (#eef3ff; en oscuro #15223d): fondo de lo que invita a participar ("Buscan ayuda") y halo del foco en los campos.
 
@@ -346,7 +346,7 @@ El mapa de provincias en 3D, con una escala de cinco pasos por cantidad de proye
 
 ### Ranking de provincias
 
-Los puestos usan empates: 1 + las provincias con más. El mismo criterio en la lista, la burbuja del mapa y la página de cada provincia. En la lista, el puesto se escribe una vez por grupo de empate ("4.º" y las filas de abajo en blanco, con "(empate)" para el lector de pantalla); en la burbuja, "Puesto 4 (empate)". En el celular, la barra va debajo del nombre.
+Los puestos usan empates: 1 + las provincias con más. El mismo criterio en la lista, la burbuja del mapa y la página de cada provincia. En la lista, el puesto se escribe una vez por grupo de empate ("4.º" y las filas de abajo en blanco, con "(empate)" para el lector de pantalla); en la burbuja, "Puesto 4.º de 24 (empate)" en una fila de texto, al lado de "Cada 100 mil hab. 0,4 proyectos". En el celular, la barra va debajo del nombre.
 
 ### Explorador
 
