@@ -26,9 +26,9 @@ export function Switch({
       aria-label={label}
       onClick={onToggle}
       className={`flex h-7.5 w-13 flex-none cursor-pointer items-center rounded-full border-0 p-0.75 ${
-        // Apagado en gris del tema (bg-faint): el #c7cbd3 fijo daba 1,6:1 contra el blanco y no cambiaba
-        // en modo oscuro.
-        on ? "justify-end bg-accent" : "justify-start bg-faint"
+        // Apagado en el gris de los campos (bg-field): 3:1 o más contra el fondo y contra la perilla
+        // blanca en los dos modos (el #c7cbd3 fijo daba 1,6:1; bg-faint, 2,98:1 en oscuro).
+        on ? "justify-end bg-accent" : "justify-start bg-field"
       }`}
     >
       <span className="size-6 rounded-full bg-white shadow-[0_1px_3px_rgba(17,24,39,.3)]" />
@@ -95,6 +95,7 @@ export function CookieConsent() {
       {show && (
         <div
           ref={bar}
+          data-consent=""
           role="region"
           aria-label={c.region}
           // En el celular va más compacto y pegado abajo, para no tapar media pantalla. Desde md, una barra
@@ -168,30 +169,36 @@ export function CookieConsent() {
           <div
             className={`mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-4.5 ${config ? "" : "md:mt-0 md:w-80 md:flex-none"}`}
           >
+            {/* Con las opciones abiertas, dos decisiones y no tres: "Guardar mi elección" (lo que
+                diga el interruptor) y "Aceptar todas". "Solo necesarias" repetía a Guardar apagado. */}
             <button
               type="button"
-              onClick={() => choose("necesarias")}
-              className="btn btn-outline btn-sm px-0 sm:min-h-12 sm:text-[15px]"
+              onClick={() =>
+                config
+                  ? choose(an ? "todas" : "necesarias")
+                  : choose("necesarias")
+              }
+              className={`btn btn-sm px-0 sm:min-h-12 sm:text-[15px] ${config ? "btn-primary" : "btn-outline"}`}
             >
-              {c.onlyNecessary}
+              {config ? c.save : c.onlyNecessary}
             </button>
             <button
               type="button"
               onClick={() => choose("todas")}
-              className="btn btn-primary btn-sm px-0 sm:min-h-12 sm:text-[15px]"
+              className={`btn btn-sm px-0 sm:min-h-12 sm:text-[15px] ${config ? "btn-outline" : "btn-primary"}`}
             >
               {c.acceptAll}
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              config ? choose(an ? "todas" : "necesarias") : setConfig(true)
-            }
-            className={`link-quiet mt-1.5 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current sm:mt-3 ${config ? "" : "max-sm:hidden md:mt-0 md:flex-none"}`}
-          >
-            {config ? c.save : c.choose}
-          </button>
+          {!config && (
+            <button
+              type="button"
+              onClick={() => setConfig(true)}
+              className="link-quiet mt-1.5 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current max-sm:hidden sm:mt-3 md:mt-0 md:flex-none"
+            >
+              {c.choose}
+            </button>
+          )}
         </div>
       )}
     </>

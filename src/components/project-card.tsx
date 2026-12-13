@@ -125,7 +125,10 @@ export function ProjectCard({
             // Una persona con link (su sitio, Instagram o LinkedIn): el nombre lleva a su página, con ↗
             // porque sale del sitio. El nombre del autor hace siempre lo mismo: llevar a su página, si
             // tiene; si no, es texto (antes a veces filtraba el mapa, y no se sabía qué iba a pasar).
-            <p className="m-0 -mb-1 line-clamp-2 py-1 text-[13px] text-muted">
+            <p
+              className="m-0 -mb-1 line-clamp-2 py-1 text-[13px] text-muted"
+              title={p.maker}
+            >
               <a
                 href={p.maker_url}
                 className="py-1 text-muted underline decoration-faint underline-offset-3 hover:text-ink hover:decoration-current"
@@ -137,7 +140,11 @@ export function ProjectCard({
               </a>
             </p>
           ) : p.maker ? (
-            <p className="m-0 mt-1 line-clamp-2 text-[13px] text-muted">
+            // Con title: una lista larga de autores se corta en dos líneas y así se puede leer entera.
+            <p
+              className="m-0 mt-1 line-clamp-2 text-[13px] text-muted"
+              title={p.maker}
+            >
               {p.maker}
             </p>
           ) : null}
@@ -237,7 +244,7 @@ export function ProjectCard({
           {/* "revisado" para que se lea como la fecha de la revisión ("Pausado · dic 2026" parecía
               "pausado desde diciembre"; "rev." no se entendía). Lo que se ve es también lo que lee el
               lector de pantalla (WCAG 2.5.3): el mes entero está en el globo. */}
-          <span className="min-w-0 sm:truncate">
+          <span className="min-w-0">
             {estadoLabel(lang, p.status)}
             {month0 &&
               ` · ${tr.common.reviewedAbbr} ${month0} ${p.reviewed_on!.slice(0, 4)}`}
@@ -319,9 +326,9 @@ function StatusTip({
   }, [open]);
 
   const cls =
-    // En el celular el estado puede ocupar dos líneas ("Sin novedades · revisado dic 2026" no entraba
-    // al lado de "Me sirvió"); desde sm va en una y, si no entra, se corta.
-    "inline-flex items-center gap-1.5 text-left text-xs font-semibold sm:whitespace-nowrap text-body";
+    // El estado puede ocupar dos líneas y nunca se corta: "Sin novedades · revisado dic 2026" no entraba
+    // al lado de "Me sirvió" en algunas tarjetas, y lo que se perdía era la fecha de la revisión.
+    "inline-flex items-center gap-1.5 text-left text-xs font-semibold text-body";
   if (!tip) return <span className={`${cls} min-w-0`}>{children}</span>;
   return (
     <span

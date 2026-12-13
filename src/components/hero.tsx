@@ -219,6 +219,14 @@ export function HeroNational({
           },
         ]}
       />
+      {/* La prueba de que los números son de fiar, en una línea: antes recién aparecía en "Qué entra",
+          mucho más abajo, y el hero solo mostraba volumen. */}
+      <p className="mt-4 mb-0 text-sm text-muted">
+        {t.hero.proof}{" "}
+        <Link href={href("/metodologia")} className="link whitespace-nowrap">
+          {t.hero.proofLink}
+        </Link>
+      </p>
       {fresh.length > 0 && (
         <Fresh
           label={t.hero.fresh}

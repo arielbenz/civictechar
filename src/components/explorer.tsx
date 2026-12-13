@@ -427,6 +427,26 @@ export function Explorer({
   // Las provincias del mapa son links reales (los buscadores los siguen), pero el clic común filtra sin recargar.
   // Con Ctrl/Cmd/Shift o botón del medio se deja que el navegador abra el link.
   const hoverLock = useRef(false);
+  /**
+   * Si el nombre de la provincia (el h2) quedó lejos, arriba, se trae el mapa a la vista antes de
+   * cambiar de provincia: con la página en la mitad de la lista, la lista cambiaba debajo y el h2
+   * quedaba a −576 px. En el celular solo si quedó a más de una pantalla (al tocar el mapa el h2 suele
+   * estar apenas arriba, y la burbuja ya dice el nombre). Instantáneo, antes del cambio: así la
+   * burbuja mide bien dónde quedó.
+   */
+  const revealMap = () => {
+    const h2 = document.querySelector("#mapa h2");
+    if (!h2) return;
+    const top = h2.getBoundingClientRect().top;
+    const far = matchMedia("(min-width: 900px)").matches
+      ? top < 0
+      : top < -window.innerHeight;
+    if (far || top > window.innerHeight)
+      document
+        .getElementById("mapa")
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
+  };
+
   const onMapClick = (e: React.MouseEvent, id: string) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
       return;
@@ -434,6 +454,7 @@ export function Explorer({
     // Hasta que el cursor se mueva, el encabezado muestra la provincia elegida y no la que quedó debajo.
     hoverLock.current = true;
     setHover(null);
+    revealMap();
     pickProvince(sel === id ? ALL : id);
     setPop(sel === id ? null : id);
   };
@@ -634,11 +655,15 @@ export function Explorer({
       remove: () => setFl({ ...fl, [k]: false }),
     })),
   ];
-  // Los filtros plegados en el celular: cuántos hay activos (sin contar la búsqueda, que queda a la vista).
   // Los filtros que quedan detrás de "Más filtros": cuántos hay activos.
   const hiddenActive =
     (tsel !== "Todos" ? 1 : 0) + TOGGLES.filter(([k]) => fl[k]).length;
   const folded = filtersOpen ? "" : "hidden";
+  // En el celular también Provincia y Tema van detrás del botón ("Filtros (n)"): eran unos 1000 px de
+  // mapa y controles antes de la primera tarjeta. La búsqueda y el orden quedan a la vista.
+  const foldedMobile = filtersOpen ? "" : "max-sm:hidden";
+  const mobileActive =
+    hiddenActive + (sel !== ALL ? 1 : 0) + (tema !== "todos" ? 1 : 0);
   // El chip se achica antes de desaparecer; con "reducir movimiento" se saca al instante.
   const [leaving, setLeaving] = useState<string[]>([]);
   const removeChip = (label: string, remove: () => void) => {
@@ -784,7 +809,11 @@ export function Explorer({
         {/* Lo que nos diferencia, a la vista donde se busca (antes estaba recién en "Qué entra", al final). */}
         <p className="mt-3 mb-0 max-w-[70ch] text-sm text-muted">
           {e.trust}{" "}
-          <Link href={href("/metodologia")} className="link arrow-link">
+          {/* Cada link en una pieza: en el celular la "→" bajaba sola a la línea siguiente. */}
+          <Link
+            href={href("/metodologia")}
+            className="link arrow-link whitespace-nowrap"
+          >
             {e.trustLink}
             <span className="arrow ml-[0.3em]" aria-hidden="true">
               →
@@ -792,7 +821,10 @@ export function Explorer({
           </Link>
           {" · "}
           {/* Para quien cita: los datos y la cita a un clic, sin bajar hasta el final de la página. */}
-          <Link href={href("/datos#licencia")} className="link arrow-link">
+          <Link
+            href={href("/datos#licencia")}
+            className="link arrow-link whitespace-nowrap"
+          >
             {e.citeLink}
             <span className="arrow ml-[0.3em]" aria-hidden="true">
               →
@@ -876,8 +908,10 @@ export function Explorer({
                 onPage={initialProvince === pop}
                 onClose={() => {
                   setPop(null);
+                  // El mapa a la vista (con la lista larga, la página quedaba en la mitad de las
+                  // tarjetas) y el foco al selector de provincia, que así también se ve.
+                  revealMap();
                   clearProvince();
-                  // El foco al selector de provincia: si no, se perdía en el body.
                   document
                     .querySelector<HTMLElement>('select[name="provincia"]')
                     ?.focus({ preventScroll: true });
@@ -923,7 +957,7 @@ export function Explorer({
                   />
                 </span>
               </label>
-              <label className={labelCls}>
+              <label className={`${labelCls} ${foldedMobile}`}>
                 {e.province}
                 <FilterSelect
                   icon="pin"
@@ -945,7 +979,7 @@ export function Explorer({
                     ))}
                 </FilterSelect>
               </label>
-              <label className={labelCls}>
+              <label className={`${labelCls} ${foldedMobile}`}>
                 {e.tema}
                 <FilterSelect
                   icon="tag"
@@ -989,9 +1023,21 @@ export function Explorer({
                 // de los selectores de su fila (50 px), apoyado abajo con ellos.
                 className="btn btn-outline btn-sm h-12.5 min-w-36 self-end"
               >
-                {filtersOpen ? e.hideFilters : e.showFilters}
+                {filtersOpen ? (
+                  e.hideFilters
+                ) : (
+                  <>
+                    <span className="sm:hidden">{e.filtersMobile}</span>
+                    <span className="max-sm:hidden">{e.showFilters}</span>
+                  </>
+                )}
+                {!filtersOpen && mobileActive > 0 && (
+                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink sm:hidden">
+                    {mobileActive}
+                  </span>
+                )}
                 {!filtersOpen && hiddenActive > 0 && (
-                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink">
+                  <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-on-ink max-sm:hidden">
                     {hiddenActive}
                   </span>
                 )}
@@ -1202,6 +1248,8 @@ export function Explorer({
                   type="button"
                   onClick={() => {
                     // A los filtros (no al mapa) y con el foco ahí, para que el teclado siga donde se mira.
+                    // Abiertos: en el celular Provincia está detrás de "Filtros".
+                    setFiltersOpen(true);
                     const f = document.getElementById("filtros");
                     f?.scrollIntoView({ block: "start" });
                     f?.focus({ preventScroll: true });

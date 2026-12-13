@@ -119,6 +119,9 @@ export const en: Dict = {
     statProjects: (local: number, national: number) =>
       `projects in the directory: ${local} in provinces and ${national} nationwide`,
     statRunning: "still running: active or in prototype",
+    proof:
+      "Every project goes through moderation and a robot checks its links every week.",
+    proofLink: "How we do it",
     provRunning: (name: string) => `running in ${name}`,
     provTitleA: "Civic tech",
     provTitleB: "in",
@@ -234,6 +237,7 @@ export const en: Dict = {
     all: "All",
     extraFilters: "More filters",
     showFilters: "More filters",
+    filtersMobile: "Filters",
     hideFilters: "Fewer filters",
     onlyActive: "Running only",
     change: "Change",
@@ -300,7 +304,7 @@ export const en: Dict = {
   race: {
     kicker: "The province race",
     title: "Which province do we know the most projects from?",
-    text: "We count each province's projects on the map: it measures what we've found, not everything that exists. Per person, small provinces can win too.",
+    text: "We count each province's projects on the map, running or not (the challenge, next to it, counts only running ones): it measures what we've found, not everything that exists. Per person, small provinces can win too.",
     mode: "How to count",
     total: "Total",
     perPerson: "Per person",
