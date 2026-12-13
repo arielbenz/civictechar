@@ -62,6 +62,21 @@ export function shortMonthL(lang: Lang, iso: string) {
   return `${getDict(lang).months.short[Number(m) - 1]} ${y}`;
 }
 
+/**
+ * Proyectos cada 100 mil habitantes: un decimal ("0,4"), dos si es menor que 1 ("0,05") y "< 0,01" si
+ * ni así llega. Con un solo decimal, Buenos Aires (8 proyectos, 17 millones) daba "0".
+ */
+export function formatRate(lang: Lang, x: number) {
+  const nf = (max: number) =>
+    new Intl.NumberFormat(lang === "en" ? "en" : "es-AR", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: max,
+    });
+  if (x <= 0) return nf(1).format(0);
+  if (x < 0.01) return `< ${nf(2).format(0.01)}`;
+  return nf(x < 1 ? 2 : 1).format(x);
+}
+
 /** '2026-11-01' → 'noviembre 2026' / 'November 2026' */
 export function longMonthL(lang: Lang, iso: string) {
   const [y, m] = iso.split("-");

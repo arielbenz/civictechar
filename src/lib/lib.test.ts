@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { en } from "./dict/en";
 import { es } from "./dict/es";
-import { countOf, descOf, isLang, longMonthL, lp, otherLang } from "./i18n";
+import {
+  countOf,
+  descOf,
+  formatRate,
+  isLang,
+  longMonthL,
+  lp,
+  otherLang,
+} from "./i18n";
 import { badLink, EMAIL_RE, normalize, shortMonth, UUID_RE } from "./types";
 
 describe("lp: rutas por idioma", () => {
@@ -117,5 +125,16 @@ describe("descOf: descripción según el idioma", () => {
       text: null,
       fallback: false,
     });
+  });
+});
+
+describe("formatRate (proyectos cada 100 mil)", () => {
+  it("un decimal desde 1, dos por debajo y nunca un 0 engañoso", () => {
+    expect(formatRate("es", 2.34)).toBe("2,3");
+    expect(formatRate("es", 0.43)).toBe("0,43");
+    expect(formatRate("es", 0.046)).toBe("0,05");
+    expect(formatRate("es", 0.004)).toBe("< 0,01");
+    expect(formatRate("es", 0)).toBe("0,0");
+    expect(formatRate("en", 0.43)).toBe("0.43");
   });
 });

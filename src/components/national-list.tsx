@@ -107,10 +107,16 @@ export function NationalList({
             {e.nationalText}
           </p>
           <div id="national-list" className="flex flex-col gap-6">
+            {/* Los dos grupos con título: así "Activo" (que va sin su palabra) queda dicho por escrito. */}
             {running.length > 0 && (
-              <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
-                {running.map(pill)}
-              </ul>
+              <div>
+                <h4 className="m-0 mb-3 text-[13px] font-semibold text-muted">
+                  {e.nationalRunning}
+                </h4>
+                <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+                  {running.map(pill)}
+                </ul>
+              </div>
             )}
             {stopped.length > 0 && (
               <div>

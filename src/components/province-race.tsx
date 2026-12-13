@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { DESAFIO_META as GOAL } from "@/lib/desafio";
+import { formatRate } from "@/lib/i18n";
 import { useI18n } from "./i18n-provider";
 
 export type RaceRow = {
@@ -46,10 +47,6 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
   const tied = (x: RaceRow) =>
     ranked.some((y) => y.id !== x.id && value(y) === value(x));
   const shown = all ? ranked : ranked.slice(0, 10);
-  const fmt = new Intl.NumberFormat(lang === "en" ? "en" : "es-AR", {
-    maximumFractionDigits: 1,
-    minimumFractionDigits: 1,
-  });
   const low = rows
     .filter((x) => x.running < GOAL)
     .sort(
@@ -184,7 +181,7 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
                       />
                     </span>
                     <span className="col-start-3 row-start-1 text-right text-[15px] font-semibold tabular-nums sm:col-start-auto sm:row-start-auto">
-                      {perPerson ? fmt.format(value(x)) : x.count}
+                      {perPerson ? formatRate(lang, value(x)) : x.count}
                       {/* La unidad a la vista solo en la primera fila: repetida en las 24 era ruido.
                           En las demás queda para el lector de pantalla. */}
                       <span

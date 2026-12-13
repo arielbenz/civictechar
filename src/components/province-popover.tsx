@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { DESAFIO_META as GOAL, enMarcha } from "@/lib/desafio";
+import { formatRate } from "@/lib/i18n";
 import { type Project } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
 
@@ -77,9 +78,6 @@ export function ProvincePopover({
       behavior: reduce ? "auto" : "smooth",
     });
   }, []);
-  const fmt = new Intl.NumberFormat(lang === "en" ? "en" : "es-AR", {
-    maximumFractionDigits: 1,
-  });
   const running = projects.filter((p) => enMarcha(p.status)).length;
   // Primero lo que hay ("2 proyectos · 0 en marcha", arriba); después el puesto y la cuenta por habitante,
   // con su nombre completo. Antes lo primero que leía un vecino de Chaco era "Puesto 16 (empate)".
@@ -94,7 +92,7 @@ export function ProvincePopover({
         {tied && <span className="font-normal text-muted"> ({b.tie})</span>}
       </>,
     ],
-    [b.per100k, b.per100kValue(fmt.format(per100k))],
+    [b.per100k, b.per100kValue(formatRate(lang, per100k))],
   ];
 
   return (
@@ -133,10 +131,10 @@ export function ProvincePopover({
           <p className="m-0 font-display text-base leading-tight font-bold tracking-[-0.01em]">
             <span className="whitespace-nowrap">
               {b.summaryProjects(projects.length)}
-            </span>
-            {" · "}
+            </span>{" "}
+            {/* El "·" va con la segunda parte: si la línea se parte, no queda colgado al final. */}
             <span className="whitespace-nowrap">
-              {b.summaryRunning(running)}
+              · {b.summaryRunning(running)}
             </span>
           </p>
           {/* Con filtros, la lista dice "0 de 1 proyecto": la burbuja, que cuenta el total, lo aclara. */}
@@ -149,8 +147,10 @@ export function ProvincePopover({
               con su propia fila, la burbuja no entraba en el panel a 1440 × 900. */}
           <dl className="m-0 mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
             {stats.map(([label, val]) => (
-              <div key={label} className="flex gap-1">
-                <dt className="text-muted">{label}</dt>
+              // Si no entra, el valor baja entero debajo de su nombre (antes se partía el nombre:
+              // "Cada 100 / mil hab." al lado del número, como una tabla rota).
+              <div key={label} className="flex flex-wrap gap-x-1">
+                <dt className="whitespace-nowrap text-muted">{label}</dt>
                 <dd className="m-0 font-semibold whitespace-nowrap text-ink tabular-nums">
                   {val}
                 </dd>

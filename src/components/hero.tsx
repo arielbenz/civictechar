@@ -158,7 +158,7 @@ export function HeroNational({
     // svh y no vh: en el celular no salta cuando aparece o se va la barra del navegador.
     <section
       id="top"
-      className="relative mx-auto flex min-h-[calc(100svh-69px)] max-w-310 flex-col px-5 pt-12 pb-10 sm:px-8 sm:pt-16 md:min-h-[calc(100svh-93px)]"
+      className="relative mx-auto flex min-h-[calc(100svh-69px-var(--consent-h,0px))] max-w-310 flex-col px-5 pt-12 pb-10 sm:px-8 sm:pt-16 md:min-h-[calc(100svh-93px-var(--consent-h,0px))]"
     >
       {/* hero-head: con el mouse encima o el foco adentro, la ciudad y el contorno se frenan (globals.css).
           En el celular, arriba y no centrado: centrado quedaban dos bandas vacías (100 px arriba y 170

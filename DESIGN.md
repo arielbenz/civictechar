@@ -12,7 +12,7 @@ colors:
   papel-grisaceo: "#f5f6f8"
   linea: "#e3e6ea"
   linea-suave: "#eceef1"
-  borde-campo: "#d6dae0"
+  borde-campo: "#878f99"
   rojo-error: "#b91c1c"
   rojo-error-suave: "#fef2f2"
   verde-confirmacion: "#166534"
@@ -216,7 +216,7 @@ Una paleta de imprenta: tinta, papel, líneas finas y un solo azul que sale del 
 - **Papel** (#ffffff; en oscuro #0c1017): fondo de página y de tarjetas.
 - **Papel Grisáceo** (#f5f6f8; en oscuro #151a24): etiquetas de lugar y tema, campos deshabilitados, bandas suaves.
 - **Línea** (#e3e6ea) y **Línea Suave** (#eceef1): bordes de tarjeta y separadores internos.
-- **Borde de Campo** (#d6dae0): bordes de inputs y botones suaves.
+- **Borde de Campo** (#878f99; en oscuro #5e6677): bordes de inputs y botones suaves. Llega a 3:1 contra el blanco y contra el Papel Grisáceo (WCAG 1.4.11): con #d6dae0 (1,4:1) el buscador casi no se veía.
 
 ### Estados del sistema
 
