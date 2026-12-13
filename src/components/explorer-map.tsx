@@ -10,8 +10,13 @@ import { useI18n } from "./i18n-provider";
  * Escala de color según la cantidad de proyectos: 0, 1–2, 3–5, 6–9 y 10 o más. Los colores están en
  * globals.css (cambian en modo oscuro).
  */
-/** Provincias que en el mapa chico (el celular) quedan por debajo de 24 px para tocar. */
-const SMALL = ["tucuman", "misiones", "jujuy", "san-luis", "entre-rios"];
+/**
+ * Provincias con un área de toque invisible extra: solo Tucumán, la única que en el mapa chico (el
+ * celular) queda por debajo de 24 px. El área se dibuja encima de las vecinas, así que le roba toques:
+ * con cinco provincias y 9 px de cada lado, al tocar Salta el 72 % de su superficie elegía Jujuy o
+ * Tucumán. Para las demás, el selector de provincia es la alternativa (WCAG 2.5.8).
+ */
+const SMALL = ["tucuman"];
 
 const RAMP = (c: number) =>
   c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4;
@@ -227,8 +232,8 @@ export function ExplorerMap({
             />
           </a>
         ))}
-        {/* Las provincias chicas suman un área de toque invisible de 24 px (un borde transparente
-            ancho), dibujada arriba de las vecinas. En el celular Tucumán medía 14×16 px, Misiones 19×21, Jujuy 24×22, San Luis 20×37 y Entre Ríos 24×34. */}
+        {/* Tucumán suma un área de toque invisible de 24 px (un borde transparente ancho), dibujada
+            arriba de las vecinas: en el celular medía 14×16 px. Ver SMALL. */}
         {SMALL.map((id) => {
           const d = PROVINCE_SHAPES.find((p) => p.id === id)?.d;
           return (
@@ -244,9 +249,9 @@ export function ExplorerMap({
                   d={d}
                   fill="transparent"
                   stroke="transparent"
-                  // En pantalla: 6 px de cada lado con el mapa grande y 9 con el chico (el celular), así
-                  // Tucumán pasa de 14 px a unos 32 para el dedo.
-                  strokeWidth={(unit < 0.6 ? 18 : 12) / unit}
+                  // 6 px de cada lado en pantalla: Tucumán pasa de 14 px a unos 26, lo justo para el
+                  // dedo, sin comerse a Salta, Catamarca y Santiago del Estero.
+                  strokeWidth={12 / unit}
                   strokeLinejoin="round"
                   onPointerEnter={(ev) =>
                     ev.pointerType === "mouse" && onHover(id)
@@ -275,12 +280,12 @@ export function ExplorerMap({
           tabIndex={-1}
           onClick={(e) => onMapClick(e, "caba")}
         >
-          {/* Área de toque invisible: 24 px en pantalla (32 con el mapa chico), aunque el punto se vea
-              chico. Más grande le quitaría a Buenos Aires la costa de alrededor. */}
+          {/* Área de toque invisible: 24 px en pantalla, aunque el punto se vea chico. Más grande le
+              quitaría a Buenos Aires la costa de alrededor. */}
           <circle
             cx={330}
             cy={334}
-            r={Math.max(7, (unit < 0.6 ? 16 : 12) / unit)}
+            r={Math.max(7, 12 / unit)}
             fill="transparent"
             onPointerEnter={(ev) =>
               ev.pointerType === "mouse" && onHover("caba")
@@ -325,7 +330,9 @@ export function ExplorerMap({
               />
             );
           })}
-          {!hoverDot && selPin && (
+          {/* Con el mapa chico (el celular) no: la burbuja ya dice el nombre y el globo quedaba pegado
+              después del toque (el nombre tres veces a la vez). */}
+          {!hoverDot && selPin && unit >= 0.6 && (
             <CityPin
               x={selPin.x}
               y={selPin.y}

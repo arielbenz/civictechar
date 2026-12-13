@@ -258,7 +258,7 @@ export const en: Dict = {
     legendNone: "No projects",
     legendNoneFiltered: "None with these filters",
     trust:
-      "We include open tools that solve something concrete for a place, and each one goes through moderation before it is published.",
+      "We include open tools that solve something concrete for a place. Each province counts its local projects; nationwide ones are listed separately.",
     trustLink: "How we do it",
     citeLink: "How to cite the data",
     legendMany: "10 or more",
@@ -304,7 +304,7 @@ export const en: Dict = {
   race: {
     kicker: "The province race",
     title: "Which province do we know the most projects from?",
-    text: "We count each province's projects on the map, running or not (the challenge, next to it, counts only running ones): it measures what we've found, not everything that exists. Per person, small provinces can win too.",
+    text: "We count all of each province's projects on the map, running or not; the challenge counts only running ones. It measures what we've found, not everything that exists. Per person, small provinces can win too.",
     mode: "How to count",
     total: "Total",
     perPerson: "Per person",

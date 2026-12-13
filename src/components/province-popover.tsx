@@ -67,6 +67,17 @@ export function ProvincePopover({
   const { lang, t, href } = useI18n();
   const b = t.explorer.popover;
   const box = useRef<HTMLDivElement>(null);
+
+  // Esc la cierra, como la ✕ (y como la vista rápida). Con un diálogo abierto, Esc es del diálogo.
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key !== "Escape" || "dialog" in document.documentElement.dataset)
+        return;
+      onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   const shape = fit(d);
 
   // La burbuja queda debajo del mapa: se la trae a la vista. En el celular desplaza la página. En
@@ -79,8 +90,10 @@ export function ProvincePopover({
       ? "auto"
       : "smooth";
     // La página baja lo justo para que la burbuja se vea entera (por encima del aviso de cookies, si
-    // está), pero nunca tanto como para que el nombre de la provincia (el h2) salga por arriba: con
-    // scrollIntoView, al entrar por un link en el celular el h2 quedaba a −239 px. Ojo: nada de
+    // está), con un tope. En el celular, que el nombre de la provincia (el h2) no salga por arriba: con
+    // scrollIntoView, al entrar por un link quedaba a −239 px. En escritorio, hasta que el panel del
+    // mapa llega a su lugar fijo (16 px del borde): la burbuja ya dice el nombre, y con el tope del h2
+    // el "Sumalo" y "Ir a la página" quedaban debajo de la ventana. Ojo: nada de
     // "return el.scrollIntoView(...)": en Chrome reciente devuelve una promesa y React la tomaba
     // como función de limpieza (la home se rompía al tocar una provincia en el celular).
     const consent =
@@ -91,17 +104,16 @@ export function ProvincePopover({
       ) || 0;
     const over =
       el.getBoundingClientRect().bottom - (window.innerHeight - consent - 16);
-    const h2 = document.querySelector("#mapa h2");
-    const room = h2 ? h2.getBoundingClientRect().top - 24 : over;
+    const desktop = matchMedia("(min-width: 900px)").matches;
+    const panel = el.parentElement;
+    const anchor = desktop ? panel : document.querySelector("#mapa h2");
+    const room = anchor
+      ? anchor.getBoundingClientRect().top - (desktop ? 16 : 24)
+      : over;
     if (over > 0 && room > 0)
       window.scrollBy({ top: Math.min(over, room), behavior });
     // En escritorio, si el panel del mapa no entra, se desplaza adentro hasta la burbuja.
-    const panel = el.parentElement;
-    if (
-      matchMedia("(min-width: 900px)").matches &&
-      panel &&
-      panel.scrollHeight > panel.clientHeight
-    )
+    if (desktop && panel && panel.scrollHeight > panel.clientHeight)
       panel.scrollTo({ top: panel.scrollHeight, behavior });
   }, []);
   const running = projects.filter((p) => enMarcha(p.status)).length;
@@ -168,19 +180,23 @@ export function ProvincePopover({
             </p>
           )}
           {/* El puesto y la cuenta por habitante como texto chico debajo del resumen, sin casilleros:
-              con su propia fila, la burbuja no entraba en el panel a 1440 × 900. */}
-          <dl className="m-0 mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
-            {stats.map(([label, val]) => (
-              // Si no entra, el valor baja entero debajo de su nombre (antes se partía el nombre:
-              // "Cada 100 / mil hab." al lado del número, como una tabla rota).
-              <div key={label} className="flex flex-wrap gap-x-1">
-                <dt className="whitespace-nowrap text-muted">{label}</dt>
-                <dd className="m-0 font-semibold whitespace-nowrap text-ink tabular-nums">
-                  {val}
-                </dd>
-              </div>
-            ))}
-          </dl>
+              con su propia fila, la burbuja no entraba en el panel a 1440 × 900. Con filtros no van:
+              hablan del total, y al lado de "0 con estos filtros" mezclaban dos cuentas (y el panel,
+              más alto, se desplazaba adentro). */}
+          {!filtering && (
+            <dl className="m-0 mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]">
+              {stats.map(([label, val]) => (
+                // Si no entra, el valor baja entero debajo de su nombre (antes se partía el nombre:
+                // "Cada 100 / mil hab." al lado del número, como una tabla rota).
+                <div key={label} className="flex flex-wrap gap-x-1">
+                  <dt className="whitespace-nowrap text-muted">{label}</dt>
+                  <dd className="m-0 font-semibold whitespace-nowrap text-ink tabular-nums">
+                    {val}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
         <button
           type="button"

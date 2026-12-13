@@ -248,7 +248,8 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
             {r.gapRule}{" "}
             <Link
               href={href("/estadisticas#desafio")}
-              className="font-semibold text-on-inverse"
+              // Subrayado: sobre el panel oscuro, solo el peso y el color no alcanzaban para verlo link.
+              className="font-semibold text-on-inverse underline decoration-on-inverse-muted underline-offset-3 hover:decoration-current"
             >
               {r.gapTable}
             </Link>

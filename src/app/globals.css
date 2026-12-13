@@ -1457,9 +1457,10 @@
     transform: scaleX(0);
   }
 }
+/* Late sin desaparecer: al 25 % el punto, sobre el panel oscuro, casi no se veía. */
 @keyframes gap-blink {
   50% {
-    opacity: 0.25;
+    opacity: 0.6;
   }
 }
 @keyframes bz-scroll {
