@@ -66,6 +66,7 @@ export const en: Dict = {
     openSource: "Open source",
     openData: "Open data",
     verifiedOn: (month: string) => `Checked ${month}`,
+    reviewedAbbr: "checked",
     helpWanted: "Looking for help:",
     likeLabel: "Useful",
     copied: "Copied ✓",
@@ -239,7 +240,7 @@ export const en: Dict = {
     openSource: "Open source",
     helpWanted: "Looking for help",
     removeFilter: (l: string) => `Remove filter ${l}`,
-    clearAll: "Remove all",
+    clearAll: "Remove search and filters",
     seeAllArgentina: "See all of Argentina",
     pickProvince: "Pick a province",
     compareHint: "Pick another province to see it",
@@ -290,11 +291,8 @@ export const en: Dict = {
       "They work across the country: you can join from any province.",
     sourcesNote:
       "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add.",
-    pagination: "Project pages",
-    showing: (a: number, b: number, n: number) => `Showing ${a}–${b} of ${n}`,
-    prevPage: "Previous page",
-    nextPage: "Next page",
-    pageN: (n: number) => `Page ${n}`,
+    loadMore: (n: number) => `See ${n} more`,
+    showing: (n: number, total: number) => `Showing ${n} of ${total}`,
   },
 
   race: {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CityDot } from "@/lib/cities";
 import { PROVINCE_SHAPES } from "@/lib/geo";
-import { type Lang, i18n } from "@/lib/i18n";
+import { type Lang, countOf, i18n } from "@/lib/i18n";
 import { HeroSync } from "./hero-sync";
 
 /** Ciudades con proyectos en el mapa y su provincia. La última repite la primera para que el loop no salte. */
@@ -35,34 +35,50 @@ const OUTLINES = CITIES.slice(0, -1).map(([, id]) => {
     .join(" ");
   // Trazo de ~2,5 px en pantalla: se escala con la caja de cada provincia.
   const stroke = (Math.max(w, h) * 1.12 * 2.5) / 420;
-  return { name: shape.name, d, viewBox, stroke };
+  return { id, name: shape.name, d, viewBox, stroke };
 });
 
 /**
  * Al lado del título se dibuja el contorno de la provincia de la ciudad que rota,
  * con el mismo ritmo que el texto (18 s, 2,25 s por ciudad). Decorativo.
- * Va centrado verticalmente respecto del kicker, el título y los botones: se centra
- * la forma (la caja menos los 44 px del nombre), así el nombre queda colgando abajo.
+ * Va centrado verticalmente respecto del kicker, el título y los botones, con el nombre y la
+ * cantidad pegados debajo de la forma.
  * Va bien a la derecha, contra el borde del contenido (pedido del 13/12/2026). Se dibuja rápido y se
  * sostiene cerrado (globals.css), así no queda como un trazo suelto lejos del titular.
  */
-function HeroOutline() {
+function HeroOutline({
+  counts,
+  words,
+}: {
+  counts: Record<string, number>;
+  words: readonly [string, string];
+}) {
   return (
     <div
       aria-hidden="true"
       className="hero-outline pointer-events-none absolute top-1/2 right-0 hidden h-80 w-52 translate-y-[calc(-50%+22px)] lg:block xl:h-96 xl:w-64"
     >
+      {/* La forma y su nombre en columna, el nombre pegado debajo: con la forma centrada en una caja
+          fija, el nombre quedaba flotando 50 px más abajo en las provincias angostas. Con su cantidad,
+          así el contorno ya habla el idioma del mapa. */}
       {OUTLINES.map((o, i) => (
-        <div key={i} style={{ "--k": i } as React.CSSProperties}>
+        <div
+          key={i}
+          style={{ "--k": i } as React.CSSProperties}
+          className="flex flex-col items-center justify-center gap-3"
+        >
           <svg
             viewBox={o.viewBox}
             preserveAspectRatio="xMidYMid meet"
-            className="absolute inset-x-0 top-0 h-[calc(100%-44px)] w-full overflow-visible"
+            className="h-auto max-h-[calc(100%-56px)] w-full overflow-visible"
           >
             <path d={o.d} pathLength={1} strokeWidth={o.stroke} />
           </svg>
-          <span className="absolute inset-x-0 bottom-0 text-center text-sm font-semibold tracking-[0.02em] text-muted">
+          <span className="text-center text-sm font-semibold tracking-[0.02em] text-muted">
             {o.name}
+            <span className="block text-[13px] font-medium tracking-normal">
+              {countOf(counts[o.id] ?? 0, words)}
+            </span>
           </span>
         </div>
       ))}
@@ -142,10 +158,13 @@ export function HeroNational({
   national,
   running,
   fresh = [],
+  counts = {},
 }: {
   lang: Lang;
   total: number;
   national: number;
+  /** Proyectos locales por provincia, para el contorno que rota. */
+  counts?: Record<string, number>;
   /** Proyectos en marcha (activos o en prototipo), en todo el país. */
   running: number;
   /** Los últimos proyectos publicados, del más nuevo al más viejo. */
@@ -158,13 +177,13 @@ export function HeroNational({
     // svh y no vh: en el celular no salta cuando aparece o se va la barra del navegador.
     <section
       id="top"
-      className="relative mx-auto flex min-h-[calc(100svh-69px-var(--consent-h,0px))] max-w-310 flex-col px-5 pt-12 pb-10 sm:px-8 sm:pt-16 md:min-h-[calc(100svh-93px-var(--consent-h,0px))]"
+      className="relative mx-auto flex min-h-[calc(100svh-69px)] max-w-310 flex-col px-5 pt-12 pb-10 sm:px-8 sm:pt-16 md:min-h-[calc(100svh-93px)]"
     >
       {/* hero-head: con el mouse encima o el foco adentro, la ciudad y el contorno se frenan (globals.css).
           En el celular, arriba y no centrado: centrado quedaban dos bandas vacías (100 px arriba y 170
           abajo) y el hero parecía vacío; así el espacio libre se junta en un solo lugar, sobre las cifras. */}
       <div className="hero-head relative flex flex-1 flex-col justify-start sm:justify-center">
-        <HeroOutline />
+        <HeroOutline counts={counts} words={t.common.project} />
         <p className="mb-5 text-[15px] font-medium text-muted">
           {t.hero.kicker}
         </p>

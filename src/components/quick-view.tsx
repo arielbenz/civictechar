@@ -95,7 +95,7 @@ export function QuickView({
         role="dialog"
         aria-modal="true"
         aria-labelledby="qv-title"
-        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex max-h-[88vh] flex-col overflow-y-auto rounded-t-3xl bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-auto sm:max-h-[calc(100vh-2rem)] sm:w-[min(540px,calc(100vw-32px))] sm:rounded-[28px]"
+        className="qv-panel fixed inset-x-0 bottom-0 z-61 flex max-h-[88vh] flex-col overflow-y-auto rounded-t-3xl border-t border-line bg-surface shadow-[0_24px_64px_rgba(17,24,39,0.28)] sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-auto sm:max-h-[calc(100vh-2rem)] sm:w-[min(540px,calc(100vw-32px))] sm:rounded-[28px] sm:border"
       >
         <div className="flex flex-col gap-5.5 p-7">
           <div className="flex items-start justify-between gap-3">

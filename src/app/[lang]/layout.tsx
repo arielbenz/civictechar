@@ -75,8 +75,10 @@ export default async function RootLayout({
           <a href="#contenido" className="skip-link">
             {getDict(lang).header.skip}
           </a>
-          {children}
+          {/* El aviso de cookies va acá, antes de la página (se ve abajo, es fixed): con el teclado es lo
+              segundo que se encuentra. Al final del documento quedaba a unas 200 paradas de Tab. */}
           <CookieConsent />
+          {children}
         </I18nProvider>
       </body>
     </html>

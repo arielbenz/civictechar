@@ -170,6 +170,15 @@ export async function Home({
             national={nationalCount}
             running={projects.filter((p) => enMarcha(p.status)).length}
             fresh={fresh}
+            counts={projects
+              .filter(isLocal)
+              .reduce<Record<string, number>>(
+                (m, p) => (
+                  (m[p.province_id!] = (m[p.province_id!] ?? 0) + 1),
+                  m
+                ),
+                {},
+              )}
           />
         )}
 
@@ -206,8 +215,15 @@ export async function Home({
                     ? t.home.featuredLast
                     : `${t.home.featuredLabel} · ${longMonthL(lang, featured.featured_month!)}`}
                 </p>
+                {/* El nombre lleva a la ficha, donde están el estado y la verificación: el botón principal
+                    sale del sitio. */}
                 <h2 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
-                  {featured.name}
+                  <Link
+                    href={href(`/proyecto/${featured.slug}`)}
+                    className="text-ink no-underline hover:underline"
+                  >
+                    {featured.name}
+                  </Link>
                 </h2>
                 <p className="mt-3.5 max-w-[52ch] text-[17px] leading-[1.65] text-muted">
                   <DescText d={featuredDesc} note={t.common.inSpanish} />

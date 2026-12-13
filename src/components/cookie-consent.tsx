@@ -26,7 +26,9 @@ export function Switch({
       aria-label={label}
       onClick={onToggle}
       className={`flex h-7.5 w-13 flex-none cursor-pointer items-center rounded-full border-0 p-0.75 ${
-        on ? "justify-end bg-accent" : "justify-start bg-[#c7cbd3]"
+        // Apagado en gris del tema (bg-faint): el #c7cbd3 fijo daba 1,6:1 contra el blanco y no cambiaba
+        // en modo oscuro.
+        on ? "justify-end bg-accent" : "justify-start bg-faint"
       }`}
     >
       <span className="size-6 rounded-full bg-white shadow-[0_1px_3px_rgba(17,24,39,.3)]" />
@@ -44,9 +46,21 @@ export function CookieConsent() {
   const c = t.cookies;
   const bar = useRef<HTMLDivElement>(null);
 
-  // Mientras el aviso está a la vista, la página le reserva su alto (--consent-h): el panel del mapa y
-  // el hero se achican esa medida y el final de la página se puede leer. Antes tapaba el link de la
-  // burbuja a 1280 × 720 y "Ver los recientes" en el celular.
+  // Al elegir, el aviso desaparece: si el foco estaba adentro, pasa al contenido de la página (si no,
+  // volvía al principio del documento y el teclado arrancaba de cero).
+  const choose = (v: Parameters<typeof saveChoice>[0]) => {
+    const inside = bar.current?.contains(document.activeElement);
+    saveChoice(v);
+    if (!inside) return;
+    const main = document.getElementById("contenido");
+    if (!main) return;
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+    main.focus({ preventScroll: true });
+  };
+
+  // Mientras el aviso está a la vista, la página le reserva su alto (--consent-h): el panel del mapa se
+  // achica esa medida, el final de la página se puede leer y el navegador no deja el foco debajo del
+  // aviso (scroll-padding-bottom). El hero no se achica: al aparecer el aviso, su contenido saltaba.
   useEffect(() => {
     const el = bar.current;
     const root = document.documentElement;
@@ -86,19 +100,22 @@ export function CookieConsent() {
           // En el celular va más compacto y pegado abajo, para no tapar media pantalla. Desde md, una barra
           // baja de una sola fila: la tarjeta de 440 × 240 tapaba las cifras del hero y la burbuja del mapa.
           // Al elegir qué aceptar vuelve a ser tarjeta, porque las opciones no entran en una fila.
-          className={`fixed inset-x-3 bottom-3 z-50 box-border max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[18px] border border-line bg-surface p-4 shadow-[0_24px_48px_-20px_rgba(17,24,39,.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[min(440px,calc(100vw-48px))] sm:rounded-[22px] sm:p-6 ${
+          className={`fixed inset-x-3 bottom-3 z-50 box-border max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[18px] border border-line bg-surface p-3.5 shadow-[0_24px_48px_-20px_rgba(17,24,39,.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[min(440px,calc(100vw-48px))] sm:rounded-[22px] sm:p-6 ${
             config
               ? ""
               : "md:right-6 md:flex md:w-auto md:items-center md:gap-6 md:py-4 md:pr-4"
           }`}
         >
           <div className={config ? "" : "md:min-w-0 md:flex-1"}>
-            <p className="m-0 font-display text-[17px] font-bold tracking-[-0.02em] sm:text-xl">
+            {/* En el celular el título va dentro del texto y "Elegir qué aceptar" al final de la misma
+                línea: el aviso medía 218 px (un cuarto de la pantalla) y tapaba el hero. */}
+            <p className="m-0 font-display text-[17px] font-bold tracking-[-0.02em] max-sm:hidden sm:text-xl">
               {c.title}
             </p>
             <p
-              className={`mt-1.5 text-sm leading-[1.5] text-muted sm:mt-2 sm:text-[15px] sm:leading-[1.55] ${config ? "" : "md:mt-0.5"}`}
+              className={`m-0 text-[13px] leading-[1.45] text-muted sm:mt-2 sm:text-[15px] sm:leading-[1.55] ${config ? "" : "md:mt-0.5"}`}
             >
+              <b className="font-semibold text-ink sm:hidden">{c.title} </b>
               {c.text}{" "}
               <Link
                 href={href("/legales#cookies")}
@@ -106,6 +123,18 @@ export function CookieConsent() {
               >
                 {c.see}
               </Link>
+              {!config && (
+                <>
+                  <span className="sm:hidden"> · </span>
+                  <button
+                    type="button"
+                    onClick={() => setConfig(true)}
+                    className="cursor-pointer border-0 bg-transparent p-0 text-ink underline sm:hidden"
+                  >
+                    {c.choose}
+                  </button>
+                </>
+              )}
             </p>
           </div>
           {config && (
@@ -137,18 +166,18 @@ export function CookieConsent() {
             </div>
           )}
           <div
-            className={`mt-3 grid grid-cols-2 gap-2.5 sm:mt-4.5 ${config ? "" : "md:mt-0 md:w-80 md:flex-none"}`}
+            className={`mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-4.5 ${config ? "" : "md:mt-0 md:w-80 md:flex-none"}`}
           >
             <button
               type="button"
-              onClick={() => saveChoice("necesarias")}
+              onClick={() => choose("necesarias")}
               className="btn btn-outline btn-sm px-0 sm:min-h-12 sm:text-[15px]"
             >
               {c.onlyNecessary}
             </button>
             <button
               type="button"
-              onClick={() => saveChoice("todas")}
+              onClick={() => choose("todas")}
               className="btn btn-primary btn-sm px-0 sm:min-h-12 sm:text-[15px]"
             >
               {c.acceptAll}
@@ -157,9 +186,9 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() =>
-              config ? saveChoice(an ? "todas" : "necesarias") : setConfig(true)
+              config ? choose(an ? "todas" : "necesarias") : setConfig(true)
             }
-            className={`link-quiet mt-1.5 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current sm:mt-3 ${config ? "" : "md:mt-0 md:flex-none"}`}
+            className={`link-quiet mt-1.5 cursor-pointer border-0 bg-transparent px-0 py-1.5 text-sm font-medium decoration-current sm:mt-3 ${config ? "" : "max-sm:hidden md:mt-0 md:flex-none"}`}
           >
             {config ? c.save : c.choose}
           </button>
