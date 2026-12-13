@@ -236,7 +236,8 @@ export function ProvinceRace({ rows }: { rows: RaceRow[] }) {
             {Array.from({ length: 24 }, (_, i) => (
               <span
                 key={i}
-                className={`h-2.5 rounded-[3px] ${i < reached ? "bg-accent-inverse" : "bg-on-inverse-muted/35"}`}
+                // Los tramos vacíos al 55 %: al 35 % daban 2,5:1 (2,1 en oscuro) contra el panel.
+                className={`h-2.5 rounded-[3px] ${i < reached ? "bg-accent-inverse" : "bg-on-inverse-muted/55"}`}
               />
             ))}
           </div>

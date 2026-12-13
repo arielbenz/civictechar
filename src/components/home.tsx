@@ -120,12 +120,15 @@ export async function Home({
     .map((p) => ({
       name: p.name,
       // La ciudad con su provincia ("Olta, La Rioja"): sola, "Olta" no le dice nada a nadie de afuera.
+      // Las partes que el nombre ya dice se omiten: "SITU Santa Cruz · Santa Cruz" repetía el lugar.
       place: p.is_national
         ? t.project.wholeCountry
         : [p.place, provinceName(p.province_id)]
             .filter(
               (x, i, a): x is string =>
-                !!x && (i === 0 || normalize(x) !== normalize(a[0] ?? "")),
+                !!x &&
+                (i === 0 || normalize(x) !== normalize(a[0] ?? "")) &&
+                !normalize(p.name).includes(normalize(x)),
             )
             .join(", "),
       href: href(`/proyecto/${p.slug}`),

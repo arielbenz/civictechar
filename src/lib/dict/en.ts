@@ -245,7 +245,8 @@ export const en: Dict = {
     pickProvince: "Pick a province",
     compareHint: "Pick another province to see it",
     mapSummary: (n: number) => `${n} in provinces`,
-    mapOfTotal: (n: number, total: number) => `${n} of ${total} in provinces`,
+    mapOfTotal: (n: number, total: number, nat = 0) =>
+      `${n} of ${total} in provinces${nat ? ` (+${nat} nationwide)` : ""}`,
     legendCity: "City with projects",
     mapLabel:
       "Map of Argentina by province. You can also use the province selector.",
@@ -253,7 +254,7 @@ export const en: Dict = {
     legendNone: "No projects",
     legendNoneFiltered: "None with these filters",
     trust:
-      "We include open tools that solve something concrete for a place, and we review each one before publishing it.",
+      "We include open tools that solve something concrete for a place, and each one goes through moderation before it is published.",
     trustLink: "How we do it",
     citeLink: "How to cite the data",
     legendMany: "10 or more",
@@ -292,6 +293,7 @@ export const en: Dict = {
     sourcesNote:
       "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add.",
     loadMore: (n: number) => `See ${n} more`,
+    loadAll: (n: number) => `See all ${n}`,
     showing: (n: number, total: number) => `Showing ${n} of ${total}`,
   },
 

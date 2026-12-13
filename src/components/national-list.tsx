@@ -63,7 +63,9 @@ export function NationalList({
         ]
           .filter(Boolean)
           .join(", ")}
-        className="inline-flex min-h-11 items-baseline gap-2.5 rounded-[22px] border border-line bg-surface px-4.5 py-2.5 text-[15px] leading-snug font-semibold text-ink no-underline hover:border-faint"
+        // Una fila con flecha y no una pastilla con borde: con borde se leía como un filtro (el mismo
+        // lenguaje que los chips "Transporte ✕"), no como un link a un proyecto.
+        className="arrow-link flex min-h-11 items-baseline gap-2.5 border-b border-line py-2.5 text-[15px] leading-snug font-semibold text-ink no-underline"
       >
         {/* El punto es el estado, como en las tarjetas. */}
         <span
@@ -88,6 +90,9 @@ export function NationalList({
               · {estadoLabel(lang, p.status)}
             </span>
           )}
+        </span>
+        <span aria-hidden="true" className="arrow ml-auto pl-3 text-muted">
+          →
         </span>
       </Link>
     </li>
@@ -136,7 +141,7 @@ export function NationalList({
                 <h4 className="m-0 mb-3 text-[13px] font-semibold text-muted">
                   {e.nationalRunning}
                 </h4>
-                <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+                <ul className="m-0 grid list-none gap-x-10 p-0 sm:grid-cols-2">
                   {running.map(pill)}
                 </ul>
               </div>
@@ -146,7 +151,7 @@ export function NationalList({
                 <h4 className="m-0 mb-3 text-[13px] font-semibold text-muted">
                   {e.nationalStopped}
                 </h4>
-                <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+                <ul className="m-0 grid list-none gap-x-10 p-0 sm:grid-cols-2">
                   {stopped.map(pill)}
                 </ul>
               </div>
