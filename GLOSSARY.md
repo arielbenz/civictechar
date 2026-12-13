@@ -8,7 +8,7 @@ Las palabras de civictech.ar y qué significa cada una: en la interfaz, en el c�
 
 **Ficha**: la página de un proyecto (`/proyecto/[slug]`). "Ficha" es la página y "proyecto" es la cosa: se corrige _la ficha_, se suma _un proyecto_.
 
-**Alcance nacional**: proyecto que no es de una provincia (`is_national`, `province_id` nulo, `place` = "Alcance nacional"). En el mapa va aparte, en la lista nacional.
+**Alcance nacional**: proyecto que no es de una provincia (`is_national`, `province_id` nulo, `place` = "Alcance nacional"). En el mapa va aparte, en la lista nacional. No suma en ninguna provincia, ni siquiera en la que tiene base (algunos nacionales tienen `province_id` = "caba"): en los conteos por provincia solo entran los locales (`isLocal`, `src/lib/types.ts`).
 
 **Lugar**: la provincia (`province_id`) y, si hay, la ciudad o zona (`place`). En los títulos, la Ciudad de Buenos Aires va como "CABA".
 

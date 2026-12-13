@@ -3,7 +3,7 @@ import { getProjects, getProvinces } from "@/lib/data";
 import { DESAFIO_META, enMarcha } from "@/lib/desafio";
 import { OG_SIZE, ogImage } from "@/lib/og";
 import { getDict, isLang } from "@/lib/i18n";
-import { ESTADOS } from "@/lib/types";
+import { ESTADOS, inProvince } from "@/lib/types";
 
 export const alt = "Mapa de la Argentina con la provincia resaltada";
 export const size = OG_SIZE;
@@ -36,7 +36,7 @@ export default async function Image({
   ]);
   const prov = provinces.find((p) => p.id === id);
   if (!prov) notFound();
-  const here = projects.filter((p) => p.province_id === id);
+  const here = projects.filter((p) => inProvince(p, id));
   const running = here.filter((p) => enMarcha(p.status)).length;
   const missing = Math.max(0, DESAFIO_META - running);
   return ogImage({

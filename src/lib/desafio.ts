@@ -1,4 +1,4 @@
-import type { Estado, Project } from "./types";
+import { type Estado, type Project, inProvince } from "./types";
 
 /**
  * El desafío de las provincias: que cada una tenga al menos 3 proyectos en marcha. Lo muestran la home
@@ -27,14 +27,14 @@ export type DesafioRow = {
 
 /**
  * Cómo está cada provincia en el desafío, en el orden en que vienen. Cuenta como en el ranking: cada
- * proyecto en su provincia, también los nacionales que tienen base en una.
+ * proyecto local en su provincia; los nacionales no, aunque tengan base en una (ver isLocal).
  */
 export function provinceChallenge(
-  projects: Pick<Project, "province_id" | "status">[],
+  projects: Pick<Project, "province_id" | "is_national" | "status">[],
   provinces: { id: string; name: string }[],
 ): DesafioRow[] {
   return provinces.map(({ id, name }) => {
-    const here = projects.filter((p) => p.province_id === id);
+    const here = projects.filter((p) => inProvince(p, id));
     const running = here.filter((p) => enMarcha(p.status)).length;
     return {
       id,

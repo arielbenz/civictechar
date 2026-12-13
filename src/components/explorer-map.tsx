@@ -13,7 +13,8 @@ import { useI18n } from "./i18n-provider";
 /** Provincias que en el mapa chico (el celular) quedan por debajo de 24 px para tocar. */
 const SMALL = ["tucuman"];
 
-const RAMP = (c: number) => (c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : 3);
+const RAMP = (c: number) =>
+  c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4;
 
 /**
  * El mapa del explorador: provincias en relieve, CABA, los puntos de las ciudades y la leyenda.
@@ -34,6 +35,7 @@ export function ExplorerMap({
   onMapClick,
   onHover,
   onLeave,
+  onMove,
   overlay,
 }: {
   /** La provincia elegida, o null si se ve todo el país. */
@@ -56,6 +58,8 @@ export function ExplorerMap({
   onMapClick: (e: React.MouseEvent, id: string) => void;
   onHover: (id: string) => void;
   onLeave: () => void;
+  /** El cursor se movió sobre el mapa (vuelve a mostrar el hover después de un clic). */
+  onMove: () => void;
   /** Algo que va debajo del mapa (la burbuja de la provincia elegida): ya no lo tapa. */
   overlay?: React.ReactNode;
 }) {
@@ -103,26 +107,34 @@ export function ExplorerMap({
           {shown ? nameOf(shown) : e.pickProvince}
         </span>
         <span className="text-right text-[13px] text-muted">
-          {shown ? (
-            filtering ? (
-              e.ofTotal(hc, total(shown))
-            ) : (
-              countOf(hc, words)
-            )
-          ) : (
-            <>
-              {/* Con mouse, "Pasá el mouse…"; en pantallas táctiles no hay mouse. */}
-              <span className="hidden [@media(hover:hover)]:inline">
-                {e.hoverHint}
-              </span>
-              <span className="[@media(hover:hover)]:hidden">{e.tapHint}</span>
-            </>
-          )}
+          {shown
+            ? filtering
+              ? e.ofTotal(hc, total(shown))
+              : countOf(hc, words)
+            : e.tapHint}
         </span>
       </div>
+      {/* La leyenda arriba del mapa: abajo quedaba fuera de la pantalla la primera vez que se lo veía. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1.5 pt-1 pb-2 text-xs text-muted">
+        {[
+          [0, filtering ? e.legendNoneFiltered : e.legendNone],
+          [1, "1–2"],
+          [2, "3–5"],
+          [3, "6–9"],
+          [4, e.legendMany],
+        ].map(([c, l]) => (
+          <span key={c} className="inline-flex items-center gap-1.5">
+            <span className={`size-3 rounded-[3px] swatch-r${c}`} />
+            {l}
+          </span>
+        ))}
+      </div>
+      {/* En escritorio el alto ya deja lugar para la burbuja: al elegir una provincia el mapa no se
+          achica (antes se encogía 270 px y el cursor quedaba sobre otra provincia). */}
       <svg
         ref={mapRef}
-        className={`map-3d block h-auto ${overlay ? "max-h-[min(820px,calc(100vh-420px))]" : "max-h-[min(820px,calc(100vh-150px))]"} w-full overflow-visible max-sm:max-h-[46vh] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
+        onPointerMove={onMove}
+        className={`map-3d block h-auto max-h-[70vh] w-full overflow-visible max-sm:max-h-[46vh] min-[900px]:max-h-[min(780px,calc(100vh-390px))] ${mapPhase === "done" ? "" : `map-${mapPhase}`}`}
         viewBox="0 -10 440 1010"
         role="group"
         aria-label={e.mapLabel}
@@ -303,19 +315,6 @@ export function ExplorerMap({
           )}
         </text>
       </svg>
-      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-1.5 pt-2.5 text-xs text-muted">
-        {[
-          [0, filtering ? e.legendNoneFiltered : e.legendNone],
-          [1, "1–2"],
-          [2, "3–5"],
-          [3, e.legendMany],
-        ].map(([c, l]) => (
-          <span key={c} className="inline-flex items-center gap-1.5">
-            <span className={`size-3 rounded-[3px] swatch-r${c}`} />
-            {l}
-          </span>
-        ))}
-      </div>
       {overlay}
     </div>
   );

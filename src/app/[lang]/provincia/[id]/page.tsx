@@ -4,6 +4,7 @@ import { Home } from "@/components/home";
 import { getProjects, getProvinces } from "@/lib/data";
 import { HTML_LANG, getDict, isLang, lp } from "@/lib/i18n";
 import { enMarcha } from "@/lib/desafio";
+import { inProvince } from "@/lib/types";
 import { JsonLd, SITE, pageMeta, provinceOgImage } from "@/lib/seo";
 import { provinceDescription, provinceTitle } from "@/lib/seo-text";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({
   ]);
   const prov = provinces.find((p) => p.id === id);
   if (!prov) return {};
-  const inProv = projects.filter((p) => p.province_id === id);
+  const inProv = projects.filter((p) => inProvince(p, id));
   const n = inProv.length;
   // Primero los que siguen andando y tienen descripción: son los que conviene nombrar.
   const names = [...inProv]
@@ -74,7 +75,7 @@ export default async function Page({
   const prov = provinces.find((p) => p.id === id);
   if (!prov) notFound();
   const url = `${SITE}${lp(lang, `/provincia/${id}`)}`;
-  const here = projects.filter((p) => p.province_id === id);
+  const here = projects.filter((p) => inProvince(p, id));
   return (
     <>
       <JsonLd

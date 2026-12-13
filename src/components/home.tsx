@@ -7,6 +7,7 @@ import {
   getProjects,
 } from "@/lib/data";
 import { orgsByProject } from "@/lib/organizations";
+import { isLocal } from "@/lib/types";
 import { DEMO } from "@/lib/db";
 import { PROVINCE_SHAPES } from "@/lib/geo";
 import { SITE, provinceOgImage } from "@/lib/seo";
@@ -56,7 +57,8 @@ export async function Home({
     getPosts(),
     getOrganizations(),
   ]);
-  const located = projects.filter((p) => p.province_id);
+  // Los locales: con provincia y sin los nacionales (ver isLocal).
+  const located = projects.filter(isLocal);
   const nationalCount = projects.filter((p) => p.is_national).length;
   const raceRows = PROVINCE_SHAPES.map((s) => ({
     id: s.id,
@@ -174,6 +176,15 @@ export async function Home({
           portals={portals}
           orgs={orgsByProject(orgs)}
           initialProvince={initialProvince}
+        />
+        {/* Un link compartido con una provincia, un proyecto o un filtro va directo al mapa antes de
+            pintarse: si no, se veía el hero entero y después saltaba (parecía que el link no andaba).
+            Corre apenas el navegador lee el explorador; el explorador lo repite después, por las dudas.
+            "instant" porque el sitio tiene scroll suave: animado, se veía pasar el hero igual. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(location.hash)return;if(!/[?&](provincia|proyecto|tema|quien|por|q|activos|codigo|ayuda)=/.test(location.search))return;var m=document.getElementById("mapa");if(m)m.scrollIntoView({behavior:"instant"});})()`,
+          }}
         />
 
         <ProvinceRace rows={raceRows} />
