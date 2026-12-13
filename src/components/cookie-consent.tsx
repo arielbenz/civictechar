@@ -3,11 +3,25 @@
 import Link from "next/link";
 import { useI18n } from "./i18n-provider";
 import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { saveChoice, useConsent } from "@/lib/consent";
 
 // Etiqueta de Google que da Analytics (contenedor GTM, es público): ya trae configurada la propiedad de GA4.
 const GTM_ID = "GTM-MRW9PFPP";
+
+/**
+ * Analytics mide solo en el dominio de producción. En local (localhost) y en los previews de Vercel,
+ * aceptar las cookies cargaba el mismo contenedor y las visitas de prueba caían en el GA4 de
+ * producción. El aviso se muestra igual en todos lados, para poder probarlo.
+ */
+const PROD_HOSTS = ["civictech.ar", "www.civictech.ar"];
+const noop = () => () => {};
+const useOnProdHost = () =>
+  useSyncExternalStore(
+    noop,
+    () => PROD_HOSTS.includes(location.hostname),
+    () => false,
+  );
 
 export function Switch({
   on,
@@ -39,6 +53,7 @@ export function Switch({
 /** Aviso de cookies + Google Tag Manager (con GA4), que solo se carga si la persona acepta. */
 export function CookieConsent() {
   const { choice, ready } = useConsent();
+  const onProd = useOnProdHost();
   const [config, setConfig] = useState(false);
   const [an, setAn] = useState(false);
   const show = ready && choice === null;
@@ -93,7 +108,7 @@ export function CookieConsent() {
 
   return (
     <>
-      {choice === "todas" && (
+      {choice === "todas" && onProd && (
         <>
           {/* Tal cual el snippet de Analytics: estos contenedores arrancan con gtag('js'). */}
           <Script id="gtm" strategy="afterInteractive">
