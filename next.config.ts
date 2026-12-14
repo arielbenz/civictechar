@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { temaRedirects } from "./src/lib/temas";
 
 const isDev = process.env.NODE_ENV === "development";
 // En los previews de Vercel se inyecta la barra de comentarios (vercel.live).
@@ -35,6 +36,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Los temas que se juntaron con otros (#95) llevan a la página del tema nuevo.
+  async redirects() {
+    return temaRedirects();
+  },
   // Cabeceras de seguridad para todas las rutas.
   async headers() {
     return [

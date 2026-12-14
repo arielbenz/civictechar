@@ -1,3 +1,4 @@
+import { TEMAS_VIEJOS } from "./temas-viejos";
 import { normalize, type Project } from "./types";
 
 /** Desde cuántos proyectos un tema tiene página indexable (con menos, es contenido flaco). */
@@ -62,3 +63,13 @@ export function groupByTema(projects: Project[]): TemaGroup[] {
 /** El grupo de un slug, o undefined si ningún proyecto tiene ese tema. */
 export const findTema = (projects: Project[], slug: string) =>
   groupByTema(projects).find((g) => g.slug === slug);
+
+/** Las redirecciones de las páginas de los temas viejos a las del tema que los reemplazó (ver temas-viejos.ts). */
+export const temaRedirects = () =>
+  Object.entries(TEMAS_VIEJOS).flatMap(([viejo, nuevo]) =>
+    ["", "/en"].map((pre) => ({
+      source: `${pre}/tema/${temaSlug(viejo)}`,
+      destination: `${pre}/tema/${temaSlug(nuevo)}`,
+      permanent: true,
+    })),
+  );
