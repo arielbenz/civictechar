@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Project } from "./types";
-import { findTema, groupByTema, temaSlug } from "./temas";
+import { findTema, groupByTema, temaRedirects, temaSlug } from "./temas";
+import { TEMAS_VIEJOS } from "./temas-viejos";
+import { TEMAS, type Project } from "./types";
 
 const p = (o: Partial<Project>): Project =>
   ({
@@ -75,5 +76,29 @@ describe("groupByTema", () => {
   it("findTema por slug", () => {
     expect(findTema(list, "tramites")?.tema).toBe("Trámites");
     expect(findTema(list, "no-existe")).toBeUndefined();
+  });
+});
+
+describe("temas viejos", () => {
+  it("cada uno lleva a un tema que existe, y ninguno sigue siendo un tema", () => {
+    for (const [viejo, nuevo] of Object.entries(TEMAS_VIEJOS)) {
+      expect(TEMAS).toContain(nuevo);
+      expect(TEMAS).not.toContain(viejo);
+    }
+  });
+
+  it("redirige en los dos idiomas", () => {
+    const r = temaRedirects();
+    expect(r).toHaveLength(Object.keys(TEMAS_VIEJOS).length * 2);
+    expect(r).toContainEqual({
+      source: "/tema/reciclaje",
+      destination: "/tema/ambiente",
+      permanent: true,
+    });
+    expect(r).toContainEqual({
+      source: "/en/tema/economia-del-conocimiento",
+      destination: "/en/tema/trabajo",
+      permanent: true,
+    });
   });
 });
