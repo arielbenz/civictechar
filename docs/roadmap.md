@@ -15,7 +15,7 @@ Las tareas de código que salen de acá van a los [issues](https://github.com/ar
 | Condición | Estado            | Lo que ya hay                                                                                                                                                                               |
 | --------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Confianza | Bien              | Moderación, fecha de verificación, robot semanal de links, estados honestos, texto legal, API abierta y CSV, copia mensual con DOI, página de metodología, estadísticas                     |
-| Cobertura | A mitad de camino | 153 proyectos (44 nacionales) en las 24 provincias y 20 temas, y 105 organizaciones. Faltan muchos portales municipales, laboratorios de gobierno y proyectos de universidades y hackatones |
+| Cobertura | A mitad de camino | 183 proyectos (49 nacionales) en las 24 provincias y 20 temas, y 112 organizaciones. Faltan muchos portales municipales, laboratorios de gobierno y proyectos de universidades y hackatones |
 | Comunidad | Floja             | 6 clics y 636 impresiones desde Google en 28 días. Lo mantiene una sola persona. Fuera de buscar un proyecto, no hay motivo para volver                                                     |
 
 ## Lo que dejó la nota del Civic Tech Field Guide (11/12/2026)
@@ -36,8 +36,8 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 
 | Número                        | Hoy | Meta a 6 meses |
 | ----------------------------- | --- | -------------- |
-| Proyectos publicados          | 153 | 250            |
-| Organizaciones con página     | 105 | 60             |
+| Proyectos publicados          | 183 | 250            |
+| Organizaciones con página     | 112 | 60             |
 | Envíos del público por mes    | —   | 10             |
 | Suscriptores al newsletter    | —   | 500            |
 | Dominios que enlazan al sitio | —   | 30             |
@@ -51,6 +51,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
   - De ahí en más, repetir la búsqueda cada tres meses.
   - Primera tanda (8/12/2026, migración `0032`): 51 proyectos nuevos, entre ellos portales de datos nacionales, provinciales y municipales, presupuestos participativos y apps de transporte. Quedaron 25 dudosos en revisión y sin proyecto nuevo Formosa, La Rioja, Santiago del Estero, La Pampa y Río Negro.
   - Segunda tanda (8/12/2026, migración `0034`): 11 proyectos en esas cinco provincias (salvo La Rioja, donde lo único que apareció quedó afuera) y dos dudosos resueltos (el mapa del RENABAP y Derecho al Dato). Quedan 9 dudosos nuevos y Alerta Vial, descartado.
+  - Tercera tanda (17/12/2026, migración `0041`): 22 herramientas cívicas buscadas por zona, entre ellas ¿Cómo Votó?, Década Votada, Argendata, el seguimiento legislativo de Catamarca y BariRecicla, y dos fichas al día (Mi Corrientes ya lanzada y el portal de datos de Salta con su asistente). Quedaron afuera, por criterio, las apps y bots de trámites de los gobiernos y las infraestructuras de datos geográficos.
   - Meta: 250 proyectos.
 - [x] **Licencia de los datos.** Se queda en CC BY-NC-SA: parte de los datos vino del Civic Tech Field Guide, que obliga a mantenerla ([decisión 0007](adr/0007-licencia-de-los-datos.md)).
 - [x] **Datos descargables y versionados.** El CSV (`/api/proyectos.csv`), la copia mensual en la rama `datos` y en Zenodo, con DOI ([10.5281/zenodo.24990587](https://doi.org/10.5281/zenodo.24990587)).
