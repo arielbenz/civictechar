@@ -298,7 +298,6 @@ export const en: Dict = {
       "Built from press coverage across the country, the national citizen-science mapping, the Civic Tech Field Guide and what people add.",
     loadMore: (n: number) => `See ${n} more`,
     loadAll: (n: number) => `See all ${n}`,
-    showing: (n: number, total: number) => `Showing ${n} of ${total}`,
   },
 
   race: {

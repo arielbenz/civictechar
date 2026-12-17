@@ -15,7 +15,7 @@ Las tareas de código que salen de acá van a los [issues](https://github.com/ar
 | Condición | Estado            | Lo que ya hay                                                                                                                                                                               |
 | --------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Confianza | Bien              | Moderación, fecha de verificación, robot semanal de links, estados honestos, texto legal, API abierta y CSV, copia mensual con DOI, página de metodología, estadísticas                     |
-| Cobertura | A mitad de camino | 183 proyectos (49 nacionales) en las 24 provincias y 20 temas, y 112 organizaciones. Faltan muchos portales municipales, laboratorios de gobierno y proyectos de universidades y hackatones |
+| Cobertura | A mitad de camino | 185 proyectos (55 nacionales) en las 24 provincias y 20 temas, y 112 organizaciones. Faltan muchos portales municipales, laboratorios de gobierno y proyectos de universidades y hackatones |
 | Comunidad | Floja             | 6 clics y 636 impresiones desde Google en 28 días. Lo mantiene una sola persona. Fuera de buscar un proyecto, no hay motivo para volver                                                     |
 
 ## Lo que dejó la nota del Civic Tech Field Guide (11/12/2026)
@@ -36,7 +36,7 @@ Se revisa el primer día de cada mes, con el inicio del panel y Search Console. 
 
 | Número                        | Hoy | Meta a 6 meses |
 | ----------------------------- | --- | -------------- |
-| Proyectos publicados          | 183 | 250            |
+| Proyectos publicados          | 185 | 250            |
 | Organizaciones con página     | 112 | 60             |
 | Envíos del público por mes    | —   | 10             |
 | Suscriptores al newsletter    | —   | 500            |

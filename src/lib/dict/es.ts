@@ -300,7 +300,6 @@ export const es = {
       "Armado a partir de notas de prensa de todo el país, del mapeo nacional de ciencia ciudadana, del Civic Tech Field Guide y de lo que suma la gente.",
     loadMore: (n: number) => `Ver ${n} más`,
     loadAll: (n: number) => `Ver los ${n}`,
-    showing: (n: number, total: number) => `Ves ${n} de ${total}`,
   },
 
   race: {
