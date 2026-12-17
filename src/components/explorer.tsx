@@ -1393,7 +1393,7 @@ export function Explorer({
           </div>
 
           {page < pages && (
-            <div className="mt-10 flex flex-col items-center gap-3">
+            <div className="mt-10 flex flex-col items-center">
               {/* "Ver todos" al lado: ver los 147 de a 12 eran 12 clics. */}
               <div className="flex flex-wrap justify-center gap-3">
                 <button
@@ -1415,9 +1415,6 @@ export function Explorer({
                   </button>
                 )}
               </div>
-              <p className="m-0 text-[13px] text-muted" aria-live="polite">
-                {e.showing(pageItems.length, shown.length)}
-              </p>
             </div>
           )}
 
