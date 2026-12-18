@@ -1018,6 +1018,11 @@ export const en: Dict = {
     read: "Read the article",
     keepExploring: "Keep exploring",
     items: {
+      "antes-de-hacer-tu-app": {
+        title: "Before you build a civic app, look at what was already tried",
+        description:
+          "Argentina already has at least five sites showing how Congress votes, and the ones that invited people to comment on bills are paused. What exists, where the gap is and five questions before you start.",
+      },
       "tecnologia-civica-argentina-2026": {
         title: "Civic tech in Argentina in 2026: the report",
         description:
