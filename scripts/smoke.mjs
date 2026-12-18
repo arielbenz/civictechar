@@ -39,6 +39,8 @@ const CHECKS = [
   ["/colaborar", 200, "<main"],
   ["/metodologia", 200, 'id="estados"'],
   ["/en/metodologia", 200, "How we build the map"],
+  ["/quienes-somos", 200, "Quién hace civictech.ar"],
+  ["/en/quienes-somos", 200, "Who makes civictech.ar"],
   ["/datos", 200, "buscan_ayuda"],
   ["/articulos", 200, "/articulos/que-es-la-civic-tech"],
   ["/articulos/que-es-la-civic-tech", 200, '"@type":"Article"'],

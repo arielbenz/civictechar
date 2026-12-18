@@ -205,6 +205,19 @@ export function JsonLd({ data }: { data: object }) {
 
 // ───────────── Datos estructurados (schema.org) compartidos ─────────────
 
+/** Quien hace y mantiene el sitio (ver /quienes-somos). Autor de los artículos. */
+export const PERSON_LD = {
+  "@type": "Person",
+  "@id": `${SITE}/quienes-somos#ariel-benz`,
+  name: "Ariel Benz",
+  url: `${SITE}/quienes-somos`,
+  homeLocation: { "@type": "Place", name: "Santa Fe, Argentina" },
+  sameAs: [
+    "https://www.linkedin.com/in/arielbenz/",
+    "https://github.com/arielbenz",
+  ],
+};
+
 /** La organización detrás del sitio. Las demás páginas la referencian por su @id. */
 export const ORG_LD = {
   "@type": "Organization",
@@ -217,6 +230,7 @@ export const ORG_LD = {
   email: "hola@civictech.ar",
   // PNG de 180×180 que genera app/apple-icon.tsx (Google pide al menos 112×112).
   logo: `${SITE}/apple-icon`,
+  founder: { "@id": PERSON_LD["@id"] },
   sameAs: [REPO_URL],
 };
 

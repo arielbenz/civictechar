@@ -22,6 +22,9 @@ export const en: Dict = {
       "Every Argentine civic tech project we've featured, month by month: what it does, who makes it and where to see it.",
     colaborarTitle: "Get involved",
     metodologiaTitle: "How we work",
+    quienesTitle: "About us",
+    quienesDescription:
+      "Who makes civictech.ar, the open directory of civic tech in Argentina: Ariel Benz builds and maintains it from Santa Fe. How to reach us.",
     metodologiaDescription:
       "How the map of Argentine civic tech is built: what goes in, where projects come from, how they are reviewed and kept up to date, and how to use the data.",
     datosTitle: "Open data",
@@ -976,6 +979,31 @@ export const en: Dict = {
     },
   },
 
+  quienes: {
+    kicker: "About us",
+    title: "Who makes civictech.ar",
+    intro:
+      "civictech.ar is an open directory of civic tech projects in Argentina, province by province. One person builds and maintains it, from Santa Fe, as a spare-time project.",
+    personRole: "Builds and maintains it",
+    personText: [
+      "Ariel Benz built the site, adds and reviews the projects, writes the articles and moderates what people submit before it goes live.",
+      "The site is independent: none of the organizations on the map make it.",
+    ],
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    openTitle: "Open",
+    openText:
+      "The code is open source (AGPL-3.0) and so is the data (CC BY-NC-SA 4.0): anyone can see how it works, suggest changes and use the directory by citing the source.",
+    contactTitle: "Contact",
+    contactText:
+      "If you know a project that's missing, found a mistake or want to help, write to hola@civictech.ar.",
+    links: {
+      metodologia: "How we work",
+      datos: "The data",
+      colaborar: "Get involved",
+      repo: "The code on GitHub",
+    },
+  },
   articulos: {
     kicker: "Articles",
     alsoRead: "To learn more",
@@ -984,6 +1012,7 @@ export const en: Dict = {
       "What civic tech is, how it works and who builds it in Argentina, told with the directory's numbers.",
     crumbs: "Articles",
     published: (date: string) => `Published ${date}`,
+    by: "By",
     updated: (date: string) => `Updated ${date}`,
     read: "Read the article",
     keepExploring: "Keep exploring",
