@@ -380,7 +380,7 @@ export default async function Page({
               >
                 <span
                   aria-hidden="true"
-                  className="size-2 flex-none translate-y-[-1px] rounded-full"
+                  className="size-2 flex-none -translate-y-px rounded-full"
                   style={{ background: ESTADOS[p.status] }}
                 />
                 <p className="m-0">
