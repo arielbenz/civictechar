@@ -1024,6 +1024,11 @@ export const es = {
     read: "Leer el artículo",
     keepExploring: "Seguí explorando",
     items: {
+      "antes-de-hacer-tu-app": {
+        title: "Antes de hacer tu app cívica, mirá lo que ya se probó",
+        description:
+          "En la Argentina hay al menos cinco sitios que muestran cómo vota el Congreso, y los que invitaban a comentar las leyes están pausados. Qué ya existe, dónde está el hueco y cinco preguntas antes de arrancar.",
+      },
       "tecnologia-civica-argentina-2026": {
         title: "La tecnología cívica en la Argentina en 2026: el informe",
         description:
