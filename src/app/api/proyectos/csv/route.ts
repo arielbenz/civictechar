@@ -1,13 +1,18 @@
 import { getOrganizations, getProjects, getProvinces } from "@/lib/data";
 import { orgsByProject } from "@/lib/organizations";
-import { DATA_LICENSE, directoryRows, toCsv } from "@/lib/directory-export";
+import {
+  DATA_LICENSE,
+  directoryRows,
+  readDirectoryFilter,
+  toCsv,
+} from "@/lib/directory-export";
 
 /**
  * El directorio en CSV, para abrir en una planilla: GET /api/proyectos.csv (next.config.ts lo
- * reescribe acá). Mismas columnas y mismo filtro que /api/proyectos (?provincia=santa-fe).
+ * reescribe acá). Mismas columnas y mismos filtros que /api/proyectos (?provincia=, ?tema=, ?estado=).
  */
 export async function GET(request: Request) {
-  const prov = new URL(request.url).searchParams.get("provincia");
+  const filter = readDirectoryFilter(new URL(request.url));
   const [projects, provinces, orgs] = await Promise.all([
     getProjects(),
     getProvinces(),
@@ -15,7 +20,7 @@ export async function GET(request: Request) {
   ]);
   const day = new Date().toISOString().slice(0, 10);
   return new Response(
-    toCsv(directoryRows(projects, provinces, prov, orgsByProject(orgs))),
+    toCsv(directoryRows(projects, provinces, filter, orgsByProject(orgs))),
     {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",

@@ -39,12 +39,23 @@ const words = {
   },
 } as const;
 
-/** El link del feed en cada idioma. */
-export const feedPath = (lang: Lang) =>
-  lang === "en" ? "/feed.xml?lang=en" : "/feed.xml";
+/**
+ * El link del feed en cada idioma. `query` son los filtros ya armados ("tema=salud"), así el
+ * link a sí mismo del feed filtrado es el mismo que pidió el lector.
+ */
+export const feedPath = (lang: Lang, query = "") => {
+  const q = [lang === "en" ? "lang=en" : "", query].filter(Boolean).join("&");
+  return q ? `/feed.xml?${q}` : "/feed.xml";
+};
 
 /** RSS 2.0 con los proyectos que se pasen, del más nuevo al más viejo. */
-export function feedXml(items: FeedItem[], lang: Lang, site: string): string {
+export function feedXml(
+  items: FeedItem[],
+  lang: Lang,
+  site: string,
+  /** Los filtros del pedido, para el link a sí mismo (ver feedPath). */
+  query = "",
+): string {
   const w = words[lang];
   const sorted = [...items]
     .sort((a, b) => b.published_at.localeCompare(a.published_at))
@@ -63,7 +74,7 @@ export function feedXml(items: FeedItem[], lang: Lang, site: string): string {
     </item>`;
     })
     .join("\n");
-  const self = `${site}${feedPath(lang)}`;
+  const self = `${site}${feedPath(lang, query)}`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>

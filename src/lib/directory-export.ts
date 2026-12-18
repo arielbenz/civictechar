@@ -3,6 +3,7 @@
  * /api/proyectos.csv, y la copia mensual que publica .github/workflows/datos-mensuales.yml.
  */
 import type { OrgLink } from "./organizations";
+import { temaSlug } from "./temas";
 import type { Project, Province } from "./types";
 
 export const DATA_LICENSE = "CC BY-NC-SA 4.0 - citar civictech.ar";
@@ -10,17 +11,57 @@ export const DATA_LICENSE = "CC BY-NC-SA 4.0 - citar civictech.ar";
 /** El DOI de concepto de Zenodo: apunta siempre a la última copia mensual del directorio. */
 export const DATA_DOI = "https://doi.org/10.5281/zenodo.24990587";
 
+/**
+ * Los filtros de /api/proyectos, /api/proyectos.csv y /feed.xml. Todos opcionales y se combinan.
+ * El tema y el estado se aceptan con o sin tildes y mayúsculas, y con guiones en vez de espacios:
+ * ?tema=datos-abiertos (el slug de /tema/datos-abiertos) y ?tema=Datos%20abiertos son lo mismo.
+ */
+export type DirectoryFilter = {
+  /** El id de la provincia: santa-fe. */
+  provincia?: string | null;
+  tema?: string | null;
+  estado?: string | null;
+};
+
+export const FILTER_KEYS = ["provincia", "tema", "estado"] as const;
+
+/** Los filtros que trae una URL; los vacíos quedan afuera. */
+export function readDirectoryFilter(url: URL): DirectoryFilter {
+  const f: DirectoryFilter = {};
+  for (const k of FILTER_KEYS) {
+    const v = url.searchParams.get(k)?.trim();
+    if (v) f[k] = v;
+  }
+  return f;
+}
+
+/** Los filtros como query string ("provincia=chaco&tema=salud"), o "" si no hay ninguno. */
+export const filterQuery = (f: DirectoryFilter) =>
+  new URLSearchParams(
+    FILTER_KEYS.flatMap((k) => (f[k] ? [[k, f[k]!]] : [])),
+  ).toString();
+
+/** Si un proyecto pasa los filtros. */
+export function matchesFilter(p: Project, f: DirectoryFilter) {
+  const same = (a: string | null, b: string) =>
+    !!a && temaSlug(a) === temaSlug(b);
+  if (f.provincia && p.province_id !== f.provincia) return false;
+  if (f.tema && !same(p.tema, f.tema)) return false;
+  if (f.estado && !same(p.status, f.estado)) return false;
+  return true;
+}
+
 export function directoryRows(
   projects: Project[],
   provinces: Province[],
-  province?: string | null,
+  filter: DirectoryFilter = {},
   /** Las organizaciones de cada proyecto, por slug (orgsByProject). */
   orgs: Record<string, OrgLink[]> = {},
 ) {
   const name = (id: string | null) =>
     id ? (provinces.find((p) => p.id === id)?.name ?? id) : null;
   return projects
-    .filter((p) => !province || p.province_id === province)
+    .filter((p) => matchesFilter(p, filter))
     .map((p) => ({
       nombre: p.name,
       slug: p.slug,

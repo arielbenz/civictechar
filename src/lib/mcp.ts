@@ -247,7 +247,7 @@ function buscarProyectos(data: McpData, args: Json, site: string) {
 
   const words = texto ? fold(texto).split(" ").filter(Boolean) : [];
   const orgs = orgsByProject(data.orgs);
-  const rows = directoryRows(data.projects, data.provinces, null, orgs);
+  const rows = directoryRows(data.projects, data.provinces, {}, orgs);
   const bySlug = new Map(data.projects.map((p) => [p.slug, p]));
 
   const hits = rows.filter((r) => {
@@ -295,7 +295,7 @@ function verProyecto(data: McpData, args: Json, site: string) {
   const row = directoryRows(
     data.projects.filter((p) => p.slug === clean),
     data.provinces,
-    null,
+    {},
     orgsByProject(data.orgs),
   )[0];
   if (!row)

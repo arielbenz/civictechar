@@ -895,7 +895,7 @@ export const en: Dict = {
       githubText:
         "The same copies, one per month, on the repository's datos branch.",
       filtro:
-        "To get a single province, add ?provincia= with its id, the same one as in its page's address. It works for both JSON and CSV.",
+        "To get just part of it, add filters: ?provincia= with the province's id (the same one as in its page's address), ?tema= with the topic, in Spanish as in its page's address (datos-abiertos), and ?estado= (activo, prototipo, pausado…). They can be combined and work for the JSON, the CSV and the RSS feed (/feed.xml?lang=en), to follow only the new projects on one topic or in one province.",
       ids: "Province ids",
     },
     campos: {

@@ -62,6 +62,9 @@ const CHECKS = [
   // El servidor MCP responde por POST; un GET da 405 con un texto que lo explica.
   ["/mcp", 405, "POST"],
   ["/api/proyectos.csv", 200, "nombre,slug,provincia"],
+  // Los filtros de la API y del feed (tema y estado con guiones, como en la dirección de /tema).
+  ["/api/proyectos?tema=inundaciones&estado=activo", 200, '"cota-cero"'],
+  ["/feed.xml?tema=inundaciones", 200, "/feed.xml?tema=inundaciones"],
   // Redirecciones: sin barra final y sin el prefijo /es.
   ["/sumar/", 308, "/sumar"],
   ["/es/sumar", 308, "/sumar"],
