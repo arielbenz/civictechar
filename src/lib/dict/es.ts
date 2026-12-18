@@ -6,7 +6,7 @@ import type { ArticuloSlug } from "../articulos";
  */
 export const es = {
   meta: {
-    homeTitle: "civictech.ar — Tecnología cívica, provincia por provincia",
+    homeTitle: "civictech.ar — Tecnología cívica argentina, por provincia",
     homeDescription:
       "Mapas, alertas, archivos y herramientas hechas por vecinos, organizaciones, universidades y gobiernos de toda la Argentina.",
     sumarTitle: "Sumá un proyecto",
@@ -729,6 +729,7 @@ export const es = {
       "Organismo internacional": "Organismo internacional",
     } as Record<string, string>,
     title: (name: string) => `${name}: proyectos de tecnología cívica`,
+    titleShort: (name: string) => `${name}: tecnología cívica`,
     intro: (name: string, n: number) =>
       n === 1
         ? `El proyecto de tecnología cívica de ${name} en el mapa y en qué estado está.`
@@ -995,7 +996,7 @@ export const es = {
       "tecnologia-civica-argentina-2026": {
         title: "La tecnología cívica en la Argentina en 2026: el informe",
         description:
-          "160 proyectos, quién los hace, dónde y cuánto duran: el Estado hace el 41 %, menos de la mitad de los proyectos de ONG sigue andando y, por habitante, el interior le gana a Buenos Aires.",
+          "Foto al 11/12/2026 de 160 proyectos, quién los hace, dónde y cuánto duran. El Estado hace el 41 %, menos de la mitad de los proyectos de ONG sigue andando y, por habitante, el interior le gana a Buenos Aires.",
       },
       "que-es-la-civic-tech": {
         title: "Qué es la civic tech (tecnología cívica)",

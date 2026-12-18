@@ -36,6 +36,14 @@ export function Informe2026Es() {
         organizaciones y por vecinos de todo el país. Este es el primer informe
         anual: qué hay, quién lo hace, dónde y cuánto dura.
       </p>
+      <p>
+        Es una foto de ese día: el directorio sigue creciendo, y los números de
+        hoy están en{" "}
+        <SiteLink lang={lang} path="/estadisticas">
+          Estadísticas
+        </SiteLink>
+        .
+      </p>
 
       <Figures
         label="Los números principales"

@@ -5,6 +5,7 @@ import {
   TITLE_MAX,
   clipWords,
   fitTitle,
+  clipSentences,
   projectDescription,
   projectTitle,
   provinceDescription,
@@ -81,6 +82,51 @@ describe("projectTitle", () => {
   });
 });
 
+const plainTitle = (...a: Parameters<typeof projectTitle>) => {
+  const t = projectTitle(...a);
+  return typeof t === "string" ? t : t.absolute;
+};
+
+describe("projectTitle sin repetir", () => {
+  it("no repite el lugar si el nombre ya lo dice", () => {
+    expect(
+      plainTitle(
+        "es",
+        "Desiertos de noticias en la Argentina",
+        "Desinformación",
+        "la Argentina",
+      ),
+    ).toBe("Desiertos de noticias en la Argentina · Desinformación");
+    expect(
+      plainTitle("es", "Presupuesto participativo de Posadas", null, "Posadas"),
+    ).toBe("Presupuesto participativo de Posadas");
+    expect(
+      plainTitle(
+        "es",
+        "Portal de Datos Justicia Argentina",
+        "Transparencia",
+        "la Argentina",
+      ),
+    ).toBe("Portal de Datos Justicia Argentina · Transparencia");
+  });
+  it('saca "Provincia de" y el tema Otro', () => {
+    expect(
+      plainTitle(
+        "es",
+        "Foro de Ideas",
+        "Participación",
+        "Provincia de Tucumán",
+      ),
+    ).toBe("Foro de Ideas · Participación en Tucumán");
+    expect(plainTitle("es", "Remo litoral", "Otro", "Rosario")).toBe(
+      "Remo litoral en Rosario",
+    );
+    expect(plainTitle("en", "Remo litoral", "Other", "Rosario")).toBe(
+      "Remo litoral in Rosario",
+    );
+  });
+});
+
 describe("projectDescription", () => {
   it("completa las descripciones cortas con quién y dónde", () => {
     expect(
@@ -150,5 +196,21 @@ describe("provincias", () => {
 describe("clipWords", () => {
   it("corta en palabra entera", () => {
     expect(clipWords("hola mundo cruel", 12)).toBe("hola mundo…");
+  });
+});
+
+describe("clipSentences", () => {
+  it("corta en la última oración que entra", () => {
+    const t =
+      "Mapa de la obra pública nacional con proyectos, montos y avance por territorio. Se actualiza a diario y tiene un formulario para proponer obras nuevas.";
+    expect(clipSentences(t, 120)).toBe(
+      "Mapa de la obra pública nacional con proyectos, montos y avance por territorio.",
+    );
+  });
+  it("si la primera oración no entra, corta por palabra", () => {
+    const t = "Una sola oración muy larga ".repeat(10).trim() + ".";
+    const out = clipSentences(t, 100);
+    expect(out.endsWith("…")).toBe(true);
+    expect(out.length).toBeLessThanOrEqual(100);
   });
 });

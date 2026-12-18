@@ -28,9 +28,31 @@ export function clipWords(t: string, n: number) {
   return `${t.slice(0, n - 1).replace(/[\s,;:·–-]+\S*$/, "")}…`;
 }
 
-/** En los títulos, la Ciudad de Buenos Aires va como "CABA": es como se la busca y ahorra lugar. */
+/**
+ * En los títulos, la Ciudad de Buenos Aires va como "CABA" (es como se la busca y ahorra lugar) y una
+ * provincia va sin "Provincia de": "en Misiones", no "en Provincia de Misiones".
+ */
 export const shortPlace = (where: string) =>
-  where === "Ciudad de Buenos Aires" ? "CABA" : where;
+  where === "Ciudad de Buenos Aires"
+    ? "CABA"
+    : where.replace(/^Provincia del? /, "");
+
+/** Sin tildes y en minúsculas, para comparar nombres. */
+const plain = (t: string) =>
+  t
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+/**
+ * Si el nombre ya dice el lugar ("Presupuesto participativo de Posadas", "Desiertos de noticias en la
+ * Argentina"), repetirlo da "… de Posadas en Posadas".
+ */
+const namesPlace = (name: string, where: string) =>
+  plain(name).includes(plain(where.replace(/^(la|the) /i, "")));
+
+/** Temas que no dicen nada en un título ("Otro en Rosario"). */
+const VAGUE_TEMAS = new Set(["Otro", "Other"]);
 
 type L = "es" | "en";
 
@@ -42,12 +64,31 @@ export function projectTitle(
   where: string,
 ) {
   const w = shortPlace(where);
-  const prep = lang === "en" ? "in" : "en";
+  const t = tema && !VAGUE_TEMAS.has(tema) ? tema : null;
+  const place = namesPlace(name, w)
+    ? ""
+    : ` ${lang === "en" ? "in" : "en"} ${w}`;
   return fitTitle([
-    ...(tema ? [`${name} · ${tema} ${prep} ${w}`] : []),
-    `${name} ${prep} ${w}`,
+    ...(t ? [`${name} · ${t}${place}`] : []),
+    ...(place ? [`${name}${place}`] : []),
     name,
   ]);
+}
+
+/**
+ * Corta un texto largo en la última oración que entra. Si la primera ya no entra, corta en la
+ * última palabra con "…": una descripción que termina a mitad de frase se lee peor que una oración menos.
+ */
+export function clipSentences(t: string, n: number) {
+  if (t.length <= n) return t;
+  const head = t.slice(0, n);
+  const end = Math.max(
+    head.lastIndexOf(". "),
+    head.lastIndexOf("? "),
+    head.lastIndexOf("! "),
+    /[.!?]$/.test(head) ? head.length - 1 : -1,
+  );
+  return end >= 60 ? head.slice(0, end + 1) : clipWords(t, n);
 }
 
 /**
@@ -61,7 +102,7 @@ export function projectDescription(
   where: string,
 ) {
   const base = desc.trim().replace(/\s*$/, "");
-  if (base.length >= 110) return clipWords(base, DESC_MAX);
+  if (base.length >= 110) return clipSentences(base, DESC_MAX);
   const end = /[.!?]$/.test(base) ? base : `${base}.`;
   const extra =
     lang === "en"
