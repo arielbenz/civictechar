@@ -118,7 +118,8 @@ export default async function Page({
                   "@type": "ListItem",
                   position: i + 1,
                   name: p.name,
-                  ...(p.url && { url: p.url }),
+                  // La ficha propia, como en los temas: el sitio del proyecto puede faltar o cambiar.
+                  url: `${SITE}${lp(lang, `/proyecto/${p.slug}`)}`,
                 })),
               },
             },

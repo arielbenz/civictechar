@@ -14,7 +14,7 @@ import {
   temaLabel,
   tipoLabel,
 } from "@/lib/i18n";
-import { JsonLd, breadcrumbLd, datasetLd, pageMeta } from "@/lib/seo";
+import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { DESAFIO_META, byRunning, provinceChallenge } from "@/lib/desafio";
 import { projectStats } from "@/lib/stats";
 import { ESTADOS } from "@/lib/types";
@@ -122,7 +122,6 @@ export default async function Page({
           "@context": "https://schema.org",
           "@graph": [
             breadcrumbLd(lang, t.meta.estadisticasTitle, "/estadisticas"),
-            datasetLd(projects),
           ],
         }}
       />

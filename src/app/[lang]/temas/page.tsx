@@ -7,7 +7,7 @@ import { getOgVersion, getProjects } from "@/lib/data";
 import { getDict, i18n, isLang, lp } from "@/lib/i18n";
 import { JsonLd, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { temaCopy } from "@/lib/tema-meta";
-import { TEMA_MIN_INDEX, groupByTema } from "@/lib/temas";
+import { groupByTema, temaIndexable } from "@/lib/temas";
 
 export async function generateMetadata({
   params,
@@ -31,8 +31,8 @@ export default async function Page({ params }: PageProps<"/[lang]/temas">) {
   const { t, href } = i18n(lang);
   const tt = t.temas;
   const groups = groupByTema(await getProjects());
-  const main = groups.filter((g) => g.projects.length >= TEMA_MIN_INDEX);
-  const rest = groups.filter((g) => g.projects.length < TEMA_MIN_INDEX);
+  const main = groups.filter(temaIndexable);
+  const rest = groups.filter((g) => !temaIndexable(g));
 
   return (
     <div className="min-h-screen bg-surface text-ink">

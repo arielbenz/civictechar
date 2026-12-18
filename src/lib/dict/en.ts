@@ -978,6 +978,7 @@ export const en: Dict = {
 
   articulos: {
     kicker: "Articles",
+    alsoRead: "To learn more",
     title: "Understanding civic tech",
     intro:
       "What civic tech is, how it works and who builds it in Argentina, told with the directory's numbers.",

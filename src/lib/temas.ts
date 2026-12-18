@@ -4,6 +4,13 @@ import { normalize, type Project } from "./types";
 /** Desde cuántos proyectos un tema tiene página indexable (con menos, es contenido flaco). */
 export const TEMA_MIN_INDEX = 3;
 
+/**
+ * Si la página de un tema se indexa (y entra al sitemap): con pocos proyectos es flaca, y "Otro" es un
+ * cajón de sastre que nadie busca. La misma regla para el sitemap y el noindex, así no se desfasan.
+ */
+export const temaIndexable = (g: { tema: string; projects: unknown[] }) =>
+  g.projects.length >= TEMA_MIN_INDEX && g.tema !== "Otro";
+
 /** "Datos abiertos" → "datos-abiertos". */
 export const temaSlug = (tema: string) =>
   normalize(tema)

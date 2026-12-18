@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { findTema, groupByTema, temaRedirects, temaSlug } from "./temas";
+import {
+  findTema,
+  groupByTema,
+  temaIndexable,
+  temaRedirects,
+  temaSlug,
+} from "./temas";
 import { TEMAS_VIEJOS } from "./temas-viejos";
 import { TEMAS, type Project } from "./types";
 
@@ -100,5 +106,16 @@ describe("temas viejos", () => {
       destination: "/en/tema/trabajo",
       permanent: true,
     });
+  });
+});
+
+describe("temaIndexable", () => {
+  it("pide 3 proyectos y deja afuera Otro", () => {
+    const three = [{}, {}, {}];
+    expect(temaIndexable({ tema: "Salud", projects: three })).toBe(true);
+    expect(temaIndexable({ tema: "Salud", projects: [{}, {}] })).toBe(false);
+    expect(temaIndexable({ tema: "Otro", projects: [...three, {}] })).toBe(
+      false,
+    );
   });
 });

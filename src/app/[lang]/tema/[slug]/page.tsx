@@ -10,7 +10,8 @@ import { whereOf } from "@/lib/project";
 import { JsonLd, SITE, SITE_NAME, pageMeta } from "@/lib/seo";
 import { clipWords } from "@/lib/seo-text";
 import { temaCopy } from "@/lib/tema-meta";
-import { TEMA_MIN_INDEX, findTema, groupByTema } from "@/lib/temas";
+import { ARTICULOS } from "@/lib/articulos";
+import { findTema, groupByTema, temaIndexable } from "@/lib/temas";
 import { ESTADOS } from "@/lib/types";
 
 // Como en la ficha: `params` se espera fuera de <Suspense>, así un tema que no existe da 404 (en Vercel,
@@ -38,7 +39,7 @@ export async function generateMetadata({
       path: `/tema/${slug}`,
     }),
     // Con pocos proyectos la página es flaca: se puede visitar, pero no se indexa.
-    ...(g.projects.length < TEMA_MIN_INDEX && {
+    ...(!temaIndexable(g) && {
       robots: { index: false, follow: true },
     }),
   };
@@ -62,7 +63,7 @@ export default async function Page({
   const provName = new Map(provinces.map((p) => [p.id, p.name]));
   const url = `${SITE}${lp(lang, `/tema/${slug}`)}`;
   const others = groupByTema(projects)
-    .filter((o) => o.slug !== slug && o.projects.length >= TEMA_MIN_INDEX)
+    .filter((o) => o.slug !== slug && temaIndexable(o))
     .slice(0, 8);
 
   return (
@@ -243,6 +244,19 @@ export default async function Page({
             </ul>
           </section>
         )}
+
+        {/* Los artículos explican el tema de fondo: sin estos links, solo los encontraba quien entraba al índice. */}
+        <p className="mt-16 text-[15px] text-muted">
+          {t.articulos.alsoRead}:{" "}
+          {ARTICULOS.map((a, i) => (
+            <span key={a.slug}>
+              {i > 0 && " · "}
+              <Link href={href(`/articulos/${a.slug}`)} className="link">
+                {t.articulos.items[a.slug].title}
+              </Link>
+            </span>
+          ))}
+        </p>
       </main>
       <SiteFooter lang={lang} />
     </div>

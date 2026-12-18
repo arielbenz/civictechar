@@ -984,6 +984,7 @@ export const es = {
 
   articulos: {
     kicker: "Artículos",
+    alsoRead: "Para entender más",
     title: "Para entender la tecnología cívica",
     intro:
       "Qué es la tecnología cívica, cómo funciona y quién la hace en la Argentina, contado con los números del directorio.",

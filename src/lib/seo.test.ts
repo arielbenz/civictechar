@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   SITE,
   breadcrumbLd,
+  creatorLd,
   datasetLd,
   lastReviewed,
   ogImageUrl,
@@ -140,5 +141,34 @@ describe("imagen de una provincia", () => {
     expect(url(3, 2)).toBe(url(3, 2));
     expect(url(3, 2)).not.toBe(url(4, 2));
     expect(url(3, 2)).not.toBe(url(3, 3));
+  });
+});
+
+describe("creatorLd", () => {
+  it("usa las organizaciones con página si las hay", () => {
+    expect(
+      creatorLd("es", "ACIJ", "ONG", [{ slug: "acij", name: "ACIJ" }]),
+    ).toEqual([
+      {
+        "@type": "Organization",
+        name: "ACIJ",
+        url: "https://civictech.ar/organizacion/acij",
+      },
+    ]);
+  });
+  it("una persona sola, si lo hacen vecinos", () => {
+    expect(creatorLd("es", "Pablo Bella", "Vecinos", [])).toEqual({
+      "@type": "Person",
+      name: "Pablo Bella",
+    });
+  });
+  it("un grupo de vecinos o varias personas van como organización", () => {
+    for (const m of ["Vecinos de Bariloche", "Andy Tow, con Gonzalo Bellver"])
+      expect(creatorLd("es", m, "Vecinos", [])).toMatchObject({
+        "@type": "Organization",
+      });
+  });
+  it("sin autor, nada", () => {
+    expect(creatorLd("es", null, "Gobierno", [])).toBeUndefined();
   });
 });

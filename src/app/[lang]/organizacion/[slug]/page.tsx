@@ -5,7 +5,7 @@ import { Kicker } from "@/components/brand";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getOrganizations, getProjects, getProvinces } from "@/lib/data";
-import { descOf, estadoLabel, i18n, isLang, lp } from "@/lib/i18n";
+import { HTML_LANG, descOf, estadoLabel, i18n, isLang, lp } from "@/lib/i18n";
 import { ORG_MIN_INDEX, withProjects } from "@/lib/organizations";
 import { whereOf } from "@/lib/project";
 import { JsonLd, SITE, SITE_NAME, pageMeta } from "@/lib/seo";
@@ -104,20 +104,30 @@ export default async function Page({
               })),
             },
             {
-              "@type": "ProfilePage",
+              // Una página del directorio sobre la organización, no su perfil propio: CollectionPage con
+              // la organización como tema y sus proyectos como lista de fichas.
+              "@type": "CollectionPage",
               "@id": url,
               url,
               name: ot.title(o.name),
-              mainEntity: {
+              inLanguage: HTML_LANG[lang],
+              isPartOf: { "@id": `${SITE}/#web` },
+              about: {
                 "@type":
                   o.kind === "Gobierno"
                     ? "GovernmentOrganization"
                     : "Organization",
+                "@id": `${url}#org`,
                 name: o.name,
-                ...(o.url && { url: o.url }),
+                ...(o.url && { url: o.url, sameAs: [o.url] }),
                 ...(o.description && { description: o.description }),
-                owns: o.projects.map((p) => ({
-                  "@type": "CreativeWork",
+              },
+              mainEntity: {
+                "@type": "ItemList",
+                numberOfItems: o.projects.length,
+                itemListElement: o.projects.map((p, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
                   name: p.name,
                   url: `${SITE}${lp(lang, `/proyecto/${p.slug}`)}`,
                 })),
