@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
 import { Home } from "@/components/home";
-import { getOgVersion, getProjects } from "@/lib/data";
+import { getOgVersion } from "@/lib/data";
 import { HTML_LANG, getDict, isLang } from "@/lib/i18n";
-import {
-  JsonLd,
-  ORG_LD,
-  SITE,
-  SITE_NAME,
-  datasetLd,
-  pageMeta,
-} from "@/lib/seo";
+import { JsonLd, ORG_LD, SITE, SITE_NAME, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -27,7 +20,6 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) return null;
-  const projects = await getProjects();
   return (
     <>
       <JsonLd
@@ -39,11 +31,11 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
               "@id": `${SITE}/#web`,
               name: SITE_NAME,
               url: SITE,
-              inLanguage: HTML_LANG[lang],
+              // El mismo @id en / y en /en: es un solo sitio, en los dos idiomas.
+              inLanguage: [HTML_LANG.es, HTML_LANG.en],
               publisher: { "@id": ORG_LD["@id"] },
             },
             ORG_LD,
-            datasetLd(projects),
           ],
         }}
       />

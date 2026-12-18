@@ -1,4 +1,4 @@
-import { DATA_DOI } from "./directory-export";
+import { COLUMNS, DATA_DOI } from "./directory-export";
 import { feedPath } from "./feed";
 import type { Metadata } from "next";
 import { type Lang, OG_LOCALE, lp } from "./i18n";
@@ -211,6 +211,9 @@ export const ORG_LD = {
   "@id": `${SITE}/#org`,
   name: SITE_NAME,
   url: SITE,
+  description:
+    "Directorio abierto de proyectos de tecnología cívica de la Argentina, provincia por provincia.",
+  areaServed: { "@type": "Country", name: "Argentina" },
   email: "hola@civictech.ar",
   // PNG de 180×180 que genera app/apple-icon.tsx (Google pide al menos 112×112).
   logo: `${SITE}/apple-icon`,
@@ -227,19 +230,25 @@ export function lastReviewed(projects: Project[]) {
 }
 
 /**
- * El directorio como Dataset (Google Dataset Search). Va en la home, en /estadisticas y en /datos con el
- * mismo @id: es un solo dataset, y su página principal es /datos, la que explica cómo usarlo.
+ * El directorio como Dataset (Google Dataset Search). Va solo en /datos, la página que explica cómo
+ * usarlo: repetido en la home y en /estadisticas eran tres copias del mismo dataset.
  */
 export function datasetLd(projects: Project[]) {
   const modified = lastReviewed(projects);
   return {
     "@type": "Dataset",
-    "@id": `${SITE}/#dataset`,
+    "@id": `${SITE}/datos#dataset`,
     name: "Directorio de tecnología cívica de la Argentina",
     description: `Listado abierto de ${projects.length} proyectos de tecnología cívica de la Argentina, provincia por provincia: mapas, alertas, archivos y herramientas hechas por vecinos, organizaciones, universidades y gobiernos. Incluye provincia, lugar, tema, quién lo hace, estado y link de cada proyecto.`,
     url: `${SITE}/datos`,
     // El DOI de Zenodo: apunta siempre a la última copia mensual.
     identifier: DATA_DOI,
+    sameAs: DATA_DOI,
+    includedInDataCatalog: {
+      "@type": "DataCatalog",
+      name: "Zenodo",
+      url: "https://zenodo.org",
+    },
     license: DATA_LICENSE,
     isAccessibleForFree: true,
     inLanguage: "es-AR",
@@ -254,22 +263,19 @@ export function datasetLd(projects: Project[]) {
       "datos abiertos",
       "gobierno abierto",
     ],
-    variableMeasured: [
-      "Provincia",
-      "Tema",
-      "Quién lo hace",
-      "Estado",
-      "Proyectos cada 100 mil habitantes",
-    ],
+    // Las columnas de /api/proyectos, tal cual: así no se desfasan.
+    variableMeasured: COLUMNS,
     spatialCoverage: { "@type": "Place", name: "Argentina" },
     distribution: [
       {
         "@type": "DataDownload",
+        name: "Directorio en JSON",
         encodingFormat: "application/json",
         contentUrl: `${SITE}/api/proyectos`,
       },
       {
         "@type": "DataDownload",
+        name: "Directorio en CSV",
         encodingFormat: "text/csv",
         contentUrl: `${SITE}/api/proyectos.csv`,
       },
@@ -295,5 +301,32 @@ export function breadcrumbLd(lang: Lang, name: string, path: string) {
         item: `${SITE}${lp(lang, path)}`,
       },
     ],
+  };
+}
+
+/**
+ * Quién hizo un proyecto, para el JSON-LD de la ficha. Si tiene organizaciones con página, esas. Si no,
+ * el autor en texto: una persona cuando lo hacen vecinos y el nombre es de alguien solo ("Pablo Bella"),
+ * y una organización en los demás casos ("Vecinos de Bariloche", "Andy Tow, con …", "Municipalidad de…").
+ */
+export function creatorLd(
+  lang: Lang,
+  maker: string | null,
+  tipo: string | null,
+  orgs: { slug: string; name: string }[],
+) {
+  if (orgs.length > 0)
+    return orgs.map((o) => ({
+      "@type": "Organization",
+      name: o.name,
+      url: `${SITE}${lp(lang, `/organizacion/${o.slug}`)}`,
+    }));
+  if (!maker) return undefined;
+  const group = /,| y | con |vecin|equipo|comunidad|grupo|colaborador/i.test(
+    maker,
+  );
+  return {
+    "@type": tipo === "Vecinos" && !group ? "Person" : "Organization",
+    name: maker,
   };
 }

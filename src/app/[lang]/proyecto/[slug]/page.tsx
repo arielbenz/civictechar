@@ -18,6 +18,7 @@ import { loadProject, placeOf, whereOf } from "@/lib/project";
 import {
   JsonLd,
   PROJECT_OG_ALT,
+  creatorLd,
   SITE,
   pageMeta,
   projectOgImage,
@@ -108,6 +109,7 @@ export default async function Page({
   const desc = descOf(lang, p);
   const where = whereOf(p, prov?.name, tr.common.theArgentina);
   const url = `${SITE}${href(`/proyecto/${p.slug}`)}`;
+  const creator = creatorLd(lang, p.maker, p.tipo, orgs);
 
   // Otros proyectos de la misma provincia o, si es nacional, otros nacionales (el título dice
   // "de alcance nacional": antes se colaban locales del mismo tema). Primero los del mismo tema,
@@ -248,16 +250,16 @@ export default async function Page({
               name: p.name,
               inLanguage: HTML_LANG[lang],
               isPartOf: { "@id": `${SITE}/#web` },
+              // La fecha en que civictech.ar revisó la ficha es de la página, no del proyecto.
+              ...(p.reviewed_on && { lastReviewed: p.reviewed_on }),
               mainEntity: {
                 "@type": "CreativeWork",
+                "@id": `${url}#proyecto`,
                 name: p.name,
                 ...(desc.text && { description: desc.text }),
                 ...(p.url && { url: p.url }),
-                ...(p.maker && {
-                  creator: { "@type": "Organization", name: p.maker },
-                }),
+                ...(creator && { creator }),
                 ...(p.tema && { keywords: [p.tema, pj.keyword] }),
-                ...(p.reviewed_on && { dateModified: p.reviewed_on }),
                 ...(p.repo_url && { sameAs: [p.repo_url] }),
                 creativeWorkStatus: estadoLabel(lang, p.status),
                 image: `${url}/opengraph-image`,
