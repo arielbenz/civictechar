@@ -899,7 +899,7 @@ export const es = {
       githubText:
         "Las mismas copias, una por mes, en la rama datos del repositorio.",
       filtro:
-        "Para traer una sola provincia, sumá ?provincia= con su id, el mismo que en la dirección de su página. Funciona en el JSON y en el CSV.",
+        "Para traer una parte, sumá filtros: ?provincia= con el id de la provincia (el mismo que en la dirección de su página), ?tema= con el tema (como en la dirección de su página: datos-abiertos) y ?estado= (activo, prototipo, pausado…). Se pueden combinar y funcionan en el JSON, en el CSV y en el feed RSS (/feed.xml), para seguir solo los proyectos nuevos de un tema o de una provincia.",
       ids: "Los ids de las provincias",
     },
     campos: {

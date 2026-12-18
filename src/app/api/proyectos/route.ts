@@ -1,20 +1,24 @@
 import { getOrganizations, getProjects, getProvinces } from "@/lib/data";
 import { orgsByProject } from "@/lib/organizations";
-import { DATA_LICENSE, directoryRows } from "@/lib/directory-export";
+import {
+  DATA_LICENSE,
+  directoryRows,
+  readDirectoryFilter,
+} from "@/lib/directory-export";
 
 /**
  * API pública: GET /api/proyectos (también /api/proyectos.json). En CSV: /api/proyectos.csv.
- * Filtro opcional: ?provincia=santa-fe
+ * Filtros opcionales, que se combinan: ?provincia=santa-fe, ?tema=inundaciones, ?estado=activo.
  */
 export async function GET(request: Request) {
-  const prov = new URL(request.url).searchParams.get("provincia");
+  const filter = readDirectoryFilter(new URL(request.url));
   const [projects, provinces, orgs] = await Promise.all([
     getProjects(),
     getProvinces(),
     getOrganizations(),
   ]);
   return Response.json(
-    directoryRows(projects, provinces, prov, orgsByProject(orgs)),
+    directoryRows(projects, provinces, filter, orgsByProject(orgs)),
     {
       headers: {
         "Access-Control-Allow-Origin": "*",

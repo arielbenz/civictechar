@@ -104,9 +104,9 @@ export default async function Page({ params }: PageProps<"/[lang]/datos">) {
             ))}
           </ul>
           <p className="mt-6 mb-3">{d.descargar.filtro}</p>
-          <pre
-            className={codeCls}
-          >{`${SITE}/api/proyectos?provincia=santa-fe`}</pre>
+          <pre className={codeCls}>{`${SITE}/api/proyectos?provincia=santa-fe
+${SITE}/api/proyectos.csv?tema=inundaciones&estado=activo
+${SITE}/feed.xml?tema=transparencia`}</pre>
           <details className="mt-4">
             <summary className="cursor-pointer text-[15px] font-semibold">
               {d.descargar.ids}

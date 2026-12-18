@@ -55,3 +55,15 @@ describe("feedPath", () => {
     expect(feedPath("en")).toBe("/feed.xml?lang=en");
   });
 });
+
+describe("feedPath", () => {
+  it("suma los filtros al link, con y sin idioma", () => {
+    expect(feedPath("es")).toBe("/feed.xml");
+    expect(feedPath("en")).toBe("/feed.xml?lang=en");
+    expect(feedPath("es", "tema=salud")).toBe("/feed.xml?tema=salud");
+    expect(feedPath("en", "tema=salud")).toBe("/feed.xml?lang=en&tema=salud");
+    expect(feedXml([], "es", SITE, "tema=salud")).toContain(
+      `href="${SITE}/feed.xml?tema=salud"`,
+    );
+  });
+});
