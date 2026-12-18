@@ -41,6 +41,8 @@ export type Project = {
   status: Estado;
   reviewed_on: string | null;
   repo_url: string | null;
+  /** Su registro en el Civic Tech Field Guide, si tiene (no está en los datos de demo). */
+  field_guide_url?: string | null;
   open_data: boolean;
   help_wanted: string[];
   featured_month: string | null;

@@ -219,6 +219,24 @@ export default async function Page({
       pj.lastCheck,
       p.reviewed_on ? shortMonthL(lang, p.reviewed_on) : pj.neverChecked,
     ],
+    // Su registro en el directorio internacional del sector, cuando lo tiene (migración 0043).
+    ...(p.field_guide_url
+      ? [
+          [
+            pj.alsoOn,
+            <a
+              key="field-guide"
+              href={p.field_guide_url}
+              className="arrow-link underline decoration-line underline-offset-4"
+            >
+              Civic Tech Field Guide{" "}
+              <span className="arrow arrow-out" aria-hidden="true">
+                ↗
+              </span>
+            </a>,
+          ] as [string, React.ReactNode],
+        ]
+      : []),
   ];
 
   const crumbs = [
@@ -260,7 +278,9 @@ export default async function Page({
                 ...(p.url && { url: p.url }),
                 ...(creator && { creator }),
                 ...(p.tema && { keywords: [p.tema, pj.keyword] }),
-                ...(p.repo_url && { sameAs: [p.repo_url] }),
+                ...((p.repo_url || p.field_guide_url) && {
+                  sameAs: [p.repo_url, p.field_guide_url].filter(Boolean),
+                }),
                 creativeWorkStatus: estadoLabel(lang, p.status),
                 image: `${url}/opengraph-image`,
                 spatialCoverage: {

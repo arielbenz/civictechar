@@ -521,6 +521,7 @@ export const es = {
     helpViaSite: "Escribiles desde su sitio.",
     helpViaUs: "Escribinos y te ponemos en contacto.",
     lastCheck: "Última verificación",
+    alsoOn: "También en",
     neverChecked: "Todavía no",
     fix: {
       title: "¿Algo cambió?",

@@ -6,6 +6,7 @@
 // Uso: npm run cruce:field-guide                 (contra la base local, lee .env.local)
 //      DATABASE_URL="<url de Neon>" npm run cruce:field-guide -- --out informe.md
 //      npm run cruce:field-guide -- --json cruce.json   (además, el resultado completo en JSON)
+//      npm run cruce:field-guide -- --sql enlaces.sql   (los links a cada registro, para una migración)
 //
 // Solo lee: no cambia nada en la base. La comparación está en src/lib/field-guide.ts (con tests).
 // Necesita Node 22.18 o más nuevo, que carga TypeScript sin compilar.
@@ -148,4 +149,29 @@ const json = arg("--json");
 if (json) {
   writeFileSync(json, JSON.stringify({ day, ...result }, null, 2));
   console.error(`✓ JSON en ${json}`);
+}
+
+// Los links de cada ficha a su registro allá, como filas para una migración (ver 0043_enlace_field_guide.sql).
+// Solo los proyectos que coinciden: revisalos antes de cargarlos, y la guarda no pisa lo que ya tiene link.
+const sqlOut = arg("--sql");
+if (sqlOut) {
+  const esc = (t) => String(t).replace(/'/g, "''");
+  const rows = result.matches
+    .filter((m) => m.local.kind === "proyecto")
+    .map(
+      (m) =>
+        `  ('${esc(m.local.slug)}', '${GUIDE}/projects/${esc(m.guide.slug)}') -- ${REASON[m.reason]}: ${cell(m.guide.title)}`,
+    );
+  const sql = [
+    "update projects set field_guide_url = v.url",
+    "  from (values",
+    rows
+      .map((r, i) => (i < rows.length - 1 ? r.replace(") --", "), --") : r))
+      .join("\n"),
+    "  ) as v(slug, url)",
+    " where projects.slug = v.slug and projects.field_guide_url is null;",
+    "",
+  ].join("\n");
+  writeFileSync(sqlOut, sql);
+  console.error(`✓ SQL en ${sqlOut} (${rows.length} fichas)`);
 }
