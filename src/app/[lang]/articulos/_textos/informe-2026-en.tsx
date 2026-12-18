@@ -47,6 +47,14 @@ export function Informe2026En() {
         residents across the country. This is our first annual report: what
         exists, who builds it, where, and how long it lasts.
       </p>
+      <p>
+        It is a snapshot of that day: the directory keeps growing, and today’s
+        numbers are on the{" "}
+        <SiteLink lang={lang} path="/estadisticas">
+          Statistics
+        </SiteLink>{" "}
+        page.
+      </p>
 
       <Figures
         label="Key figures"

@@ -9,6 +9,7 @@ import { descOf, estadoLabel, i18n, isLang, lp } from "@/lib/i18n";
 import { ORG_MIN_INDEX, withProjects } from "@/lib/organizations";
 import { whereOf } from "@/lib/project";
 import { JsonLd, SITE, SITE_NAME, pageMeta } from "@/lib/seo";
+import { DESC_MAX, clipSentences, fitTitle } from "@/lib/seo-text";
 import { ESTADOS } from "@/lib/types";
 
 // Como en la ficha y en los temas: `params` se espera fuera de <Suspense>, así una organización que no
@@ -39,11 +40,24 @@ export async function generateMetadata({
   const o = await load(slug);
   if (!o) return {};
   const { t } = i18n(lang);
+  const intro = t.orgs.intro(o.name, o.projects.length);
+  // La descripción de la organización está en castellano: en /en va el resumen en inglés. En
+  // castellano, si es corta, se completa con el resumen (una línea sola desperdicia el resultado).
+  const own = lang === "es" ? o.description?.trim() : null;
+  const description = !own
+    ? intro
+    : own.length < 100 && `${own} ${intro}`.length <= DESC_MAX
+      ? `${own} ${intro}`
+      : clipSentences(own, DESC_MAX);
   return {
     ...pageMeta({
       lang,
-      title: t.orgs.title(o.name),
-      description: o.description || t.orgs.intro(o.name, o.projects.length),
+      title: fitTitle([
+        t.orgs.title(o.name),
+        t.orgs.titleShort(o.name),
+        o.name,
+      ]),
+      description,
       path: `/organizacion/${slug}`,
     }),
     // Con un solo proyecto la página es flaca: se puede visitar, pero no se indexa.
