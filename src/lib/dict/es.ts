@@ -1027,7 +1027,7 @@ export const es = {
       "tecnologia-civica-argentina-2026": {
         title: "La tecnología cívica en la Argentina en 2026: el informe",
         description:
-          "Foto al 11/12/2026 de 160 proyectos, quién los hace, dónde y cuánto duran. El Estado hace el 41 %, menos de la mitad de los proyectos de ONG sigue andando y, por habitante, el interior le gana a Buenos Aires.",
+          "Foto al 18/12/2026 de 211 proyectos, quién los hace, dónde y cuánto duran. El Estado hace el 36 %, solo la mitad de los proyectos de ONG sigue andando y, por habitante, el interior le gana a Buenos Aires.",
       },
       "que-es-la-civic-tech": {
         title: "Qué es la civic tech (tecnología cívica)",

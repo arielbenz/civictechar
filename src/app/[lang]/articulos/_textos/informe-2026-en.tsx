@@ -1,5 +1,6 @@
+import { articuloDate } from "@/lib/articulos";
 import { tipoLabel } from "@/lib/i18n";
-import { INFORME_2026 as D, pct } from "./informe-2026-datos";
+import { INFORME_2026 as D, pct, quien } from "./informe-2026-datos";
 import { Figures, NumbersTable, Section, SiteLink } from "./parts";
 
 // Translation of informe-2026-es.tsx: if one changes, change the other.
@@ -13,7 +14,8 @@ const PROV: Record<string, string> = {
   "buenos-aires": "Buenos Aires Province",
   "tierra-del-fuego": "Tierra del Fuego",
   "la-pampa": "La Pampa",
-  chaco: "Chaco",
+  catamarca: "Catamarca",
+  salta: "Salta",
   cordoba: "Córdoba",
 };
 
@@ -28,24 +30,31 @@ const TOPIC: Record<string, string> = {
 };
 
 const dec = (n: number) => n.toFixed(2);
+const ORDINAL: Record<number, string> = {
+  3: "third",
+  4: "fourth",
+  5: "fifth",
+  6: "sixth",
+};
 /** "the City of Buenos Aires" → "The City of Buenos Aires", for table rows. */
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function Informe2026En() {
-  const gob = D.quien[0];
-  const ong = D.quien[1];
-  const vec = D.quien[2];
-  const [t1, t2, t3] = D.porHabitanteArriba;
+  const gob = quien("Gobierno");
+  const ong = quien("ONG");
+  const vec = quien("Vecinos");
+  const [t1, t2] = D.porHabitanteArriba;
+  const corte = articuloDate(lang, D.corte);
   const pba = D.porHabitanteAbajo[2];
   const cba = D.porHabitanteAbajo[1];
 
   return (
     <>
       <p className="lead">
-        As of December 11, 2026, the civictech.ar directory lists {D.total}{" "}
-        civic tech projects, built by {D.organizaciones} organizations and by
-        residents across the country. This is our first annual report: what
-        exists, who builds it, where, and how long it lasts.
+        As of {corte}, the civictech.ar directory lists {D.total} civic tech
+        projects, built by {D.organizaciones} organizations and by residents
+        across the country. This is our first annual report: what exists, who
+        builds it, where, and how long it lasts.
       </p>
       <p>
         It is a snapshot of that day: the directory keeps growing, and today’s
@@ -77,8 +86,8 @@ export function Informe2026En() {
           The picture of civic tech as something built by residents and
           volunteer developers is only partly true. The biggest builder is the
           state: {gob.total} of {D.total} projects ({pct(gob.total, D.total)}%)
-          come from national, provincial or city governments. NGOs come next (
-          {ong.total}), then residents ({vec.total}).
+          come from national, provincial or city governments. Residents come
+          next ({vec.total}), then NGOs ({ong.total}).
         </p>
         <NumbersTable
           caption="Projects by who builds them"
@@ -174,8 +183,9 @@ export function Informe2026En() {
           .
         </p>
         <p className="text-[15px] text-muted">
-          {cap(PROV[t3.id])} has {dec(t3.cada100mil)} per 100,000: it has the
-          most projects and still comes third per person.
+          {cap(PROV[D.capital.id])} has {dec(D.capital.cada100mil)} per 100,000:
+          it has the most projects and still ranks {ORDINAL[D.capital.puesto]}{" "}
+          per person.
         </p>
       </Section>
 
@@ -222,12 +232,13 @@ export function Informe2026En() {
 
       <Section id="como" title="How this report was made">
         <p>
-          The numbers are the directory&apos;s as of December 11, 2026. Projects
-          come from what people submit and from surveys (local press in every
-          province, the national citizen science survey, the Civic Tech Field
-          Guide, data portals and city apps). A person reviews each one, and all
-          of them were reviewed in November and December 2026. The details are
-          in{" "}
+          The numbers are the directory&apos;s as of {corte}. Projects come from
+          what people submit and from surveys (local press in every province,
+          the national citizen science survey, the Civic Tech Field Guide, data
+          portals and city apps). A person reviews each one: all but{" "}
+          {D.sinRevisar} were reviewed in November and December 2026. The first
+          version of this report, from December 11, counted 160 projects; we
+          updated it with the ones added since. The details are in{" "}
           <SiteLink lang={lang} path="/metodologia">
             how we build the map
           </SiteLink>

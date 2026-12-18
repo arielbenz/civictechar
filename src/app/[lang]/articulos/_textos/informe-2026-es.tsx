@@ -1,5 +1,6 @@
+import { articuloDate } from "@/lib/articulos";
 import { tipoLabel } from "@/lib/i18n";
-import { INFORME_2026 as D, pct } from "./informe-2026-datos";
+import { INFORME_2026 as D, pct, quien } from "./informe-2026-datos";
 import { Figures, NumbersTable, Section, SiteLink } from "./parts";
 
 // La versión en inglés está en informe-2026-en.tsx: si cambia una, cambiar la otra.
@@ -13,28 +14,36 @@ const PROV: Record<string, string> = {
   "buenos-aires": "Provincia de Buenos Aires",
   "tierra-del-fuego": "Tierra del Fuego",
   "la-pampa": "La Pampa",
-  chaco: "Chaco",
+  catamarca: "Catamarca",
+  salta: "Salta",
   cordoba: "Córdoba",
 };
 
 /** 1.62 → "1,62" */
 const dec = (n: number) => n.toFixed(2).replace(".", ",");
+const ORDINAL: Record<number, string> = {
+  3: "tercera",
+  4: "cuarta",
+  5: "quinta",
+  6: "sexta",
+};
 
 export function Informe2026Es() {
-  const gob = D.quien[0];
-  const ong = D.quien[1];
-  const vec = D.quien[2];
-  const [t1, t2, t3] = D.porHabitanteArriba;
+  const gob = quien("Gobierno");
+  const ong = quien("ONG");
+  const vec = quien("Vecinos");
+  const [t1, t2] = D.porHabitanteArriba;
+  const corte = articuloDate(lang, D.corte);
   const pba = D.porHabitanteAbajo[2];
   const cba = D.porHabitanteAbajo[1];
 
   return (
     <>
       <p className="lead">
-        Al 11 de diciembre de 2026, el directorio de civictech.ar reúne{" "}
-        {D.total} proyectos de tecnología cívica, hechos por {D.organizaciones}{" "}
-        organizaciones y por vecinos de todo el país. Este es el primer informe
-        anual: qué hay, quién lo hace, dónde y cuánto dura.
+        Al {corte}, el directorio de civictech.ar reúne {D.total} proyectos de
+        tecnología cívica, hechos por {D.organizaciones} organizaciones y por
+        vecinos de todo el país. Este es el primer informe anual: qué hay, quién
+        lo hace, dónde y cuánto dura.
       </p>
       <p>
         Es una foto de ese día: el directorio sigue creciendo, y los números de
@@ -69,8 +78,8 @@ export function Informe2026Es() {
           La imagen de la tecnología cívica como algo de vecinos y programadores
           voluntarios es cierta solo en parte. El que más proyectos tiene es el
           Estado: {gob.total} de {D.total} ({pct(gob.total, D.total)} %) son de
-          gobiernos nacionales, provinciales o municipales. Detrás vienen las
-          ONG ({ong.total}) y los vecinos ({vec.total}).
+          gobiernos nacionales, provinciales o municipales. Detrás vienen los
+          vecinos ({vec.total}) y las ONG ({ong.total}).
         </p>
         <NumbersTable
           caption="Proyectos según quién los hace"
@@ -169,8 +178,9 @@ export function Informe2026Es() {
           .
         </p>
         <p className="text-[15px] text-muted">
-          La {PROV[t3.id]} tiene {dec(t3.cada100mil)} cada 100 mil: es la que
-          más proyectos tiene y, aun así, queda tercera por habitante.
+          La {PROV[D.capital.id]} tiene {dec(D.capital.cada100mil)} cada 100
+          mil: es la que más proyectos tiene y, aun así, queda{" "}
+          {ORDINAL[D.capital.puesto]} por habitante.
         </p>
       </Section>
 
@@ -218,12 +228,14 @@ export function Informe2026Es() {
 
       <Section id="como" title="Cómo se hizo este informe">
         <p>
-          Los números son los del directorio el 11 de diciembre de 2026. Los
-          proyectos salen de lo que suma la gente y de relevamientos (prensa de
-          cada provincia, el mapeo nacional de ciencia ciudadana, el Civic Tech
-          Field Guide, portales de datos y apps municipales). Cada uno lo revisa
-          una persona, y todos se revisaron entre noviembre y diciembre de 2026.
-          El detalle está en{" "}
+          Los números son los del directorio el {corte}. Los proyectos salen de
+          lo que suma la gente y de relevamientos (prensa de cada provincia, el
+          mapeo nacional de ciencia ciudadana, el Civic Tech Field Guide,
+          portales de datos y apps municipales). Cada uno lo revisa una persona:
+          todos, salvo {D.sinRevisar}, se revisaron entre noviembre y diciembre
+          de 2026. La primera versión de este informe, del 11 de diciembre,
+          contaba 160 proyectos; la actualizamos con los que se sumaron desde
+          entonces. El detalle está en{" "}
           <SiteLink lang={lang} path="/metodologia">
             cómo armamos el mapa
           </SiteLink>

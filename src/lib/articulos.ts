@@ -20,6 +20,7 @@ export const ARTICULOS = [
   {
     slug: "tecnologia-civica-argentina-2026",
     published: "2026-12-11",
+    updated: "2026-12-18",
     examples: [],
   },
   {
