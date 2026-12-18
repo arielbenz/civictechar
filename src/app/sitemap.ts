@@ -50,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/sumar"),
     ...both("/colaborar"),
     ...both("/metodologia"),
+    ...both("/quienes-somos"),
     ...both("/datos"),
     ...both("/estadisticas"),
     ...both("/recursos"),

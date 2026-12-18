@@ -60,6 +60,7 @@ export default async function Page({
       { label: m.links.legales, href: href("/legales") },
     ],
     quien: [
+      { label: t.meta.quienesTitle, href: href("/quienes-somos") },
       { label: m.links.repo, href: REPO_URL, ext: true },
       { label: m.links.colaborar, href: href("/colaborar") },
     ],

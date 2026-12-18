@@ -25,6 +25,9 @@ export const es = {
       "Todos los proyectos de tecnología cívica argentina que destacamos, mes a mes: qué hacen, quién los hace y dónde verlos.",
     colaborarTitle: "Colaborar",
     metodologiaTitle: "Cómo trabajamos",
+    quienesTitle: "Quiénes somos",
+    quienesDescription:
+      "Quién hace civictech.ar, el directorio abierto de la tecnología cívica argentina: Ariel Benz lo arma y lo mantiene desde Santa Fe. Cómo contactarnos.",
     metodologiaDescription:
       "Cómo se arma el mapa de la tecnología cívica argentina: qué entra, de dónde salen los proyectos, cómo se revisan y se mantienen al día, y cómo usar los datos.",
     datosTitle: "Datos abiertos",
@@ -982,6 +985,31 @@ export const es = {
     },
   },
 
+  quienes: {
+    kicker: "Quiénes somos",
+    title: "Quién hace civictech.ar",
+    intro:
+      "civictech.ar es un directorio abierto de los proyectos de tecnología cívica de la Argentina, provincia por provincia. Lo hace y lo mantiene una persona, desde Santa Fe, en sus ratos libres.",
+    personRole: "Lo arma y lo mantiene",
+    personText: [
+      "Ariel Benz hizo el sitio, carga y revisa los proyectos, escribe los artículos y modera lo que suma la gente antes de publicarlo.",
+      "El sitio es independiente: no lo hace ninguna de las organizaciones que aparecen en el mapa.",
+    ],
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    openTitle: "Abierto",
+    openText:
+      "El código es abierto (AGPL-3.0) y los datos también (CC BY-NC-SA 4.0): cualquiera puede ver cómo funciona, proponer cambios y usar el directorio citando la fuente.",
+    contactTitle: "Contacto",
+    contactText:
+      "Si conocés un proyecto que falta, encontraste un error o querés dar una mano, escribinos a hola@civictech.ar.",
+    links: {
+      metodologia: "Cómo trabajamos",
+      datos: "Los datos",
+      colaborar: "Colaborar",
+      repo: "El código en GitHub",
+    },
+  },
   articulos: {
     kicker: "Artículos",
     alsoRead: "Para entender más",
@@ -990,6 +1018,7 @@ export const es = {
       "Qué es la tecnología cívica, cómo funciona y quién la hace en la Argentina, contado con los números del directorio.",
     crumbs: "Artículos",
     published: (date: string) => `Publicado el ${date}`,
+    by: "Por",
     updated: (date: string) => `Actualizado el ${date}`,
     read: "Leer el artículo",
     keepExploring: "Seguí explorando",

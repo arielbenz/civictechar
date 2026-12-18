@@ -15,6 +15,7 @@ import { HTML_LANG, i18n, isLang, lp } from "@/lib/i18n";
 import {
   JsonLd,
   ORG_LD,
+  PERSON_LD,
   SITE,
   SITE_NAME,
   ogImageUrl,
@@ -85,6 +86,7 @@ export default async function Page({
           "@context": "https://schema.org",
           "@graph": [
             ORG_LD,
+            PERSON_LD,
             {
               "@type": "BreadcrumbList",
               itemListElement: [
@@ -109,7 +111,7 @@ export default async function Page({
               datePublished: a.published,
               dateModified: modified,
               image: `${SITE}${ogImageUrl(undefined, lang)}`,
-              author: { "@id": ORG_LD["@id"] },
+              author: { "@id": PERSON_LD["@id"] },
               publisher: { "@id": ORG_LD["@id"] },
             },
           ],
@@ -146,6 +148,14 @@ export default async function Page({
               {item.title}
             </h1>
             <p className="mt-6 text-[15px] text-muted">
+              {ta.by}{" "}
+              <Link
+                href={lp(lang, "/quienes-somos")}
+                className="font-semibold text-ink"
+              >
+                Ariel Benz
+              </Link>
+              {" · "}
               <time dateTime={a.published}>
                 {ta.published(articuloDate(lang, a.published))}
               </time>
