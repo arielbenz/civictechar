@@ -19,7 +19,7 @@ Lo que falta hacer en civictech.ar que no es un issue de código. Los pendientes
 ## Search Console
 
 - [ ] Sumar `https://civictech.ar/feed.xml` en Sitemaps (la API no deja hacerlo: hay que entrar a mano).
-- [ ] Pedir la indexación de `/provincia/la-rioja`, `/temas`, las páginas de los temas principales, `/organizaciones` y `/metodologia`.
+- [x] Pedir la indexación de las páginas principales: hecho el 14 y el 18/12/2026 (provincias, temas, artículos, `/datos` y `/quienes-somos`). `/temas`, `/organizaciones` y `/metodologia` ya estaban indexadas.
 
 ## Datos abiertos
 
