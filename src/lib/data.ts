@@ -185,7 +185,7 @@ export async function getProjects(): Promise<Project[]> {
   return plain(
     await db()<Project[]>`
     select id, slug, name, province_id, place, is_national, tipo, tema, description, description_en, url, maker, maker_url, logo_url,
-           status, reviewed_on, repo_url, open_data, help_wanted, featured_month, likes,
+           status, reviewed_on, repo_url, field_guide_url, open_data, help_wanted, featured_month, likes,
            published_at::text as published_at
     from public_projects order by name`,
   );

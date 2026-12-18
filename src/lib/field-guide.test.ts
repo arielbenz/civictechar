@@ -50,6 +50,21 @@ describe("normalizeUrl", () => {
 
   it("acepta links sin protocolo y descarta lo que no es un link", () => {
     expect(normalizeUrl("cotacero.ar")).toBe("cotacero.ar");
+    // En Google Play la app es el ?id=: dos apps distintas no son el mismo link.
+    expect(
+      normalizeUrl(
+        "https://play.google.com/store/apps/details?id=ar.gob.coronavirus&hl=es",
+      ),
+    ).toBe("play.google.com/store/apps/details?id=ar.gob.coronavirus");
+    expect(
+      normalizeUrl(
+        "https://play.google.com/store/apps/details?id=com.munidigital.municiudadano_cordoba",
+      ),
+    ).not.toBe(
+      normalizeUrl(
+        "https://play.google.com/store/apps/details?id=ar.gob.coronavirus",
+      ),
+    );
     expect(normalizeUrl("")).toBeNull();
     expect(normalizeUrl(null)).toBeNull();
     expect(normalizeUrl("no es un link")).toBeNull();

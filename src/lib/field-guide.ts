@@ -81,8 +81,15 @@ export function normalizeUrl(raw: string | null | undefined): string | null {
     .toLowerCase()
     .replace(/\/index\.(html?|php)$/, "")
     .replace(/\/+$/, "");
-  return host + path;
+  // En las tiendas de apps la app está en el parámetro (?id=…): sin él, todas las apps son el mismo link.
+  const app = APP_STORE_IDS[host] && u.searchParams.get(APP_STORE_IDS[host]);
+  return (
+    host + path + (app ? `?${APP_STORE_IDS[host]}=${app.toLowerCase()}` : "")
+  );
 }
+
+/** Dónde lleva el identificador de la app cada tienda. */
+const APP_STORE_IDS: Record<string, string> = { "play.google.com": "id" };
 
 /** El dominio de un link normalizado. */
 export function hostOf(normalized: string) {
