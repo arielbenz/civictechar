@@ -1087,6 +1087,38 @@ export const en: Dict = {
     statusTitle: "Are they still alive?",
     statusText:
       "A bot checks every week that the links still work: if one fails three weeks in a row, the project moves to “activity unknown” until someone confirms whether it's still going. We haven't checked the “not checked” ones yet.",
+    growthKicker: "Growth",
+    growthTitle: "How the map grows",
+    growthText: (first: string) =>
+      `Projects published in the directory, day by day. The map started on ${first}: the first jumps are the initial survey uploads, and over the months the curve will show how much the field grows.`,
+    growthLabel: (a: number, from: string, b: number, to: string) =>
+      `Curve of published projects: ${a} on ${from} and ${b} on ${to}.`,
+    growthLastWeek: "published in the last 7 days",
+    linksChecked: (n: number) =>
+      `links checked by the bot, out of ${n} projects that have one. Newly added ones wait for the next check.`,
+    linksOk: "of the checked links respond",
+    linksFailing:
+      "failed in the latest check. If they keep failing for three weeks, the project moves to “activity unknown”.",
+    linksLast: (d: string) => `Latest bot check: ${d}.`,
+    statusHistory:
+      "Since December 11, 2026 we record every status change. In a few months we'll be able to show how long a project lasts.",
+    runningLegend: "Running (active or prototype)",
+    restLegend: "The rest",
+    ofTotal: (n: number) => ` of ${n}`,
+    openKicker: "Openness",
+    openTitle: "Can it be reused?",
+    openText:
+      "A project with open data or published code can serve another city, or keep going even if its team leaves.",
+    openData:
+      "use or publish open data. There's plenty of public data waiting for a tool.",
+    openRepo: "publish their code. The rest can't be reused in another city.",
+    openFieldGuide:
+      "are also in the Civic Tech Field Guide, the international civic tech directory.",
+    openTableCaption: "By who makes it",
+    openTableWho: "Who makes it",
+    openTableTotal: "Projects",
+    openTableData: "Open data",
+    openTableRepo: "Code",
     whoKicker: "Who makes it",
     whoTitle: "Residents, organizations, universities and governments",
     temaKicker: "Topics",
@@ -1110,9 +1142,6 @@ export const en: Dict = {
       `${n === 1 ? "province" : "provinces"} without a single project on the map: ${names}. Know one?`,
     gapEmptyNone: "Every province has at least one project.",
     gapEmptyCta: "Add it",
-    gapRepo: "publish their code. The rest can't be reused in another city.",
-    gapOpen:
-      "use or publish open data. There's plenty of public data waiting for a tool.",
     gapOpenCta: "See data to get started",
     gapNoUrl:
       "don't have a verified link yet. If you know the website of one, let us know.",

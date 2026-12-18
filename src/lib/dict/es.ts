@@ -1093,6 +1093,38 @@ export const es = {
     statusTitle: "¿Siguen vivos?",
     statusText:
       "Un robot revisa cada semana que los links respondan: si uno falla tres semanas seguidas, el proyecto pasa a “sin novedades” hasta que alguien confirme si sigue. Los “sin revisar” todavía no los chequeamos.",
+    growthKicker: "Crecimiento",
+    growthTitle: "Cómo crece el mapa",
+    growthText: (first: string) =>
+      `Proyectos publicados en el directorio, día por día. El mapa arrancó el ${first}: los primeros saltos son las cargas del relevamiento inicial, y con los meses la curva va a mostrar cuánto crece el campo.`,
+    growthLabel: (a: number, from: string, b: number, to: string) =>
+      `Curva de proyectos publicados: ${a} el ${from} y ${b} el ${to}.`,
+    growthLastWeek: "publicados en los últimos 7 días",
+    linksChecked: (n: number) =>
+      `links revisados por el robot, de ${n} proyectos que tienen uno. Los recién sumados esperan a la próxima revisión.`,
+    linksOk: "de los links revisados responden",
+    linksFailing:
+      "fallaron en la última revisión. Si siguen así tres semanas, el proyecto pasa a “sin novedades”.",
+    linksLast: (d: string) => `Última revisión del robot: ${d}.`,
+    statusHistory:
+      "Desde el 11 de diciembre de 2026 guardamos cada cambio de estado. En unos meses vamos a poder mostrar cuánto dura un proyecto.",
+    runningLegend: "En marcha (activos o en prototipo)",
+    restLegend: "El resto",
+    ofTotal: (n: number) => ` de ${n}`,
+    openKicker: "Apertura",
+    openTitle: "¿Se puede reusar?",
+    openText:
+      "Un proyecto con datos abiertos o con el código publicado puede servir en otra ciudad, o seguir aunque su equipo lo deje.",
+    openData:
+      "usan o publican datos abiertos. Hay mucho dato público esperando una herramienta.",
+    openRepo: "publican su código. El resto no se puede reusar en otra ciudad.",
+    openFieldGuide:
+      "están también en el Civic Tech Field Guide, el directorio internacional de tecnología cívica.",
+    openTableCaption: "Por quién lo hace",
+    openTableWho: "Quién lo hace",
+    openTableTotal: "Proyectos",
+    openTableData: "Datos abiertos",
+    openTableRepo: "Código",
     whoKicker: "Quién lo hace",
     whoTitle: "Vecinos, organizaciones, universidades y gobiernos",
     temaKicker: "Temas",
@@ -1116,10 +1148,6 @@ export const es = {
       `${n === 1 ? "provincia" : "provincias"} sin ningún proyecto en el mapa: ${names}. ¿Conocés alguno?`,
     gapEmptyNone: "Todas las provincias tienen al menos un proyecto.",
     gapEmptyCta: "Sumalo",
-    gapRepo:
-      "publican su código. El resto no se puede reutilizar en otra ciudad.",
-    gapOpen:
-      "usan o publican datos abiertos. Hay mucho dato público esperando una herramienta.",
     gapOpenCta: "Ver datos para arrancar",
     gapNoUrl:
       "todavía no tienen un link verificado. Si conocés la web de alguno, avisanos.",
