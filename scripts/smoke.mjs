@@ -28,6 +28,9 @@ const CHECKS = [
   ["/legales", 200, 'id="cookies"'],
   ["/estadisticas", 200, "CABA"],
   ["/estadisticas", 200, 'id="desafio"'],
+  // Apertura y salud de los links (la curva de crecimiento no sale en demo: sus datos no tienen fecha).
+  ["/estadisticas", 200, 'id="apertura"'],
+  ["/estadisticas", 200, "links revisados por el robot"],
   ["/proyecto-del-mes", 200, "<main"],
   ["/recursos", 200, "<main"],
   ["/temas", 200, "/tema/reclamos"],

@@ -171,6 +171,15 @@ export async function getCurrentMonth(): Promise<string> {
   return `${part("year")}-${part("month")}-01`;
 }
 
+/** El día de hoy en Argentina ("2026-12-18"), para la curva de crecimiento. Mismo cacheo que el mes. */
+export async function getToday(): Promise<string> {
+  "use cache";
+  cacheLife("hours");
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Argentina/Buenos_Aires",
+  }).format(new Date());
+}
+
 export async function getProvinces(): Promise<Province[]> {
   "use cache";
   cacheLife("days");
@@ -215,6 +224,36 @@ export async function getOrganizations(): Promise<Organization[]> {
 /** Versión de la imagen Open Graph principal: cambia cuando cambian los totales que muestra. */
 export async function getOgVersion(): Promise<string> {
   return ogVersion(await getProjects());
+}
+
+/** Cómo están los links de los proyectos publicados, según el robot semanal (para /estadisticas). */
+export type LinkHealth = {
+  /** Proyectos publicados con link. */
+  withUrl: number;
+  /** Los que el robot ya revisó al menos una vez (los recién publicados esperan a su próxima pasada). */
+  checked: number;
+  /** Los revisados que fallaron en la última pasada (o en varias seguidas). */
+  failing: number;
+  /** El día de la última pasada (AAAA-MM-DD), o null si todavía no corrió. */
+  lastChecked: string | null;
+};
+
+/** Solo totales: ni links ni nombres, así se puede mostrar en una página pública. */
+export async function getLinkHealth(): Promise<LinkHealth> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("projects");
+  if (DEMO) {
+    const withUrl = (demoProjects as Project[]).filter((p) => p.url).length;
+    return { withUrl, checked: withUrl, failing: 0, lastChecked: null };
+  }
+  const [row] = await db()<LinkHealth[]>`
+    select count(*)::int as "withUrl",
+           count(*) filter (where link_checked_at is not null)::int as checked,
+           count(*) filter (where link_checked_at is not null and link_failures > 0)::int as failing,
+           max(link_checked_at)::date::text as "lastChecked"
+    from projects where review = 'publicado' and url is not null`;
+  return { ...row };
 }
 
 export async function getProblems(): Promise<Problem[]> {
