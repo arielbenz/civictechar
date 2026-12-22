@@ -778,7 +778,7 @@ export const es = {
         list: [
           "Resuelve algo concreto de un lugar de la Argentina, una ciudad o una provincia, o tiene alcance nacional. Los de alcance nacional no suman en ninguna provincia, aunque tengan base en una.",
           "Está online y es abierto: cualquiera puede usarlo o consultarlo sin pagar.",
-          "Se sabe quién lo hace: vecinos, emprendimientos, organizaciones, universidades, gobiernos o espacios políticos. Todos entran, con una etiqueta que lo dice.",
+          "Se sabe quién lo hace: vecinos, emprendimientos, organizaciones, universidades, gobiernos o espacios políticos. Todos entran, con una etiqueta que lo dice. Si no hay un autor con nombre, entra cuando el sitio es identificable y muestra de dónde salen sus datos; en ese caso figura con el nombre del sitio.",
           "Es una herramienta: un mapa, una app, un portal, un bot, una plataforma o un archivo de datos.",
         ],
         after:

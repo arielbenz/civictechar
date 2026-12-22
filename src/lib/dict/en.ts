@@ -775,7 +775,7 @@ export const en: Dict = {
         list: [
           "It solves something concrete in a place in Argentina, a city or a province, or it works nationwide. Nationwide projects don't count in any province, even if they're based in one.",
           "It is online and open: anyone can use it or look it up for free.",
-          "We know who builds it: residents, startups, organizations, universities, governments or political groups. All of them are welcome, with a label that says so.",
+          "We know who builds it: residents, startups, organizations, universities, governments or political groups. All of them are welcome, with a label that says so. If there is no named author, it gets in when the site is identifiable and shows where its data comes from; it is then credited under the site's name.",
           "It is a tool: a map, an app, a portal, a bot, a platform or a data archive.",
         ],
         after:
