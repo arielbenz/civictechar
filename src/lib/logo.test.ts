@@ -39,5 +39,8 @@ describe("logoSite", () => {
       logoSite({ logo_url: null, url: "https://github.com/a/b" }),
     ).toBeNull();
     expect(logoSite({ logo_url: null, url: null })).toBeNull();
+    // Las tiendas son plataformas, pero publican el ícono de la app.
+    const play = "https://play.google.com/store/apps/details?id=x";
+    expect(logoSite({ logo_url: null, url: play })).toBe(play);
   });
 });
