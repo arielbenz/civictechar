@@ -42,8 +42,22 @@ export function isPlatformUrl(url: string | null | undefined) {
   }
 }
 
-/** De dónde sale el logo: el que cargamos a mano o el sitio del proyecto; null si no hay ninguno. */
+/** Las tiendas de apps: el link es de la plataforma, pero la página publica el ícono de la app. */
+export function isStoreUrl(url: string | null | undefined) {
+  if (!url) return false;
+  try {
+    const host = new URL(url).hostname;
+    return host === "play.google.com" || host === "apps.apple.com";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * De dónde sale el logo: el que cargamos a mano, el sitio del proyecto o su página en la tienda de
+ * apps; null si no hay ninguno.
+ */
 export function logoSite(p: { logo_url: string | null; url: string | null }) {
   if (p.logo_url) return p.logo_url;
-  return p.url && !isPlatformUrl(p.url) ? p.url : null;
+  return p.url && (!isPlatformUrl(p.url) || isStoreUrl(p.url)) ? p.url : null;
 }
