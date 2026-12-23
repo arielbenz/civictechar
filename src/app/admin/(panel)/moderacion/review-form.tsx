@@ -216,7 +216,7 @@ export function ReviewForm({
               onChange={(e) => upd("open_data", e.target.checked)}
               className="size-5 accent-accent"
             />
-            Usa o publica datos abiertos
+            Usa o publica datos públicos
           </label>
           <label className="inline-flex items-center gap-2.5">
             <input
