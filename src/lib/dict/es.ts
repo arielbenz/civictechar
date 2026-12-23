@@ -379,7 +379,7 @@ export const es = {
     wholeCountryLower: "todo el país",
     wholeCountry: "Todo el país",
     another: "Sumar otro",
-    badgeOpenData: "Datos abiertos",
+    badgeOpenData: "Datos públicos",
     badgeOss: "Código abierto",
     badgeAuthor: "Cargado por su autor",
     kicker: "Sumá un proyecto",
@@ -417,7 +417,7 @@ export const es = {
     help: "¿Buscan ayuda?",
     helpHint: "Elegí lo que necesitan, si necesitan algo.",
     helpLabel: "Buscan ayuda",
-    usesOpenData: "Usa datos abiertos o públicos",
+    usesOpenData: "Usa o publica datos públicos",
     isOss: "El código es abierto",
     repo: "Repositorio",
     repoPh: "Ej.: github.com/usuario/proyecto",
@@ -938,7 +938,7 @@ export const es = {
           "La fecha de la última vez que revisamos la ficha (AAAA-MM-DD).",
         url: "El link al proyecto.",
         repositorio: "El link al código, si es abierto.",
-        datos_abiertos: "Si el proyecto publica sus datos.",
+        datos_abiertos: "Si el proyecto usa o publica datos públicos.",
         buscan_ayuda:
           "En qué buscan ayuda, por ejemplo Programación, Datos o Difusión. Vacío si no buscan.",
         organizaciones:
@@ -1116,14 +1116,14 @@ export const es = {
     openText:
       "Un proyecto con datos abiertos o con el código publicado puede servir en otra ciudad, o seguir aunque su equipo lo deje.",
     openData:
-      "usan o publican datos abiertos. Hay mucho dato público esperando una herramienta.",
+      "usan o publican datos públicos. Quedan muchos esperando una herramienta.",
     openRepo: "publican su código. El resto no se puede reusar en otra ciudad.",
     openFieldGuide:
       "están también en el Civic Tech Field Guide, el directorio internacional de tecnología cívica.",
     openTableCaption: "Por quién lo hace",
     openTableWho: "Quién lo hace",
     openTableTotal: "Proyectos",
-    openTableData: "Datos abiertos",
+    openTableData: "Datos públicos",
     openTableRepo: "Código",
     whoKicker: "Quién lo hace",
     whoTitle: "Vecinos, organizaciones, universidades y gobiernos",
