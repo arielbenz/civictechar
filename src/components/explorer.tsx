@@ -1198,7 +1198,7 @@ export function Explorer({
           </div>
 
           {/* La fila de chips reserva su alto: así el mapa y la lista no saltan al elegir un filtro. */}
-          <div className="mt-3 flex min-h-9 flex-wrap items-center gap-2">
+          <div className="my-4 flex min-h-9 flex-wrap items-center gap-2">
             {chips.length > 0 && (
               <>
                 {chips.map((c) => (
