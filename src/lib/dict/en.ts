@@ -67,7 +67,7 @@ export const en: Dict = {
     allArgentina: "All of Argentina",
     theArgentina: "Argentina",
     openSource: "Open source",
-    openData: "Open data",
+    openData: "Public data",
     verifiedOn: (month: string) => `Checked ${month}`,
     reviewedAbbr: "checked",
     helpWanted: "Looking for help:",
@@ -377,7 +377,7 @@ export const en: Dict = {
     wholeCountryLower: "the whole country",
     wholeCountry: "Whole country",
     another: "Add another",
-    badgeOpenData: "Open data",
+    badgeOpenData: "Public data",
     badgeOss: "Open source",
     badgeAuthor: "Added by its author",
     kicker: "Add a project",
@@ -415,7 +415,7 @@ export const en: Dict = {
     help: "Looking for help?",
     helpHint: "Pick what they need, if anything.",
     helpLabel: "Looking for help",
-    usesOpenData: "Uses open or public data",
+    usesOpenData: "Uses or publishes public data",
     isOss: "The code is open source",
     repo: "Repository",
     repoPh: "e.g. github.com/user/project",
@@ -932,7 +932,7 @@ export const en: Dict = {
         revisado: "The date we last reviewed the listing (YYYY-MM-DD).",
         url: "The link to the project.",
         repositorio: "The link to its code, if it's open source.",
-        datos_abiertos: "Whether the project publishes its data.",
+        datos_abiertos: "Whether the project uses or publishes public data.",
         buscan_ayuda:
           "What they need help with, for example Programación (coding), Datos (data) or Difusión (outreach). Empty if they don't.",
         organizaciones:
@@ -1110,14 +1110,14 @@ export const en: Dict = {
     openText:
       "A project with open data or published code can serve another city, or keep going even if its team leaves.",
     openData:
-      "use or publish open data. There's plenty of public data waiting for a tool.",
+      "use or publish public data. There's plenty more waiting for a tool.",
     openRepo: "publish their code. The rest can't be reused in another city.",
     openFieldGuide:
       "are also in the Civic Tech Field Guide, the international civic tech directory.",
     openTableCaption: "By who makes it",
     openTableWho: "Who makes it",
     openTableTotal: "Projects",
-    openTableData: "Open data",
+    openTableData: "Public data",
     openTableRepo: "Code",
     whoKicker: "Who makes it",
     whoTitle: "Residents, organizations, universities and governments",
