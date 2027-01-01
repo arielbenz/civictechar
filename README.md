@@ -1,6 +1,6 @@
 # Directorio de tecnología cívica de la Argentina
 
-Copia del directorio de [civictech.ar](https://civictech.ar) al 2026-12-09: 153 proyectos de tecnología cívica de la Argentina, con su provincia, tema, quién los hace, estado, links y organizaciones.
+Copia del directorio de [civictech.ar](https://civictech.ar) al 2027-01-01: 247 proyectos de tecnología cívica de la Argentina, con su provincia, tema, quién los hace, estado, links y organizaciones.
 
 - `civictech-ar-proyectos.json`: lo mismo que devuelve https://civictech.ar/api/proyectos
 - `civictech-ar-proyectos.csv`: las mismas columnas, para abrir en una planilla
